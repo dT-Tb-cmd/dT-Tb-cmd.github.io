@@ -12,6 +12,7 @@ import { frontmatter as sensor } from '../content/cases/sensor-effector.mdx';
 import { frontmatter as multinational } from '../content/cases/multinational-ops.mdx';
 import { frontmatter as schedautom } from '../content/cases/training-automation.mdx';
 import { frontmatter as brain } from '../content/cases/second-brain.mdx';
+import { frontmatter as grind } from '../content/cases/the-grind.mdx';
 ---
 <Layout>
   <TopNav />
@@ -21,12 +22,13 @@ import { frontmatter as brain } from '../content/cases/second-brain.mdx';
     <Dashboards />
     <section id="case-studies" class="container">
       <h2>Case Studies</h2>
-      <p class="eyebrow">Five systems. Same pattern: see the constraint, design the fix, ship to real users.</p>
+      <p class="eyebrow">Six systems. Same pattern: see the constraint, design the fix, ship to real users.</p>
       <CaseStudy entry={nj} />
       <CaseStudy entry={sensor} />
       <CaseStudy entry={multinational} />
       <CaseStudy entry={schedautom} />
       <CaseStudy entry={brain} />
+      <CaseStudy entry={grind} />
     </section>
     <Contact />
   </main>
