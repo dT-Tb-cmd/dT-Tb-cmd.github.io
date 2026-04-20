@@ -1,0 +1,14 @@
+---
+title: "Claude-Code Session Analytics"
+tag: "Meta-analytics · cross-agent roadmap · Streamlit + Plotly · public"
+situation: "AI coding agents are the dominant development interface in 2026 and every serious user of Claude-Code, Cursor, or Aider accumulates gigabytes of JSONL session logs locally. Five tools on GitHub analyze Claude logs. None unify across agents. Nobody has meta-analytics — data about how you work with AI, not data inside your code."
+stakes: "Usage is opaque. Which tools are actually getting called? Where do sessions stall? What error patterns repeat? At the individual level, this blocks learning; at the team level, it blocks adoption decisions. The answer sits in the logs — but the logs contain prompt text, file paths, and proprietary code, so no one publishes a real analytics tool over them."
+move:
+  - "Designed an adapter-first architecture — the parser strips prompt content, tool inputs, tool outputs, file paths, and git branches at ingest, before anything enters the dataframe. Downstream metrics code can never leak what the parser never retained."
+  - "Shipped with 25 hand-crafted synthetic sessions so the public demo always has data without scrubbing risk from a real log"
+  - "Built six widgets: sessions-per-day heatmap, tool usage breakdown, session-duration distribution with p50/p95, tool-call transition Sankey (the hero viz), error-rate-by-session table, event-type mix donut"
+  - "Deployed two-mode UX: auto-loaded sample data for the public URL, local upload for private runs on real logs"
+  - "Aggressive .gitignore: *.jsonl blocklist plus sample_data allowlist — real logs physically cannot commit"
+result: "Public Streamlit Cloud URL live. Repo public under the dT-Tb-cmd handle. Anyone can run the demo or drop their own session logs without installing Python. Architecture is adapter-swappable — Cursor and Aider parsers plug in for v2 without touching the metrics, visualizations, or UI."
+transfer: "Same shape as any privacy-first analytics product: an ingest boundary that enforces what is safe to compute, a structured aggregate-only schema, and a two-mode UX that separates sample demos from live customer data. This is what shipping ML infrastructure for the enterprise looks like — with the one-operator compression."
+---
