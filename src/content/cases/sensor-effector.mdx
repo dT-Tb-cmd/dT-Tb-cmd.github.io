@@ -1,0 +1,13 @@
+---
+title: "Sensor → effector integration"
+tag: "Real-time pipelines · vendor integration · operational deployment"
+situation: "Two vendor systems — one detects events, one points a response tool at those events — were built by different companies and not designed to talk to each other. A human operator was the translation layer: listen to the alert, manually aim the response tool. The detection data was already digital; it was just routed somewhere useless for this purpose."
+stakes: "Seconds of delay in a high-stakes environment where the cost of delay is measured in lives, not dollars. Human attention as the rate-limiter when the automation was trivially possible if someone would just wire it up."
+move:
+  - "Captured the detection system's data stream upstream of its downstream audio consumer, before it hit the slow human-readable path"
+  - "Sat down with engineers on both vendor teams to define the data contract"
+  - "Fed coordinates directly into the response system's input layer using each platform's native SDK"
+  - "Designed the data path, coordinated the vendor-level changes, deployed to production units under operational constraints"
+result: "Response time dropped dramatically. Manual translation step eliminated. Direct measurable impact on downstream outcomes — the kind that justifies the integration on its own."
+transfer: "This is the same pattern as a streaming ML inference system: intercept the raw signal upstream, transform into the shape the downstream model needs, remove the human in the loop. Sensor-to-effector is real-time ETL with real stakes."
+---

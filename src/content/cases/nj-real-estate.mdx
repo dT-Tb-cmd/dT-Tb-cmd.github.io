@@ -1,0 +1,14 @@
+---
+title: "NJ Real Estate Market Analyzer"
+tag: "Data pipeline · SQL · Tableau · public repo"
+situation: "A real-life move to a new state required a data-backed housing decision weighing commute, tax burden, schools, and price per sqft across five target ZIP codes. Public listings data is fragmented across Zillow, Redfin, Census ACS, and Google Maps APIs — no single source."
+stakes: "A half-million-dollar home purchase shifts by tens of thousands depending on which town you pick. Wrong choice = years of regret, hour-long commutes, or cash-poor on property taxes. The decision is final and expensive to reverse."
+move:
+  - "Sourced data from 4 APIs: Zillow listings, Census ACS demographics, GreatSchools ratings, Google Distance Matrix for commute"
+  - "Unified into a SQLite data model; versioned every pull with git"
+  - "Wrote analysis notebooks in Python + pandas answering 7 decision questions"
+  - "Built an interactive Tableau Public dashboard on the cleaned CSVs"
+  - "Shipped as a public GitHub repo with narrative README so the work is auditable"
+result: "4 of 7 analysis questions answered with data. Finding: only Princeton Junction hit the 75-minute commute target (63 min actual). Hamilton 110 min. Lawrenceville 128 min. Quantified a $2,200/yr property-tax delta on a $500K home between competing towns. Decision shipped, repo public."
+transfer: "Same pattern as any analytics pipeline for a product decision: pull from multiple source systems, normalize, join, surface the decision. The hard part isn't any one API — it's making the joins hold and the findings legible. That's what analytics engineering is."
+---

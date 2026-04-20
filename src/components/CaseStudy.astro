@@ -1,0 +1,33 @@
+---
+interface Props {
+  entry: {
+    title: string;
+    tag: string;
+    situation: string;
+    stakes: string;
+    move: string[];
+    result: string;
+    transfer: string;
+  };
+}
+
+const { entry } = Astro.props;
+const { title, tag, situation, stakes, move, result, transfer } = entry;
+---
+<article class="case">
+  <div class="tag">{tag}</div>
+  <h3>{title}</h3>
+  <div class="ssmrt">
+    <div><b>Situation</b>{situation}</div>
+    <div><b>Stakes</b>{stakes}</div>
+    <div>
+      <b>Move</b>
+      <ul>{move.map((m) => <li>{m}</li>)}</ul>
+    </div>
+    <div><b>Result</b>{result}</div>
+    <div class="transfer">
+      <b>Transfer</b>
+      {transfer}
+    </div>
+  </div>
+</article>

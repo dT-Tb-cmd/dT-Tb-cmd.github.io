@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TopNav from '../components/TopNav.astro';
+import Hero from '../components/Hero.astro';
+import ThroughLine from '../components/ThroughLine.astro';
+import Dashboards from '../components/Dashboards.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import Contact from '../components/Contact.astro';
+
+import { frontmatter as nj } from '../content/cases/nj-real-estate.mdx';
+import { frontmatter as sensor } from '../content/cases/sensor-effector.mdx';
+import { frontmatter as multinational } from '../content/cases/multinational-ops.mdx';
+import { frontmatter as schedautom } from '../content/cases/training-automation.mdx';
+import { frontmatter as brain } from '../content/cases/second-brain.mdx';
+---
+<Layout>
+  <TopNav />
+  <main>
+    <Hero />
+    <ThroughLine />
+    <Dashboards />
+    <section id="case-studies" class="container">
+      <h2>Case Studies</h2>
+      <p class="eyebrow">Five systems. Same pattern: see the constraint, design the fix, ship to real users.</p>
+      <CaseStudy entry={nj} />
+      <CaseStudy entry={sensor} />
+      <CaseStudy entry={multinational} />
+      <CaseStudy entry={schedautom} />
+      <CaseStudy entry={brain} />
+    </section>
+    <Contact />
+  </main>
+</Layout>

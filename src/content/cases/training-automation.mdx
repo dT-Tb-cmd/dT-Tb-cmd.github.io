@@ -1,0 +1,13 @@
+---
+title: "Rules-engine scheduling automation"
+tag: "Workflow automation · constraint solving · operational tooling"
+situation: "A regulated training cycle at a large organizational unit forced a recurring bureaucratic scramble every phase: chase clearances, reserve dates, coordinate with resource-owners, book facility windows, fight overlapping calendars — all while the underlying rules (which certifications are due at which level, with strict prerequisites) were completely deterministic and written down. Humans were doing constraint-satisfaction by hand."
+stakes: "Mis-coordinated bookings burned weeks of unit time per cycle and occasionally caused certification rework. Multiply by every sub-unit and every cycle per year — it was the largest recurring tax on the organization."
+move:
+  - "Modeled the training doctrine as a rules engine — which certifications are due at which unit level, with which prerequisites and ordering constraints"
+  - "Integrated with calendar and reservation data across three independent booking systems to forecast viable windows"
+  - "Built the selection flow: surface available windows, let the operator pick, auto-populate required dates and documents"
+  - "Generated the approval packet end-to-end through the sign-off workflow, saved ready-to-route"
+result: "Operators stopped running around to collect information. Same task replaced with: open the tool, pick a window, get a ready-to-sign packet. Saved the unit significant money, freed hundreds of staff-hours per cycle, improved the consistency of training delivery."
+transfer: "Same pattern as infrastructure-as-code or any operational platform tool: encode the rules, model the constraints, automate the paperwork so the human decision is the only human work. The doctrine is the code; the scheduler is the runtime."
+---

@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'dT-Tb-cmd — From constraint-solver to systems architect',
+  description = 'Veteran-background data analyst building toward AI architecture. Portfolio of shipped systems work: sensor integration, process engineering, multinational operations, AI-augmented tooling.',
+  canonical = 'https://dT-Tb-cmd.github.io/',
+  ogImage = '/og-image.svg',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <link rel="preconnect" href="https://rsms.me" crossorigin />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'dT-Tb-cmd',
+    alternateName: 'dT-Tb-cmd',
+    url: 'https://dT-Tb-cmd.github.io/',
+    jobTitle: 'Data Analyst → AI Architect',
+    knowsAbout: [
+      'Data Analytics', 'SQL', 'Python', 'Tableau',
+      'Systems Integration', 'AI Architecture', 'ML Engineering',
+      'Process Redesign'
+    ],
+    sameAs: ['https://github.com/dT-Tb-cmd'],
+  })} />
+</head>
+<body>
+  <slot />
+</body>
+</html>
