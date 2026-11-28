@@ -1,0 +1,14 @@
+---
+title: "File Organizer"
+tag: "Python · file automation · public repo"
+situation: "My Downloads folder had grown to over 230 loose files: 3D-printer parts, installers, PDFs, spreadsheets, audiobooks. Finding anything meant scrolling. I was also learning Python from scratch, and wanted a first project that solved a real problem instead of a textbook exercise."
+stakes: "A script that moves files is only useful if it's trustworthy. One bad run can scatter or overwrite files you need, so safety had to be designed in from the first line, not bolted on later."
+move:
+  - "Mapped 50+ file extensions to 10 categories with a Python dictionary, using .get() so unknown types fall back to an Other folder instead of crashing"
+  - "Made preview mode the default: the script prints its full plan and moves nothing until you explicitly pass preview=False"
+  - "Tested on fake files first, then used edge-case testing to find and fix real bugs: uppercase extensions (.JPG), the script's own folders being re-sorted, Office temp lock files (~$), and duplicate names"
+  - "Duplicate-safe moves: never overwrites, renames to name (1).ext the way Windows does"
+  - "Wrapped it in a reusable organize() function with an if __name__ == \"__main__\" guard, documented it with a README, and published it at github.com/dT-Tb-cmd/file-organizer"
+result: "Ran it on my real Downloads folder: 233 files sorted into 10 category folders (Documents 87, Installers 50, 3D Models 42, and more), with only 6 rare types landing in Other. Zero files overwritten, and the open Excel lock file was correctly left alone. Re-running on the organized folder produces zero moves."
+transfer: "Same discipline as any production data job: dry-run before write, handle the edge cases you can predict, test on synthetic data before real data, and make the dangerous action the one you have to ask for on purpose."
+---
