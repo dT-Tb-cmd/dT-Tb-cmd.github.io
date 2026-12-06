@@ -7,7 +7,7 @@
      A casual lock: it keeps visitors out of the app, it does not encrypt
      the files in the public repo.
    Made by : Shadow
-   Last edited: 2026-12-06
+   Last edited: 2026-12-06 (lock box always on screen)
    ============================================================= */
 (function () {
   if (!/github\.io$/i.test(location.hostname)) return;
@@ -15,8 +15,9 @@
   d.classList.add('wjLocked');
   const st = document.createElement('style');
   st.textContent = `html.wjLocked body>*:not(#wjLock){visibility:hidden!important}
-  html.wjLocked body{overflow:hidden}
-  #wjLock{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;
+  html.wjLocked .app{display:none!important}
+  html.wjLocked,html.wjLocked body{overflow:hidden!important;width:100%!important;max-width:100vw!important}
+  #wjLock{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;
     background:radial-gradient(circle at 50% 30%,#2a0f3d,#07040e 70%);color:#efe7ff;font:600 15px Inter,system-ui,sans-serif;text-align:center}
   #wjLock img{width:96px;height:96px;border-radius:24px;box-shadow:0 0 24px #ff3df288}
   #wjLock h1{margin:0;font:900 20px Consolas,monospace;letter-spacing:.24em;color:#ff9cf8;text-shadow:0 0 12px #ff3df2}
@@ -28,7 +29,7 @@
   #wjLock .no{color:#ff6b8b;min-height:18px}
   #wjLock.shake input{animation:wjShake .35s}@keyframes wjShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}`;
   d.appendChild(st);
-  const unlock = () => { d.classList.remove('wjLocked'); const l = document.getElementById('wjLock'); if (l) l.remove(); };
+  const unlock = () => { d.classList.remove('wjLocked'); const l = document.getElementById('wjLock'); if (l) l.remove(); setTimeout(() => dispatchEvent(new Event('resize')), 50); };
   async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
   fetch('passcode.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(cfg => {
     if (!cfg || !cfg.hash || !cfg.salt) { unlock(); return; }                // no passcode set yet: open
