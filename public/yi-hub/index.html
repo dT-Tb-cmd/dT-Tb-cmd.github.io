@@ -38,6 +38,10 @@ button,input,select{font:inherit;color:inherit}
 .lwe{text-align:right;font-weight:700;color:#f0d79a;margin-top:4px}.lwp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.lwp>div{background:#151c26;border-radius:12px;padding:10px 12px}.lwp>div>b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif;color:#f0d79a}.lwp span b{color:#fff}.lwp span{font-size:12.5px;color:#c9d1dc}
 .lwn{margin:12px 0 0;font-size:13px;color:#c9d1dc}.wjq{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;background:#ff4fd8;color:#160616;padding:2px 6px;border-radius:4px;margin-right:4px}
 @media(max-width:760px){.lwc,.lwp{grid-template-columns:1fr}.lwr{grid-template-columns:118px 1fr 56px}}
+.fct{display:grid;gap:2px;font-size:13.5px}.fct>div{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:8px;padding:6px 8px;border-radius:8px;background:#151c26}.fct .fh{background:none;color:#8d97a6;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}.fct b{text-align:right;font-variant-numeric:tabular-nums}.fct .fh b{font-weight:600}
+.fcn{font-size:12px;color:#8d97a6;margin:6px 0 12px}.fc h4{margin:6px 0 8px;font-size:14px;color:#c9d1dc}.fr{display:grid;grid-template-columns:210px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:13px}.fr small{display:block;color:#6b7686;font-size:11px}
+.ftk{position:relative;height:12px;background:#1c2430;border-radius:6px;overflow:hidden}.ftk i{position:absolute;top:0;bottom:0;left:0}.fr b{text-align:right}.fr em{font-style:normal;color:#3ed492;font-size:12px}.fr.all b{color:#f0d79a}
+@media(max-width:760px){.fr{grid-template-columns:1fr 70px}.fr .ftk{grid-column:1/-1;grid-row:2}.fct>div{grid-template-columns:1.2fr repeat(3,.8fr)}}
 </style>
 </head>
 <body>
@@ -517,6 +521,7 @@ button,input,select{font:inherit;color:inherit}
  <div class="sg-key"><span><i class="k-me"></i>You</span><span><i class="k-pl"></i>Plat II Yis</span><span><i class="k-ot"></i>Top one-tricks</span></div>
  <div class="sg-grid" id="sgGrid"></div>
  <section class="lw" id="leadWhy" hidden></section>
+ <section class="lw fc" id="fcBox" hidden></section>
  <h3 class="pf-h3">What wins your games</h3>
  <div class="ww" id="wwTiles">
   <div><b>72%</b><span>first drake</span><em>37% when they take it</em></div>
@@ -974,6 +979,18 @@ addEventListener('hashchange',go);go();
    return `<div class="sg" style="--tone:${tier[1]}"><div class="t"><h4>${n}</h4><span class="tag">${tier[0]}</span></div><div class="v">${f(me)}</div><div class="cmp">${pl==null?'':`Plat II <b>${f(pl)}</b> · `}one-tricks <b>${f(ot)}</b></div>
    <div class="trk">${pl==null?'':`<i class="mk pl" style="left:${x(pl)}%" title="Plat II Yis: ${f(pl)}"></i>`}<i class="mk ot" style="left:${x(ot)}%" title="Top one-tricks: ${f(ot)}"></i><i class="mk me" style="left:${x(me)}%" title="${esc(P.name)}: ${f(me)}"></i></div>
    <div class="ends"><span>worse</span><span>better</span></div><div class="nt">${note}</div></div>`}).join('');}
+ // ---- forecast (Shadow, 2026-12-06): pages/forecast.json from forecast.py. Your numbers vs your elo vs elite, and your win rate with mistakes fixed.
+ async function fcast(P){const el=$('fcBox');if(!el)return;if(P.id!==TJ){el.hidden=true;return}
+  let F=null;try{F=await (await fetch('pages/forecast.json',{cache:'no-cache'})).json()}catch(e){}if(!F){el.hidden=true;return}
+  const fm={n1:v=>v.toFixed(1),n0:v=>Math.round(v).toLocaleString(),pc:v=>Math.round(v*100)+'%'};
+  const tone=r=>{const b=(a,c)=>r.low?a<=c:a>=c;return b(r.you,r.elite)?'#f0d79a':b(r.you,r.plat)?'#5fd6c8':'#ff8a8c'};
+  const lo=Math.min(F.now,...F.scenarios.map(x=>x.wr))-5,hi=Math.max(...F.scenarios.map(x=>x.wr))+3,X=v=>100*(v-lo)/(hi-lo);
+  el.hidden=false;el.innerHTML=`<h3>Your forecast: what if you cut the mistakes? <small>Your last ${F.games} Yi games, run through a win model trained on ${F.trained_on.toLocaleString()} ranked junglers</small></h3>
+   <div class="fct"><div class="fh"><span></span><b>You</b><b>Plat II avg</b><b>Elite</b></div>${F.compare.map(r=>`<div><span>${esc(r.name)}</span><b style="color:${tone(r)}">${fm[r.fmt](r.you)}</b><b>${fm[r.fmt](r.plat)}</b><b>${fm[r.fmt](r.elite)}</b></div>`).join('')}</div>
+   <p class="fcn">Gold = elite level, teal = above your elo, red = below your elo.</p>
+   <h4>Win rate</h4><div class="fcs"><div class="fr"><span>As you played <small>(you actually won ${F.actual}%)</small></span><div class="ftk"><i style="width:${X(F.now)}%;background:#8d97a6"></i></div><b>${F.now}%</b></div>
+   ${F.scenarios.map(x=>`<div class="fr${x.name==='All three'?' all':''}"><span>${esc(x.name)}<small>${esc(x.how)}</small></span><div class="ftk"><i style="width:${X(F.now)}%;background:#8d97a6"></i><i style="left:${X(F.now)}%;width:${Math.max(0,X(x.wr)-X(F.now))}%;background:${x.name==='All three'?'#f0d79a':'#3ed492'}"></i></div><b>${x.wr}% <em>${x.delta>0?'+':''}${x.delta}</em></b></div>`).join('')}</div>
+   <p class="lwn"><span class="wjq">WUJU</span> Biggest lever: <b>${esc(F.scenarios.filter(x=>x.name!=='All three').sort((a,b)=>b.delta-a.delta)[0].name.toLowerCase())}</b>. ${esc(F.note)} From these five numbers alone it calls ${Math.round(F.accuracy*100)}% of games right.</p>`;}
  // ---- why the lead at 15 is what it is (Shadow, 2026-12-06): pages/lead15.json from game_review.py
  async function leadWhy(P){const el=$('leadWhy');if(!el)return;if(P.id!==TJ){el.hidden=true;return}
   let L=null;try{L=await (await fetch('pages/lead15.json',{cache:'no-cache'})).json()}catch(e){}if(!L){el.hidden=true;return}
@@ -1220,7 +1237,7 @@ addEventListener('hashchange',go);go();
   const t=(lab,y,n,sub)=>`<div><b>${pc(...y)}%</b><span>${lab}</span><em>${sub.replace('#',pc(...n)+'%')}</em></div>`;
   if(P.id!==TJ&&P.rp&&P.rp.tiles&&P.rp.tiles.length)$('wwTiles').innerHTML=P.rp.tiles.map(f=>`<div><b>${pc(...f.yes)}%</b><span>${esc(f.label.charAt(0).toLowerCase()+f.label.slice(1))}</span><em>${pc(...f.no)}% when not</em></div>`).join('');else $('wwTiles').innerHTML=t('first drake',W.first_drake.yes,W.first_drake.no,'# when they take it')+t('first jungle objective',W.first_obj.yes,W.first_obj.no,'# when they take it')+t('first voidgrubs',W.first_grubs.yes,W.first_grubs.no,'# when they take it')+t('0–1 deaths before 15',W.d15_0_1,[W.deaths0_3.no[0],W.deaths0_3.no[1]],'# at 4+');
   {const c1=document.querySelector('.wc-part .wc-cue');if(c1){c1.dataset.tj=c1.dataset.tj||c1.textContent;if(P.id===TJ||!(P.rp&&P.rp.wc))c1.textContent=P.role==='JUNGLE'?c1.dataset.tj:'Drake is a team result: push your wave and be ready to move or TP when it spawns.';}}
-  if(P.id!==TJ&&P.rp)rsg(P);else sg(P);leadWhy(P);
+  if(P.id!==TJ&&P.rp)rsg(P);else sg(P);leadWhy(P);fcast(P);
   imp(P);dmap(P);ppick(P);
   {const own=P.id===TJ,who=own?'Your':esc(P.name)+"'s",q=document.querySelector('.wc .wc-k');if(q)q.textContent=own?'Your win condition':P.name+"'s win condition";
    document.querySelectorAll('#v-profile h2,#v-profile h3').forEach(h=>{const t=h.textContent;if(/signature stats$/.test(t))h.textContent=(own?'Your':P.name+"'s")+' signature stats';if(/^What wins /.test(t))h.textContent='What wins '+(own?'your':P.name+"'s")+' games';});
