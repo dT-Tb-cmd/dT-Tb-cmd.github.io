@@ -80,7 +80,7 @@
   class Actor {
     constructor(host, opts = {}) {
       ALL.add(this);
-      this.host = host; this.fixed = !!opts.fixed; this.k = (opts.k || (M.scale || .55)) * (window.WJ_PHONE_K ? WJ_PHONE_K() : 1);   // smaller on a phone held upright this.x = 0; this.y = 0; this.cur = null; this.alive = true;
+      this.host = host; this.fixed = !!opts.fixed; this.k = (opts.k || (M.scale || .55)) * (window.WJ_PHONE_K ? WJ_PHONE_K() : 1); this.x = 0; this.y = 0; this.cur = null; this.alive = true;   // k: smaller on a phone held upright
       this.el = document.createElement('div'); this.el.className = 'wj' + (this.fixed ? ' fixed' : ''); this.in = document.createElement('div'); this.in.className = 'in'; this.el.appendChild(this.in);
       (this.fixed ? document.documentElement : host).appendChild(this.el); this.v = {};
       if (!this.fixed && getComputedStyle(host).position === 'static') host.style.position = 'relative';

@@ -209,6 +209,16 @@
     const W = window.WUJU; if (!W || !W.Actor) return; if (A && A.alive) return; W.killAll && W.killAll();
     A = new W.Actor(document.documentElement, { fixed: true, k: K(), dismissable: false }); A.el.style.zIndex = 2147483600; A.el.title = '';
     await A.ready(['walk', 'point', 'thumbs', 'ohisee', 'confused'].map(clipName)); const p = SPOT();
+    if (T && T.single && T.anchor && !matchMedia('(prefers-reduced-motion:reduce)').matches) {   // tutor: he walks over to you, then leans in over your shoulder
+      const kEnd = A.k, a = T.anchor, x0 = a.x > innerWidth / 2 ? innerWidth + 90 : -90, lift = innerHeight * .07, dx = a.x - x0;
+      const ms = Math.min(1700, Math.max(900, Math.abs(dx) * 2.2)), t0 = performance.now();
+      A.k = kEnd * .55; A.flip(dx > 0); A.show(clipName('walk'), { loop: true }); A.at(x0, a.y - lift);
+      await new Promise(r => { const f = () => { if (!A || !A.alive || !T) return r(); const q = Math.min(1, (performance.now() - t0) / ms), e = 1 - (1 - q) * (1 - q);
+        A.k = kEnd * (.55 + .45 * e); A.at(x0 + dx * e, a.y - lift * (1 - e)); q < 1 ? requestAnimationFrame(f) : r(); }; f(); });
+      if (!A || !A.alive) return; A.k = kEnd; A.flip(false); A.at(a.x, a.y);
+      if (window.WUJU.M.clips[clipName('leanin')]) await move('leanin');
+      return;
+    }
     A.at(p.x, innerHeight + A.k * 600); A.show(clipName('wave'), { loop: false });           // he pops up from below the screen edge
     await A.hop(p.x, p.y, null, { up: innerHeight * .12, ms: 620 });
   }
