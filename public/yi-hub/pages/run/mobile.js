@@ -41,6 +41,10 @@
     #wjSheet button.inst img{width:44px;height:44px;border-radius:12px;grid-row:span 2}
     #wjSheet button.inst b{flex-basis:100%;margin-left:56px;margin-top:-14px}
     html.wjCanInstall #wjDock{border-color:#ffc46b}
+        #wjUpd{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9020;padding:10px 18px;border-radius:999px;border:2px solid #ffc46b;
+      background:#1a1006;color:#ffc46b;font:800 13px Consolas,monospace;letter-spacing:.12em;white-space:nowrap;box-shadow:0 0 18px #ffc46b88;animation:wjUpdP 1.6s ease-in-out infinite}
+    @keyframes wjUpdP{50%{box-shadow:0 0 30px #ffc46bcc,0 0 0 4px #ffc46b33}}
+    #wjUpd span{font:600 11px Inter,system-ui,sans-serif;letter-spacing:0;color:#ffe3b0;margin-left:6px}
         #wjSheet .tip{margin:12px 4px 0;color:#a58cb5;font:600 12px Inter,system-ui,sans-serif}
     html body .pf-hero{grid-template-columns:1fr!important;text-align:center;justify-items:center}html body #pfImg{margin:0 auto;width:84px;height:84px}
     html body .pf-hero h1{font-size:34px;line-height:1.05}
@@ -114,6 +118,33 @@
       ? 'Open the hub on its own first: tap <b>⋮ → Open in browser</b> (or the ↗ icon), then tap Install again.'
       : 'In Chrome: tap <b>⋮</b> (top right) → <b>Add to home screen</b> → <b>Install</b>. In Samsung Internet: <b>☰ → Add page to → Home screen</b>.';
   }
+  // ---- updates: the PC's "Update Yi Hub app" button writes version.json; the app notices and offers a one-tap reload ----
+  const VKEY = 'yihub-ver';
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  async function latest() {
+    if (inFrame) return null;
+    try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? (await r.json()).v : null; } catch (e) { return null; }
+  }
+  async function checkUpdate(manual) {
+    const v = await latest(); if (!v) return manual ? (inFrame ? 'Updates come to the installed app.' : "Can't reach the update server right now.") : '';
+    const cur = lsGet(VKEY);
+    if (!cur) { lsSet(VKEY, v); return manual ? 'Up to date.' : ''; }
+    if (cur !== v) { showUpdate(v); return 'Update ready: tap the gold bar.'; }
+    return manual ? 'Up to date (' + new Date(v).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ').' : '';
+  }
+  async function applyUpdate(v) {
+    lsSet(VKEY, v);
+    try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+    try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {}
+    location.reload();
+  }
+  function showUpdate(v) {
+    let b = document.getElementById('wjUpd'); if (b) return;
+    b = document.createElement('button'); b.id = 'wjUpd'; b.innerHTML = '⟳ UPDATE READY <span>tap to load it</span>';
+    b.onclick = () => { b.textContent = 'UPDATING...'; applyUpdate(v); };
+    document.body.appendChild(b);
+  }
   function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
   ready(() => {
     // ---- the WUJU button + its menu ----
@@ -131,6 +162,7 @@
         <button data-a="look">▲ Look up<b>Wuju's room right now</b></button>
         <button data-a="hd" class="${s === 'hd' ? 'on' : ''}">Map: HD</button>
         <button data-a="classic" class="${s === 'classic' ? 'on' : ''}">Map: Classic</button></div>
+        <button data-a="upd" style="width:100%;margin-top:8px">⟳ Check for updates<b id="wjUpdOut">${lsGet(VKEY) ? 'Version ' + new Date(lsGet(VKEY)).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Gets the newest hub from your PC'}</b></button>
         <button data-a="dev" style="width:100%;margin-top:8px">📱 This device<b>What your phone reports to the hub</b></button>
         <pre id="wjDev" style="display:none;white-space:pre-wrap;margin:8px 0 0;padding:10px;border:1px solid #2bc8d877;border-radius:10px;background:#05101588;color:#9ff7ff;font:600 11.5px/1.45 Consolas,monospace;max-height:40vh;overflow:auto"></pre>
         <p class="tip">${side ? 'Turn the phone upright to leave the visor.' : 'Turn your phone sideways to put on Wuju\'s visor.'}</p>`;
@@ -156,6 +188,7 @@
       if (e.target === sheet) { sheet.classList.remove('on'); return; }
       const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
       if (a === 'dev') { showDevice(); return; }
+      if (a === 'upd') { const o = document.getElementById('wjUpdOut'); o.textContent = 'Checking...'; checkUpdate(true).then(t => { o.textContent = t; if (document.getElementById('wjUpd')) sheet.classList.remove('on'); }); return; }
       if (a === 'install') { install(document.getElementById('wjInstOut')); return; }
       sheet.classList.remove('on');
       if (a === 'page') press('wuTourBtn'); else if (a === 'full') press('wjFullBtn'); else if (a === 'run') press('wuRunBtn');
@@ -193,6 +226,7 @@
       document.getElementById('wjVPage').textContent = pageName();
       const r = rank(), el = document.getElementById('wjVRank'); el.textContent = r; el.style.display = r ? '' : 'none';
     }
+    if (!inFrame) { setTimeout(() => checkUpdate(false), 2500); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(false); }); setInterval(() => checkUpdate(false), 600000); }
     setInterval(tick, 1000); if (mqV.matches) setTimeout(() => { const rl = document.getElementById('rail'); if (rl) rl.scrollLeft = 0; }, 300); addEventListener('hashchange', () => setTimeout(tick, 60)); tick();
     function onVisor() {
       tick(); sheet.classList.remove('on'); const rl = document.getElementById('rail'); if (rl && mqV.matches) rl.scrollLeft = 0;
