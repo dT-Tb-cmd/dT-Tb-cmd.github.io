@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- ============================================================================
+  Project:      digital me > Shadow LoL coach app > Yi Hub > Call sheet
+  File:         yi-hub\pages\scout.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-06 by Shadow
+  What it does: Wuju's call sheet for the enemy jungler in TJ's next game.
+                Map: where HE was at the chosen minute in his last games,
+                flipped to his side this game. Cards: timed calls, each with
+                what to SAY on voice and what to PING. "You" line: TJ's own
+                habit target. Reads scout-live.js (written by scout_player.py)
+                every 5 s, so the same window updates itself each new game.
+  Works:        on Shadow's monitor (file://), in the hub and on the phone app.
+============================================================================= -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wuju call sheet</title>
+<style>
+:root{color-scheme:dark;--bg:#0A0F15;--sf:#131C25;--sf2:#0F171F;--ln:#22303C;--ink:#DEE7EE;--dim:#8C9DAB;--faint:#5E6F7C;
+--go:#4FD394;--stop:#E8565B;--gold:#D9A441;--blue:#5AA9E6;--disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Barlow","Segoe UI",system-ui,sans-serif}
+.wrap{padding:16px clamp(12px,2vw,28px) 30px;max-width:1700px;margin:0 auto}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--ln);padding-bottom:12px;margin-bottom:14px}
+header img{width:58px;height:58px;border-radius:10px;border:2px solid var(--gold)}
+h1{font-family:var(--disp);font-size:clamp(26px,3vw,40px);margin:0;line-height:1}
+h1 small{display:block;font-size:15px;font-weight:500;line-height:1.3;color:var(--dim);margin-top:4px;font-family:"Barlow","Segoe UI",system-ui,sans-serif}
+.side{margin-left:auto;display:flex;gap:6px;align-items:center;color:var(--dim);font-size:13px}
+.side button,.mins button{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;font:600 14px inherit;cursor:pointer}
+.side button.on.b{background:#1d3b57;border-color:var(--blue)}.side button.on.r{background:#4a1d22;border-color:var(--stop)}
+.grid{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:18px;align-items:start}
+.map{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:#05080c}
+.map img{width:100%;height:100%;display:block;opacity:.55}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.mins{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}.mins button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.legend{color:var(--dim);font-size:13px}
+.calls{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.call{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.call.gank,.call.branch,.call.invade{border-left-color:var(--stop)}.call.back,.call.objective{border-left-color:var(--go)}.call.l6{border-left-color:var(--blue)}
+.t{font:700 30px/1 var(--disp);grid-row:span 3;min-width:62px;color:var(--gold)}
+.hd{font:700 22px/1.1 var(--disp);letter-spacing:.3px}
+.bar{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px}
+.bar i{display:block;height:7px;border-radius:4px;background:var(--ln);flex:1;max-width:140px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--gold)}
+.say{grid-column:1/-1;margin-top:6px;font-size:15px}.say::before{content:"🎙 ";}
+.ping{grid-column:1/-1;font-size:13px;color:var(--dim)}.ping::before{content:"📍 PING: ";color:var(--ink);font-weight:600}
+.you{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap}
+.yc{background:var(--sf2);border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;min-width:280px}
+.yc .big{font:700 26px var(--disp)}.yc .big span{color:var(--go)}
+.note{color:var(--gold);margin:8px 0}
+.empty{color:var(--dim);padding:40px 0;text-align:center;font-size:18px}
+footer{color:var(--faint);font-size:12px;margin-top:18px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.side{margin-left:0}.t{font-size:24px;min-width:50px}}
+</style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
+<script>
+// ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
+const N=14870;let SIDE=null,MIN=3,LAST='';
+const $=s=>document.querySelector(s);
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function poll(){const s=document.createElement('script');s.src='scout-live.js?t='+Date.now();
+  s.onload=()=>{s.remove();const D=window.SCOUT;if(!D)return;const k=D.made+'|'+D.riot;if(k!==LAST){LAST=k;SIDE=D.team||200;render()}};
+  s.onerror=()=>s.remove();document.head.appendChild(s)}
+poll();setInterval(poll,5000);
+
+// ---- side: B = his blue-buff side. Blue team -> B is TOP; red team -> BOT --
+const LB=()=>SIDE===100?'TOP':'BOT', LR=()=>SIDE===100?'BOT':'TOP';
+function words(s){return String(s).replace(/\bB-side\b/g,LB().toLowerCase()+'side').replace(/\bR-side\b/g,LR().toLowerCase()+'side')
+  .replace(/\bB\b/g,LB()).replace(/\bR\b/g,LR()).replace(/\bmid\b/g,'MID')}
+// rot frame (his base bottom-left) -> map frame (0-100, y down) for his side now
+function xy(p){let [x,y]=p;if(SIDE===200){x=N-x;y=N-y}return[x/N*100,100-y/14980*100]}
+
+function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^A-Za-z]/g,''):'';
+  const lanes={};(S.first_lane||[]).forEach(([l,k])=>lanes[l]=k);
+  $('#app').innerHTML=`<header>${K?`<img src="../assets/champ/${K}.png" onerror="this.remove()" alt="">`:''}
+   <h1>${esc(D.riot)}<small>${esc(D.champ||'jungler')} · ${esc(D.basis)} · ${S.n} games read · made ${esc(D.made.slice(11))}</small></h1>
+   <div class="side">He is on <button class="b ${SIDE===100?'on':''}" data-s="100">Blue</button><button class="r ${SIDE===200?'on':''}" data-s="200">Red</button></div></header>
+   ${D.note?`<div class="note">⚠ ${esc(D.note)}</div>`:''}
+   <div class="grid"><div>
+     <div class="map"><img src="playbooks/map11.png" alt=""><svg viewBox="0 0 100 100" id="hm"></svg></div>
+     <div class="mins">${[1,2,3,4,5,6,8,10].map(m=>`<button data-m="${m}" class="${m===MIN?'on':''}">${m}:00</button>`).join('')}</div>
+     <div class="legend">Each dot = where he was at ${MIN}:00 in one game. Numbers on lanes = his first lane visit (with an enemy near).</div>
+   </div><div>
+     <div class="calls">${D.calls.length?D.calls.map(card).join(''):'<div class="empty">No strong habits found. Play your own plan.</div>'}</div>
+     <div class="you">${(D.you||[]).map(y=>`<div class="yc"><div class="legend">YOU · ${esc(y.head)}</div><div class="big">${esc(y.you)} → <span>${esc(y.target)}</span></div><div class="legend">${esc(y.say)}</div></div>`).join('')}</div>
+   </div></div>
+   <footer>Wuju's rule: say the hour before it strikes. Voice for teammates who opted in, the ping for everyone. Read before the game, not during a fight.</footer>`;
+  document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{SIDE=+b.dataset.s;render()});
+  document.querySelectorAll('.mins button').forEach(b=>b.onclick=()=>{MIN=+b.dataset.m;render()});
+  heat(D,lanes)}
+
+function card(c){const pc=c.conf!=null?`<div class="bar"><i><b style="width:${c.conf}%"></b></i>${c.n} of ${c.of} games</div>`:`<div class="bar">median of ${c.of} games</div>`;
+  return `<div class="call ${c.kind}"><div class="t">${mmss(c.t)}</div><div class="hd">${esc(words(c.head))}</div>${pc}
+   <div class="say">“${esc(words(c.say))}”</div>${c.ping&&c.ping!=='none'?`<div class="ping">${esc(words(c.ping))}</div>`:''}</div>`}
+
+function heat(D,lanes){const P=(D.heat[String(MIN)]||[]),col=MIN<=2?'#D9A441':MIN<=4?'#5AA9E6':'#E8565B';
+  let h=P.map(p=>{const[x,y]=xy(p);return`<circle cx="${x}" cy="${y}" r="2.1" fill="${col}" fill-opacity=".55" stroke="#000" stroke-width=".25"/>`}).join('');
+  const at={B:[1800,12900],R:[12900,1800],M:[7435,7435]},tot=D.summary.n||1;
+  for(const l in at){if(!lanes[l])continue;const[x,y]=xy(at[l]),p=Math.round(100*lanes[l]/tot);
+    h+=`<g><circle cx="${x}" cy="${y}" r="6.5" fill="#E8565B" fill-opacity="${.25+p/180}"/><text x="${x}" y="${y+1.6}" text-anchor="middle" font-size="4.6" font-weight="700" fill="#fff">${p}%</text></g>`}
+  $('#hm').innerHTML=h}
+</script></body></html>
