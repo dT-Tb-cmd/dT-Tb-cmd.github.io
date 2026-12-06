@@ -32,6 +32,12 @@ button,input,select{font:inherit;color:inherit}
 .gbs{font-size:13px;margin-top:4px;color:#c9d1dc}.gbk{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#8d97a6;margin-top:4px}.gbk i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;font-style:normal;vertical-align:-1px}.gbk .k1{background:#8d97a6;border-radius:2px;width:3px}.gbk .k2{background:#fff}.gbk .k3{width:auto;height:auto;color:#f0d79a}
 .ig .ih{padding-right:84px}
 #wwTiles{margin-top:34px}#wwTiles>.wjQ{top:-32px!important;bottom:auto!important;right:0!important;left:auto!important}
+.lw{margin:16px 0 6px;padding:16px 18px;border:1px solid rgba(240,215,154,.25);border-radius:16px;background:#10151c}.lw h3{margin:0 0 10px;font-size:18px}.lw h3 small,.lw h4 small{display:block;font-weight:400;font-size:12.5px;color:#8d97a6}
+.lwc{display:grid;grid-template-columns:1fr 1fr;gap:18px}.lw h4{margin:0 0 8px;font-size:14px;color:#c9d1dc}.lwr{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:13px}.lwr small{display:block;color:#6b7686;font-size:11px}
+.lwt{position:relative;height:10px;background:#1c2430;border-radius:5px}.lwt::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#8d97a6}.lwt i{position:absolute;top:0;bottom:0;border-radius:5px}.lwr b{text-align:right;font-variant-numeric:tabular-nums}
+.lwe{text-align:right;font-weight:700;color:#f0d79a;margin-top:4px}.lwp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.lwp>div{background:#151c26;border-radius:12px;padding:10px 12px}.lwp>div>b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif;color:#f0d79a}.lwp span b{color:#fff}.lwp span{font-size:12.5px;color:#c9d1dc}
+.lwn{margin:12px 0 0;font-size:13px;color:#c9d1dc}.wjq{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;background:#ff4fd8;color:#160616;padding:2px 6px;border-radius:4px;margin-right:4px}
+@media(max-width:760px){.lwc,.lwp{grid-template-columns:1fr}.lwr{grid-template-columns:118px 1fr 56px}}
 </style>
 </head>
 <body>
@@ -510,6 +516,7 @@ button,input,select{font:inherit;color:inherit}
  <p class="lead" id="sgLead">You against other Yi players on the same numbers: your last 75 Yi games (Sep 19 – Dec 3) vs 170 Plat II Yi games and 197 games from the 14 top Yi one-tricks (Grandmaster/Master, 300k+ mastery).</p>
  <div class="sg-key"><span><i class="k-me"></i>You</span><span><i class="k-pl"></i>Plat II Yis</span><span><i class="k-ot"></i>Top one-tricks</span></div>
  <div class="sg-grid" id="sgGrid"></div>
+ <section class="lw" id="leadWhy" hidden></section>
  <h3 class="pf-h3">What wins your games</h3>
  <div class="ww" id="wwTiles">
   <div><b>72%</b><span>first drake</span><em>37% when they take it</em></div>
@@ -967,6 +974,16 @@ addEventListener('hashchange',go);go();
    return `<div class="sg" style="--tone:${tier[1]}"><div class="t"><h4>${n}</h4><span class="tag">${tier[0]}</span></div><div class="v">${f(me)}</div><div class="cmp">${pl==null?'':`Plat II <b>${f(pl)}</b> · `}one-tricks <b>${f(ot)}</b></div>
    <div class="trk">${pl==null?'':`<i class="mk pl" style="left:${x(pl)}%" title="Plat II Yis: ${f(pl)}"></i>`}<i class="mk ot" style="left:${x(ot)}%" title="Top one-tricks: ${f(ot)}"></i><i class="mk me" style="left:${x(me)}%" title="${esc(P.name)}: ${f(me)}"></i></div>
    <div class="ends"><span>worse</span><span>better</span></div><div class="nt">${note}</div></div>`}).join('');}
+ // ---- why the lead at 15 is what it is (Shadow, 2026-12-06): pages/lead15.json from game_review.py
+ async function leadWhy(P){const el=$('leadWhy');if(!el)return;if(P.id!==TJ){el.hidden=true;return}
+  let L=null;try{L=await (await fetch('pages/lead15.json',{cache:'no-cache'})).json()}catch(e){}if(!L){el.hidden=true;return}
+  const pm=v=>(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v)).toLocaleString(),mx=Math.max(Math.abs(L.farm),Math.abs(L.kills),Math.abs(L.assists),L.given,L.lost,Math.abs(L.lead))||1;
+  const row=(t,v,col,sub)=>`<div class="lwr"><span>${t}${sub?`<small>${sub}</small>`:''}</span><div class="lwt"><i style="${v<0?'right:50%':'left:50%'};width:${50*Math.abs(v)/mx}%;background:${col}"></i></div><b style="color:${col}">${pm(v)}</b></div>`;
+  el.hidden=false;el.innerHTML=`<h3>Why your lead at 15 is ${pm(L.lead)} <small>average of your last ${L.n} Yi games, gold vs their jungler at 15:00</small></h3>
+   <div class="lwc"><div><h4>Where the lead comes from</h4>${row('Farm & camps',L.farm,'#5fd6c8','all gold that isn\'t kills')}${row('Kill gold',L.kills,'#f0d79a','bounties you collected minus his')}${row('Assist gold',L.assists,'#9aa6b6','estimate')}<div class="lwe">= ${pm(L.lead)} lead</div></div>
+   <div><h4>What your deaths cost <small>you average ${L.deaths} before 15</small></h4>${row('Bounty handed to them',-L.given,'#ff8a8c','gold the enemy got for killing you')}${row('Farm lost while dead',-L.lost,'#ff8a8c','respawn + walk back, estimate')}<div class="lwe">≈ ${pm(-(L.given+L.lost))} swing per game</div></div></div>
+   <div class="lwp"><div><b>${pm(L.clean)}</b><span>lead in games with <b>0 deaths</b> before 15 (${L.clean_n} games)</span></div><div><b>${pm(L.dirty)}</b><span>lead with <b>2+ deaths</b> (${L.dirty_n} games)</span></div><div><b>${L.win_ahead}%</b><span>you win when <b>ahead</b> at 15 · ${L.win_behind}% when behind</span></div></div>
+   <p class="lwn"><span class="wjq">WUJU</span> So yes: the deaths are where the lead leaks. Clean games give you about ${pm(L.clean-L.dirty)} more lead than games with two deaths. Kill gold comes from Riot's kill log. Assist gold and farm lost are estimates.</p>`;}
  const FM={n0:v=>v.toFixed(0),n1:v=>v.toFixed(1),n2:v=>v.toFixed(2),k1:v=>(v/1000).toFixed(1)+'k',pm:v=>(v>0?'+':'')+Math.round(v),pc:v=>Math.round(v*100)+'%'};
  const RL={TOP:'top laners',JUNGLE:'junglers',MIDDLE:'mid laners',BOTTOM:'bot laners',UTILITY:'supports'};
  function rsg(P){const R=P.rp,rl=RL[R.set]||'players',plN=R.bench.pl,hiN=R.bench.hi,plL=`Plat II ${plN[1]||rl}`,hiL=`Master+ ${hiN[1]||rl}`;
@@ -1203,7 +1220,7 @@ addEventListener('hashchange',go);go();
   const t=(lab,y,n,sub)=>`<div><b>${pc(...y)}%</b><span>${lab}</span><em>${sub.replace('#',pc(...n)+'%')}</em></div>`;
   if(P.id!==TJ&&P.rp&&P.rp.tiles&&P.rp.tiles.length)$('wwTiles').innerHTML=P.rp.tiles.map(f=>`<div><b>${pc(...f.yes)}%</b><span>${esc(f.label.charAt(0).toLowerCase()+f.label.slice(1))}</span><em>${pc(...f.no)}% when not</em></div>`).join('');else $('wwTiles').innerHTML=t('first drake',W.first_drake.yes,W.first_drake.no,'# when they take it')+t('first jungle objective',W.first_obj.yes,W.first_obj.no,'# when they take it')+t('first voidgrubs',W.first_grubs.yes,W.first_grubs.no,'# when they take it')+t('0–1 deaths before 15',W.d15_0_1,[W.deaths0_3.no[0],W.deaths0_3.no[1]],'# at 4+');
   {const c1=document.querySelector('.wc-part .wc-cue');if(c1){c1.dataset.tj=c1.dataset.tj||c1.textContent;if(P.id===TJ||!(P.rp&&P.rp.wc))c1.textContent=P.role==='JUNGLE'?c1.dataset.tj:'Drake is a team result: push your wave and be ready to move or TP when it spawns.';}}
-  if(P.id!==TJ&&P.rp)rsg(P);else sg(P);
+  if(P.id!==TJ&&P.rp)rsg(P);else sg(P);leadWhy(P);
   imp(P);dmap(P);ppick(P);
   {const own=P.id===TJ,who=own?'Your':esc(P.name)+"'s",q=document.querySelector('.wc .wc-k');if(q)q.textContent=own?'Your win condition':P.name+"'s win condition";
    document.querySelectorAll('#v-profile h2,#v-profile h3').forEach(h=>{const t=h.textContent;if(/signature stats$/.test(t))h.textContent=(own?'Your':P.name+"'s")+' signature stats';if(/^What wins /.test(t))h.textContent='What wins '+(own?'your':P.name+"'s")+' games';});

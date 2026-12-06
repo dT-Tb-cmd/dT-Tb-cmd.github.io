@@ -84,6 +84,7 @@ h2.sec{font:700 22px/1 var(--display);text-transform:uppercase;margin:6px 0 10px
 .scSay{margin:8px 0 4px;padding:10px 12px;background:#140a18;border:1px dashed #ff4fd8;border-radius:10px;min-height:42px}.wjq{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;background:#ff4fd8;color:#160616;padding:2px 6px;border-radius:4px;margin-right:4px}
 .scKey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#8c9dab}.scKey i{font-style:normal;margin-right:4px}
 .wjlink{display:inline-block;margin-top:6px;color:#ff9bea;font-weight:600}
+.ld{margin-top:10px;padding:10px 12px;border-radius:10px;background:#151c26;display:grid;gap:3px;font-size:13px}.ld b{color:#f0d79a}.ld .bad{color:#ff8a8c}.ld .ok{color:#7be0a6}
 </style></head><body><div class="wrap">
 <h1>Game <b>review</b></h1>
 <div class="sub" id="sub">Your last ranked jungle games, next to elite players of the same champion</div>
@@ -230,7 +231,8 @@ function show(i){cur=i;games();window.scrollTo(0,0);const g=G.games[i],B=g.bench
    <div class="n">Draft-check build for this comp: <b>${esc(g.rec_build)}</b> (${esc(g.rec_why)}).${B?` Elite first item done at ${f1(B.item1)} min, second at ${f1(B.item2)}.`:''}</div></div>
   <div class="card" id="cEcon"><h3>Gold · CS · XP</h3><table><tr><th></th><th>You @10</th><th>Elite @10</th><th>You @15</th><th>Elite @15</th></tr>
    ${['gold','cs','xp'].map(s=>{const a=g.at['10']||{},b=g.at['15']||{};const c=(y,e)=>e==null||y==null?'':(y<e*.92?'neg':y>e*1.05?'pos':'');return `<tr><td>${s.toUpperCase()}</td><td class="${c(a[s],B&&B[s+'10'])}">${k(a[s])}</td><td>${k(B&&B[s+'10'])}</td><td class="${c(b[s],B&&B[s+'15'])}">${k(b[s])}</td><td>${k(B&&B[s+'15'])}</td></tr>`}).join('')}
-   <tr><td>Level 6</td><td colspan="2" class="${B&&g.lvl6&&g.lvl6-B.lvl6>=.8?'neg':''}">${f1(g.lvl6)} min</td><td colspan="2">elite ${f1(B&&B.lvl6)} min</td></tr></table></div>
+   <tr><td>Level 6</td><td colspan="2" class="${B&&g.lvl6&&g.lvl6-B.lvl6>=.8?'neg':''}">${f1(g.lvl6)} min</td><td colspan="2">elite ${f1(B&&B.lvl6)} min</td></tr></table>${(()=>{const L=g.lead15;if(!L)return'';const pm=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString();
+   return `<div class="ld"><b>Lead over their jungler at 15: ${pm(L.lead)}</b><span>farm & camps ${pm(L.from.farm)} · kill gold ${pm(L.from.kills)} · assists ~${pm(L.from.assists)}</span>${L.me.deaths?`<span class="bad">Your ${L.me.deaths} death${L.me.deaths>1?'s':''} before 15 handed them ${L.me.given.toLocaleString()} gold and cost you ~${L.me.lost.toLocaleString()} of farm.</span>`:'<span class="ok">No deaths before 15: nothing handed over.</span>'}</div>`})()}</div>
   ${scaleCard(g)}
   <div class="card" id="cDeaths"><h3>Deaths before 15</h3><p style="margin:0">${g.deaths15.length?g.deaths15.map(x=>`<b>${Math.floor(x)}:${String(Math.round(x%1*60)).padStart(2,'0')}</b>`).join(' · '):'None.'}</p>
    <div class="n">${g.deaths15.length} before 15 · ${g.kda[1]} all game. Win rule: 3 or fewer. <a href="#" class="wjlink" onclick="event.preventDefault();try{sessionStorage.setItem('wjShow',JSON.stringify({g:'${g.id}'}))}catch(e){};(window.top||window).location.hash='wuju-show'">See this game's deaths on the map in Wuju's breakdown →</a></div></div>

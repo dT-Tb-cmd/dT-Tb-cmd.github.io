@@ -1,5 +1,5 @@
 {
-"built": "2026-12-06 18:12",
+"built": "2026-12-06 18:50",
 "games": [
 {
 "id": "NA1_5691422755",
@@ -170,6 +170,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6871,
+"kills": 1602,
+"assists": 205,
+"farm": 4564,
+"deaths": 2,
+"given": 822,
+"lost": 406
+},
+"him": {
+"gold": 6643,
+"kills": 1556,
+"assists": 75,
+"farm": 4512,
+"deaths": 3,
+"given": 940,
+"lost": 526
+},
+"lead": 228,
+"from": {
+"farm": 52,
+"kills": 46,
+"assists": 130
+}
 },
 "curve": {
 "me": {
@@ -1311,6 +1337,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 7626,
+"kills": 2395,
+"assists": 415,
+"farm": 4316,
+"deaths": 3,
+"given": 1263,
+"lost": 408
+},
+"him": {
+"gold": 6256,
+"kills": 1954,
+"assists": 204,
+"farm": 3598,
+"deaths": 6,
+"given": 1870,
+"lost": 787
+},
+"lead": 1370,
+"from": {
+"farm": 718,
+"kills": 441,
+"assists": 211
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -2390,6 +2442,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6188,
+"kills": 750,
+"assists": 78,
+"farm": 4860,
+"deaths": 2,
+"given": 620,
+"lost": 383
+},
+"him": {
+"gold": 5149,
+"kills": 599,
+"assists": 569,
+"farm": 3481,
+"deaths": 4,
+"given": 1257,
+"lost": 507
+},
+"lead": 1039,
+"from": {
+"farm": 1379,
+"kills": 151,
+"assists": -491
+}
 },
 "curve": {
 "me": {
@@ -3551,6 +3629,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5809,
+"kills": 653,
+"assists": 425,
+"farm": 4231,
+"deaths": 5,
+"given": 1488,
+"lost": 771
+},
+"him": {
+"gold": 7336,
+"kills": 1908,
+"assists": 170,
+"farm": 4758,
+"deaths": 3,
+"given": 1106,
+"lost": 579
+},
+"lead": -1527,
+"from": {
+"farm": -527,
+"kills": -1255,
+"assists": 255
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -4631,6 +4735,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5918,
+"kills": 873,
+"assists": 84,
+"farm": 4460,
+"deaths": 4,
+"given": 1288,
+"lost": 729
+},
+"him": {
+"gold": 5802,
+"kills": 588,
+"assists": 168,
+"farm": 4546,
+"deaths": 1,
+"given": 330,
+"lost": 217
+},
+"lead": 116,
+"from": {
+"farm": -86,
+"kills": 285,
+"assists": -84
+}
 },
 "curve": {
 "me": {
@@ -5757,6 +5887,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6049,
+"kills": 1072,
+"assists": 222,
+"farm": 4255,
+"deaths": 1,
+"given": 340,
+"lost": 203
+},
+"him": {
+"gold": 5464,
+"kills": 739,
+"assists": 180,
+"farm": 4045,
+"deaths": 2,
+"given": 640,
+"lost": 333
+},
+"lead": 585,
+"from": {
+"farm": 210,
+"kills": 333,
+"assists": 42
+}
+},
 "habits": {
 "d15": true,
 "deaths3": true,
@@ -5926,6 +6082,32 @@
 3
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5753,
+"kills": 963,
+"assists": 0,
+"farm": 4290,
+"deaths": 1,
+"given": 320,
+"lost": 191
+},
+"him": {
+"gold": 6777,
+"kills": 1070,
+"assists": 344,
+"farm": 4863,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -1024,
+"from": {
+"farm": -573,
+"kills": -107,
+"assists": -344
+}
 },
 "habits": {
 "d15": true,
@@ -6110,6 +6292,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5826,
+"kills": 630,
+"assists": 75,
+"farm": 4621,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5941,
+"kills": 553,
+"assists": 0,
+"farm": 4888,
+"deaths": 1,
+"given": 300,
+"lost": 158
+},
+"lead": -115,
+"from": {
+"farm": -267,
+"kills": 77,
+"assists": 75
+}
+},
 "habits": {
 "d15": true,
 "deaths3": true,
@@ -6285,6 +6493,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6736,
+"kills": 310,
+"assists": 710,
+"farm": 5216,
+"deaths": 1,
+"given": 300,
+"lost": 168
+},
+"him": {
+"gold": 4975,
+"kills": 300,
+"assists": 0,
+"farm": 4175,
+"deaths": 1,
+"given": 320,
+"lost": 186
+},
+"lead": 1761,
+"from": {
+"farm": 1041,
+"kills": 10,
+"assists": 710
+}
 },
 "habits": {
 "d15": true,
@@ -6521,6 +6755,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 7660,
+"kills": 2437,
+"assists": 0,
+"farm": 4723,
+"deaths": 1,
+"given": 310,
+"lost": 184
+},
+"him": {
+"gold": 7053,
+"kills": 1843,
+"assists": 160,
+"farm": 4550,
+"deaths": 1,
+"given": 849,
+"lost": 240
+},
+"lead": 607,
+"from": {
+"farm": 173,
+"kills": 594,
+"assists": -160
+}
 },
 "curve": {
 "me": {
@@ -7810,6 +8070,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6927,
+"kills": 1595,
+"assists": 230,
+"farm": 4602,
+"deaths": 3,
+"given": 788,
+"lost": 445
+},
+"him": {
+"gold": 5347,
+"kills": 213,
+"assists": 221,
+"farm": 4413,
+"deaths": 6,
+"given": 1443,
+"lost": 1113
+},
+"lead": 1580,
+"from": {
+"farm": 189,
+"kills": 1382,
+"assists": 9
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -8949,6 +9235,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6486,
+"kills": 1049,
+"assists": 320,
+"farm": 4617,
+"deaths": 3,
+"given": 920,
+"lost": 513
+},
+"him": {
+"gold": 6140,
+"kills": 920,
+"assists": 230,
+"farm": 4490,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": 346,
+"from": {
+"farm": 127,
+"kills": 129,
+"assists": 90
+}
 },
 "curve": {
 "me": {
@@ -10159,6 +10471,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5987,
+"kills": 225,
+"assists": 337,
+"farm": 4925,
+"deaths": 1,
+"given": 527,
+"lost": 235
+},
+"him": {
+"gold": 5735,
+"kills": 1210,
+"assists": 82,
+"farm": 3942,
+"deaths": 2,
+"given": 630,
+"lost": 315
+},
+"lead": 252,
+"from": {
+"farm": 983,
+"kills": -985,
+"assists": 255
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -11196,6 +11534,32 @@
 3
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5705,
+"kills": 399,
+"assists": 0,
+"farm": 4806,
+"deaths": 1,
+"given": 446,
+"lost": 254
+},
+"him": {
+"gold": 6927,
+"kills": 1389,
+"assists": 250,
+"farm": 4788,
+"deaths": 2,
+"given": 640,
+"lost": 407
+},
+"lead": -1222,
+"from": {
+"farm": 18,
+"kills": -990,
+"assists": -250
+}
 },
 "curve": {
 "me": {
@@ -12248,6 +12612,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 4735,
+"kills": 0,
+"assists": 120,
+"farm": 4115,
+"deaths": 1,
+"given": 336,
+"lost": 183
+},
+"him": {
+"gold": 7593,
+"kills": 1948,
+"assists": 78,
+"farm": 5068,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -2858,
+"from": {
+"farm": -953,
+"kills": -1948,
+"assists": 42
+}
+},
 "habits": {
 "d15": true,
 "deaths3": false,
@@ -12460,6 +12850,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6422,
+"kills": 1046,
+"assists": 152,
+"farm": 4724,
+"deaths": 1,
+"given": 332,
+"lost": 210
+},
+"him": {
+"gold": 6661,
+"kills": 1454,
+"assists": 0,
+"farm": 4707,
+"deaths": 1,
+"given": 399,
+"lost": 183
+},
+"lead": -239,
+"from": {
+"farm": 17,
+"kills": -408,
+"assists": 152
+}
 },
 "curve": {
 "me": {
@@ -13569,6 +13985,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6453,
+"kills": 745,
+"assists": 616,
+"farm": 4592,
+"deaths": 4,
+"given": 1270,
+"lost": 724
+},
+"him": {
+"gold": 5821,
+"kills": 340,
+"assists": 440,
+"farm": 4541,
+"deaths": 4,
+"given": 1282,
+"lost": 827
+},
+"lead": 632,
+"from": {
+"farm": 51,
+"kills": 405,
+"assists": 176
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -14599,6 +15041,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5612,
+"kills": 400,
+"assists": 391,
+"farm": 4321,
+"deaths": 2,
+"given": 741,
+"lost": 399
+},
+"him": {
+"gold": 6781,
+"kills": 948,
+"assists": 203,
+"farm": 5130,
+"deaths": 2,
+"given": 650,
+"lost": 473
+},
+"lead": -1169,
+"from": {
+"farm": -809,
+"kills": -548,
+"assists": 188
+}
 },
 "curve": {
 "me": {
@@ -15633,6 +16101,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5177,
+"kills": 300,
+"assists": 383,
+"farm": 3994,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5133,
+"kills": 0,
+"assists": 556,
+"farm": 4076,
+"deaths": 2,
+"given": 574,
+"lost": 263
+},
+"lead": 44,
+"from": {
+"farm": -82,
+"kills": 300,
+"assists": -173
+}
 },
 "curve": {
 "me": {
@@ -16754,6 +17248,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5070,
+"kills": 0,
+"assists": 0,
+"farm": 4570,
+"deaths": 4,
+"given": 1045,
+"lost": 675
+},
+"him": {
+"gold": 6997,
+"kills": 610,
+"assists": 668,
+"farm": 5219,
+"deaths": 1,
+"given": 419,
+"lost": 168
+},
+"lead": -1927,
+"from": {
+"farm": -649,
+"kills": -610,
+"assists": -668
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -17659,6 +18179,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5383,
+"kills": 653,
+"assists": 0,
+"farm": 4230,
+"deaths": 4,
+"given": 1227,
+"lost": 733
+},
+"him": {
+"gold": 5155,
+"kills": 267,
+"assists": 351,
+"farm": 4037,
+"deaths": 2,
+"given": 653,
+"lost": 296
+},
+"lead": 228,
+"from": {
+"farm": 193,
+"kills": 386,
+"assists": -351
+}
 },
 "curve": {
 "me": {
@@ -18652,6 +19198,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6728,
+"kills": 885,
+"assists": 788,
+"farm": 4556,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 6987,
+"kills": 1443,
+"assists": 310,
+"farm": 4734,
+"deaths": 5,
+"given": 1670,
+"lost": 921
+},
+"lead": -259,
+"from": {
+"farm": -178,
+"kills": -558,
+"assists": 478
+}
 },
 "curve": {
 "me": {
@@ -19761,6 +20333,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6809,
+"kills": 1202,
+"assists": 150,
+"farm": 4957,
+"deaths": 3,
+"given": 920,
+"lost": 529
+},
+"him": {
+"gold": 6176,
+"kills": 1388,
+"assists": 362,
+"farm": 3926,
+"deaths": 3,
+"given": 950,
+"lost": 467
+},
+"lead": 633,
+"from": {
+"farm": 1031,
+"kills": -186,
+"assists": -212
+}
 },
 "curve": {
 "me": {
@@ -20919,6 +21517,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6930,
+"kills": 793,
+"assists": 674,
+"farm": 4963,
+"deaths": 2,
+"given": 940,
+"lost": 422
+},
+"him": {
+"gold": 4566,
+"kills": 0,
+"assists": 160,
+"farm": 3906,
+"deaths": 3,
+"given": 859,
+"lost": 490
+},
+"lead": 2364,
+"from": {
+"farm": 1057,
+"kills": 793,
+"assists": 514
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -22053,6 +22677,32 @@
 2
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6150,
+"kills": 1237,
+"assists": 66,
+"farm": 4347,
+"deaths": 2,
+"given": 663,
+"lost": 241
+},
+"him": {
+"gold": 5228,
+"kills": 492,
+"assists": 431,
+"farm": 3805,
+"deaths": 2,
+"given": 607,
+"lost": 228
+},
+"lead": 922,
+"from": {
+"farm": 542,
+"kills": 745,
+"assists": -365
+}
 },
 "curve": {
 "me": {
@@ -23206,6 +23856,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 4897,
+"kills": 0,
+"assists": 0,
+"farm": 4397,
+"deaths": 4,
+"given": 990,
+"lost": 650
+},
+"him": {
+"gold": 6133,
+"kills": 619,
+"assists": 464,
+"farm": 4550,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -1236,
+"from": {
+"farm": -153,
+"kills": -619,
+"assists": -464
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -24307,6 +24983,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6369,
+"kills": 726,
+"assists": 385,
+"farm": 4758,
+"deaths": 2,
+"given": 713,
+"lost": 328
+},
+"him": {
+"gold": 7251,
+"kills": 1554,
+"assists": 530,
+"farm": 4667,
+"deaths": 3,
+"given": 920,
+"lost": 498
+},
+"lead": -882,
+"from": {
+"farm": 91,
+"kills": -828,
+"assists": -145
+}
 },
 "curve": {
 "me": {
@@ -25474,6 +26176,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6880,
+"kills": 900,
+"assists": 180,
+"farm": 5300,
+"deaths": 1,
+"given": 300,
+"lost": 171
+},
+"him": {
+"gold": 5552,
+"kills": 288,
+"assists": 454,
+"farm": 4310,
+"deaths": 1,
+"given": 300,
+"lost": 139
+},
+"lead": 1328,
+"from": {
+"farm": 990,
+"kills": 612,
+"assists": -274
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -26581,6 +27309,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6532,
+"kills": 1324,
+"assists": 62,
+"farm": 4646,
+"deaths": 3,
+"given": 960,
+"lost": 578
+},
+"him": {
+"gold": 6267,
+"kills": 990,
+"assists": 115,
+"farm": 4662,
+"deaths": 1,
+"given": 300,
+"lost": 161
+},
+"lead": 265,
+"from": {
+"farm": -16,
+"kills": 334,
+"assists": -53
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -27563,6 +28317,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 7257,
+"kills": 1577,
+"assists": 75,
+"farm": 5105,
+"deaths": 1,
+"given": 907,
+"lost": 269
+},
+"him": {
+"gold": 7600,
+"kills": 2241,
+"assists": 187,
+"farm": 4672,
+"deaths": 4,
+"given": 1154,
+"lost": 711
+},
+"lead": -343,
+"from": {
+"farm": 433,
+"kills": -664,
+"assists": -112
+}
 },
 "curve": {
 "me": {
@@ -28711,6 +29491,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 7640,
+"kills": 1700,
+"assists": 330,
+"farm": 5110,
+"deaths": 2,
+"given": 703,
+"lost": 468
+},
+"him": {
+"gold": 4967,
+"kills": 340,
+"assists": 248,
+"farm": 3879,
+"deaths": 2,
+"given": 661,
+"lost": 323
+},
+"lead": 2673,
+"from": {
+"farm": 1231,
+"kills": 1360,
+"assists": 82
+}
 },
 "curve": {
 "me": {
@@ -29914,6 +30720,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 8061,
+"kills": 2332,
+"assists": 160,
+"farm": 5069,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5641,
+"kills": 622,
+"assists": 180,
+"farm": 4339,
+"deaths": 2,
+"given": 600,
+"lost": 280
+},
+"lead": 2420,
+"from": {
+"farm": 730,
+"kills": 1710,
+"assists": -20
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -31023,6 +31855,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5403,
+"kills": 568,
+"assists": 53,
+"farm": 4282,
+"deaths": 2,
+"given": 640,
+"lost": 357
+},
+"him": {
+"gold": 6505,
+"kills": 1269,
+"assists": 498,
+"farm": 4238,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -1102,
+"from": {
+"farm": 44,
+"kills": -701,
+"assists": -445
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -32012,6 +32870,32 @@
 3
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5830,
+"kills": 640,
+"assists": 168,
+"farm": 4522,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5381,
+"kills": 720,
+"assists": 82,
+"farm": 4078,
+"deaths": 1,
+"given": 320,
+"lost": 181
+},
+"lead": 449,
+"from": {
+"farm": 444,
+"kills": -80,
+"assists": 86
+}
 },
 "curve": {
 "me": {
@@ -33033,6 +33917,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6294,
+"kills": 883,
+"assists": 72,
+"farm": 4839,
+"deaths": 1,
+"given": 320,
+"lost": 215
+},
+"him": {
+"gold": 8055,
+"kills": 2745,
+"assists": 150,
+"farm": 4660,
+"deaths": 1,
+"given": 425,
+"lost": 223
+},
+"lead": -1761,
+"from": {
+"farm": 179,
+"kills": -1862,
+"assists": -78
+}
 },
 "curve": {
 "me": {
@@ -34220,6 +35130,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 8349,
+"kills": 3379,
+"assists": 0,
+"farm": 4470,
+"deaths": 1,
+"given": 584,
+"lost": 154
+},
+"him": {
+"gold": 6052,
+"kills": 1792,
+"assists": 103,
+"farm": 3657,
+"deaths": 5,
+"given": 1731,
+"lost": 691
+},
+"lead": 2297,
+"from": {
+"farm": 813,
+"kills": 1587,
+"assists": -103
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -35362,6 +36298,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6094,
+"kills": 650,
+"assists": 762,
+"farm": 4182,
+"deaths": 1,
+"given": 310,
+"lost": 144
+},
+"him": {
+"gold": 6609,
+"kills": 2037,
+"assists": 278,
+"farm": 3794,
+"deaths": 5,
+"given": 1464,
+"lost": 645
+},
+"lead": -515,
+"from": {
+"farm": 388,
+"kills": -1387,
+"assists": 484
+}
+},
 "habits": {
 "d15": true,
 "deaths3": false,
@@ -35569,6 +36531,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5852,
+"kills": 460,
+"assists": 324,
+"farm": 4568,
+"deaths": 1,
+"given": 557,
+"lost": 203
+},
+"him": {
+"gold": 4867,
+"kills": 472,
+"assists": 116,
+"farm": 3779,
+"deaths": 5,
+"given": 1176,
+"lost": 558
+},
+"lead": 985,
+"from": {
+"farm": 789,
+"kills": -12,
+"assists": 208
+}
 },
 "curve": {
 "me": {
@@ -36671,6 +37659,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5853,
+"kills": 1342,
+"assists": 755,
+"farm": 3256,
+"deaths": 2,
+"given": 1049,
+"lost": 250
+},
+"him": {
+"gold": 4514,
+"kills": 0,
+"assists": 0,
+"farm": 4014,
+"deaths": 4,
+"given": 902,
+"lost": 540
+},
+"lead": 1339,
+"from": {
+"farm": -758,
+"kills": 1342,
+"assists": 755
+}
+},
 "habits": {
 "d15": false,
 "deaths3": false,
@@ -36855,6 +37869,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5743,
+"kills": 246,
+"assists": 337,
+"farm": 4660,
+"deaths": 2,
+"given": 630,
+"lost": 388
+},
+"him": {
+"gold": 7044,
+"kills": 2190,
+"assists": 42,
+"farm": 4312,
+"deaths": 1,
+"given": 723,
+"lost": 192
+},
+"lead": -1301,
+"from": {
+"farm": 348,
+"kills": -1944,
+"assists": 295
+}
 },
 "habits": {
 "d15": false,
@@ -37041,6 +38081,32 @@
 2
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6051,
+"kills": 947,
+"assists": 75,
+"farm": 4529,
+"deaths": 2,
+"given": 630,
+"lost": 357
+},
+"him": {
+"gold": 5491,
+"kills": 353,
+"assists": 208,
+"farm": 4430,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": 560,
+"from": {
+"farm": 99,
+"kills": 594,
+"assists": -133
+}
 },
 "curve": {
 "me": {
@@ -38067,6 +39133,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 7937,
+"kills": 2396,
+"assists": 225,
+"farm": 4816,
+"deaths": 1,
+"given": 305,
+"lost": 134
+},
+"him": {
+"gold": 4387,
+"kills": 0,
+"assists": 0,
+"farm": 3887,
+"deaths": 1,
+"given": 300,
+"lost": 108
+},
+"lead": 3550,
+"from": {
+"farm": 929,
+"kills": 2396,
+"assists": 225
+}
 },
 "curve": {
 "me": {
@@ -39186,6 +40278,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5519,
+"kills": 640,
+"assists": 55,
+"farm": 4324,
+"deaths": 1,
+"given": 330,
+"lost": 192
+},
+"him": {
+"gold": 5246,
+"kills": 300,
+"assists": 240,
+"farm": 4206,
+"deaths": 1,
+"given": 330,
+"lost": 187
+},
+"lead": 273,
+"from": {
+"farm": 118,
+"kills": 340,
+"assists": -185
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -40290,6 +41408,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 4955,
+"kills": 0,
+"assists": 165,
+"farm": 4290,
+"deaths": 3,
+"given": 902,
+"lost": 543
+},
+"him": {
+"gold": 6804,
+"kills": 1209,
+"assists": 150,
+"farm": 4945,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -1849,
+"from": {
+"farm": -655,
+"kills": -1209,
+"assists": 15
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -41376,6 +42520,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6053,
+"kills": 997,
+"assists": 220,
+"farm": 4336,
+"deaths": 1,
+"given": 320,
+"lost": 193
+},
+"him": {
+"gold": 6646,
+"kills": 930,
+"assists": 203,
+"farm": 5013,
+"deaths": 1,
+"given": 350,
+"lost": 162
+},
+"lead": -593,
+"from": {
+"farm": -677,
+"kills": 67,
+"assists": 17
+}
 },
 "curve": {
 "me": {
@@ -42543,6 +43713,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5785,
+"kills": 630,
+"assists": 78,
+"farm": 4578,
+"deaths": 1,
+"given": 418,
+"lost": 178
+},
+"him": {
+"gold": 6368,
+"kills": 940,
+"assists": 526,
+"farm": 4402,
+"deaths": 2,
+"given": 620,
+"lost": 342
+},
+"lead": -583,
+"from": {
+"farm": 176,
+"kills": -310,
+"assists": -448
+}
 },
 "curve": {
 "me": {
@@ -43713,6 +44909,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6565,
+"kills": 1605,
+"assists": 0,
+"farm": 4460,
+"deaths": 1,
+"given": 582,
+"lost": 173
+},
+"him": {
+"gold": 5749,
+"kills": 659,
+"assists": 155,
+"farm": 4435,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": 816,
+"from": {
+"farm": 25,
+"kills": 946,
+"assists": -155
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -44837,6 +46059,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6689,
+"kills": 1481,
+"assists": 75,
+"farm": 4633,
+"deaths": 2,
+"given": 884,
+"lost": 335
+},
+"him": {
+"gold": 4390,
+"kills": 0,
+"assists": 150,
+"farm": 3740,
+"deaths": 3,
+"given": 914,
+"lost": 391
+},
+"lead": 2299,
+"from": {
+"farm": 893,
+"kills": 1481,
+"assists": -75
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -45878,6 +47126,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5056,
+"kills": 0,
+"assists": 0,
+"farm": 4556,
+"deaths": 1,
+"given": 330,
+"lost": 218
+},
+"him": {
+"gold": 5487,
+"kills": 442,
+"assists": 350,
+"farm": 4195,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -431,
+"from": {
+"farm": 361,
+"kills": -442,
+"assists": -350
+}
+},
 "habits": {
 "d15": true,
 "deaths3": false,
@@ -46083,6 +47357,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6108,
+"kills": 650,
+"assists": 235,
+"farm": 4723,
+"deaths": 2,
+"given": 610,
+"lost": 325
+},
+"him": {
+"gold": 6498,
+"kills": 1207,
+"assists": 400,
+"farm": 4391,
+"deaths": 2,
+"given": 650,
+"lost": 403
+},
+"lead": -390,
+"from": {
+"farm": 332,
+"kills": -557,
+"assists": -165
+}
+},
 "habits": {
 "d15": false,
 "deaths3": false,
@@ -46284,6 +47584,32 @@
 2
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6270,
+"kills": 860,
+"assists": 175,
+"farm": 4735,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5723,
+"kills": 0,
+"assists": 122,
+"farm": 5100,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": 547,
+"from": {
+"farm": -365,
+"kills": 860,
+"assists": 53
+}
 },
 "curve": {
 "me": {
@@ -47343,6 +48669,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6520,
+"kills": 1434,
+"assists": 461,
+"farm": 4125,
+"deaths": 5,
+"given": 1500,
+"lost": 729
+},
+"him": {
+"gold": 6889,
+"kills": 2108,
+"assists": 150,
+"farm": 4131,
+"deaths": 5,
+"given": 1837,
+"lost": 744
+},
+"lead": -369,
+"from": {
+"farm": -6,
+"kills": -674,
+"assists": 311
+}
 },
 "curve": {
 "me": {
@@ -48420,6 +49772,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6792,
+"kills": 1453,
+"assists": 303,
+"farm": 4536,
+"deaths": 3,
+"given": 1003,
+"lost": 512
+},
+"him": {
+"gold": 5504,
+"kills": 1295,
+"assists": 410,
+"farm": 3299,
+"deaths": 7,
+"given": 1560,
+"lost": 722
+},
+"lead": 1288,
+"from": {
+"farm": 1237,
+"kills": 158,
+"assists": -107
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -49462,6 +50840,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6032,
+"kills": 1200,
+"assists": 385,
+"farm": 3947,
+"deaths": 4,
+"given": 1360,
+"lost": 601
+},
+"him": {
+"gold": 6792,
+"kills": 1642,
+"assists": 0,
+"farm": 4650,
+"deaths": 3,
+"given": 933,
+"lost": 429
+},
+"lead": -760,
+"from": {
+"farm": -703,
+"kills": -442,
+"assists": 385
+}
 },
 "curve": {
 "me": {
@@ -50604,6 +52008,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5960,
+"kills": 574,
+"assists": 330,
+"farm": 4556,
+"deaths": 2,
+"given": 668,
+"lost": 294
+},
+"him": {
+"gold": 5388,
+"kills": 825,
+"assists": 134,
+"farm": 3929,
+"deaths": 1,
+"given": 330,
+"lost": 188
+},
+"lead": 572,
+"from": {
+"farm": 627,
+"kills": -251,
+"assists": 196
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -51699,6 +53129,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 7394,
+"kills": 1967,
+"assists": 168,
+"farm": 4759,
+"deaths": 2,
+"given": 1123,
+"lost": 463
+},
+"him": {
+"gold": 5133,
+"kills": 0,
+"assists": 252,
+"farm": 4380,
+"deaths": 2,
+"given": 563,
+"lost": 273
+},
+"lead": 2261,
+"from": {
+"farm": 379,
+"kills": 1967,
+"assists": -84
+}
 },
 "curve": {
 "me": {
@@ -52874,6 +54330,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6202,
+"kills": 900,
+"assists": 0,
+"farm": 4802,
+"deaths": 1,
+"given": 310,
+"lost": 187
+},
+"him": {
+"gold": 5641,
+"kills": 620,
+"assists": 562,
+"farm": 3960,
+"deaths": 1,
+"given": 321,
+"lost": 119
+},
+"lead": 561,
+"from": {
+"farm": 842,
+"kills": 280,
+"assists": -562
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -54026,6 +55508,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 7113,
+"kills": 2029,
+"assists": 144,
+"farm": 4440,
+"deaths": 2,
+"given": 650,
+"lost": 365
+},
+"him": {
+"gold": 5394,
+"kills": 0,
+"assists": 155,
+"farm": 4739,
+"deaths": 1,
+"given": 310,
+"lost": 184
+},
+"lead": 1719,
+"from": {
+"farm": -299,
+"kills": 2029,
+"assists": -11
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -55168,6 +56676,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5370,
+"kills": 320,
+"assists": 0,
+"farm": 4550,
+"deaths": 2,
+"given": 660,
+"lost": 435
+},
+"him": {
+"gold": 6117,
+"kills": 1612,
+"assists": 514,
+"farm": 3491,
+"deaths": 3,
+"given": 1222,
+"lost": 388
+},
+"lead": -747,
+"from": {
+"farm": 1059,
+"kills": -1292,
+"assists": -514
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -56123,6 +57657,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6288,
+"kills": 744,
+"assists": 439,
+"farm": 4605,
+"deaths": 1,
+"given": 300,
+"lost": 128
+},
+"him": {
+"gold": 6267,
+"kills": 1741,
+"assists": 206,
+"farm": 3820,
+"deaths": 7,
+"given": 1669,
+"lost": 802
+},
+"lead": 21,
+"from": {
+"farm": 785,
+"kills": -997,
+"assists": 233
+}
 },
 "curve": {
 "me": {
@@ -57139,6 +58699,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5196,
+"kills": 454,
+"assists": 258,
+"farm": 3984,
+"deaths": 2,
+"given": 630,
+"lost": 332
+},
+"him": {
+"gold": 6148,
+"kills": 967,
+"assists": 331,
+"farm": 4350,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -952,
+"from": {
+"farm": -366,
+"kills": -513,
+"assists": -73
+}
+},
 "habits": {
 "d15": false,
 "deaths3": true,
@@ -57360,6 +58946,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 7223,
+"kills": 1929,
+"assists": 320,
+"farm": 4474,
+"deaths": 1,
+"given": 824,
+"lost": 199
+},
+"him": {
+"gold": 5224,
+"kills": 246,
+"assists": 410,
+"farm": 4068,
+"deaths": 5,
+"given": 1515,
+"lost": 710
+},
+"lead": 1999,
+"from": {
+"farm": 406,
+"kills": 1683,
+"assists": -90
+}
 },
 "curve": {
 "me": {
@@ -58514,6 +60126,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6985,
+"kills": 1245,
+"assists": 119,
+"farm": 5121,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5655,
+"kills": 689,
+"assists": 75,
+"farm": 4391,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": 1330,
+"from": {
+"farm": 730,
+"kills": 556,
+"assists": 44
+}
 },
 "curve": {
 "me": {
@@ -59758,6 +61396,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6093,
+"kills": 797,
+"assists": 149,
+"farm": 4647,
+"deaths": 1,
+"given": 338,
+"lost": 150
+},
+"him": {
+"gold": 5005,
+"kills": 248,
+"assists": 230,
+"farm": 4027,
+"deaths": 2,
+"given": 600,
+"lost": 260
+},
+"lead": 1088,
+"from": {
+"farm": 620,
+"kills": 549,
+"assists": -81
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -60777,6 +62441,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5442,
+"kills": 600,
+"assists": 295,
+"farm": 4047,
+"deaths": 1,
+"given": 320,
+"lost": 180
+},
+"him": {
+"gold": 6328,
+"kills": 920,
+"assists": 530,
+"farm": 4378,
+"deaths": 4,
+"given": 1200,
+"lost": 545
+},
+"lead": -886,
+"from": {
+"farm": -331,
+"kills": -320,
+"assists": -235
+}
+},
 "habits": {
 "d15": true,
 "deaths3": false,
@@ -61003,6 +62693,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5555,
+"kills": 417,
+"assists": 213,
+"farm": 4425,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 4807,
+"kills": 300,
+"assists": 43,
+"farm": 3964,
+"deaths": 2,
+"given": 645,
+"lost": 295
+},
+"lead": 748,
+"from": {
+"farm": 461,
+"kills": 117,
+"assists": 170
+}
 },
 "curve": {
 "me": {
@@ -62122,6 +63838,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 7424,
+"kills": 1521,
+"assists": 315,
+"farm": 5088,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5108,
+"kills": 0,
+"assists": 226,
+"farm": 4382,
+"deaths": 1,
+"given": 320,
+"lost": 195
+},
+"lead": 2316,
+"from": {
+"farm": 706,
+"kills": 1521,
+"assists": 89
+}
 },
 "curve": {
 "me": {
@@ -63290,6 +65032,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5788,
+"kills": 300,
+"assists": 225,
+"farm": 4763,
+"deaths": 2,
+"given": 610,
+"lost": 349
+},
+"him": {
+"gold": 5286,
+"kills": 496,
+"assists": 245,
+"farm": 4045,
+"deaths": 4,
+"given": 1188,
+"lost": 575
+},
+"lead": 502,
+"from": {
+"farm": 718,
+"kills": -196,
+"assists": -20
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -64417,6 +66185,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6536,
+"kills": 1128,
+"assists": 0,
+"farm": 4908,
+"deaths": 2,
+"given": 541,
+"lost": 305
+},
+"him": {
+"gold": 5776,
+"kills": 300,
+"assists": 120,
+"farm": 4856,
+"deaths": 1,
+"given": 323,
+"lost": 167
+},
+"lead": 760,
+"from": {
+"farm": 52,
+"kills": 828,
+"assists": -120
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -65470,6 +67264,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5146,
+"kills": 0,
+"assists": 0,
+"farm": 4646,
+"deaths": 2,
+"given": 584,
+"lost": 413
+},
+"him": {
+"gold": 6862,
+"kills": 1630,
+"assists": 268,
+"farm": 4464,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -1716,
+"from": {
+"farm": 182,
+"kills": -1630,
+"assists": -268
+}
 },
 "curve": {
 "me": {
@@ -66609,6 +68429,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6717,
+"kills": 985,
+"assists": 305,
+"farm": 4927,
+"deaths": 1,
+"given": 458,
+"lost": 192
+},
+"him": {
+"gold": 5736,
+"kills": 300,
+"assists": 232,
+"farm": 4704,
+"deaths": 2,
+"given": 600,
+"lost": 314
+},
+"lead": 981,
+"from": {
+"farm": 223,
+"kills": 685,
+"assists": 73
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -67613,6 +69459,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6863,
+"kills": 1284,
+"assists": 150,
+"farm": 4929,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5640,
+"kills": 265,
+"assists": 0,
+"farm": 4875,
+"deaths": 1,
+"given": 300,
+"lost": 146
+},
+"lead": 1223,
+"from": {
+"farm": 54,
+"kills": 1019,
+"assists": 150
+}
 },
 "curve": {
 "me": {
@@ -68752,6 +70624,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5999,
+"kills": 330,
+"assists": 0,
+"farm": 5169,
+"deaths": 1,
+"given": 330,
+"lost": 247
+},
+"him": {
+"gold": 7013,
+"kills": 1745,
+"assists": 160,
+"farm": 4608,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -1014,
+"from": {
+"farm": 561,
+"kills": -1415,
+"assists": -160
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -69797,6 +71695,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5744,
+"kills": 0,
+"assists": 392,
+"farm": 4852,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 4884,
+"kills": 0,
+"assists": 472,
+"farm": 3912,
+"deaths": 2,
+"given": 630,
+"lost": 326
+},
+"lead": 860,
+"from": {
+"farm": 940,
+"kills": 0,
+"assists": -80
+}
+},
 "habits": {
 "d15": true,
 "deaths3": false,
@@ -69971,6 +71895,32 @@
 3
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 4542,
+"kills": 0,
+"assists": 113,
+"farm": 3929,
+"deaths": 1,
+"given": 300,
+"lost": 127
+},
+"him": {
+"gold": 5245,
+"kills": 0,
+"assists": 160,
+"farm": 4585,
+"deaths": 1,
+"given": 300,
+"lost": 148
+},
+"lead": -703,
+"from": {
+"farm": -656,
+"kills": 0,
+"assists": -47
+}
 },
 "habits": {
 "d15": true,
@@ -70185,6 +72135,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6589,
+"kills": 1366,
+"assists": 0,
+"farm": 4723,
+"deaths": 1,
+"given": 680,
+"lost": 226
+},
+"him": {
+"gold": 7023,
+"kills": 2052,
+"assists": 165,
+"farm": 4306,
+"deaths": 2,
+"given": 533,
+"lost": 277
+},
+"lead": -434,
+"from": {
+"farm": 417,
+"kills": -686,
+"assists": -165
+}
 },
 "curve": {
 "me": {
@@ -71306,6 +73282,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6021,
+"kills": 584,
+"assists": 318,
+"farm": 4618,
+"deaths": 3,
+"given": 960,
+"lost": 564
+},
+"him": {
+"gold": 6481,
+"kills": 519,
+"assists": 139,
+"farm": 5323,
+"deaths": 2,
+"given": 584,
+"lost": 331
+},
+"lead": -460,
+"from": {
+"farm": -705,
+"kills": 65,
+"assists": 179
+}
 },
 "curve": {
 "me": {
@@ -72507,6 +74509,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 8077,
+"kills": 2562,
+"assists": 100,
+"farm": 4915,
+"deaths": 2,
+"given": 956,
+"lost": 377
+},
+"him": {
+"gold": 6138,
+"kills": 956,
+"assists": 150,
+"farm": 4532,
+"deaths": 2,
+"given": 630,
+"lost": 363
+},
+"lead": 1939,
+"from": {
+"farm": 383,
+"kills": 1606,
+"assists": -50
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -73565,6 +75593,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5380,
+"kills": 300,
+"assists": 78,
+"farm": 4502,
+"deaths": 1,
+"given": 320,
+"lost": 200
+},
+"him": {
+"gold": 5785,
+"kills": 740,
+"assists": 129,
+"farm": 4416,
+"deaths": 1,
+"given": 300,
+"lost": 123
+},
+"lead": -405,
+"from": {
+"farm": 86,
+"kills": -440,
+"assists": -51
+}
 },
 "curve": {
 "me": {
@@ -74716,6 +76770,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 7204,
+"kills": 1873,
+"assists": 170,
+"farm": 4661,
+"deaths": 1,
+"given": 471,
+"lost": 181
+},
+"him": {
+"gold": 5835,
+"kills": 1271,
+"assists": 0,
+"farm": 4064,
+"deaths": 4,
+"given": 1272,
+"lost": 614
+},
+"lead": 1369,
+"from": {
+"farm": 597,
+"kills": 602,
+"assists": 170
+}
 },
 "curve": {
 "me": {
@@ -75928,6 +78008,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6587,
+"kills": 788,
+"assists": 382,
+"farm": 4916,
+"deaths": 1,
+"given": 519,
+"lost": 219
+},
+"him": {
+"gold": 4750,
+"kills": 0,
+"assists": 158,
+"farm": 4092,
+"deaths": 2,
+"given": 620,
+"lost": 323
+},
+"lead": 1837,
+"from": {
+"farm": 824,
+"kills": 788,
+"assists": 224
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -76950,6 +79056,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6213,
+"kills": 320,
+"assists": 452,
+"farm": 4941,
+"deaths": 1,
+"given": 518,
+"lost": 220
+},
+"him": {
+"gold": 4816,
+"kills": 320,
+"assists": 160,
+"farm": 3836,
+"deaths": 4,
+"given": 1148,
+"lost": 656
+},
+"lead": 1397,
+"from": {
+"farm": 1105,
+"kills": 0,
+"assists": 292
+}
 },
 "curve": {
 "me": {
@@ -77993,6 +80125,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6071,
+"kills": 339,
+"assists": 240,
+"farm": 4992,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5770,
+"kills": 492,
+"assists": 570,
+"farm": 4208,
+"deaths": 1,
+"given": 339,
+"lost": 136
+},
+"lead": 301,
+"from": {
+"farm": 784,
+"kills": -153,
+"assists": -330
+}
 },
 "curve": {
 "me": {
@@ -79085,6 +81243,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6914,
+"kills": 1601,
+"assists": 80,
+"farm": 4733,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5519,
+"kills": 527,
+"assists": 280,
+"farm": 4212,
+"deaths": 2,
+"given": 691,
+"lost": 351
+},
+"lead": 1395,
+"from": {
+"farm": 521,
+"kills": 1074,
+"assists": -200
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -80097,6 +82281,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 5578,
+"kills": 103,
+"assists": 144,
+"farm": 4831,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 6323,
+"kills": 1034,
+"assists": 475,
+"farm": 4314,
+"deaths": 2,
+"given": 650,
+"lost": 398
+},
+"lead": -745,
+"from": {
+"farm": 517,
+"kills": -931,
+"assists": -331
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -81063,6 +83273,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6204,
+"kills": 0,
+"assists": 328,
+"farm": 5376,
+"deaths": 2,
+"given": 700,
+"lost": 582
+},
+"him": {
+"gold": 4630,
+"kills": 0,
+"assists": 165,
+"farm": 3965,
+"deaths": 3,
+"given": 1050,
+"lost": 454
+},
+"lead": 1574,
+"from": {
+"farm": 1411,
+"kills": 0,
+"assists": 163
+}
+},
 "habits": {
 "d15": false,
 "deaths3": false,
@@ -81249,6 +83485,32 @@
 3
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5810,
+"kills": 732,
+"assists": 225,
+"farm": 4353,
+"deaths": 5,
+"given": 1491,
+"lost": 842
+},
+"him": {
+"gold": 7071,
+"kills": 2235,
+"assists": 230,
+"farm": 4106,
+"deaths": 2,
+"given": 1130,
+"lost": 358
+},
+"lead": -1261,
+"from": {
+"farm": 247,
+"kills": -1503,
+"assists": -5
+}
 },
 "habits": {
 "d15": false,
@@ -81461,6 +83723,32 @@
 14
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 5593,
+"kills": 688,
+"assists": 0,
+"farm": 4405,
+"deaths": 2,
+"given": 730,
+"lost": 318
+},
+"him": {
+"gold": 6619,
+"kills": 1800,
+"assists": 267,
+"farm": 4052,
+"deaths": 2,
+"given": 1152,
+"lost": 333
+},
+"lead": -1026,
+"from": {
+"farm": 353,
+"kills": -1112,
+"assists": -267
+}
 },
 "curve": {
 "me": {
@@ -82380,6 +84668,32 @@
 0
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 8359,
+"kills": 2242,
+"assists": 160,
+"farm": 5457,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 5419,
+"kills": 955,
+"assists": 61,
+"farm": 3903,
+"deaths": 4,
+"given": 1256,
+"lost": 564
+},
+"lead": 2940,
+"from": {
+"farm": 1554,
+"kills": 1287,
+"assists": 99
+}
 },
 "curve": {
 "me": {
@@ -83454,6 +85768,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6899,
+"kills": 1641,
+"assists": 128,
+"farm": 4630,
+"deaths": 1,
+"given": 303,
+"lost": 149
+},
+"him": {
+"gold": 5136,
+"kills": 603,
+"assists": 170,
+"farm": 3863,
+"deaths": 2,
+"given": 708,
+"lost": 283
+},
+"lead": 1763,
+"from": {
+"farm": 767,
+"kills": 1038,
+"assists": -42
+}
 },
 "curve": {
 "me": {
@@ -84574,6 +86914,32 @@
 ]
 ]
 },
+"lead15": {
+"me": {
+"gold": 6888,
+"kills": 512,
+"assists": 150,
+"farm": 5726,
+"deaths": 1,
+"given": 382,
+"lost": 223
+},
+"him": {
+"gold": 6823,
+"kills": 1627,
+"assists": 307,
+"farm": 4389,
+"deaths": 1,
+"given": 300,
+"lost": 141
+},
+"lead": 65,
+"from": {
+"farm": 1337,
+"kills": -1115,
+"assists": -157
+}
+},
 "curve": {
 "me": {
 "g": [
@@ -85678,6 +88044,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6579,
+"kills": 1125,
+"assists": 150,
+"farm": 4804,
+"deaths": 2,
+"given": 650,
+"lost": 443
+},
+"him": {
+"gold": 6661,
+"kills": 1907,
+"assists": 61,
+"farm": 4193,
+"deaths": 1,
+"given": 861,
+"lost": 200
+},
+"lead": -82,
+"from": {
+"farm": 611,
+"kills": -782,
+"assists": 89
+}
 },
 "curve": {
 "me": {
@@ -86786,6 +89178,32 @@
 1
 ]
 ]
+},
+"lead15": {
+"me": {
+"gold": 6934,
+"kills": 1550,
+"assists": 125,
+"farm": 4759,
+"deaths": 2,
+"given": 726,
+"lost": 354
+},
+"him": {
+"gold": 4879,
+"kills": 329,
+"assists": 80,
+"farm": 3970,
+"deaths": 1,
+"given": 320,
+"lost": 154
+},
+"lead": 2055,
+"from": {
+"farm": 789,
+"kills": 1221,
+"assists": 45
+}
 },
 "curve": {
 "me": {
