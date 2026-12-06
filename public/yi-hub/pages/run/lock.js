@@ -22,8 +22,9 @@
   #wjLock img{width:96px;height:96px;border-radius:24px;box-shadow:0 0 24px #ff3df288}
   #wjLock h1{margin:0;font:900 20px Consolas,monospace;letter-spacing:.24em;color:#ff9cf8;text-shadow:0 0 12px #ff3df2}
   #wjLock p{margin:0;color:#a58cb5;font-size:13px}
-  #wjLock input{width:min(260px,80vw);min-height:48px;border-radius:12px;border:1px solid #6b4d7a;background:#0b0614;color:#ffc46b;
+  #wjLock input{width:min(260px,80vw);min-height:56px;border-radius:12px;border:2px solid #ffc46b;background:#241536;color:#ffc46b;
     font:800 22px Consolas,monospace;letter-spacing:.3em;text-align:center;outline:none}
+  #wjLock input::placeholder{color:#c9b3dc;letter-spacing:.04em;font:600 15px Inter,system-ui,sans-serif}
   #wjLock input:focus{border-color:#ff3df2;box-shadow:0 0 0 3px #ff3df244}
   #wjLock button{min-height:48px;width:min(260px,80vw);border-radius:12px;border:2px solid #ffc46b;background:#1a1006;color:#ffc46b;font:800 14px Consolas,monospace;letter-spacing:.2em}
   #wjLock .no{color:#ff6b8b;min-height:18px}
@@ -37,8 +38,8 @@
     if (saved === cfg.hash) { unlock(); return; }
     const show = () => {
       const L = document.createElement('div'); L.id = 'wjLock';
-      L.innerHTML = `<img src="assets/app/icon-192.png" alt=""><h1>WUJU OS</h1><p>Private hub. Enter your passcode.</p>
-        <input type="password" inputmode="numeric" autocomplete="current-password" aria-label="Passcode"><button>UNLOCK</button><p class="no"></p>`;
+      L.innerHTML = `<img src="assets/app/icon-192.png" alt=""><h1>WUJU OS</h1><p>Private hub. Tap the box and type your passcode.</p>
+        <input type="password" inputmode="numeric" autocomplete="current-password" aria-label="Passcode" placeholder="Tap here to type"><button>UNLOCK</button><p class="no"></p>`;
       document.body.appendChild(L);
       const inp = L.querySelector('input'), no = L.querySelector('.no');
       async function tryIt() {
