@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\highlights.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-05 by Shadow (+ Wuju corner: silent freak-out on each kill)
+  What it does: The Highlights area. TJ's best plays as cards, best first,
+                each with a kill timeline drawn to scale and, when it has
+                been recorded, Wuju's hype video (manhwa cold open, live
+                play-by-play) with a CC toggle. Data: pages/highlights.json.
+-->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Highlights · Yi Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080c;--panel:#0f1117;--panel2:#141722;--line:#272b38;--ink:#ece6ea;--dim:#9a93a0;--faint:#625d6a;
+  --red:#ff2a4f;--red2:#ff6a85;--glow:0 0 18px #ff2a4f66;--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,#2a0710 0%,#07080c 55%) fixed,var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+h1{font:700 clamp(32px,6vw,48px)/1 var(--display);margin:0;letter-spacing:.02em;text-transform:uppercase}
+h1 b{color:var(--red);text-shadow:var(--glow)}
+.sub{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.cc{font:600 12px var(--mono);letter-spacing:.08em;background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+.cc[aria-pressed=true]{color:#fff;border-color:var(--red);box-shadow:var(--glow)}
+.play{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;overflow:hidden}
+.play::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.8}
+.play.top{border-color:#ff2a4f80;box-shadow:0 0 0 1px #ff2a4f30,0 18px 40px -20px #ff2a4f55}
+.row{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.rank{font:700 34px/1 var(--display);color:var(--faint);min-width:34px}
+.top .rank{color:var(--red);text-shadow:var(--glow)}
+.ttl{font:700 clamp(24px,4vw,32px)/1 var(--display);letter-spacing:.03em}
+.meta{font:500 12px var(--mono);color:var(--dim);letter-spacing:.04em}
+.blurb{color:var(--dim);margin:8px 0 0 48px}
+.tl{position:relative;height:72px;margin:16px 0 4px 48px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.tl .base{position:absolute;left:0;right:0;top:26px;height:2px;background:var(--line)}
+.tl .k{position:absolute;top:14px;transform:translateX(-50%);text-align:center}
+.tl .k i{display:block;width:14px;height:14px;margin:5px auto 0;border-radius:50%;background:var(--red);box-shadow:var(--glow)}
+.tl .k span{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px var(--mono);color:var(--ink)}
+.tl .k.lo span{top:46px}.tl .k.lo em{top:-18px}
+.tl .k em{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font:500 10px var(--mono);color:var(--faint);font-style:normal}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0 48px}
+.tag{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px;border:1px solid var(--line);color:var(--dim)}
+.tag.hot{border-color:var(--red);color:#fff;background:#ff2a4f22}
+.vid{margin:16px 0 0 48px}
+video{width:100%;border-radius:8px;border:1px solid #ff2a4f55;background:#000;display:block}
+.soon{margin:16px 0 0 48px;padding:12px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--faint);font:500 12px var(--mono)}
+@media (max-width:560px){.blurb,.tl,.tags,.vid,.soon{margin-left:0}}
+</style></head><body><div class="wrap">
+<header><div><h1>Your <b>Highlights</b></h1><div class="sub">Best plays first · from your match data · narrated by Wuju</div></div>
+<button class="cc" id="cc" aria-pressed="false" title="Captions on/off">CC</button></header>
+<div id="list"></div>
+</div>
+<script>
+const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${(s%60).toFixed(1).padStart(4,'0')}`;
+let cc = false; try { cc = localStorage.getItem('yihub-cc') === '1'; } catch (e) {}
+const ccBtn = document.getElementById('cc');
+function applyCC(){ ccBtn.setAttribute('aria-pressed', cc); document.querySelectorAll('video').forEach(v => { for (const t of v.textTracks) t.mode = cc ? 'showing' : 'hidden'; }); }
+ccBtn.onclick = () => { cc = !cc; try { localStorage.setItem('yihub-cc', cc ? '1' : '0'); } catch (e) {} applyCC(); };
+const base = location.pathname.includes('/pages/') ? '../' : '';
+fetch('highlights.json').then(r => r.json()).then(D => { window.HL = D;
+  const L = document.getElementById('list');
+  D.plays.forEach((p, i) => {
+    const t0 = p.kills[0][0], t1 = p.kills[p.kills.length - 1][0], pad = Math.max(1.5, (t1 - t0) * .08), span = (t1 - t0) + pad * 2;
+    let last = -99, lo = false;
+    const ks = p.kills.map(([t, who], j) => { const pc = (t - t0 + pad) / span * 100; lo = (pc - last < 9) ? !lo : false; last = pc; return `<div class="k${lo ? ' lo' : ''}" style="left:${pc.toFixed(2)}%"><em>${j ? '+' + (t - t0).toFixed(1) + 's' : fmt(t)}</em><i></i><span>${who}</span></div>`; }).join('');
+    const tags = [`${p.kills.length} kills in ${p.span} s`, p.ace ? 'ACE' : '', p.survived ? 'survived' : '', `level ${p.level}`].filter(Boolean)
+      .map((t, j) => `<span class="tag ${j < 2 && t ? 'hot' : ''}">${t}</span>`).join('');
+    const vid = p.clip ? `<div class="vid"><video data-play="${p.id}" controls preload="metadata" playsinline src="${base}${p.clip}">${p.cc ? `<track kind="captions" srclang="en" label="English" src="${base}${p.cc}">` : ''}</video></div>`
+                       : `<div class="soon">${p.note || "Wuju hasn't narrated this one yet. It's next in line."}</div>`;
+    const el = document.createElement('section'); el.className = 'play' + (i ? '' : ' top'); el.id = p.id;
+    el.innerHTML = `<div class="row"><div class="rank">#${i + 1}</div><div><div class="ttl">${p.title}</div><div class="meta">${p.game} · ${p.at} · ${p.champ}</div></div></div>
+      <p class="blurb">${p.blurb}${p.music ? `<br><span class="meta">♪ ${p.music.title} · ${p.music.artist} · ${p.music.mood}${p.music.also ? ' &nbsp;+&nbsp; ' + p.music.also : ''}${p.music.credit ? '<br>' + p.music.credit : ''}</span>` : ''}</p><div class="tl"><div class="base"></div>${ks}</div><div class="tags">${tags}</div>${vid}`;
+    L.appendChild(el);
+  });
+  applyCC();
+});
+</script><script src="../assets/mascot/mascot.js" data-mode="highlights"></script>
+</body></html>

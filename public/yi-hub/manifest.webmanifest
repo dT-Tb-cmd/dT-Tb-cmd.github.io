@@ -1,0 +1,31 @@
+{
+  "name": "Yi Hub \u00b7 Wuju",
+  "short_name": "Yi Hub",
+  "description": "Remove Scoundrel's Master Yi coaching hub, with Wuju.",
+  "start_url": "index.html#profile",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07040e",
+  "theme_color": "#07040e",
+  "icons": [
+    {
+      "src": "assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "yi-hub"
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  Project:      digital me > Shadow LoL coach app
+  What it does: Yi Training Suite. One home for every League practice tool Shadow built for TJ:
+                Clear Trainer, Dodge Trainer, First Clear card and Jungle Matchup Lab, plus a session plan
+                and the personal bests each tool saves in this browser. Practice pages only: nothing touches League.
+  Made by:      Shadow, 2026-11-12
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yi Training Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0e13;--panel:#151a21;--panel2:#11151b;--line:#3a2f20;--text:#e8ebf0;--dim:#8a93a3;--gold:#d9a04a;--good:#45d18a;--w:#6fb3ff;
+    --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh}
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 28px 60px}
+  .eyebrow{font-family:var(--display);letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-size:16px}
+  h1{font-family:var(--display);font-size:64px;line-height:.95;margin:6px 0 10px}
+  .lede{color:var(--dim);max-width:720px;line-height:1.55;font-size:16px;margin:0}
+  h2{font-family:var(--display);font-size:24px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin:40px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .tool{display:flex;flex-direction:column;gap:10px;background:rgba(30,23,15,.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+  .tool:hover,.tool:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+  .tool .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .tool .name{font-family:var(--display);font-size:34px;line-height:1}
+  .tag{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .tool p{margin:0;color:var(--dim);line-height:1.5;font-size:15px}
+  .tool .pb{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+  .pb div{font-size:13px;color:var(--dim)} .pb b{display:block;font-family:var(--display);font-size:26px;color:var(--text);font-weight:700}
+  .pb b.none{color:#4d5562}
+  .go{color:var(--gold);font-weight:600;font-size:15px}
+  .plan{background:rgba(24,18,12,.9);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:8px 0}
+  .step{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .min{font-family:var(--display);font-size:28px;color:var(--gold)}
+  .step .what b{display:block;font-size:16px}
+  .step .what span{color:var(--dim);font-size:14px;line-height:1.45}
+  .step a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;white-space:nowrap}
+  .step a:hover{border-color:var(--gold);color:var(--gold)}
+  .ext{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:rgba(24,18,12,.9);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+  .box h3{font-family:var(--display);font-size:26px;margin:0 0 6px}
+  .box p,.box li{color:var(--dim);line-height:1.55;font-size:15px}
+  .box ol{margin:8px 0 0;padding-left:20px}
+  .box a{color:var(--w)}
+  .note{color:#5d6574;font-size:13px;margin-top:34px;line-height:1.5}
+  @media (max-width:860px){.grid,.ext{grid-template-columns:1fr}.step{grid-template-columns:54px 1fr}.step a{grid-column:2}h1{font-size:48px}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></canvas>
+<main class="wrap">
+  <div class="eyebrow">GEEKING · Master Yi jungle</div>
+  <h1>Yi Training Suite</h1>
+  <p class="lede">Every practice tool in one place, on a steampunk Summoner's Rift: the real map layout, with original brass-and-iron models standing in for Yi and the camps. Two train your hands (the first clear and dodging), two are reference screens for your second monitor. Your personal bests from each tool show on the cards. Practice pages only: nothing here touches League.</p>
+
+  <h2>Train your hands</h2>
+  <div class="grid">
+    <a class="tool" href="clear.html">
+      <div class="top"><span class="name">Clear Trainer</span><span class="tag">first clear · keys</span></div>
+      <p>Run the full first clear against a ghost of a real Master+ clear (spizi Blue start, Reportyi1 Red start). Real walls and brush, leash patience, Smite timing, orb-walk beat drill, League camera. Every click and idle spell second is graded.</p>
+      <div class="pb">
+        <div><b id="pbA" class="none">—</b>Blue start best</div>
+        <div><b id="pbB" class="none">—</b>Red start best</div>
+        <div><b id="pbDrill" class="none">—</b>Beat drill best</div>
+      </div>
+      <span class="go">Open →</span>
+    </a>
+    <a class="tool" href="dodge.html">
+      <div class="top"><span class="name">Dodge Trainer</span><span class="tag">Q dodge · sidestep</span></div>
+      <p>Enemies throw hooks, binds, Ashe arrow, Tibbers, Malphite R and more through the League camera. <b style="color:var(--text)">Q dodge</b>: time Alpha Strike so the spell lands while you're untargetable. <b style="color:var(--text)">Sidestep</b>: right-click out of skillshots. Graded in ms and units.</p>
+      <div class="pb">
+        <div><b id="pbQ" class="none">—</b>Q dodge best</div>
+        <div><b id="pbS" class="none">—</b>Sidestep best</div>
+      </div>
+      <span class="go">Open →</span>
+    </a>
+  </div>
+
+  <h2>Second monitor</h2>
+  <div class="grid">
+    <a class="tool" href="firstclear.html">
+      <div class="top"><span class="name">First Clear Card</span><span class="tag">during the game</span></div>
+      <p>The route, done-by times, auto counts and exact button order per camp for both starts, plus when to glance at your lanes with F1–F4. Keep it up while you play.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="tool" href="matchup.html">
+      <div class="top"><span class="name">Jungle Matchup Lab</span><span class="tag">champ select</span></div>
+      <p>Who beats who among the junglers this patch, the gold-lead dial, overlay graphs by minute, your rune page and item plan. Check it the moment you see the enemy jungler.</p>
+      <span class="go">Open →</span>
+    </a>
+  </div>
+
+  <h2>A 20-minute session</h2>
+  <div class="plan">
+    <div class="step"><span class="min">3</span><div class="what"><b>Warm up: Sidestep, Normal</b><span>One 20-spell round. Step sideways to the missile, short clicks.</span></div><a href="dodge.html">Dodge Trainer</a></div>
+    <div class="step"><span class="min">4</span><div class="what"><b>Q dodge, Normal → Hard</b><span>One 30-spell round on each. Park your cursor on a unit before the cast; look at your early/late split in the results.</span></div><a href="dodge.html">Dodge Trainer</a></div>
+    <div class="step"><span class="min">4</span><div class="what"><b>Beat drill, level 3</b><span>40 autos: move the instant the hit lands, T on the beat.</span></div><a href="clear.html">Clear Trainer</a></div>
+    <div class="step"><span class="min">7</span><div class="what"><b>Two full clears</b><span>One on each start, follow mode off. Beat your best or match the ghost.</span></div><a href="clear.html">Clear Trainer</a></div>
+    <div class="step"><span class="min">2</span><div class="what"><b>Queue up</b><span>First Clear card on the second monitor; Matchup Lab open for champ select.</span></div><a href="firstclear.html">First Clear Card</a></div>
+  </div>
+
+  <h2>In the real game</h2>
+  <div class="ext">
+    <div class="box">
+      <h3>Custom game vs skillshot bots</h3>
+      <p>The closest thing to real dodging: the real animations, sounds and hitboxes. Bots throw their skillshots in predictable ways, which makes them good for reps.</p>
+      <ol>
+        <li>Play → Create Custom → Summoner's Rift, Blind Pick.</li>
+        <li>Add Intermediate bots on the enemy team: Morgana, Lux, Ezreal, Blitzcrank, Nautilus.</li>
+        <li>Pick Yi, stand in lane in front of them: 5 minutes sidestepping, 5 minutes dodging with Q off minions.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>With a friend</h3>
+      <p>Best of all: a human fakes casts and aims where you're walking. In a custom game have them play Blitzcrank, Thresh or Malphite and throw at you on purpose, then swap.</p>
+      <p style="margin-top:10px">Quick browser warm-up between games: <a href="https://loldodgegame.com">LoL Dodge Game</a> (loldodgegame.com).</p>
+    </div>
+  </div>
+
+  <p class="note">Bests are saved in this browser only. This suite is a new page, so the bests and saved settings from the old separate tool pages don't carry over, and if you imported data files into the Matchup Lab before, import them once more here. Spell numbers in the Dodge Trainer are close to the live game but approximate.</p>
+</main>
+<script src="three.min.js"></script>
+<script src="rift.js"></script>
+<script src="rift3d.js"></script>
+<script>
+  // backdrop: the steampunk Rift in 3D (rift3d.js), drifting slowly across the map; falls back to the 2D map
+  (function(){ const cv=document.getElementById('bg'), g=cv.getContext('2d'); let map=null, use3d=false;
+    function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; }
+    addEventListener('resize',size); size();
+    try{ use3d = !!(window.RIFT3D && RIFT3D.init()); }catch(e){ use3d=false; }
+    if (use3d){ const c3=document.getElementById('rift3d'); c3.style.zIndex='-2'; cv.style.zIndex='-1';
+      const props=[['golem','#6fb3ff',3800,7900],['boiler','#7bd389',2100,8400],['hound','#a9b3c4',3800,6500],['bird','#ff9f6e',7000,5400],['golem','#ff6b6b',7800,4000],['roller','#c7a77a',8400,2700]];
+      RIFT3D.sync(props.map((p,i)=>({id:'p'+i, kind:p[0], tint:p[1], x:p[2], y:p[3], scale:1.2}))); RIFT3D.fx([]); }
+    else { try{ const n=1600, c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'), k=n/14870; RIFT.draw(x,(a,b)=>[a*k,n-b*k],[0,0,14870,14870],k*2,1,n,n); map=c; }catch(e){} }
+    function frame(t){ t/=1000; const W=cv.width, H=cv.height; g.clearRect(0,0,W,H);
+      if (use3d){ const u=(t*0.012)%1, path=[[3800,7600],[2400,8300],[3800,6300],[6900,5300],[7800,4100],[8300,2800]]; const i=Math.floor(u*path.length), f=u*path.length-i, a=path[i], b=path[(i+1)%path.length];
+        RIFT3D.view({tx:a[0]+(b[0]-a[0])*f, ty:a[1]+(b[1]-a[1])*f, tilt:true, pitch:52, fov:40, s0:Math.max(0.35,W/3600), W, H}); RIFT3D.render(t);
+        g.fillStyle='rgba(11,9,6,.45)'; g.fillRect(0,0,W,H); }
+      else { g.fillStyle='#0b0e13'; g.fillRect(0,0,W,H); if (map){ const s=Math.max(W,H)*1.35/1600, ox=(W-1600*s)/2+Math.sin(t*0.03)*60, oy=(H-1600*s)/2+Math.cos(t*0.025)*60; g.globalAlpha=0.55; g.drawImage(map,ox,oy,1600*s,1600*s); g.globalAlpha=1; } g.fillStyle='rgba(11,14,19,.45)'; g.fillRect(0,0,W,H); }
+      try{ RIFT.aura(g,W,H,t,1); }catch(e){}
+      requestAnimationFrame(frame); }
+    requestAnimationFrame(frame); })();
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(id,txt){ if(txt==null) return; const el=document.getElementById(id); el.textContent=txt; el.classList.remove('none'); }
+  const mmss=s=>{ s=+s; return Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'); };
+  const a=get('yiBestA'), b=get('yiBestB');
+  if (a && +a<900) set('pbA', mmss(a)); if (b && +b<900) set('pbB', mmss(b));
+  try{ const d=JSON.parse(get('yiDrillBest')||'{}'); const v=Object.values(d); if(v.length) set('pbDrill', Math.max(...v)+'%'); }catch(e){}
+  try{ const q=JSON.parse(get('yiDodgeBest_Q')||'null'); if(q) set('pbQ', q.pct+'%'); }catch(e){}
+  try{ const s=JSON.parse(get('yiDodgeBest_S')||'null'); if(s) set('pbS', s.pct+'%'); }catch(e){}
+</script>
+</body>
+</html>

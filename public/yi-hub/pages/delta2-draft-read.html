@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Delta 2 Draft Read</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a champ-select scoreboard — your champ header, enemy column, ally column, verdict strip on top */
+:root{
+  --bg:#f3f4f2; --panel:#ffffff; --ink:#18201c; --muted:#5d6b64; --line:#d6dcd8;
+  --accent:#a67c1a; --good:#1f7a4d; --bad:#b33a2e; --warn:#8a6d00; --field:#f8f9f7;
+  --display:"Chakra Petch","Arial Narrow",sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1412; --panel:#171e1b; --ink:#e7ece9; --muted:#93a29a; --line:#2a3530;
+  --accent:#d8ad4a; --good:#4cc488; --bad:#ec6f62; --warn:#e0c25a; --field:#111715; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1412; --panel:#171e1b; --ink:#e7ece9; --muted:#93a29a; --line:#2a3530;
+  --accent:#d8ad4a; --good:#4cc488; --bad:#ec6f62; --warn:#e0c25a; --field:#111715; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:18px}
+h1{font:700 1.9rem/1.1 var(--display);letter-spacing:.02em;margin:0;text-wrap:balance}
+h2{font:700 .8rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 0;max-width:68ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{display:grid;gap:2px}
+.stat .k{font:600 .72rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font:600 1.6rem var(--mono);font-variant-numeric:tabular-nums}
+.call{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.call pre{flex:1 1 320px;min-width:0;margin:0;font:14px/1.5 var(--mono);white-space:pre-wrap;color:var(--ink)}
+button{font:600 .85rem var(--body);background:var(--accent);color:#14110a;border:0;border-radius:4px;padding:8px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.you{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:.78rem;color:var(--muted)}
+input{font:15px var(--mono);font-variant-numeric:tabular-nums;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 8px;width:100%}
+input.name{font-family:var(--body)}
+textarea{font:14px/1.45 var(--mono);background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{font:15px var(--body);background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 8px;width:100%}
+.btnlink{flex:1 1 160px;align-self:end;text-align:center;font:600 .85rem var(--body);color:var(--ink);border:1px solid var(--accent);border-radius:4px;padding:8px 14px;text-decoration:none}
+.btnlink:hover{background:var(--field)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{font:600 .7rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{font:14px var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td input{min-width:64px}
+td.champ input{min-width:96px}
+.pill{display:inline-block;font:600 .7rem var(--display);letter-spacing:.06em;padding:2px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pos{color:var(--good)} .neg{color:var(--bad)} .flat{color:var(--muted)} .thin{color:var(--warn)}
+.foot{color:var(--muted);font-size:.9rem;max-width:72ch}
+.foot code{font-family:var(--mono);font-size:.85em}
+.example{font:600 .72rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+
+<div class="wrap">
+  <header class="row">
+    <div>
+      <h1>Full draft read</h1>
+      <p class="sub">Is your champ actually good into <em>this</em> draft, after you strip out how strong each champion is on its own? Paste Lolalytics numbers for your champion's matchups and duos. Set to NA Gold by default.</p>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="example" id="exTag">Example draft loaded</span>
+      <button class="ghost" id="clearBtn" type="button">Clear</button>
+    </div>
+  </header>
+
+  <section class="panel" aria-live="polite">
+    <h2>The read</h2>
+    <div class="verdict">
+      <div class="stat"><span class="k">Base win rate</span><span class="v" id="vBase">—</span></div>
+      <div class="stat"><span class="k">Draft-adjusted</span><span class="v" id="vAdj">—</span></div>
+      <div class="stat"><span class="k">Draft edge</span><span class="v" id="vEdge">—</span></div>
+      <div class="stat"><span class="k">Rows counted</span><span class="v" id="vRows">—</span></div>
+      <div class="call">
+        <pre id="callText">—</pre>
+        <button id="copyBtn" type="button">Copy call</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Your champion</h2>
+    <div class="you">
+      <label style="flex:2 1 180px">Champion <input class="name" id="youName"></label>
+      <label style="flex:1 1 110px">Overall WR % <input id="youWr" inputmode="decimal"></label>
+      <label style="flex:1 1 110px">Min games per row <input id="minGames" inputmode="numeric"></label>
+    </div>
+    <div class="you" style="margin-top:12px">
+      <label style="flex:1 1 120px">Server <select id="region">
+        <option value="na" selected>NA</option><option value="all">Global</option>
+      </select></label>
+      <label style="flex:1 1 140px">Rank bracket <select id="tier">
+        <option value="silver">Silver</option><option value="gold" selected>Gold</option>
+        <option value="gold_plus">Gold+</option><option value="platinum">Platinum</option>
+        <option value="emerald_plus">Emerald+</option>
+      </select></label>
+      <label style="flex:1 1 120px">Role <select id="lane">
+        <option value="jungle" selected>Jungle</option><option value="top">Top</option>
+        <option value="middle">Mid</option><option value="bottom">Bot</option><option value="support">Support</option>
+      </select></label>
+      <a id="laLink" class="btnlink" href="https://lolalytics.com/lol/masteryi/build/?lane=jungle&tier=gold&region=na" target="_blank" rel="noopener">Open on Lolalytics</a>
+    </div>
+    <p class="sub" id="scopeNote" style="font-size:.9rem"></p>
+  </section>
+
+  <div class="cols">
+    <section class="panel">
+      <h2>Vs enemies (Counters tab)</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Enemy</th><th>Their WR</th><th>Matchup WR</th><th>Games</th><th style="text-align:right">Δ1</th><th style="text-align:right">Δ2</th></tr></thead>
+        <tbody id="enemyRows"></tbody>
+      </table></div>
+    </section>
+    <section class="panel">
+      <h2>With allies (Synergy tab)</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Ally</th><th>Their WR</th><th>Duo WR</th><th>Games</th><th style="text-align:right">Δ2</th><th></th></tr></thead>
+        <tbody id="allyRows"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Blindability check</h2>
+    <p class="sub" style="margin:0 0 10px">How safe is your champion to lock in early? Paste your champion's full Counters list from Lolalytics: one opponent per line as <code>Champion  Δ2  Games  PickRate%</code>. Spread is how far matchups swing once raw champion strength is removed, with the sample-size noise subtracted.</p>
+    <div class="you">
+      <label style="flex:3 1 280px">Matchups <textarea id="blindRows" rows="7" placeholder="Ivern -3.1 412 2.4%&#10;Amumu -2.6 1310 6.8%&#10;Zed 2.9 655 3.1%&#10;…"></textarea></label>
+      <label style="flex:1 1 120px">Opponent pool size <input id="poolN" inputmode="numeric" value="7"></label>
+    </div>
+    <div class="verdict" style="margin-top:12px">
+      <div class="stat"><span class="k">True spread</span><span class="v" id="bSpread">—</span></div>
+      <div class="stat"><span class="k">Counters (Δ2 ≤ −2)</span><span class="v" id="bCount">—</span></div>
+      <div class="stat"><span class="k">Their share of picks</span><span class="v" id="bShare">—</span></div>
+      <div class="stat"><span class="k">Chance you get countered</span><span class="v" id="bP">—</span></div>
+      <div class="call"><pre id="bText">Paste matchups to see whether this champion is safe to blind pick, and the list of real counters to watch for.</pre></div>
+    </div>
+  </section>
+
+  <section class="foot">
+    <p><strong>Δ1</strong> = matchup WR − (100 − enemy's overall WR): how you do against them compared with the average champion. <strong>Δ2</strong> = matchup WR − expected WR, where expected combines both champions' overall win rates in log-odds: <code>expected = σ(logit(you) − logit(enemy))</code>, and for a duo <code>σ(logit(you) + logit(ally))</code>. Δ2 is the part of the matchup that the two champions' general strength doesn't explain.</p>
+    <p><strong>Draft edge</strong> adds every counted row's Δ2 (in log-odds) onto your base rate. It covers your champion's row only; a full ten-champion read is what draftgap.com does. Rows under the game minimum are shown in amber and left out of the total. Lolalytics prints its own Δ2 on the Counters tab; if it differs slightly from this one, trust theirs.</p>
+    <p><strong>Luck check.</strong> Each Δ2 shows <code>±</code> its noise: one standard error from the game count, <code>100·√(p(1−p)/n)</code>. A Δ2 smaller than twice its noise is marked <em>luck?</em> and is never named in the call. The draft edge shrinks each row toward zero by <code>spread² / (spread² + noise²)</code>, so thin rows count for less instead of being cut off. The spread comes from the blindability check when you've filled it in, otherwise 1.8 (the typical mid-lane value in MachineLoLing's blindability video).</p>
+    <p><strong>Blindability</strong> follows that video: true spread = √(observed variance of Δ2 − average noise variance), weighted by pick rate. Counters are matchups at Δ2 ≤ −2. Chance of being countered = 1 − (1 − counters' pick share)<sup>pool size</sup>, with 7 as the average pool. For scale, the video measures Ahri at 1.1, a typical mid laner at 1.8 and Yasuo at 2.2. Those benchmarks are mid lane; jungle may differ. The video also finds that junglers care about every role fairly evenly, with a bit more weight on both mids and the enemy jungler, so fill all nine rows.</p>
+  </section>
+</div>
+
+<script>
+const EXAMPLE = {
+  you:{name:"Master Yi (jungle)", wr:51.2}, min:200,
+  enemies:[["Warwick",51.0,47.6,1840],["Shen",50.4,48.9,960],["Yasuo",49.6,50.8,1210],["Zed",50.1,49.5,1530],["Lulu",50.9,48.2,880]],
+  allies:[["Darius",50.6,52.9,710],["Ahri",50.3,51.6,1420],["Jinx",51.4,52.3,1650],["Nautilus",49.8,50.1,130]]
+};
+const $ = id => document.getElementById(id);
+const logit = p => Math.log(p/(1-p));
+const sig = x => 1/(1+Math.exp(-x));
+const num = v => { const n = parseFloat(String(v).replace('%','')); return isFinite(n) ? n : null; };
+const fmt = (n,d=1,sign=false) => n==null ? "—" : (sign && n>0 ? "+" : "") + n.toFixed(d);
+const cls = d => d==null ? "flat" : d>=1 ? "pos" : d<=-1 ? "neg" : "flat";
+
+function rowHTML(kind,i,r){
+  const id = `${kind}${i}`;
+  return `<tr>
+    <td class="champ"><input class="name" id="${id}n" aria-label="${kind} ${i+1} champion" value="${r?r[0]:""}"></td>
+    <td><input id="${id}w" inputmode="decimal" aria-label="their win rate" value="${r?r[1]:""}"></td>
+    <td><input id="${id}m" inputmode="decimal" aria-label="${kind==='e'?'matchup':'duo'} win rate" value="${r?r[2]:""}"></td>
+    <td><input id="${id}g" inputmode="numeric" aria-label="games" value="${r?r[3]:""}"></td>
+    ${kind==='e' ? `<td class="n" id="${id}d1">—</td>` : ""}
+    <td class="n" id="${id}d2">—</td>${kind==='a' ? `<td></td>` : ""}
+  </tr>`;
+}
+function build(data){
+  $("youName").value = data? data.you.name : "";
+  $("youWr").value = data? data.you.wr : "";
+  $("minGames").value = data? data.min : 200;
+  $("enemyRows").innerHTML = [0,1,2,3,4].map(i=>rowHTML('e',i,data&&data.enemies[i])).join("");
+  $("allyRows").innerHTML = [0,1,2,3].map(i=>rowHTML('a',i,data&&data.allies[i])).join("");
+  $("exTag").hidden = !data;
+  calc();
+}
+const TIER_LABEL = {silver:"Silver",gold:"Gold",gold_plus:"Gold+",platinum:"Platinum",emerald_plus:"Emerald+"};
+function scope(){
+  const r=$("region").value, t=$("tier").value, l=$("lane").value;
+  const slug = ($("youName").value.split("(")[0].toLowerCase().replace(/[^a-z]/g,"")) || "masteryi";
+  const q = new URLSearchParams({lane:l, tier:t}); if (r!=="all") q.set("region",r);
+  $("laLink").href = `https://lolalytics.com/lol/${slug}/build/?${q}`;
+  const label = `${r==="all"?"Global":r.toUpperCase()} ${TIER_LABEL[t]}`;
+  $("scopeNote").textContent = `Pull every number from ${label} only. Mixing brackets breaks Δ2.`;
+  return label;
+}
+function calc(){
+  const where = scope();
+  const you = num($("youWr").value), min = num($("minGames").value) ?? 0;
+  const name = $("youName").value.trim() || "Your champ";
+  let sum = 0, counted = 0, rows = [];
+  const read = (kind,i) => {
+    const id = `${kind}${i}`, n = $(id+"n").value.trim();
+    const w = num($(id+"w").value), m = num($(id+"m").value), g = num($(id+"g").value);
+    const d2c = $(id+"d2"); let d2=null, d1=null;
+    if (you!=null && w!=null && m!=null && you>0&&you<100&&w>0&&w<100&&m>0&&m<100){
+      const exp = kind==='e' ? sig(logit(you/100)-logit(w/100)) : sig(logit(you/100)+logit(w/100));
+      d2 = m - exp*100;
+      if (kind==='e') d1 = m - (100 - w);
+      const thin = g!=null && g < min;
+      const se = g ? 100*Math.sqrt((m/100)*(1-m/100)/g) : null;
+      const luck = se!=null && Math.abs(d2) < 2*se;
+      const tau = currentSpread(), shrink = se ? (tau*tau)/(tau*tau+se*se) : 1;
+      if (!thin){ sum += (logit(m/100) - logit(exp))*shrink; counted++; }
+      rows.push({kind,n:n||"?",d2,thin,g,luck});
+      const tag = thin ? ' thin' : luck ? ' luck?' : '';
+      d2c.innerHTML = `<span class="pill ${thin?'thin':luck?'flat':cls(d2)}">${fmt(d2,1,true)}${se!=null?' ±'+se.toFixed(1):''}${tag}</span>`;
+    } else d2c.textContent = "—";
+    if (kind==='e') $(id+"d1").textContent = fmt(d1,1,true);
+  };
+  for (let i=0;i<5;i++) read('e',i);
+  for (let i=0;i<4;i++) read('a',i);
+  if (you==null){ ["vBase","vAdj","vEdge","vRows"].forEach(k=>$(k).textContent="—"); $("callText").textContent="Enter your champion's overall win rate to start."; return; }
+  const adj = sig(logit(you/100)+sum)*100, edge = adj - you;
+  $("vBase").textContent = you.toFixed(1)+"%";
+  $("vAdj").textContent = adj.toFixed(1)+"%";
+  $("vEdge").innerHTML = `<span class="${cls(edge)}">${fmt(edge,1,true)}</span>`;
+  $("vRows").textContent = `${counted}/${rows.length}`;
+  const good = rows.filter(r=>!r.thin && !r.luck).sort((a,b)=>b.d2-a.d2);
+  const enemies = good.filter(r=>r.kind==='e'), allies = good.filter(r=>r.kind==='a');
+  const worst = enemies.length ? enemies[enemies.length-1] : null;
+  const best = allies.length ? allies[0] : null;
+  const pick = edge>=1.5 ? `LOCK ${name}. Draft favours you (${fmt(edge,1,true)}).`
+             : edge<=-1.5 ? `Draft leans against ${name} (${fmt(edge,1,true)}). Swap to a pool pick if you are not locked.`
+             : `${name} is fine. Draft is a wash (${fmt(edge,1,true)}). Play your game.`;
+  const lines = [`[${where}] ` + pick];
+  if (worst && worst.d2<=-1) lines.push(`Problem: ${worst.n} (Δ2 ${fmt(worst.d2,1,true)}). Don't take that fight on their terms.`);
+  if (best && best.d2>=1) lines.push(`Play with: ${best.n} (Δ2 ${fmt(best.d2,1,true)}).`);
+  const thin = rows.filter(r=>r.thin).map(r=>r.n);
+  if (thin.length) lines.push(`Ignored (thin sample): ${thin.join(", ")}.`);
+  if (rows.length && thin.length*2 > rows.length) lines.push(`Most rows are thin in ${where}. Widen one step (Gold → Gold+, then Global) and redo every row.`);
+  $("callText").textContent = lines.join("\n");
+}
+let SPREAD = null;
+function currentSpread(){ return SPREAD && SPREAD > 0.3 ? SPREAD : 1.8; }
+function blind(){
+  const lines = $("blindRows").value.split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  const pool = Math.max(1, num($("poolN").value) ?? 7);
+  const rows = [];
+  for (const l of lines){
+    const m = l.match(/^(.+?)\s+([+−-]?\d+(?:\.\d+)?)%?\s+([\d,]+)\s+(\d+(?:\.\d+)?)%?\s*$/);
+    if (!m) continue;
+    rows.push({n:m[1].trim(), d2:parseFloat(m[2].replace('−','-')), g:parseInt(m[3].replace(/,/g,'')), pr:parseFloat(m[4])});
+  }
+  if (rows.length < 3){ SPREAD=null; ["bSpread","bCount","bShare","bP"].forEach(k=>$(k).textContent="—");
+    $("bText").textContent = lines.length ? `Read ${rows.length} line(s). Each line needs: Champion Δ2 Games PickRate%. Paste at least 3.` : "Paste matchups to see whether this champion is safe to blind pick, and the list of real counters to watch for."; return; }
+  const W = rows.reduce((s,r)=>s+r.pr,0) || rows.length;
+  const w = r => (W===rows.length ? 1 : r.pr);
+  const mean = rows.reduce((s,r)=>s+w(r)*r.d2,0)/W;
+  const obsVar = rows.reduce((s,r)=>s+w(r)*(r.d2-mean)**2,0)/W;
+  const noiseVar = rows.reduce((s,r)=>s+w(r)*(2500/Math.max(1,r.g)),0)/W;
+  const trueSpread = Math.sqrt(Math.max(0, obsVar-noiseVar));
+  SPREAD = trueSpread;
+  const counters = rows.filter(r=>r.d2<=-2 && Math.abs(r.d2) >= 2*(50/Math.sqrt(r.g))).sort((a,b)=>a.d2-b.d2);
+  const share = counters.reduce((s,r)=>s+r.pr,0)/100;
+  const p = 1 - Math.pow(1-Math.min(share,0.99), pool);
+  $("bSpread").textContent = trueSpread.toFixed(1)+"%";
+  $("bCount").textContent = counters.length;
+  $("bShare").textContent = (share*100).toFixed(1)+"%";
+  $("bP").innerHTML = `<span class="${p>=0.5?'neg':p<=0.2?'pos':'flat'}">${Math.round(p*100)}%</span>`;
+  const verdict = trueSpread<=1.3 ? "Safe to blind pick: matchups barely move it."
+                : trueSpread<=2.0 ? "Average: fine to blind, but check the counters below."
+                : "Counter-pick risk: lock it late, or have a second pick ready.";
+  const out = [verdict, `Noise removed: observed spread ${Math.sqrt(obsVar).toFixed(1)}, true spread ${trueSpread.toFixed(1)} (${rows.length} matchups).`];
+  out.push(counters.length ? `Real counters: ${counters.slice(0,6).map(r=>`${r.n} ${fmt(r.d2,1,true)}`).join(", ")}.` : "No matchup is a real counter after the luck check.");
+  $("bText").textContent = out.join("\n");
+}
+document.addEventListener("input", e => {
+  if (e.target.id==="blindRows" || e.target.id==="poolN"){ blind(); calc(); return; }
+  if (e.target.matches("input")) { $("exTag").hidden = true; calc(); } });
+document.addEventListener("change", e => { if (e.target.matches("select")) calc(); });
+$("clearBtn").addEventListener("click", () => build(null));
+$("copyBtn").addEventListener("click", () => {
+  const t = $("callText").textContent, b = $("copyBtn");
+  const done = () => { b.textContent="Copied"; setTimeout(()=>b.textContent="Copy call",1400); };
+  try { navigator.clipboard.writeText(t).then(done, () => sel()); } catch(e){ sel(); }
+  function sel(){ const r=document.createRange(); r.selectNodeContents($("callText")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Selected — press Ctrl+C"; }
+});
+build(EXAMPLE);
+</script>
+
+</body></html>

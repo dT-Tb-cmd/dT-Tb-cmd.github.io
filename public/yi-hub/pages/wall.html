@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\wall.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-05 by Shadow
+  What it does: The graffiti wall: every tag Wuju sprays on the Last game card
+                (circles on missed goals, CLEAN stickers on hit ones) is kept
+                here, newest first, so the history of your habits builds up
+                like a real wall. Saved in this browser (localStorage
+                yihub-wjwall); "Wipe the wall" clears it.
+-->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graffiti wall · Yi Hub</title>
+<style>
+@font-face{font-family:WjTag;src:url(../assets/mascot/fonts/tag.woff2) format('woff2')}
+@font-face{font-family:WjThrow;src:url(../assets/mascot/fonts/throwup.woff2) format('woff2')}
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;color:#e8e2d2;font:15px/1.45 Inter,system-ui,sans-serif;
+ background:#1a1414 repeating-linear-gradient(0deg,transparent 0 38px,#0c0909 38px 41px),#1a1414;
+ background-image:repeating-linear-gradient(0deg,transparent 0 38px,#0b0808 38px 41px),repeating-linear-gradient(90deg,transparent 0 88px,#0b0808 88px 91px);}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+h1{font:400 58px/1 WjTag,cursive;color:#b67cff;margin:0;text-shadow:3px 3px 0 #000}
+.sub{color:#bbb;margin:8px 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:26px 34px;align-items:flex-start}
+.t{position:relative;padding:14px 18px 10px;transform:rotate(var(--r));min-width:170px}
+.t b{display:block;font:400 34px/1 WjThrow,Impact,sans-serif;color:#7b3cff;-webkit-text-stroke:3px #ff9f1c;paint-order:stroke fill;text-shadow:3px 3px 0 #000a;letter-spacing:1px}
+.t.slap b{color:#14110a;-webkit-text-stroke:0;background:#3ed492;border:2px solid #14110a;border-radius:8px;padding:2px 10px;font-size:20px;display:inline-block;box-shadow:3px 3px 0 #0009}
+.t span{display:block;color:#ddd;font:600 12.5px Inter,sans-serif;margin-top:6px;text-shadow:1px 1px 0 #000}
+.t i{position:absolute;left:30%;top:52px;width:4px;height:22px;background:#ff9f1c;border-radius:2px;opacity:.8}
+.empty{color:#bbb;font-size:16px;padding:40px 0}
+button{background:#14110a;color:#ffc46b;border:1px solid #ffc46b66;border-radius:999px;padding:6px 14px;font:700 12px Inter,sans-serif;cursor:pointer;margin-top:30px}
+.sig{font:400 36px WjTag,cursive;color:#b67cff;text-align:right;margin-top:30px;text-shadow:2px 2px 0 #000}
+</style></head><body><div class="wrap">
+<h1>the wall</h1><div class="sub">Every tag Wuju has sprayed on your Last game card. Orange throw-ups = the goal you missed worst that game. Green stickers = a goal you hit.</div>
+<div class="tags" id="tags"></div>
+<button id="wipe">Wipe the wall</button><div class="sig">wuju</div>
+</div><script>
+let W=[];try{W=JSON.parse(localStorage.getItem('yihub-wjwall')||'[]')}catch(e){}
+const el=document.getElementById('tags');
+function draw(){if(!W.length){el.innerHTML='<div class="empty">Nothing sprayed yet. Open Home, scroll to the Last game card and click "▶ Wuju: last game check".</div>';return}
+ el.innerHTML=W.slice().reverse().map((m,k)=>{const d=new Date(m.t).toLocaleDateString(undefined,{month:'short',day:'numeric'}),r=((k*37)%11-5)*.9;
+  return `<div class="t ${m.kind==='slap'?'slap':''}" style="--r:${r}deg"><b>${(m.word||'').replace(/</g,'&lt;')}</b>${m.kind==='circle'?'<i></i>':''}<span>${(m.label||'').replace(/</g,'&lt;')} · game of ${d}</span></div>`}).join('');}
+draw();document.getElementById('wipe').onclick=()=>{if(!W.length)return;W=[];try{localStorage.removeItem('yihub-wjwall')}catch(e){}draw()};
+</script></body></html>

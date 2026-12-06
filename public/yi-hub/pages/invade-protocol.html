@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Yi Invade Protocol</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0A0F15;
+    --surface:#131C25;
+    --surface-2:#0F171F;
+    --line:#22303C;
+    --line-soft:#1A252F;
+    --ink:#DEE7EE;
+    --ink-dim:#8C9DAB;
+    --ink-faint:#5E6F7C;
+    --go:#4FD394;
+    --stop:#E8565B;
+    --gold:#D9A441;
+    --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+    --body:"Barlow","Helvetica Neue",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:15px;
+    line-height:1.45;
+  }
+  .wrap{
+    max-width:660px;
+    margin:0 auto;
+    padding-inline:18px;
+    padding-block:28px 40px;
+  }
+
+  header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(30px,7vw,42px);
+    letter-spacing:.01em;
+    line-height:1;
+    margin:0 0 6px;
+    text-wrap:balance;
+  }
+  .sub{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0;
+  }
+
+  h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 2px;
+  }
+  .when{
+    font-family:var(--body);
+    font-size:13px;
+    color:var(--ink-faint);
+    margin:0 0 12px;
+  }
+  section{margin-bottom:26px}
+
+  ol,ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+
+  .step{
+    display:grid;
+    grid-template-columns:30px 1fr;
+    gap:0 12px;
+    align-items:start;
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-left:3px solid var(--line);
+    border-radius:3px;
+    padding:11px 13px;
+  }
+  .step .n{
+    font-family:var(--mono);
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-faint);
+    padding-top:2px;
+  }
+  .step .q{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:21px;
+    line-height:1.15;
+    letter-spacing:.005em;
+  }
+  .step .ev{
+    grid-column:2;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.02em;
+    color:var(--ink-dim);
+    margin-top:5px;
+    font-variant-numeric:tabular-nums;
+  }
+  .step .ev b{color:var(--go);font-weight:600}
+  .step .ev i{color:var(--stop);font-style:normal;font-weight:600}
+  .step .note{grid-column:2;font-size:13.5px;color:var(--ink-dim);margin-top:4px}
+
+  .gate .step{border-left-color:var(--go)}
+
+  .verdict{
+    margin-top:12px;
+    font-family:var(--display);
+    font-weight:600;
+    font-size:17px;
+    letter-spacing:.02em;
+    color:var(--ink);
+    background:var(--surface-2);
+    border:1px solid var(--line-soft);
+    border-radius:3px;
+    padding:10px 14px;
+  }
+  .verdict span{color:var(--go)}
+
+  .prio{
+    background:rgba(217,164,65,.08);
+    border:1px solid rgba(217,164,65,.34);
+    border-radius:3px;
+    padding:13px 16px;
+    margin-bottom:24px;
+  }
+  .prio h2{color:var(--gold);margin-bottom:6px}
+  .prio p{margin:0;font-size:15px;line-height:1.5}
+  .prio .ev{
+    display:block;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.02em;
+    color:var(--ink-dim);
+    margin-top:7px;
+    font-variant-numeric:tabular-nums;
+  }
+  .prio .ev b{color:var(--go);font-weight:600}
+  .prio .ev i{color:var(--stop);font-style:normal;font-weight:600}
+
+  .objs{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+    font-family:var(--mono);
+    font-size:12px;
+    font-variant-numeric:tabular-nums;
+  }
+  .objs th{
+    text-align:left;
+    font-weight:600;
+    color:var(--ink-faint);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    font-size:10.5px;
+    padding:0 8px 6px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .objs th:not(:first-child),.objs td:not(:first-child){text-align:right;width:58px}
+  .objs td{padding:5px 8px 5px 0;color:var(--ink-dim);border-bottom:1px solid var(--line-soft)}
+  .objs td:first-child{color:var(--ink)}
+  .objs em{color:var(--stop);font-style:normal}
+  .objs .good{color:var(--go);font-weight:600}
+  .objs .bad{color:var(--stop);font-weight:600}
+  .objnote{margin:11px 0 0;font-size:13.5px;color:var(--ink-dim);line-height:1.5}
+  .objnote strong{color:var(--ink);font-weight:600}
+
+  .abort{
+    background:rgba(232,86,91,.07);
+    border:1px solid rgba(232,86,91,.3);
+    border-radius:3px;
+    padding:14px 16px;
+  }
+  .abort h2{color:var(--stop);margin-bottom:9px}
+  .abort li{
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+    font-size:15px;
+  }
+  .abort li::before{
+    content:"×";
+    color:var(--stop);
+    font-family:var(--mono);
+    font-weight:600;
+    flex:none;
+  }
+  .abort .pct{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--stop);
+    letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding-top:14px;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  footer b{color:var(--ink-dim);font-weight:600}
+
+  @media (max-width:420px){
+    .step .q{font-size:19px}
+  }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <h1>Yi Invade Protocol</h1>
+    <p class="sub">Remove Scoundrel#NA1 · 56 ranked games · 265 deaths</p>
+  </header>
+
+  <section class="prio">
+    <h2>Outranks everything below</h2>
+    <p>The first jungle objective lands at <strong>6:48</strong>. Never be in their jungle when it is coming up — take it, then invade.
+    <span class="ev">your team takes it <b>72.0%</b> &nbsp;·&nbsp; they take it <i>41.9%</i> &nbsp;·&nbsp; you concede it in 31 of 56 games</span>
+    <span class="ev">taking it while <i>behind</i> on camps beats winning the camp race and conceding it — <b>75.0%</b> vs <i>54.5%</i></span></p>
+
+    <table class="objs">
+      <tr><th>Dragon 6:48 &nbsp;/&nbsp; Grubs 8:42</th><th>Games</th><th>WR</th></tr>
+      <tr><td>dragon yours + grubs yours</td><td>15</td><td class="good">80.0%</td></tr>
+      <tr><td>dragon <em>theirs</em> + grubs yours</td><td>12</td><td class="good">66.7%</td></tr>
+      <tr><td>dragon yours + grubs <em>theirs</em></td><td>10</td><td>50.0%</td></tr>
+      <tr><td>dragon theirs + grubs theirs</td><td>19</td><td class="bad">31.6%</td></tr>
+    </table>
+    <p class="objnote">Lose the dragon and you still take grubs — a 35-point recovery. <strong>Grubs are worth more than the first dragon</strong>, so don't over-commit to a losing dragon fight and arrive late to them. Zero grubs is a <strong>32%</strong> game and you end with zero in 25 of 56.</p>
+  </section>
+
+  <section class="gate">
+    <h2>Go / No-go</h2>
+    <p class="when">Run it while the last camp is dying. Three yes, or keep farming.</p>
+    <ol>
+      <li class="step">
+        <span class="n">01</span>
+        <span class="q">Am I finishing a clear?</span>
+        <span class="ev">off a clear <b>74%</b> survive &nbsp;·&nbsp; from standstill <i>36%</i></span>
+      </li>
+      <li class="step">
+        <span class="n">02</span>
+        <span class="q">Level even or ahead?</span>
+        <span class="ev">ahead <b>77%</b> &nbsp;·&nbsp; behind <i>40%</i></span>
+      </li>
+      <li class="step">
+        <span class="n">03</span>
+        <span class="q">Where is their jungler?</span>
+        <span class="ev">33% of pre-15 deaths &nbsp;·&nbsp; <i>40%</i> walked into someone already home</span>
+        <span class="note">Seen on their own side recently = go. Unknown = don't.</span>
+      </li>
+    </ol>
+    <p class="verdict">Three <span>yes</span> → cross. Any no → finish your own camps.</p>
+  </section>
+
+  <section>
+    <h2>On the way in</h2>
+    <p class="when">Both of these happen before you commit, not after.</p>
+    <ol>
+      <li class="step">
+        <span class="n">04</span>
+        <span class="q">Sweeper down the path</span>
+        <span class="ev">clears the wards behind <b>44.6%</b> of the bodies that kill you there</span>
+      </li>
+      <li class="step">
+        <span class="n">05</span>
+        <span class="q">Pink on the entrance</span>
+        <span class="note">Your way in is your way out. It watches your back the whole time you're inside.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Inside</h2>
+    <p class="when">You have about sixty seconds.</p>
+    <ol>
+      <li class="step">
+        <span class="n">06</span>
+        <span class="q">Take the back camps</span>
+        <span class="ev">you survive deeper than you die — depth is not the risk</span>
+      </li>
+      <li class="step">
+        <span class="n">07</span>
+        <span class="q">Out inside 60 seconds</span>
+        <span class="ev"><i>79%</i> of deaths there land in the first minute &nbsp;·&nbsp; only 7% from overstaying</span>
+      </li>
+      <li class="step">
+        <span class="n">08</span>
+        <span class="q">Exit through mid</span>
+        <span class="note">Minions to Alpha Strike off. Champion logic, not a number — the data is a wash on which exit.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="abort">
+    <h2>Abort</h2>
+    <ul>
+      <li><span>They just invaded you and you want it back <span class="pct">— the revenge swap, 45% survival, your worst trigger</span></span></li>
+      <li><span>You're down a level <span class="pct">— 40%</span></span></li>
+      <li><span>You're standing still, not mid-clear <span class="pct">— 36%</span></span></li>
+      <li><span>The first dragon or grubs are about to spawn <span class="pct">— the objective is worth more than the camps</span></span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <b>Why this beats checking lanes:</b> top, mid and bot are 17.9%, 17.8% and 17.9% of the players who kill you — checking one covers 18%, and checking all three costs the clear tempo that separates your good games from your bad ones (9.41 vs 7.81 jungle CS per minute, first four).
+    <br><br>
+    <b>The target it serves:</b> 68 jungle CS by minute 10. Above it you win 65.5%, below it 44.4%.
+    <br><br>
+    <b>Scheduling note:</b> you hit level 6 at 7:00, one minute before the enemy jungler. The first dragon lands at 6:48. Those collide — the invade has to set the objective up, not compete with it.
+  </footer>
+
+</div>
+
+</body></html>

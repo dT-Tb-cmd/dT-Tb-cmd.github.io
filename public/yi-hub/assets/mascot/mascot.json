@@ -1,0 +1,279 @@
+{
+ "_about": "Yi Hub mascot (Wuju). Made by: Shadow, 2026-12-05. Clips: VP9+alpha cut-outs at one shared scale (standing Wuju = 600 px tall (HD, Dec 5) in the file; scale = display factor). ax/ay = anchor in clip px (feet when standing, seat when sitting). spray.hit = second the nozzle fires, sweep = circle draw time. vibe.bpm = nod tempo of the clip. sign.sign = sign face box [x,y,w,h] as fractions. lines[].t must equal the game time (ms) or the line is not played; lines without 'audio' play as captions.",
+ "clips": {
+  "walk": {
+   "src": "walk.webm",
+   "pose": "stand",
+   "w": 388,
+   "h": 614,
+   "ax": 172.1,
+   "ay": 591.2,
+   "dur": 5.04,
+   "loop": true
+  },
+  "sit": {
+   "src": "sit_talk.webm",
+   "pose": "sit",
+   "w": 312,
+   "h": 490,
+   "ax": 156.4,
+   "ay": 301.6,
+   "dur": 5.04,
+   "loop": true
+  },
+  "spray": {
+   "src": "spray.webm",
+   "pose": "stand",
+   "w": 888,
+   "h": 706,
+   "ax": 669.1,
+   "ay": 697.1,
+   "dur": 5.04,
+   "hit": 2.0,
+   "sweep": 1.0
+  },
+  "freakout": {
+   "src": "freakout.webm",
+   "pose": "close",
+   "w": 1046,
+   "h": 598,
+   "ax": 523.5,
+   "ay": 598.9,
+   "dur": 5.04
+  },
+  "vibe": {
+   "src": "vibe.webm",
+   "pose": "stand",
+   "w": 336,
+   "h": 608,
+   "ax": 125.0,
+   "ay": 600.0,
+   "dur": 5.04,
+   "loop": true,
+   "bpm": 120
+  },
+  "ohisee": {
+   "src": "ohisee.webm",
+   "pose": "stand",
+   "w": 370,
+   "h": 606,
+   "ax": 157.4,
+   "ay": 597.1,
+   "dur": 5.04
+  },
+  "confused": {
+   "src": "confused.webm",
+   "pose": "stand",
+   "w": 380,
+   "h": 606,
+   "ax": 186.8,
+   "ay": 597.1,
+   "dur": 5.04
+  },
+  "thumbs": {
+   "src": "thumbs.webm",
+   "pose": "stand",
+   "w": 432,
+   "h": 694,
+   "ax": 205.9,
+   "ay": 682.4,
+   "dur": 5.04
+  },
+  "cry": {
+   "src": "cry.webm",
+   "pose": "stand",
+   "w": 956,
+   "h": 614,
+   "ax": 444.1,
+   "ay": 597.1,
+   "dur": 5.04
+  },
+  "deadpan": {
+   "src": "deadpan.webm",
+   "pose": "stand",
+   "w": 326,
+   "h": 614,
+   "ax": 126.5,
+   "ay": 602.9,
+   "dur": 5.04
+  },
+  "sleep": {
+   "src": "sleep.webm",
+   "pose": "sit",
+   "w": 298,
+   "h": 482,
+   "ax": 149.1,
+   "ay": 297.0,
+   "dur": 5.04
+  },
+  "dance": {
+   "src": "dance.webm",
+   "pose": "stand",
+   "w": 798,
+   "h": 744,
+   "ax": 392.6,
+   "ay": 729.4,
+   "dur": 5.12
+  },
+  "sign": {
+   "src": "sign.webm",
+   "pose": "stand",
+   "w": 394,
+   "h": 612,
+   "ax": 172.1,
+   "ay": 600.0,
+   "dur": 5.04,
+   "sign": [
+    0.19,
+    0.355,
+    0.52,
+    0.27
+   ]
+  },
+  "point": {
+   "src": "point.webm",
+   "pose": "stand",
+   "w": 502,
+   "h": 612,
+   "ax": 280.9,
+   "ay": 602.9,
+   "dur": 5.04,
+   "loop": true
+  },
+  "wave": {
+   "src": "wave.webm",
+   "pose": "stand",
+   "w": 414,
+   "h": 636,
+   "ax": 201.5,
+   "ay": 623.5,
+   "dur": 5.04
+  },
+  "knock": {
+   "src": "knock.webm",
+   "pose": "close",
+   "w": 1046,
+   "h": 598,
+   "ax": 523.5,
+   "ay": 598.9,
+   "dur": 5.12
+  },
+  "leanin": {
+   "src": "leanin.webm",
+   "pose": "close",
+   "w": 1046,
+   "h": 598,
+   "ax": 523.5,
+   "ay": 598.9,
+   "dur": 5.04
+  },
+  "pointup": {
+   "src": "pointup.webm",
+   "pose": "stand",
+   "w": 394,
+   "h": 686,
+   "ax": 172.1,
+   "ay": 670.6,
+   "dur": 5.04,
+   "loop": true
+  },
+  "remote": {
+   "src": "remote.webm",
+   "pose": "stand",
+   "w": 794,
+   "h": 806,
+   "ax": 392.6,
+   "ay": 805.9,
+   "dur": 5.08
+  },
+  "followme": {
+   "src": "followme.webm",
+   "pose": "stand",
+   "w": 868,
+   "h": 612,
+   "ax": 432.4,
+   "ay": 600.0,
+   "dur": 5.04
+  }
+ },
+ "words": {
+  "flag:tot3": "TOO MANY",
+  "d15": "SLOW DOWN",
+  "kp": "SHOW UP",
+  "cs10": "FARM",
+  "cs15": "FARM"
+ },
+ "lines": [
+  {
+   "t": 1796333273819,
+   "text": "Yo. Last game, Yi, December 3. You won. But 4 deaths. That's 1 too many. After your second death, play safe until your team groups.",
+   "auto": true,
+   "caps": [
+    {
+     "t": 0.3,
+     "s": "Yo. Last game, Yi, December 3. You won."
+    },
+    {
+     "t": 2.9,
+     "s": "But 4 deaths. That's 1 too many."
+    },
+    {
+     "t": 5.1,
+     "s": "After your second death, play safe until your team groups."
+    }
+   ],
+   "dur": 8.97,
+   "spray_at": 2.9
+  },
+  {
+   "t": 1796336066509,
+   "text": "Yo. Last game, Yi, December 3. You won. Kill participation, 57 percent. Clean. But 6 deaths. That's 3 too many. After your second death, play safe until your team groups.",
+   "auto": true,
+   "caps": [
+    {
+     "t": 0.3,
+     "s": "Yo. Last game, Yi, December 3. You won."
+    },
+    {
+     "t": 2.9,
+     "s": "Kill participation, 57 percent. Clean."
+    },
+    {
+     "t": 5.43,
+     "s": "But 6 deaths. That's 3 too many."
+    },
+    {
+     "t": 7.63,
+     "s": "After your second death, play safe until your team groups."
+    }
+   ],
+   "dur": 11.5,
+   "spray_at": 5.43
+  },
+  {
+   "t": 1796350156902,
+   "audio": "line_lastgame_1796350156902.mp3",
+   "dur": 12.96,
+   "spray_at": 7.3,
+   "caps": [
+    {
+     "t": 0.3,
+     "s": "Yo. Last game, Yi, December 3rd. You won."
+    },
+    {
+     "t": 3.4,
+     "s": "Kill participation, 59%. Clean."
+    },
+    {
+     "t": 7.22,
+     "s": "But four deaths. That's one too many."
+    },
+    {
+     "t": 9.64,
+     "s": "After your second death, play safe until your team groups."
+    }
+   ]
+  }
+ ],
+ "scale": 0.275
+}

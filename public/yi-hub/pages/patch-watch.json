@@ -1,0 +1,96 @@
+{
+ "newest": "16.23.1",
+ "oldest": "16.19.1",
+ "changes": [
+  {
+   "id": 4015,
+   "item": "Perplexity",
+   "patch": "16.23.1",
+   "what": [
+    "effect text changed"
+   ]
+  },
+  {
+   "id": 1086,
+   "item": "Doran's Bow",
+   "patch": "16.22.1",
+   "what": [
+    "FlatPhysicalDamageMod: 8 → 7",
+    "effect text changed"
+   ]
+  },
+  {
+   "id": 2501,
+   "item": "Overlord's Bloodmail",
+   "patch": "16.22.1",
+   "what": [
+    "FlatPhysicalDamageMod: 30 → 40",
+    "effect text changed"
+   ]
+  },
+  {
+   "id": 2520,
+   "item": "Bastionbreaker",
+   "patch": "16.21.1",
+   "what": [
+    "effect text changed"
+   ]
+  },
+  {
+   "id": 3008,
+   "item": "Gluttonous Greaves",
+   "patch": "16.21.1",
+   "what": [
+    "cost 1000 → 1100"
+   ]
+  },
+  {
+   "id": 3168,
+   "item": "Immortal Path",
+   "patch": "16.21.1",
+   "what": [
+    "cost 1000 → 1100"
+   ]
+  },
+  {
+   "id": 6621,
+   "item": "Dawncore",
+   "patch": "16.21.1",
+   "what": [
+    "effect text changed"
+   ]
+  },
+  {
+   "id": 6697,
+   "item": "Hubris",
+   "patch": "16.21.1",
+   "what": [
+    "effect text changed"
+   ]
+  },
+  {
+   "id": 1221,
+   "item": "Top Lane Quest Reward",
+   "patch": "16.20.1",
+   "what": [
+    "effect text changed"
+   ]
+  },
+  {
+   "id": 1222,
+   "item": "Top Lane Quest",
+   "patch": "16.20.1",
+   "what": [
+    "effect text changed"
+   ]
+  },
+  {
+   "id": 3152,
+   "item": "Hextech Rocketbelt",
+   "patch": "16.20.1",
+   "what": [
+    "effect text changed"
+   ]
+  }
+ ]
+}

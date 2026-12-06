@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\item-impact.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-05 by Shadow
+  What it does: Item impact for Master Yi jungle, xPetu-style: Win Probability Added
+                (WPA) per completed item = change in the team's win chance in the
+                3 minutes after it finishes, from a win-chance model trained on 1,192
+                ranked games. Shows WPA next to plain win rate (selection bias), by
+                item order, by enemy team type, boots, all junglers, swing (how much
+                the result varies game to game) and patch changes (Data Dragon).
+                Data: pages/items-wpa.json (hub_build\items_wpa.py),
+                pages/patch-watch.json (hub_build\patch_watch.py).
+-->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Item impact · Yi Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080c;--panel:#0f1117;--panel2:#141722;--line:#272b38;--ink:#ece6ea;--dim:#9a93a0;--faint:#625d6a;--you:#4fb4ff;--foe:#ff5d6e;--hit:#3ed492;--gold:#f0d79a;--warn:#ffb35c;
+ --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+h1{font:700 clamp(30px,5vw,44px)/1 var(--display);margin:0;text-transform:uppercase}h1 b{color:var(--gold)}
+.sub{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:6px 0 18px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font:700 20px/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .card{margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left;white-space:normal}th{color:var(--dim);font-weight:600;font-size:12px}
+.neg{color:var(--foe)}.pos{color:var(--hit)}.thin{color:var(--faint)}
+.bar{position:relative;height:10px;background:#1b1f2b;border-radius:5px;width:120px;display:inline-block;vertical-align:middle}.bar i{position:absolute;top:0;bottom:0;border-radius:5px}.bar u{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--dim)}
+.tag{font:700 10.5px var(--mono);border-radius:5px;padding:1px 6px;margin-left:6px;background:#3a2a07;color:var(--warn)}
+.n{color:var(--dim);font-size:13px;margin-top:8px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 13px var(--body);cursor:pointer}.tabs button.on{border-color:var(--gold);background:#2a2410}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.big div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.big b{display:block;font:700 26px/1 var(--display);color:var(--gold)}.big span{color:var(--dim);font-size:13px}
+@media(max-width:820px){.grid,.big{grid-template-columns:1fr}td,th{white-space:normal}}
+</style></head><body><div class="wrap">
+<h1>Item <b>impact</b></h1>
+<div class="sub" id="sub">Master Yi jungle · win probability added per item</div>
+<div class="big" id="big"></div>
+<div class="card"><h3>How to read it</h3><div id="how" class="n" style="margin:0"></div></div>
+<div class="card"><h3>Master Yi items</h3><div class="tabs" id="tabs"></div><div id="tbl"></div>
+ <div class="n">WPA = average change in your team's win chance in the 3 minutes after the item finishes. ± = 95% range: if it crosses 0, the data can't tell the item apart from average yet. Swing = how much the result varies game to game (bigger = more all-or-nothing). Grey = fewer than 20 buys.</div></div>
+<div class="grid"><div class="card"><h3>Into the enemy team</h3><div class="tabs" id="ctabs"></div><div id="ctbl"></div><div class="n">First and second items only. Tanky = 2+ tanks · AP heavy = 3+ mages.</div></div>
+<div class="card"><h3>Patch changes</h3><div id="pw"></div></div></div>
+<div class="card"><h3>All junglers (30+ buys)</h3><div id="jg"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null,PW=null,TAB='all',CT='tanky';
+Promise.all([fetch('items-wpa.json?t='+Date.now()).then(r=>r.json()),fetch('patch-watch.json?t='+Date.now()).then(r=>r.json()).catch(()=>null)]).then(([d,p])=>{D=d;PW=p;draw();});
+const sg=x=>x==null?'—':(x>0?'+':'')+x;
+function changed(item){return PW?PW.changes.filter(c=>c.item===item):[];}
+function table(L,opt={}){if(!L||!L.length)return '<p class="n">Not enough buys yet.</p>';const mx=Math.max(...L.map(o=>Math.abs(o.wpa)+(o.ci||0)),5);
+ return `<table><tr><th>Item</th><th>WPA</th><th>± 95%</th><th></th><th>Win rate</th><th>Buys</th><th>Done at</th>${opt.swing===false?'':'<th>Swing</th>'}</tr>${L.map(o=>{const ch=changed(o.item),w=o.wpa,c=o.ci||0;
+  const lo=50+50*(w-c)/mx,hi=50+50*(w+c)/mx;return `<tr class="${o.thin?'thin':''}"><td>${esc(o.item)}${ch.length?`<span class="tag" title="${esc(ch.map(x=>x.patch+': '+x.what.join(', ')).join(' | '))}">changed ${esc(ch[0].patch.replace('.1',''))}</span>`:''}</td>
+  <td class="${o.thin?'':w>0?'pos':w<0?'neg':''}"><b>${sg(w)}%</b></td><td>${c?'±'+c:'—'}</td><td><span class="bar"><u></u><i style="left:${Math.max(0,lo)}%;width:${Math.max(1,Math.min(100,hi)-Math.max(0,lo))}%;background:${w-c>0?'#3ed492':w+c<0?'#ff5d6e':'#4fb4ff'}"></i></span></td>
+  <td>${o.winrate}%</td><td>${o.n}</td><td>${o.minute}m</td>${opt.swing===false?'':`<td>${o.swing??'—'}</td>`}</tr>`;}).join('')}</table>`;}
+function draw(){const y=D.yi;$('sub').textContent=`Master Yi jungle · ${D.yi_counts.games} games, ${D.yi_counts.items} finished items · patches ${D.patches} · built ${D.built}`;
+ const all=y.all.filter(o=>!o.thin),bias=all.slice().sort((a,b)=>(b.winrate-b.wpa*1)-(a.winrate-a.wpa*1))[0];
+ const best1=(y.by_order['1']||[]).filter(o=>!o.thin)[0];
+ $('big').innerHTML=`<div><b>${best1?esc(best1.item):'—'}</b><span>best-scoring first item (${best1?sg(best1.wpa)+'% WPA, '+best1.n+' buys':''})</span></div>
+  <div><b>${D.yi_first_big_component??'—'} min</b><span>average time Yi players buy their first big component (1,100+ gold)</span></div>
+  <div><b>${bias?esc(bias.item):'—'}</b><span>biggest gap between win rate (${bias?bias.winrate+'%':''}) and real impact (${bias?sg(bias.wpa)+'%':''}): it's bought in games already won</span></div>`;
+ $('how').innerHTML=`Win rate lies: late items like Guardian Angel get finished mostly in games your team is already winning, so they "win" a lot without doing much. WPA (xPetu's method) asks a fairer question: <b>did the game get better after the item finished?</b> It uses a win-chance model trained on 1,192 ranked games that never saw the game it's scoring. Our sample is far smaller than xPetu's site, so many items have wide ± ranges: treat those as "not proven either way".`;
+ const T=[['all','All items'],['1','1st item'],['2','2nd item'],['3','3rd item'],['boots','Boots']];
+ $('tabs').innerHTML=T.map(([k,l])=>`<button data-t="${k}" class="${TAB===k?'on':''}">${l}</button>`).join('');
+ $('tbl').innerHTML=table(TAB==='all'?y.all:TAB==='boots'?y.boots:y.by_order[TAB]);
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;draw();});
+ $('ctabs').innerHTML=[['tanky','Tanky'],['ap_heavy','AP heavy'],['mixed','Mixed']].map(([k,l])=>`<button data-c="${k}" class="${CT===k?'on':''}">${l}</button>`).join('');
+ $('ctbl').innerHTML=table(y.by_comp[CT],{swing:false});document.querySelectorAll('#ctabs button').forEach(b=>b.onclick=()=>{CT=b.dataset.c;draw();});
+ const rel=PW?PW.changes.filter(c=>y.all.some(o=>o.item===c.item)||D.jungle_all.some(o=>o.item===c.item)):[];
+ $('pw').innerHTML=PW?`${rel.length?`<table>${rel.map(c=>`<tr><td>${esc(c.item)}</td><td>${esc(c.patch.replace('.1',''))}</td><td style="white-space:normal;text-align:left">${esc(c.what.join(', '))}</td></tr>`).join('')}</table>`:'<p>No changes to items jungle players buy.</p>'}<div class="n">Data Dragon item data, patches ${esc(PW.oldest)} → ${esc(PW.newest)}. Number tweaks inside an effect only show as "effect text changed": read the patch notes for those. xPetu's lesson: pros lost games by not noticing an item got nerfed.</div>`:'<p class="n">Patch data not built yet.</p>';
+ $('jg').innerHTML=table(D.jungle_all);}
+</script></body></html>

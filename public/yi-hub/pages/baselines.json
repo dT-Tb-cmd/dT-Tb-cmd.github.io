@@ -1,0 +1,122 @@
+{
+ "WardTaxEvasion#IRS": {
+  "date": "2026-12-04",
+  "games": 20,
+  "win": 0.55,
+  "rank": {
+   "tier": "BRONZE",
+   "rank": "III",
+   "leaguePoints": 33,
+   "wins": 35,
+   "losses": 53
+  },
+  "last_t": 1795664739760,
+  "goals": [
+   {
+    "k": "d15",
+    "label": "Deaths before 15",
+    "low": 1,
+    "fmt": "n1",
+    "base": 2.8,
+    "target": 2.0
+   },
+   {
+    "k": "kp",
+    "label": "Kill participation",
+    "low": 0,
+    "fmt": "pc",
+    "base": 0.388,
+    "target": 0.5
+   },
+   {
+    "k": "flag:ft",
+    "label": "Your team takes first tower",
+    "low": 0,
+    "fmt": "pc",
+    "base": 0.35,
+    "target": 0.5,
+    "cue": "Push and plate when their laner is gone; call your jungler for the first tower."
+   }
+  ]
+ },
+ "Mealster#4886": {
+  "date": "2026-12-04",
+  "games": 20,
+  "win": 0.65,
+  "rank": {
+   "tier": "EMERALD",
+   "rank": "III",
+   "leaguePoints": 33,
+   "wins": 68,
+   "losses": 49
+  },
+  "last_t": 1796432852091,
+  "goals": [
+   {
+    "k": "d15",
+    "label": "Deaths before 15",
+    "low": 1,
+    "fmt": "n1",
+    "base": 2.15,
+    "target": 2.0
+   },
+   {
+    "k": "cs10",
+    "label": "CS at 10",
+    "low": 0,
+    "fmt": "n0",
+    "base": 64.35,
+    "target": 70.0
+   },
+   {
+    "k": "flag:tot3",
+    "label": "Three deaths or fewer",
+    "low": 0,
+    "fmt": "pc",
+    "base": 0.3,
+    "target": 0.45,
+    "cue": "After your second death, play safe until your team groups."
+   }
+  ]
+ },
+ "Remove Scoundrel#NA1": {
+  "date": "2026-12-04",
+  "games": 20,
+  "win": 0.5,
+  "rank": {
+   "tier": "PLATINUM",
+   "rank": "II",
+   "leaguePoints": 40,
+   "wins": 132,
+   "losses": 127
+  },
+  "last_t": 1796350156902,
+  "goals": [
+   {
+    "k": "d15",
+    "label": "Deaths before 15",
+    "low": 1,
+    "fmt": "n1",
+    "base": 2.0,
+    "target": 1.8
+   },
+   {
+    "k": "kp",
+    "label": "Kill participation",
+    "low": 0,
+    "fmt": "pc",
+    "base": 0.489,
+    "target": 0.569
+   },
+   {
+    "k": "flag:tot3",
+    "label": "Three deaths or fewer",
+    "low": 0,
+    "fmt": "pc",
+    "base": 0.3,
+    "target": 0.45,
+    "cue": "After your second death, play safe until your team groups."
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "_about": "Draft edge data for Draft check. vs[role][ChampKey] = [Yi's win % vs them, games, their overall win %]. with[role][ChampKey] = [Yi's win % with them as ally, games, their overall win %]. Refresh this one file per patch.",
+ "champ": "Master Yi",
+ "base": 51.3,
+ "sources": {
+  "jungle": "Jungle Matchup Lab built-in data (MOBA Trainer + Lexu.gg, patch 26.22)",
+  "lanes": "not pulled yet (needs the Riot API key)",
+  "allies": "not pulled yet (needs the Riot API key)"
+ },
+ "vs": {
+  "top": {},
+  "jungle": {
+   "Viego": [
+    47.4,
+    266,
+    50.2
+   ],
+   "JarvanIV": [
+    52.5,
+    288,
+    48.9
+   ],
+   "Kayn": [
+    45.2,
+    186,
+    50.0
+   ],
+   "LeeSin": [
+    54.1,
+    205,
+    47.9
+   ],
+   "Graves": [
+    59.6,
+    114,
+    49.6
+   ],
+   "MonkeyKing": [
+    45.6,
+    2177,
+    51.6
+   ],
+   "Qiyana": [
+    53.8,
+    106,
+    44.5
+   ],
+   "Khazix": [
+    51.5,
+    2642,
+    50.8
+   ],
+   "Briar": [
+    50.8,
+    61,
+    52.3
+   ],
+   "Rammus": [
+    63.2,
+    57,
+    52.2
+   ],
+   "Evelynn": [
+    50.0,
+    46,
+    50.5
+   ],
+   "Warwick": [
+    25.6,
+    39,
+    51.5
+   ],
+   "Amumu": [
+    40.0,
+    30,
+    50.8
+   ],
+   "Jax": [
+    47.9,
+    654,
+    50.0
+   ],
+   "Quinn": [
+    51.7,
+    350,
+    49.2
+   ],
+   "Teemo": [
+    49.4,
+    170,
+    50.1
+   ],
+   "Zed": [
+    57.5,
+    876,
+    46.6
+   ],
+   "Pantheon": [
+    47.6,
+    296,
+    46.6
+   ]
+  },
+  "mid": {},
+  "bot": {},
+  "support": {}
+ },
+ "with": {
+  "top": {},
+  "mid": {},
+  "bot": {},
+  "support": {}
+ }
+}

@@ -1,0 +1,187 @@
+{
+"title": "Death rundown",
+"steps": [
+{
+"t": "#dmBox .dm-h",
+"tag": "DEATH RUNDOWN",
+"move": "leanin",
+"block": "start",
+"demo": [
+{
+"click": "text:All champions"
+},
+{
+"click": "text:All deaths"
+},
+{
+"click": ".dm-pre button[data-a=\"0\"][data-b=\"15\"]"
+}
+],
+"demoAt": 0.4,
+"say": "Death rundown. 150 deaths before fifteen minutes in your last 93 ranked jungle games. I'm going window by window, worst spot first.",
+"id": "dr_d2506016ca"
+},
+{
+"t": "#dmBox svg.dm-m",
+"tag": "FIRST CLEAR 0–4",
+"max": 1.05,
+"spray": "RIVER",
+"sprayAt": 2600,
+"demo": [
+{
+"click": ".dm-pre button[data-a=\"0\"][data-b=\"4\"]",
+"hold": 700
+}
+],
+"demoAt": 0.3,
+"say": "First clear, 0 to 4 minutes: 20 deaths. The worst spot is the river, 8 of them. 95% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 50%. Games where you didn't, 58%.",
+"id": "dr_58dc6b7bde"
+},
+{
+"t": "#dmBox .dm-g",
+"tag": "REPLAY",
+"max": 1.0,
+"demo": [
+{
+"hover": ".dm-d[data-i=\"12\"]",
+"hold": 2600
+},
+{
+"hover": ".dm-d[data-i=\"11\"]",
+"hold": 2200
+}
+],
+"demoAt": 0.6,
+"say": "Here's one: 1:18, Malzahar got you, with one more. Mostly you took the fight and lost it. Before you go in here, count them. Two or more, or behind on levels? Back off and farm.",
+"id": "dr_21ebbb0c56"
+},
+{
+"t": "#dmBox svg.dm-m",
+"tag": "FIRST GANKS 4–8",
+"max": 1.05,
+"spray": "RIVER",
+"sprayAt": 2600,
+"demo": [
+{
+"click": ".dm-pre button[data-a=\"4\"][data-b=\"8\"]",
+"hold": 700
+}
+],
+"demoAt": 0.3,
+"say": "First ganks, 4 to 8 minutes: 27 deaths. The worst spot is the river, 7 of them. 78% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 57%. Games where you didn't, 57%.",
+"id": "dr_88a63700df"
+},
+{
+"t": "#dmBox .dm-g",
+"tag": "REPLAY",
+"max": 1.0,
+"demo": [
+{
+"hover": ".dm-d[data-i=\"22\"]",
+"hold": 2600
+},
+{
+"hover": ".dm-d[data-i=\"20\"]",
+"hold": 2200
+}
+],
+"demoAt": 0.6,
+"say": "Here's one: 5:47, Ekko got you, with three more. Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
+"id": "dr_614ab51c9d"
+},
+{
+"t": "#dmBox svg.dm-m",
+"tag": "OBJECTIVES 8–12",
+"max": 1.05,
+"spray": "RIVER",
+"sprayAt": 2600,
+"demo": [
+{
+"click": ".dm-pre button[data-a=\"8\"][data-b=\"12\"]",
+"hold": 700
+}
+],
+"demoAt": 0.3,
+"say": "Objectives, 8 to 12 minutes: 56 deaths. The worst spot is the river, 18 of them. 75% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 44%. Games where you didn't, 60%.",
+"id": "dr_8e8f6649e9"
+},
+{
+"t": "#dmBox .dm-g",
+"tag": "REPLAY",
+"max": 1.0,
+"demo": [
+{
+"hover": ".dm-d[data-i=\"46\"]",
+"hold": 2600
+},
+{
+"hover": ".dm-d[data-i=\"45\"]",
+"hold": 2200
+}
+],
+"demoAt": 0.6,
+"say": "Here's one: 8:48, Graves got you, with two more. Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
+"id": "dr_4275e48707"
+},
+{
+"t": "#dmBox svg.dm-m",
+"tag": "PRE-15 12–15",
+"max": 1.05,
+"spray": "YOUR JUNGLE",
+"sprayAt": 2600,
+"demo": [
+{
+"click": ".dm-pre button[data-a=\"12\"][data-b=\"15\"]",
+"hold": 700
+}
+],
+"demoAt": 0.3,
+"say": "Pre-15, 12 to 15 minutes: 47 deaths. The worst spot is your jungle, 12 of them. 74% of all deaths in this window had two or more enemies in them. Games where you died in your jungle here, you won 18%. Games where you didn't, 62%.",
+"id": "dr_e5bfadba82"
+},
+{
+"t": "#dmBox .dm-g",
+"tag": "REPLAY",
+"max": 1.0,
+"demo": [
+{
+"hover": ".dm-d[data-i=\"31\"]",
+"hold": 2600
+},
+{
+"hover": ".dm-d[data-i=\"17\"]",
+"hold": 2200
+}
+],
+"demoAt": 0.6,
+"say": "Here's one: 13:41, Kai'Sa got you, with two more. Mostly you took the fight and lost it. Before you go in here, count them. Two or more, or behind on levels? Back off and farm.",
+"id": "dr_a2d17a2dbe"
+},
+{
+"t": "#dmBox svg.dm-m",
+"tag": "FIX THIS ONE",
+"move": "knock",
+"at": [
+{
+"t": 1.75,
+"knock": 3,
+"gap": 480
+}
+],
+"demo": [
+{
+"click": ".dm-pre button[data-a=\"12\"][data-b=\"15\"]"
+}
+],
+"demoAt": 0.2,
+"say": "If you fix one thing: pre-15, your jungle. You won 18% of the games where you died there, 62% when you didn't. That's the one that costs you games.",
+"undo": [
+{
+"click": ".dm-pre button[data-a=\"0\"][data-b=\"4\"]"
+}
+],
+"after": "thumbs",
+"id": "dr_bff09f169a"
+}
+]
+}

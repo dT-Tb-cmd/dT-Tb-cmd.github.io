@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\pathing-review.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-05 by Shadow
+  What it does: Pathing review for TJ's recent ranked jungle games. Pick a
+                game: the map shows TJ's path (blue) and the enemy jungler's
+                path (red) up to the minute on the slider, plus every ward the
+                JG-tracking ward timer would have suggested, marked HIT (it
+                would have seen him, and when) or MISS. Side panels: TJ vs the
+                Elite Master Yi median at 3/5/8/10, and how "on script" the
+                enemy jungler was minute by minute.
+                Data: pages/pathing-review.json (hub_build\pathing_review.py).
+-->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathing review · Yi Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080c;--panel:#0f1117;--panel2:#141722;--line:#272b38;--ink:#ece6ea;--dim:#9a93a0;--faint:#625d6a;
+ --you:#4fb4ff;--foe:#ff5d6e;--hit:#3ed492;--miss:#8a8f9c;--gold:#f0d79a;--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+h1{font:700 clamp(30px,5vw,44px)/1 var(--display);margin:0;text-transform:uppercase;letter-spacing:.02em}
+h1 b{color:var(--you)}
+.sub{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:6px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font:700 30px/1 var(--display)}.kpi span{color:var(--dim);font-size:13px}
+.games{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.games button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 11px;font:600 12px var(--body);cursor:pointer}
+.games button.on{border-color:var(--you);background:#0f2233}.games button i{font-style:normal;font-weight:800;margin-left:4px}
+.games .w{color:var(--hit)}.games .l{color:var(--foe)}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.mapbox{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+svg.map{width:100%;height:auto;display:block;border-radius:10px;background:#111}
+.slider{display:flex;align-items:center;gap:10px;margin-top:10px;font:600 13px var(--mono)}
+.slider input{flex:1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font:700 20px/1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:600}
+.up{color:var(--hit)}.dn{color:var(--foe)}
+.bars div{display:grid;grid-template-columns:48px 1fr 46px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.bars i{display:block;height:9px;border-radius:5px;background:var(--foe)}
+.wl{max-height:230px;overflow:auto}.wl div{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.wl .h{color:var(--hit)}.wl .m{color:var(--miss)}
+p.note{color:var(--faint);font-size:12.5px}
+@media(max-width:860px){.main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="wrap">
+<h1>Pathing <b>review</b></h1><div class="sub" id="sub">Loading…</div>
+<div class="kpis" id="kpis"></div>
+<div class="games" id="games"></div>
+<div class="main">
+ <div class="mapbox"><svg class="map" id="map" viewBox="0 0 600 600"></svg>
+  <div class="slider"><span>0:00</span><input type="range" id="min" min="1" max="10" value="10"><b id="minL">10:00</b></div>
+  <div class="legend"><span><i style="background:var(--you)"></i>Your path</span><span><i style="background:var(--foe)"></i>Enemy jungler</span><span><i style="background:var(--hit)"></i>Ward pick would hit</span><span><i style="background:var(--miss)"></i>Would miss</span></div></div>
+ <div><div class="card"><h3>You vs Elite Yi</h3><table id="vs"></table><p class="note" id="vsn"></p></div>
+  <div class="card"><h3 id="enT">Enemy jungler</h3><div class="bars" id="script"></div><p class="note">How "on script" he was: the share of his past games where he stood within a few hundred units of the same spot at that minute. High = predictable.</p></div>
+  <div class="card"><h3 id="wT">Ward timer check</h3><div class="wl" id="wards"></div></div></div>
+</div>
+<p class="note">Positions come from Riot's minute-by-minute frames; between two frames the path is the shortest walkable route (same method as the ward timer), so a ward "hit" means the ward would have seen that route. Elite benchmark: Master Yi games by Elite-tier players in the same database.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id),mm=s=>`${Math.floor(s/60)}:${String(Math.round(s)%60).padStart(2,'0')}`;
+let D=null,G=null;
+fetch('pathing-review.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('sub').textContent='No pathing data yet: run hub_build\\pathing_review.py.'});
+function init(){const b=D.bench,gs=D.games,me=gs.map(g=>g.me.stats);
+ const avg=(m,k)=>{const v=me.map(s=>s[m]&&s[m][k]).filter(x=>x!=null);return v.length?v.reduce((a,c)=>a+c,0)/v.length:null};
+ const fl=gs.map(g=>g.me.first_lane).filter(x=>x!=null);
+ $('sub').textContent=`Last ${gs.length} ranked jungle games · built ${D.built.replace('T',' ')}`;
+ $('kpis').innerHTML=[[`${Math.round(100*D.cal.hits/D.cal.checks)}%`,`ward-timer picks that would have seen him (${D.cal.hits}/${D.cal.checks}; it predicted ${Math.round(100*D.cal.expected/D.cal.checks)}%)`],
+  [`${Math.round(100*D.cal.top1.hits/D.cal.top1.checks)}%`,`#1 pick each minute (${D.cal.top1.hits}/${D.cal.top1.checks})`],
+  [`${avg('3','jcs').toFixed(1)} <small style="font-size:16px;color:var(--dim)">vs ${b['3'].jcs}</small>`,'jungle CS at 3:00, you vs Elite Yi'],
+  [`${fl.length?(fl.reduce((a,c)=>a+c,0)/fl.length).toFixed(1):'—'} <small style="font-size:16px;color:var(--dim)">vs ${b.first_lane}</small>`,'minute of first lane visit (gank / cover)']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('games').innerHTML=gs.map((g,i)=>`<button data-i="${i}">${new Date(g.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})} ${g.champ} vs ${g.enemy?g.enemy.champ:'?'}<i class="${g.win?'w':'l'}">${g.win?'W':'L'}</i></button>`).join('');
+ $('games').onclick=e=>{const x=e.target.closest('button');if(x)pick(+x.dataset.i)};$('min').oninput=draw;pick(0);}
+function pick(i){G=D.games[i];document.querySelectorAll('#games button').forEach((b,k)=>b.classList.toggle('on',k===i));
+ const b=D.bench,s=G.me.stats,row=(lab,k,fmt,lowGood)=>`<tr><td>${lab}</td>${['3','5','8','10'].map(m=>{const v=s[m]&&s[m][k],e=b[m]&&b[m][k];if(v==null)return'<td>—</td>';const d=v-e,cl=Math.abs(d)<(k==='gold'?150:1)?'':((d>0)!==!!lowGood?'up':'dn');return`<td class="${cl}">${fmt(v)} <small style="color:var(--faint)">${fmt(e)}</small></td>`}).join('')}</tr>`;
+ $('vs').innerHTML=`<tr><th></th><th>3:00</th><th>5:00</th><th>8:00</th><th>10:00</th></tr>`+row('Jungle CS','jcs',v=>Math.round(v))+row('Gold','gold',v=>Math.round(v))+row('Level','lvl',v=>Math.round(v));
+ $('vsn').textContent=`Small grey number = Elite Master Yi median (${b.n} games). First lane visit: ${G.me.first_lane?G.me.first_lane+':00':'not before 15:00'} (Elite median ${b.first_lane}:00).`;
+ const E=G.enemy;$('enT').textContent=E?`Enemy jungler · ${E.champ}`:'Enemy jungler';
+ $('script').innerHTML=E?Object.entries(E.script).map(([m,v])=>`<div><span>${m}:00</span><i style="width:${Math.max(2,Math.round((v||0)*100))}%"></i><b>${v==null?'—':Math.round(v*100)+'%'}</b></div>`).join(''):'';
+ const W=G.wards||[],h=W.filter(w=>w.hit).length;$('wT').textContent=`Ward timer check · ${h}/${W.length} would hit`;
+ $('wards').innerHTML=W.map(w=>`<div><span>#${w.rank} · place ${mm(w.place)} <small style="color:var(--faint)">(${Math.round(w.pred*100)}% predicted)</small></span><b class="${w.hit?'h':'m'}">${w.hit?'HIT '+mm(w.seen):'MISS'}</b></div>`).join('');
+ draw();}
+function draw(){if(!G)return;const M=+$('min').value,S=600;$('minL').textContent=M+':00';
+ const line=(P,col)=>{const pts=P.filter(p=>p[0]<=M*60);return pts.length>1?`<polyline points="${pts.map(p=>(p[1]*S).toFixed(1)+','+(p[2]*S).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" opacity=".92"/>`:''};
+ const dots=(Q,col)=>Object.entries(Q).filter(([m])=>+m<=M).map(([m,p])=>`<circle cx="${p[0]*S}" cy="${p[1]*S}" r="${+m===M?7:4}" fill="${col}" stroke="#000" stroke-width="1.5"/><text x="${p[0]*S+8}" y="${p[1]*S-6}" font-size="11" font-weight="700" fill="${col}" font-family="IBM Plex Mono,monospace">${m}</text>`).join('');
+ const wards=(G.wards||[]).filter(w=>w.min===M||(M>8&&false)).map(w=>{const x=w.x*S,y=w.y*S,c=w.hit?'#3ed492':'#8a8f9c';return`<circle cx="${x}" cy="${y}" r="${900/14870*S}" fill="${c}" fill-opacity=".08" stroke="${c}" stroke-opacity=".5" stroke-dasharray="4 4"/><path transform="translate(${x},${y})" d="M0,-11L8,0L0,11L-8,0Z" fill="#0b0e13" stroke="${c}" stroke-width="2.4"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="900" fill="${c}">${w.rank}</text><text x="${x+12}" y="${y+18}" font-size="11" fill="${c}" font-family="IBM Plex Mono,monospace">${w.hit?'HIT '+mm(w.seen):'MISS'}</text>`}).join('');
+ $('map').innerHTML=`<image href="playbooks/rift_hd.jpg" x="0" y="0" width="${S}" height="${S}" preserveAspectRatio="none" opacity=".75"/>`+line(G.me.path,'#4fb4ff')+(G.enemy?line(G.enemy.path,'#ff5d6e'):'')+dots(G.me.pts,'#4fb4ff')+(G.enemy?dots(G.enemy.pts,'#ff5d6e'):'')+wards+
+  (M>=2&&M<=8?'':`<text x="12" y="${S-14}" fill="#9a93a0" font-size="13" font-family="Barlow,sans-serif">Ward picks cover 2:00–8:00. Move the slider there to see them.</text>`);}
+</script></body></html>

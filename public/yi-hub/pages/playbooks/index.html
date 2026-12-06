@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<!--
+=============================================================================
+  Project:      digital me > Shadow LoL coach app > Yi matchup playbooks
+  File:         index.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-04 by Shadow (all 80 junglers, one bundle per jungler in pb/)
+  What it does: Master Yi vs every enemy jungler in the warehouse, one picker,
+                same tabs for each. Each jungler is one file, pb/<Key>.json
+                (cards, snaps, paths, clear positions, routes, deep wards),
+                built by gen_playbooks.py. Your Yi + best Yi data live in common/.
+=============================================================================
+-->
+<html lang="en"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yi jungler playbooks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+ :root{--bg:#0b0e13;--card:#12161d;--card2:#161b23;--line:rgba(255,255,255,.07);--txt:#e9edf3;--dim:#8d97a6;--f:#5aa8ff;--e:#ff6b6e;--ward:#f7d35c;--obj:#3ed492}
+ *{box-sizing:border-box} body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#16202e 0,transparent 60%),var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif;padding:22px 24px;-webkit-font-smoothing:antialiased}
+ header{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:14px}
+ h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.01em} h1 span{color:var(--dim);font-weight:500}
+ .key{display:flex;flex-wrap:wrap;gap:16px;color:var(--dim);font-size:12.5px;align-items:center}
+ .key svg{width:24px;height:14px;vertical-align:-2px;margin-right:6px}
+ .tabs{display:inline-flex;gap:4px;padding:4px;margin:0 0 18px;background:#0f1319;border:1px solid var(--line);border-radius:12px}
+ .tabs button{background:transparent;color:var(--dim);border:0;border-radius:9px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:.15s}
+ .tabs button:hover{color:var(--txt)} .tabs button.on{background:#1f2a3a;color:var(--txt);box-shadow:inset 0 0 0 1px rgba(90,168,255,.35)}
+ .grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:1500px}
+ .play{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:380px 1fr;gap:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+ @media(max-width:860px){.play{grid-template-columns:1fr}}
+ .no{font-size:11.5px;color:var(--f);letter-spacing:.16em;font-weight:700} .t{font-size:24px;font-weight:800;margin:2px 0 4px;letter-spacing:-.01em}
+ .time{display:inline-block;color:var(--dim);font-size:13px;font-weight:600;margin-bottom:14px}
+ .vs{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+ .vs .h{font-size:11px;letter-spacing:.14em;font-weight:700;padding-bottom:8px;display:flex;align-items:center;gap:8px}
+ .vs .h::before{content:"";width:8px;height:8px;border-radius:50%}
+ .vs .h.e{color:var(--e)} .vs .h.e::before{background:var(--e);box-shadow:0 0 10px var(--e)}
+ .vs .h.f{color:var(--f)} .vs .h.f::before{background:var(--f);box-shadow:0 0 10px var(--f)}
+ .vs .c{padding:10px 0;font-size:15.5px;border-top:1px solid var(--line);color:#d5dbe4} .vs .c b{color:#fff;font-weight:700}
+ .br{margin-top:16px;padding:12px 14px;background:linear-gradient(90deg,rgba(247,211,92,.12),rgba(247,211,92,.03));border-radius:12px;font-size:15px;color:#e9e3cc}
+ .br b{color:var(--ward)}
+ .why{color:var(--dim);font-size:12.5px;margin-top:12px}
+ .rl{margin-top:12px;font-size:13px;color:#c9d0da} .rl div{margin:5px 0} .rl div>b:first-child{color:var(--e);white-space:nowrap;font-weight:700;margin-right:6px} .rl b{color:#fff}
+ svg.map{width:100%;height:auto;display:block;border-radius:14px}
+ .st{margin-top:14px;padding:12px 14px;background:rgba(255,255,255,.03);border-radius:12px}
+ .sth{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--dim);margin-bottom:6px}
+ .sc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ .sr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:12.5px;margin:6px 0;color:#c9d0da}
+ .sr .sb{grid-column:1 / -1}
+ .sb{height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden} .sb i{display:block;height:100%;background:linear-gradient(90deg,#ff6b6e,#ff8f91);border-radius:4px}
+ .sr b{text-align:right;color:#fff;font-weight:700;font-size:12.5px}
+ .sh2{font-size:10.5px;letter-spacing:.12em;color:#c9a75a;font-weight:700;margin:2px 0 4px}
+ .tg{margin-top:8px;background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:6px 12px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer} .tg:hover{color:var(--txt);border-color:rgba(90,168,255,.4)}
+ .hot{cursor:pointer;transition:r .12s} .hot:hover{r:7;stroke:#fff}
+ .w2{background:linear-gradient(90deg,rgba(255,107,110,.08),rgba(255,255,255,.02))} .sc2{display:grid;grid-template-columns:repeat(2,1fr);column-gap:18px}
+ .snap{position:fixed;inset:0;background:rgba(5,7,10,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+ .snap.on{display:flex} .sbox{position:relative;background:linear-gradient(180deg,#161b23,#12161d);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:1100px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+ .x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--dim);font-size:26px;cursor:pointer}
+ .sgrid{display:grid;grid-template-columns:440px 1fr;gap:22px} @media(max-width:900px){.sgrid{grid-template-columns:1fr}}
+ .cap{color:var(--dim);font-size:12px;margin-top:8px}
+ .pick{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-width:520px} .pick button{text-align:left;background:#1b2230;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer} .pick button:hover{border-color:rgba(90,168,255,.5)}
+ .mt{display:inline-flex;gap:4px;padding:4px;background:#0f1319;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px} .mt button{background:none;border:0;color:var(--dim);padding:6px 12px;border-radius:7px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer} .mt button.on{background:#1f2a3a;color:#fff}
+ .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px} .tg2{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:#c9d0da} .tg2.bad{background:rgba(255,90,60,.15);color:#ffb3a6}
+ .tb{width:100%;border-collapse:collapse;font-size:13.5px} .tb th{color:var(--dim);font-weight:600;text-align:left;padding:4px 6px;font-size:11.5px;letter-spacing:.06em} .tb td{padding:5px 6px;border-top:1px solid var(--line)} .tb tr.sp td{border:0;height:6px}
+ .pt{width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:8px;border:2px solid} .pt.y{border-color:#5aa8ff} .pt.h{border-color:#ff6b6e}
+ .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px} .dot.y{background:#5aa8ff} .dot.h{background:#ff6b6e}
+ .hb{display:inline-block;width:46px;height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin-right:6px;vertical-align:middle} .hb i{display:block;height:100%}
+ .wv{margin-top:12px;font-size:13px;color:#c9d0da} .evs{margin-top:12px;font-size:13.5px} .evs div{margin:3px 0} .kr{color:#ff8f91;font-weight:700} .kb{color:#8fc0ff;font-weight:700}
+ footer{color:var(--dim);font-size:12.5px;margin-top:18px;max-width:1100px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.lgd span{display:inline-flex;align-items:center;gap:6px;font:700 11px Inter,system-ui,sans-serif;padding:3px 9px;border:1px solid;border-radius:10px;background:#0b0e13}.lgd i{width:14px;height:3px;border-radius:2px}.wm{grid-column:1/-1;margin:22px 0;padding:18px;background:var(--card,#11151c);border:1px solid rgba(255,255,255,.08);border-radius:16px}.wmh{color:var(--dim)}.wmt{font-size:20px;font-weight:800;margin:2px 0 10px}.wmg{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;align-items:start}.wmg svg{width:100%;height:auto}.wmg,#wm-deep .wmg{grid-template-columns:minmax(0,820px) minmax(260px,1fr)}.play{grid-template-columns:minmax(0,820px) minmax(280px,1fr)!important}.sgrid{grid-template-columns:minmax(0,820px) minmax(280px,1fr)!important}#wm-deep .wmt{font-size:24px}.pvc{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#0f141b;border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}.pvc:hover{background:#131a23}.pvc.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,#0f141b),#0f141b 70%);border-color:color-mix(in srgb,var(--c) 55%,transparent)}.pvh{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:15px}.pvh .pvd{color:var(--c);font-weight:900}.pvh b{margin-left:auto;font-size:18px;color:var(--c)}.pvs{font-size:13.5px;color:#c9d1dc;margin:4px 0 8px}.pvbar{display:flex;height:9px;border-radius:6px;overflow:hidden;gap:2px;background:#1b222c}.pvbar i{display:block}.pvl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:12.5px;color:#aab3bf}.pvl span{display:inline-flex;align-items:center;gap:5px}.pvl i{width:8px;height:8px;border-radius:2px;display:inline-block}.pvl b{color:#e8e2d2}.pvcall{margin-top:10px;padding:9px 11px;border-radius:9px;background:#0b0e13;border:1px solid rgba(247,211,92,.25);font-size:13.5px;line-height:1.45}.pvcall span{display:block;font:700 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f7d35c;margin-bottom:2px}.pvsm{font-size:11px;padding:1px 6px;border-radius:6px;background:#ffb35c22;color:#ffb35c;margin-left:2px}.pvnone{padding:20px;color:#aab3bf}#wm-deep .wp{font-size:14.5px;padding:12px 14px}#wm-deep .wp b:first-child{font-size:15.5px}@media(max-width:1100px){.wmg,#wm-deep .wmg,.play,.sgrid{grid-template-columns:1fr!important}}.wp{padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;margin-bottom:8px;font-size:13px}.wp .dim{color:var(--dim);font-size:12px;margin-top:3px}@media(max-width:760px){.wmg{grid-template-columns:1fr}}.bar{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center}.bar .mt{margin-bottom:0}.rkey{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);margin:-4px 0 10px}.rkey i{width:140px;height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(270,90%,45%),hsl(335,90%,55%),hsl(40,90%,65%))}.rtg{display:grid;grid-template-columns:minmax(320px,760px) 1fr;gap:18px;align-items:start}.rtg svg{width:100%;height:auto}@media(max-width:900px){.rtg{grid-template-columns:1fr}}.sbs{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1240px}.sbs svg{width:100%;height:auto}.sbh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.sbh span{color:var(--dim);font-size:12px}@media(max-width:820px){.sbs{grid-template-columns:1fr}}.cc{margin-top:18px;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02);max-width:1240px}.cct td,.cct th{padding:6px 10px;font-size:13px}.cct .dim,.cc .dim{color:var(--dim);font-size:11.5px}.ccs{margin:10px 0 0 18px;font-size:13.5px;line-height:1.6}.ccv{display:flex;flex-direction:column;gap:6px;margin-top:6px}.ccv a{color:#8ec5ff;text-decoration:none;font-size:13.5px}.ccv a:hover{text-decoration:underline}.opps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}.opps a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:20px;border:1px solid var(--line);color:var(--dim);text-decoration:none;font:600 13px Inter,system-ui,sans-serif}.opps a.on{color:var(--txt);border-color:rgba(255,107,110,.6);background:rgba(255,107,110,.08)}.opps img{width:22px;height:22px;border-radius:50%}.egf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 10px;border:1px solid #ffc23d55;border-radius:8px;background:#ffc23d10;margin:6px 0}.egf .egl{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.08em;color:#ffc23d}.egf label{font:600 12px Inter,system-ui,sans-serif;display:flex;gap:6px;align-items:center}.egf select{background:#14161c;color:#eee;border:1px solid #444;border-radius:6px;padding:4px 6px;font:12px Inter,system-ui,sans-serif;max-width:240px}.egf button{background:#1d2028;color:#ddd;border:1px solid #444;border-radius:6px;padding:4px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}.egf button.on{background:#ffc23d;color:#111;border-color:#ffc23d}
+.cord{border:1px solid #2a2f3a;border-radius:8px;padding:7px 10px;margin:6px 0;background:#12151b}.cord .ch{font:600 12px Inter,system-ui,sans-serif;margin-bottom:5px}.cord .cl{font-weight:800}.cchips{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.cchip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 3px;border:1px solid #333a47;border-radius:14px;font:600 12px Inter,system-ui,sans-serif;background:#1a1e26}.cchip b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#0b0e13;font-size:11px}.cchip i{font-style:normal;color:#8b93a3;font-weight:500;font-size:11px}.cchip.en{border-color:#ff5a5f88;background:#2a1517}.cchip.gp{border-style:dashed;color:#8b93a3;padding:3px 8px}.cchip.bs{border-style:dashed}.car{color:#666;font-size:12px}.crow{display:flex;align-items:center;gap:8px;margin:4px 0}.crk{font:800 11px Inter,system-ui,sans-serif;padding:2px 6px;border-radius:5px;background:#262b35;color:#aab}.cpct{font:800 13px Inter,system-ui,sans-serif;min-width:44px;display:flex;flex-direction:column;line-height:1.1}.cpct i{font:500 10px Inter,system-ui,sans-serif;color:#8b93a3;font-style:normal}.cwh{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font:600 11px Inter,system-ui,sans-serif}.cw i{font-style:normal;color:#8b93a3;font-weight:500}.cw.en{color:#ff9a9c}.cex{font:500 11px Inter,system-ui,sans-serif;color:#b8bfcc;margin-top:5px}
+
+/* polish pass (Dec 4) */
+body{padding:0 0 32px!important}
+header,#qcWrap,.tabbar>.tabs,.grid,footer{width:min(1480px,calc(100% - 48px));margin-left:auto!important;margin-right:auto!important}
+header{position:relative;margin-top:0!important;padding:26px 28px 18px;border-radius:0 0 18px 18px;background:linear-gradient(90deg,#0b0e13f2,#0b0e13c4 55%,#0b0e1380),url(../../assets/cs/map-red.jpg) center 35%/cover;border:1px solid rgba(255,255,255,.06);border-top:0;box-shadow:0 18px 40px rgba(0,0,0,.35);row-gap:16px}
+.hero{display:flex;gap:16px;align-items:center}
+.hero img{width:64px;height:64px;border-radius:50%;border:2px solid #ff6b6e;box-shadow:0 0 0 4px #ff6b6e22,0 6px 18px #0008;object-fit:cover}
+.eyebrow{font:700 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#5aa8ff}
+h1{font-size:32px!important;letter-spacing:-.02em!important;line-height:1.1}
+h1 #oppname{color:#ff8f91}
+.sub{color:#aab3bf;font-size:13.5px;margin-top:2px}
+.opps{align-items:center;gap:8px!important}
+.opps select{min-height:42px!important;border-radius:10px!important;background:#0b0e13cc!important;border-color:rgba(255,255,255,.14)!important}
+.hbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid #c8aa6e88;color:#f0d79a;text-decoration:none;font:600 14px Inter,sans-serif;background:#0b0e13aa;transition:background .15s}
+.hbtn:hover{background:#c8aa6e22}
+.key{width:100%;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);gap:8px 18px!important}
+#qcWrap{margin-top:16px!important;padding:0!important}
+#qcWrap>*{max-width:none!important}#qcWrap svg{max-width:880px;display:block}
+.tabbar{position:sticky;top:0;z-index:20;margin:16px 0 18px;padding:8px 0;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+.tabbar>.tabs{display:flex!important;margin:0 auto!important;overflow-x:auto;scrollbar-width:none;background:#10151c!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tabs button{white-space:nowrap}
+.tabs button.on{background:linear-gradient(180deg,#22324a,#1b2738)!important;box-shadow:inset 0 0 0 1px rgba(90,168,255,.45)!important}
+.play,.wm{border-color:rgba(255,255,255,.08)!important;box-shadow:0 12px 32px rgba(0,0,0,.35)!important}
+.wm{margin-top:0!important}
+footer{max-width:none!important;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+@media(max-width:900px){header{padding:18px}.hero img{width:48px;height:48px}h1{font-size:24px!important}}
+</style></head><body>
+<header><div class="hero"><img id="heroImg" alt=""><div><div class="eyebrow">Jungler playbook</div><h1>Yi vs <span id="oppname">…</span></h1><div class="sub" id="heroSub"></div></div></div><div class="opps" id="opps"></div>
+ <div class="key">
+  <span><svg viewBox="0 0 26 16"><rect x="3" y="2" width="20" height="12" rx="4" fill="#5aa8ff"/></svg>friendly</span>
+  <span><svg viewBox="0 0 26 16"><path d="M13,1 L22,8 L13,15 L4,8z" fill="#ff6b6e" stroke="#ff6b6e" stroke-linejoin="round" stroke-width="2"/></svg>enemy</span>
+  <span><svg viewBox="0 0 26 16"><path d="M2,8 H17" stroke="#5aa8ff" stroke-width="5" stroke-linecap="round"/><path d="M15,2 L24,8 L15,14z" fill="#5aa8ff" stroke="#5aa8ff" stroke-linejoin="round" stroke-width="2"/></svg>your axis</span>
+  <span><svg viewBox="0 0 26 16"><path d="M2,8 H22" stroke="#ff6b6e" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/></svg>enemy COA (%)</span>
+  <span><svg viewBox="0 0 26 16"><circle cx="13" cy="8" r="5" fill="#f7d35c"/></svg>ward</span>
+  <span><svg viewBox="0 0 26 16"><circle cx="13" cy="8" r="6" fill="none" stroke="#3ed492" stroke-width="2"/></svg>objective</span>
+  <span><svg viewBox="0 0 26 16"><circle cx="13" cy="8" r="7" fill="#5aa8ff" fill-opacity=".1" stroke="#5aa8ff" stroke-opacity=".5" stroke-dasharray="3 2"/></svg>turret + range (yours / <span style="color:#ff6b6e">his</span>)</span>
+  <span><svg viewBox="0 0 26 16"><rect x="4" y="3" width="18" height="10" rx="5" fill="#46a550" fill-opacity=".8"/></svg>brush</span>
+  <span><img src="icons/blue.png" alt="" style="width:18px;vertical-align:-4px;margin-right:2px"><img src="icons/camp.png" alt="" style="width:15px;vertical-align:-3px;margin-right:2px"><img src="icons/smallcamp.png" alt="" style="width:13px;vertical-align:-2px;margin-right:6px">buff / camp / scuttle</span>
+ </div>
+</header>
+<div id="qcWrap"></div>
+<nav class="tabbar"><div class="tabs" id="tabs"></div></nav>
+<div class="grid" id="grid"></div>
+<footer id="foot"></footer>
+<script>
+// ---- map frame: game units (0..14870) -> 380px, y flipped ----
+// Riot map11 bounds: x -120..14870, y -120..14980 (Data Dragon minimap 512x512)
+let SHOWLINES=false;
+const OPPS=[{"tag":"MasterYi","name":"Master Yi","key":"MasterYi","games":366},{"tag":"Khazix","name":"Kha'Zix","key":"Khazix","games":102},{"tag":"Viego","name":"Viego","key":"Viego","games":82},{"tag":"Graves","name":"Graves","key":"Graves","games":80},{"tag":"Kayn","name":"Kayn","key":"Kayn","games":71},{"tag":"MonkeyKing","name":"Wukong","key":"MonkeyKing","games":68},{"tag":"Briar","name":"Briar","key":"Briar","games":64},{"tag":"LeeSin","name":"Lee Sin","key":"LeeSin","games":64},{"tag":"JarvanIV","name":"Jarvan IV","key":"JarvanIV","games":50},{"tag":"Lillia","name":"Lillia","key":"Lillia","games":50},{"tag":"Shyvana","name":"Shyvana","key":"Shyvana","games":50},{"tag":"Chogath","name":"Cho'Gath","key":"Chogath","games":47},{"tag":"Shaco","name":"Shaco","key":"Shaco","games":46},{"tag":"Nocturne","name":"Nocturne","key":"Nocturne","games":45},{"tag":"Hecarim","name":"Hecarim","key":"Hecarim","games":43},{"tag":"Warwick","name":"Warwick","key":"Warwick","games":43},{"tag":"Rengar","name":"Rengar","key":"Rengar","games":41},{"tag":"Qiyana","name":"Qiyana","key":"Qiyana","games":40},{"tag":"Vi","name":"Vi","key":"Vi","games":38},{"tag":"Nidalee","name":"Nidalee","key":"Nidalee","games":36},{"tag":"Elise","name":"Elise","key":"Elise","games":35},{"tag":"Belveth","name":"Bel'Veth","key":"Belveth","games":34},{"tag":"Ekko","name":"Ekko","key":"Ekko","games":34},{"tag":"Talon","name":"Talon","key":"Talon","games":34},{"tag":"Kindred","name":"Kindred","key":"Kindred","games":32},{"tag":"Rammus","name":"Rammus","key":"Rammus","games":32},{"tag":"Udyr","name":"Udyr","key":"Udyr","games":32},{"tag":"Naafiri","name":"Naafiri","key":"Naafiri","games":31},{"tag":"Amumu","name":"Amumu","key":"Amumu","games":29},{"tag":"Diana","name":"Diana","key":"Diana","games":28},{"tag":"Fiddlesticks","name":"Fiddlesticks","key":"Fiddlesticks","games":27},{"tag":"Zac","name":"Zac","key":"Zac","games":27},{"tag":"Sylas","name":"Sylas","key":"Sylas","games":25},{"tag":"Ambessa","name":"Ambessa","key":"Ambessa","games":23},{"tag":"Darius","name":"Darius","key":"Darius","games":23},{"tag":"Nunu","name":"Nunu & Willump","key":"Nunu","games":23},{"tag":"Pantheon","name":"Pantheon","key":"Pantheon","games":23},{"tag":"Sejuani","name":"Sejuani","key":"Sejuani","games":22},{"tag":"Evelynn","name":"Evelynn","key":"Evelynn","games":21},{"tag":"Jayce","name":"Jayce","key":"Jayce","games":19},{"tag":"Gwen","name":"Gwen","key":"Gwen","games":17},{"tag":"Karthus","name":"Karthus","key":"Karthus","games":17},{"tag":"DrMundo","name":"Dr. Mundo","key":"DrMundo","games":16},{"tag":"Zyra","name":"Zyra","key":"Zyra","games":16},{"tag":"Aatrox","name":"Aatrox","key":"Aatrox","games":15},{"tag":"Ivern","name":"Ivern","key":"Ivern","games":15},{"tag":"Jax","name":"Jax","key":"Jax","games":15},{"tag":"RekSai","name":"Rek'Sai","key":"RekSai","games":15},{"tag":"XinZhao","name":"Xin Zhao","key":"XinZhao","games":15},{"tag":"Taliyah","name":"Taliyah","key":"Taliyah","games":14},{"tag":"Trundle","name":"Trundle","key":"Trundle","games":14},{"tag":"Sion","name":"Sion","key":"Sion","games":13},{"tag":"Volibear","name":"Volibear","key":"Volibear","games":10},{"tag":"Skarner","name":"Skarner","key":"Skarner","games":8},{"tag":"Teemo","name":"Teemo","key":"Teemo","games":8},{"tag":"Zed","name":"Zed","key":"Zed","games":8},{"tag":"Locke","name":"Locke","key":"Locke","games":7},{"tag":"Shen","name":"Shen","key":"Shen","games":7},{"tag":"Brand","name":"Brand","key":"Brand","games":6},{"tag":"Mordekaiser","name":"Mordekaiser","key":"Mordekaiser","games":6},{"tag":"Morgana","name":"Morgana","key":"Morgana","games":6},{"tag":"Zaahen","name":"Zaahen","key":"Zaahen","games":6},{"tag":"Gragas","name":"Gragas","key":"Gragas","games":5},{"tag":"Poppy","name":"Poppy","key":"Poppy","games":5},{"tag":"Ezreal","name":"Ezreal","key":"Ezreal","games":4},{"tag":"Fizz","name":"Fizz","key":"Fizz","games":4},{"tag":"Quinn","name":"Quinn","key":"Quinn","games":4},{"tag":"Malphite","name":"Malphite","key":"Malphite","games":3},{"tag":"Maokai","name":"Maokai","key":"Maokai","games":3},{"tag":"Olaf","name":"Olaf","key":"Olaf","games":3},{"tag":"Riven","name":"Riven","key":"Riven","games":3},{"tag":"Tryndamere","name":"Tryndamere","key":"Tryndamere","games":3},{"tag":"Rumble","name":"Rumble","key":"Rumble","games":2},{"tag":"TwistedFate","name":"Twisted Fate","key":"TwistedFate","games":2},{"tag":"Vayne","name":"Vayne","key":"Vayne","games":2},{"tag":"Zeri","name":"Zeri","key":"Zeri","games":2},{"tag":"AurelionSol","name":"Aurelion Sol","key":"AurelionSol","games":1},{"tag":"Blitzcrank","name":"Blitzcrank","key":"Blitzcrank","games":1},{"tag":"Camille","name":"Camille","key":"Camille","games":1},{"tag":"Galio","name":"Galio","key":"Galio","games":1},{"tag":"Heimerdinger","name":"Heimerdinger","key":"Heimerdinger","games":1},{"tag":"Kaisa","name":"Kai'Sa","key":"Kaisa","games":1},{"tag":"Katarina","name":"Katarina","key":"Katarina","games":1},{"tag":"Nasus","name":"Nasus","key":"Nasus","games":1},{"tag":"Neeko","name":"Neeko","key":"Neeko","games":1},{"tag":"Nilah","name":"Nilah","key":"Nilah","games":1},{"tag":"Senna","name":"Senna","key":"Senna","games":1},{"tag":"TahmKench","name":"Tahm Kench","key":"TahmKench","games":1},{"tag":"Yasuo","name":"Yasuo","key":"Yasuo","games":1},{"tag":"Yone","name":"Yone","key":"Yone","games":1}];
+const OPP=OPPS.find(o=>'#'+o.tag===location.hash)||OPPS.find(o=>{try{return o.tag===localStorage.getItem('yiOpp')}catch(e){return false}})||OPPS.find(o=>o.tag==='Khazix')||OPPS[0];
+const D='pb/'+OPP.tag+'/', ON=OPP.name;
+// One bundle per jungler (the host caps files per site): pb/<Key>.json holds cards, snaps, paths, clear positions, routes and deep wards.
+{const _f=window.fetch.bind(window);let _b=null;window.fetch=(u,...r)=>{const s=String(u);if(s.startsWith(D)&&s.endsWith('.json')){_b=_b||_f('pb/'+OPP.tag+'.json').then(x=>x.json());const part=s.slice(D.length,-5);return _b.then(d=>new Response(JSON.stringify(d[part]),{headers:{'Content-Type':'application/json'}}));}return _f(u,...r)};}
+try{localStorage.setItem('yiOpp',OPP.tag)}catch(e){}
+const M=14870,S=540,FULL=[-120,-120,14870,14980];let V=FULL;
+const X=x=>(x-V[0])/(V[2]-V[0])*S,Y=y=>S-(y-V[1])/(V[3]-V[1])*S,R=([x,y])=>[M-x,M-y];
+// Blue-side camps (approximate). Red side = mirror.
+const C={blue:[3821,8101],gromp:[2288,8448],wolves:[3783,6495],raptors:[7061,5325],red:[7762,4011],krugs:[8394,2641],
+ tscut:[4400,9600],bscut:[10500,5170],drag:[9866,4414],grubs:[5007,10471]};
+const E={blue:[11031,6990],gromp:[12703,6443],wolves:[11008,8387],raptors:[7852,9567],red:[7101,10900],krugs:[6317,12146]};
+const pts=a=>a.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+// smooth curve through points (Catmull-Rom -> cubic Bezier)
+function curve(a){const P=a.map(p=>[X(p[0]),Y(p[1])]);if(P.length<3)return `M${P[0]} L${P[1]}`;
+ let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+ for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+  const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+  d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;}
+ return d;}
+function head(a,b,col,size){            // rounded arrowhead at b
+ const ax=X(a[0]),ay=Y(a[1]),bx=X(b[0]),by=Y(b[1]),t=Math.atan2(by-ay,bx-ax),s=size;
+ const p=[[bx+Math.cos(t)*s*.55,by+Math.sin(t)*s*.55],[bx+Math.cos(t+2.35)*s*.75,by+Math.sin(t+2.35)*s*.75],[bx+Math.cos(t-2.35)*s*.75,by+Math.sin(t-2.35)*s*.75]];
+ return `<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${col}" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;}
+function tag(p,text,col){const w=text.length*6.7+16;const x=Math.max(4,Math.min(X(p[0]),S-w-4)),y=Math.max(16,Math.min(Y(p[1]),S-10));
+ return `<g><rect x="${x-2}" y="${y-13}" width="${w}" height="20" rx="10" fill="#0b0e13" fill-opacity=".72" stroke="${col}" stroke-opacity=".35"/><text x="${x+6}" y="${y+1}" fill="${col}" font-size="11" font-weight="700" font-family="Inter,system-ui,sans-serif" letter-spacing=".02em">${text}</text></g>`;}
+function placeTags(L,avoid){const out=[],boxes=[];
+ for(const l of L){const w=l.text.length*6.7+16,ax=X(l.p[0]),ay=Y(l.p[1]);let best=null;
+  for(const r of [0,22,40,60,85])for(let k=0;k<16;k++){const a=k*Math.PI/8,x=Math.max(4,Math.min(ax+Math.cos(a)*r-(Math.cos(a)<-.3?w:Math.cos(a)>.3?0:w/2),S-w-4)),y=Math.max(16,Math.min(ay+Math.sin(a)*r,S-10));
+   const bx=[x-2,y-13,x-2+w,y+7];let s=r*.4;
+   for(const c of avoid){const qx=Math.max(bx[0],Math.min(c[0],bx[2])),qy=Math.max(bx[1],Math.min(c[1],bx[3]));if(Math.hypot(qx-c[0],qy-c[1])<c[2])s+=100;}
+   for(const o of boxes)if(bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1])s+=150;
+   if(!best||s<best.s)best={s,x,y,bx};}
+  boxes.push(best.bx);out.push(`<g><rect x="${best.x-2}" y="${best.y-13}" width="${w}" height="20" rx="10" fill="#0b0e13" fill-opacity=".8" stroke="${l.col}" stroke-opacity=".45"/><text x="${best.x+6}" y="${best.y+1}" fill="${l.col}" font-size="11" font-weight="700" font-family="Inter,system-ui,sans-serif" letter-spacing=".02em">${l.text}</text></g>`);}
+ return out.join('');}
+function map(o){
+ V=o.view||FULL; const z=(FULL[2]-FULL[0])/(V[2]-V[0]);
+ let g=`<svg class="map" viewBox="0 0 ${S} ${S}"><defs>
+  <linearGradient id="riv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173a57"/><stop offset="1" stop-color="#12314a"/></linearGradient>
+  <radialGradient id="bf" cx="0" cy="1" r="1"><stop offset="0" stop-color="#1f4f86" stop-opacity=".9"/><stop offset="1" stop-color="#1f4f86" stop-opacity="0"/></radialGradient>
+  <radialGradient id="be" cx="1" cy="0" r="1"><stop offset="0" stop-color="#7a2a2e" stop-opacity=".9"/><stop offset="1" stop-color="#7a2a2e" stop-opacity="0"/></radialGradient>
+  <filter id="tb"><feFlood flood-color="#5aa8ff"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="tr"><feFlood flood-color="#ff6b6e"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <clipPath id="cl"><rect width="${S}" height="${S}" rx="14"/></clipPath><g clip-path="url(#cl)"><image href="map11.png" x="${X(-120)}" y="${Y(14980)}" width="${X(14870)-X(-120)}" height="${Y(-120)-Y(14980)}" style="filter:saturate(.75) brightness(.62) contrast(1.05)"/>
+ <rect width="${S}" height="${S}" fill="#0b0e13" opacity=".12"/>
+ <image href="brush.png" x="${X(-1.1)}" y="${Y(14832.8)}" width="${X(14748.9)-X(-1.1)}" height="${Y(32.8)-Y(14832.8)}" preserveAspectRatio="none"/>
+
+ ${(()=>{const k=Math.min(z,1.9);   // real minimap icons (CommunityDragon, ux/minimap/icons)
+   const im=(p,f,sz)=>`<image href="icons/${f}" x="${X(p[0])-sz*k/2}" y="${Y(p[1])-sz*k/2}" width="${sz*k}" height="${sz*k}"/>`;
+   let h='';
+   ['blue','red'].forEach(n=>{h+=im(C[n],'blue.png',22)+im(E[n],'blue.png',22);});
+   ['gromp','wolves','raptors','krugs'].forEach(n=>{h+=im(C[n],'camp.png',18)+im(E[n],'camp.png',18);});
+   h+=im(C.tscut,'smallcamp.png',14)+im(C.bscut,'smallcamp.png',14)+im(C.drag,'dragon.png',27)+im(C.grubs,'baron.png',27);
+   return h;})()}
+ ${(()=>{const rr=775/(V[2]-V[0])*S, k=Math.min(z,1.9);   // turret range ~775 units
+   const all=[...TW.f.map(p=>[p,o.flip?'#ff6b6e':'#5aa8ff']),...TW.e.map(p=>[p,o.flip?'#5aa8ff':'#ff6b6e'])];
+   const rings=all.map(([p,c])=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${rr}" fill="${c}" fill-opacity=".07" stroke="${c}" stroke-opacity=".45" stroke-width="1" stroke-dasharray="4 3"/>`).join('');
+   const icon=([p,c])=>{const x=X(p[0]),y=Y(p[1]),sz=17*k;
+     return `<image href="icons/tower.png" x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" filter="url(#${c==='#5aa8ff'?'tb':'tr'})"/>`;};
+   return rings+all.map(icon).join('');})()}
+ <text x="14" y="${S-14}" fill="${o.flip?'#ff6b6e':'#5aa8ff'}" font-size="10.5" font-weight="700" letter-spacing=".14em" font-family="Inter,sans-serif">${o.flip?'ENEMY':o.flip===false?'YOU':'FRIENDLY'}</text>
+ <text x="${S-14}" y="22" fill="${o.flip?'#5aa8ff':'#ff6b6e'}" font-size="10.5" font-weight="700" letter-spacing=".14em" text-anchor="end" font-family="Inter,sans-serif">${o.flip?'YOU':'ENEMY'}</text>`;
+
+ (o.obj||[]).forEach(([p,n,lp])=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="13" fill="#3ed492" fill-opacity=".12" stroke="#3ed492" stroke-width="2"/>`+tag(lp||[p[0]-2300,p[1]+1500],n,'#3ed492');});
+ (o.coa||[]).forEach(r=>{const w=2+r.pct/16, d=curve(r.pts);
+  g+=`<path d="${d}" fill="none" stroke="#ff6b6e" stroke-width="${w+5}" opacity=".10" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="#ff6b6e" stroke-width="${w}" stroke-dasharray="${r.dash==='3 4'||r.dash==='2 3'?'1 6':'10 7'}" stroke-linecap="round" opacity="${r.op||.95}"/>`+head(r.pts[r.pts.length-2],r.pts[r.pts.length-1],'#ff6b6e',10+w);
+  if(r.tag) g+=tag(r.at,r.tag,'#ff8f91');});
+ (o.route||[]).forEach(p=>g+=`<path d="${curve(p)}" fill="none" stroke="#5aa8ff" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>`);
+ (o.nums||[]).forEach(([q,n])=>{const p=[q[0]+520,q[1]+620];g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="8.5" fill="#0b0e13" stroke="#5aa8ff" stroke-width="2"/><text x="${X(p[0])}" y="${Y(p[1])+3.8}" fill="#cfe4ff" font-size="10.5" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">${n}</text>`;});
+ (o.axis||[]).forEach(a=>{const d=curve(a.pts);
+  g+=`<path d="${d}" fill="none" stroke="#5aa8ff" stroke-width="16" opacity=".16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5aa8ff" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>`+
+   head(a.pts[a.pts.length-2],a.pts[a.pts.length-1],'#5aa8ff',20); if(a.tag) g+=tag(a.at,a.tag,'#9ccaff');});
+ (o.wards||[]).forEach(([p,t])=>g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="11" fill="#f7d35c" opacity=".18"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#f7d35c"/>${t?tag([p[0]+500,p[1]+300],t,'#f7d35c'):''}`);
+ (o.clusters||[]).forEach(c=>{const rx=c.rx/(V[2]-V[0])*S, ry=c.ry/(V[3]-V[1])*S;
+   g+=`<ellipse cx="${X(c.at[0])}" cy="${Y(c.at[1])}" rx="${rx}" ry="${ry}" fill="#ff6b6e" fill-opacity=".06" stroke="#ffb3b4" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="5 4"/>`+tag(c.lab,c.tag,'#ffc9ca');});
+ const WK=(o.att||[]).filter(r=>r[4]).map(r=>({i:r[5],x:X(r[2]),y:Y(r[3])}));
+ [...(o.att||[])].sort((p,q)=>p[4]-q[4]).forEach(([px,py,x,y,ok,i])=>{
+  if(SHOWLINES) g+=`<line x1="${X(px)}" y1="${Y(py)}" x2="${X(x)}" y2="${Y(y)}" stroke="${ok?'#ff6b6e':'#9aa4b2'}" stroke-width="1.1" ${ok?'':'stroke-dasharray="3 3"'} opacity=".35"/>`;
+  g+= ok ? `<circle class="hot" onclick="pickSnap([${WK.filter(w=>Math.hypot(w.x-X(x),w.y-Y(y))<8).map(w=>w.i).join(',')}])" cx="${X(x)}" cy="${Y(y)}" r="4.6" fill="#ff6b6e" stroke="#0b0e13" stroke-width="1"><title>Click: game snapshot</title></circle>`
+         : `<circle cx="${X(x)}" cy="${Y(y)}" r="3.6" fill="#0b0e13" fill-opacity=".5" stroke="#c3cad4" stroke-width="1.5" pointer-events="none"/>`;});
+ if(o.att) g+=`<g transform="translate(${S-150},${S-30})"><rect width="140" height="22" rx="11" fill="#0b0e13" fill-opacity=".8"/>
+   <circle cx="14" cy="11" r="4" fill="#ff6b6e"/><text x="23" y="15" fill="#e9edf3" font-size="11" font-family="Inter,sans-serif">worked</text>
+   <circle cx="80" cy="11" r="3.6" fill="none" stroke="#c3cad4" stroke-width="1.5"/><text x="89" y="15" fill="#e9edf3" font-size="11" font-family="Inter,sans-serif">failed</text></g>`;
+
+ (o.gk||[]).forEach(([px,py,kx,ky])=>{g+=`<line x1="${X(px)}" y1="${Y(py)}" x2="${X(kx)}" y2="${Y(ky)}" stroke="#ff6b6e" stroke-width="1" opacity=".14"/><circle cx="${X(px)}" cy="${Y(py)}" r="3" fill="none" stroke="#ff8f91" stroke-width="1.2" opacity=".6"/><circle cx="${X(kx)}" cy="${Y(ky)}" r="4.2" fill="#ff6b6e" opacity=".75"/>`;});
+ (o.units||[]).forEach(u=>{const x=X(u.at[0]),y=Y(u.at[1]);
+  g+= u.e ? `<g filter="url(#glow)"><path d="M${x},${y-12} L${x+13},${y} L${x},${y+12} L${x-13},${y}z" fill="#ff6b6e" stroke="#ff6b6e" stroke-width="4" stroke-linejoin="round"/></g><text x="${x}" y="${y+3.5}" fill="#1a0b0c" font-size="9.5" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">${u.n}</text>`
+          : `<rect x="${x-16}" y="${y-9}" width="32" height="18" rx="6" fill="#5aa8ff" filter="url(#glow)"/><text x="${x}" y="${y+3.5}" fill="#06121f" font-size="9.5" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">${u.n}</text>`;});
+ (o.labels||[]).forEach(([p,t,col])=>g+=tag(p,t,col||'#e9edf3'));
+ return g+'</g></svg>';
+}
+let GK={};
+let ATT=[];
+// Turret positions read from your warehouse (BUILDING_KILL events). 100 = your side (blue), 200 = enemy.
+const TW={f:[[4281,1253],[6919,1483],[10504,1029],[3651,3696],[5048,4812],[1748,2270],[2177,1807],[5846,6396],[1169,4287],[1512,6699],[981,10441]],
+ e:[[13624,10572],[13327,8226],[13866,4505],[11134,11207],[9767,10113],[12611,13084],[13052,12612],[8955,8510],[10481,13650],[7943,13411],[4318,13875]]};
+const TR=[4800,9100];
+let PLAYS=[],LANES=[];
+function card(p){return `<div class="play"><div>${map(p.m)}${p.m.att?`<button class="tg" onclick="SHOWLINES=!SHOWLINES;show(CUR)">${SHOWLINES?'Hide':'Show'} each gank path</button>`:''}${p.routes?`<div class="rl">${p.routes.map(([k,pc,d])=>`<div><b>${k} ${pc}</b> ${d}</div>`).join('')}</div>`:''}</div>
+ <div><div class="no">${p.no}</div><div class="t">${p.t}</div><div class="time">${p.time}</div>
+ <div class="vs"><div class="h e">ENEMY COA · ${ON.toUpperCase()}</div><div class="h f">FRIENDLY ACTION · YOU</div>${p.pairs.map(([a,b])=>`<div class="c e">${a}</div><div class="c f">${b}</div>`).join('')}</div>
+ ${p.why2?`<div class="st w2"><div class="sth">WHY HIS GANKS WORKED — the two biggest factors</div><div class="sc2">${p.why2.map(([l,w,n])=>`<div class="sr"><span>${l}</span><b>${w}/${n}</b><div class="sb"><i style="width:${100*w/n}%"></i></div></div>`).join('')}</div></div>`:''}${p.stats?`<div class="st"><div class="sth">DID HIS GANK WORK?</div><div class="sc">${p.stats.map(sec=>`<div><div class="sh2">${sec[0]}</div>${sec[1].map(([l,w,n])=>`<div class="sr"><span>${l}</span><b>${w}/${n}</b><div class="sb"><i style="width:${100*w/n}%"></i></div></div>`).join('')}</div>`).join('')}</div></div>`:''}<div class="br">${p.br}</div><div class="why">${p.why}</div></div></div>`}
+const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
+let ALL=[];
+let CUR=-1;
+function show(i){CUR=i;grid.innerHTML=i===ALL.length+1?'<div class="wm" id="wm-routes"></div>':i===ALL.length?'<div class="wm" id="wm-deep"></div>':(i<0?PLAYS:[ALL[i]]).map(card).join('')+(i>=0&&ALL[i].wml?`<div class="wm" id="wm-${ALL[i].wml}"></div>`:'');if(i===ALL.length+1)buildRoutes();else if(i===ALL.length)buildDeep();else if(i>=0&&ALL[i].wml)buildWardMap(ALL[i].wml);[...tabs.children].forEach((b,j)=>b.classList.toggle('on',j-1===i));try{localStorage.setItem('yiPlay',i)}catch(e){}}
+</script>
+<div id="snap" class="snap" onclick="if(event.target===this)closeSnap()"><div class="sbox"><button class="x" onclick="closeSnap()">×</button><div id="sbody">Loading…</div></div></div>
+<script>
+let SN=null;
+// resource bar colour: mana blue, energy yellow; champions without mana/energy get no bar
+const ENERGY=['Shen','Zed','Ambessa','Akali','Kennen','LeeSin'];
+const NORES=['Renekton','Tryndamere','Shyvana','Rengar','Gnar','Sett','Mordekaiser','Yasuo','Yone','Viego','Katarina','DrMundo','Gwen','Garen','Riven','Vladimir','Zac','Briar','RekSai','Kled','Aatrox','Samira','Belveth','Locke'];
+const RC=c=>(!c.pwm||NORES.includes(c.key))?null:(ENERGY.includes(c.key)?'#f5d547':'#4d8dff');
+let SI=0,SM=null;
+// ---- terrain pathfinding on your nav grid (walls blocked, brush cheaper = cover) ----
+let NAV=null;
+async function loadNav(){if(!NAV){NAV=await (await fetch('nav.json')).json();}return NAV;}
+function cellOf(x,y){const n=NAV;return [Math.floor((x-n.minx)/n.cell),Math.floor((y-n.miny)/n.cell)];}
+function cellXY(i,j){const n=NAV;return [n.minx+(i+.5)*n.cell,n.miny+(j+.5)*n.cell];}
+function walk(i,j){const n=NAV;return i>=0&&j>=0&&i<n.nx&&j<n.nz&&n.rows[j][i]!=='0';}
+function nearestWalk(i,j){if(walk(i,j))return[i,j];for(let r=1;r<40;r++)for(let di=-r;di<=r;di++)for(let dj=-r;dj<=r;dj++){if(Math.max(Math.abs(di),Math.abs(dj))!==r)continue;if(walk(i+di,j+dj))return[i+di,j+dj];}return[i,j];}
+// A*: costFn(i,j) extra cost per cell; returns world points
+function astar(from,to,costFn){const n=NAV,W=n.nx;let[si,sj]=nearestWalk(...cellOf(...from)),[ti,tj]=nearestWalk(...cellOf(...to));
+ const N=W*n.nz,g=new Float32Array(N).fill(1e9),par=new Int32Array(N).fill(-1),done=new Uint8Array(N);
+ const h=(i,j)=>{const dx=Math.abs(i-ti),dy=Math.abs(j-tj);return (dx+dy)+(1.414-2)*Math.min(dx,dy);};
+ const heap=[];const push=(f,k)=>{heap.push([f,k]);let c=heap.length-1;while(c>0){const p=(c-1)>>1;if(heap[p][0]<=heap[c][0])break;[heap[p],heap[c]]=[heap[c],heap[p]];c=p;}};
+ const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let c=0;for(;;){let l=2*c+1,r=l+1,m=c;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===c)break;[heap[m],heap[c]]=[heap[c],heap[m]];c=m;}}return top;};
+ const s=sj*W+si,t=tj*W+ti;g[s]=0;push(h(si,sj),s);let it=0;
+ while(heap.length&&it++<200000){const[,k]=pop();if(done[k])continue;done[k]=1;if(k===t)break;const i=k%W,j=(k/W)|0;
+  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!di&&!dj)continue;const a=i+di,b=j+dj;if(!walk(a,b))continue;if(di&&dj&&(!walk(i+di,j)||!walk(i,j+dj)))continue;
+   const kk=b*W+a;if(done[kk])continue;const base=(di&&dj?1.414:1)*(n.rows[b][a]==='2'?.65:1)+(costFn?costFn(a,b)*(di&&dj?1.414:1):0);
+   const ng=g[k]+base;if(ng<g[kk]){g[kk]=ng;par[kk]=k;push(ng+h(a,b),kk);}}}
+ if(par[t]<0&&t!==s)return[from,to];const path=[];for(let k=t;k!==-1;k=par[k]){path.push(cellXY(k%W,(k/W)|0));if(k===s)break;}path.reverse();
+ // string-pull: keep only points needed to stay off walls
+ const los=(p,q)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]),st=Math.max(1,Math.ceil(d/25));for(let u=0;u<=st;u++){const x=p[0]+(q[0]-p[0])*u/st,y=p[1]+(q[1]-p[1])*u/st;if(!walk(...cellOf(x,y)))return false;}return true;};
+ const out=[path[0]];let cur=0;while(cur<path.length-1){let nx=path.length-1;while(nx>cur+1&&!los(path[cur],path[nx]))nx--;out.push(path[nx]);cur=nx;}
+ return out;}
+const curveD=pts=>{const P=pts.map(p=>[X(p[0]),Y(p[1])]);if(P.length<3)return `M${P[0]} L${P[P.length-1]}`;let d=`M${P[0][0]},${P[0][1]}`;
+ for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`;}return d;};
+const headAt=(pts,col,s)=>{const n=pts.length,a=[X(pts[n-2][0]),Y(pts[n-2][1])],b=[X(pts[n-1][0]),Y(pts[n-1][1])],t=Math.atan2(b[1]-a[1],b[0]-a[0]);
+ return `<polygon points="${b[0]+Math.cos(t)*s*.5},${b[1]+Math.sin(t)*s*.5} ${b[0]+Math.cos(t+2.4)*s*.7},${b[1]+Math.sin(t+2.4)*s*.7} ${b[0]+Math.cos(t-2.4)*s*.7},${b[1]+Math.sin(t-2.4)*s*.7}" fill="${col}"/>`;};
+
+async function openSnap(i,mm){SI=i;document.getElementById('snap').classList.add('on');const b=document.getElementById('sbody');
+ if(!SN){try{SN=await (await fetch(D+'snaps.json')).json()}catch(e){b.innerHTML='Could not load snapshots.';return}}
+ try{await loadNav()}catch(e){}
+ const a=SN[i]; SM=mm??(a.m-1); const flip=a.team===100;   // he was blue that game -> you were red: show the real map
+ const LR=a.lane==='mid'?['M']:a.lane==='top'?['T']:['B','S'], CR=a.lane==='mid'?'M':a.lane==='top'?'T':'B';
+ const TP=(x,y)=>flip?[M-y,M-x]:[x,y];
+ const conv=r=>{const[x,y]=TP(r[3],r[4]);return{side:r[0],role:r[1],n:r[2],x,y,lv:r[5],hp:r[6],hpm:r[7],cs:r[8],gold:r[9],sh:r[10],full:r[11],key:r[12],pw:r[13],pwm:r[14]}};
+ const s=(a.snap[SM]||a.snap[a.m]).map(conv), Bs=(a.snap[a.m-1]||[]).map(conv), Ds=(a.snap[a.m]||[]).map(conv), before=SM===a.m-1;
+ const ev=a.ev.map(e=>{const[x,y]=TP(e[5],e[6]);return[e[0],e[1],e[2],e[3],e[4],x,y]});
+ const champs=s; const posIn=(arr,c)=>{const r=arr.find(q=>q.key===c.key&&q.side===c.side);return r?{x:r.x,y:r.y}:null};
+ const sh=champs.find(c=>c.sh), shB=Bs.find(c=>c.sh), shD=Ds.find(c=>c.sh);
+ const gk=ev.find(e=>e[3]==='you'&&(e[1]===ON||e[4].includes(ON)));
+ const yb=champs.filter(c=>c.side==='y'&&LR.includes(c.role)), hb=champs.filter(c=>c.side==='h'&&LR.includes(c.role));
+ const yj=champs.find(c=>c.side==='y'&&c.role==='J'); const cx=yb.reduce((s,c)=>s+c.x,0)/yb.length, cy=yb.reduce((s,c)=>s+c.y,0)/yb.length;
+ const myT=flip?TW.e:TW.f;   // your team's turrets in real map coordinates
+ const nearT=(x,y)=>myT.reduce((b,t)=>Math.hypot(t[0]-x,t[1]-y)<Math.hypot(b[0]-x,b[1]-y)?t:b,myT[0]);
+ const jgd=yj?Math.round(Math.hypot(yj.x-cx,yj.y-cy)):null, low=yb.some(c=>c.hp/c.hpm<.5);
+ const ycs=yb.reduce((s,c)=>s+c.cs,0), hcs=hb.reduce((s,c)=>s+c.cs,0), nt=nearT(cx,cy), yt=Math.round(Math.hypot(cx-nt[0],cy-nt[1]));
+ const PTS=champs.filter(c=>Math.hypot(c.x-cx,c.y-cy)<6000);
+ const vx=Math.min(...PTS.map(c=>c.x),cx-2500), vX=Math.max(...PTS.map(c=>c.x),cx+2500), vy=Math.min(...PTS.map(c=>c.y),cy-2500), vY=Math.max(...PTS.map(c=>c.y),cy+2500);
+ const span=Math.min(14900,Math.max(vX-vx,vY-vy)+1600); let mx=(vx+vX)/2, my=(vy+vY)/2; mx=Math.max(-120+span/2,Math.min(14870-span/2,mx)); my=Math.max(-120+span/2,Math.min(14980-span/2,my)); const view=[mx-span/2,my-span/2,mx+span/2,my+span/2];
+ let svg=map({view,flip,nocorner:false}); V=view; let ov=''; let route=null; const LB=[]; const lab=(p,text,col)=>LB.push({p,text,col}); const RANK=t=>/^GANK/.test(t)?0:t.startsWith(ON)?1:/^Ward 1/.test(t)?2:/^Ward 2/.test(t)?3:/^Counter/.test(t)?4:/^Best/.test(t)?5:6;
+ // estimated wave: between the two bot laners when they face each other in lane (Riot logs no minions)
+ const yA=yb.find(c=>c.role===CR), hA=hb.find(c=>c.role===CR);
+ if(yA&&hA&&yA.hp>0&&hA.hp>0&&Math.hypot(yA.x-hA.x,yA.y-hA.y)<2600){const wx=(yA.x+hA.x)/2,wy=(yA.y+hA.y)/2;
+   const ux=(yA.x-hA.x),uy=(yA.y-hA.y),ul=Math.hypot(ux,uy)||1,fx=ux/ul,fy=uy/ul,px=-fy,py=fx;   // f = toward your ADC
+   [[1.0,0,'#5aa8ff'],[1.6,1,'#5aa8ff'],[1.6,-1,'#5aa8ff'],[-1.0,0,'#ff6b6e'],[-1.6,1,'#ff6b6e'],[-1.6,-1,'#ff6b6e']].map(([f,s,c])=>[fx*f*110+px*s*90,fy*f*110+py*s*90,c]).forEach(([dx,dy,c])=>{ov+=`<rect x="${X(wx+dx)-3}" y="${Y(wy+dy)-3}" width="6" height="6" rx="1.5" fill="${c}" stroke="#0b0e13" stroke-width=".8" opacity=".9"/>`;});
+   lab([wx,wy],'Est. wave ▪','#c9d0da');}
+ // Shaco's real route through terrain: before -> during -> takedown
+ if(NAV&&shB&&shD){const p1=astar([shB.x,shB.y],[shD.x,shD.y]); const leg=gk?astar([shD.x,shD.y],[gk[5],gk[6]]):[];
+   route=[...p1,...leg.slice(1)];
+   ov+=`<path d="${curveD(route)}" fill="none" stroke="#ff6b6e" stroke-width="9" opacity=".16" stroke-linecap="round"/><path d="${curveD(route)}" fill="none" stroke="#ff6b6e" stroke-width="3.5" stroke-dasharray="9 5" stroke-linecap="round"/>`+headAt(route,'#ff6b6e',16);
+   lab([shB.x,shB.y],ON+' route '+(a.m-1)+':00 → '+a.m+':00','#ff8f91');}
+ // best angle: cut the victim off from their turret, using brush and staying out of your champions' sight
+ const gv=gk&&yb.find(c=>c.full===gk[2]); const vic=gv||yb.filter(c=>c.hp>0).sort((p,q)=>p.hp/p.hpm-q.hp/q.hpm)[0]||yb[0];
+ const vb=vic?(Bs.find(c=>c.side==='y'&&c.key===vic.key)||vic):null;
+ if(NAV&&shB&&vb){const T=nearT(vb.x,vb.y),dx=T[0]-vb.x,dy=T[1]-vb.y,d=Math.hypot(dx,dy)||1; let cut=[vb.x+dx/d*650,vb.y+dy/d*650];
+   if(Math.hypot(cut[0]-T[0],cut[1]-T[1])<900){cut=[T[0]-dx/d*900,T[1]-dy/d*900];}
+   const eyes=Bs.filter(c=>c.side==='y'&&c.hp>0);
+   const cost=(i,j)=>{const[x,y]=cellXY(i,j);if(Math.hypot(x-cut[0],y-cut[1])<900)return 0;let c=0;for(const e of eyes){const r=Math.hypot(x-e.x,y-e.y);if(r<1200)c+=2.5*(1-r/1200)+.5;}return c;};
+   const best=astar([shB.x,shB.y],cut,cost).concat([[vb.x,vb.y]]);
+   ov+=`<path d="${curveD(best)}" fill="none" stroke="#3ed492" stroke-width="3" stroke-linecap="round" opacity=".95"/>`+headAt(best,'#3ed492',14)+
+       `<circle cx="${X(cut[0])}" cy="${Y(cut[1])}" r="6" fill="#0b0e13" stroke="#3ed492" stroke-width="2"/>`;lab([cut[0],cut[1]],'Best angle (cut-off ◯)','#7ff0b5');}
+ 
+ // counter-gank: your jungler from his spot at the "before" minute to where the gank lands, avoiding enemy sight
+ const yjB=Bs.find(c=>c.side==='y'&&c.role==='J'), tgt=gk?[gk[5],gk[6]]:(vb?[vb.x,vb.y]:null);
+ if(NAV&&yjB&&tgt){ if(yjB.hp<=0){lab(tgt,'Counter-gank: '+yjB.full+' dead','#9fb3c8');}
+  else{const foes=Bs.filter(c=>c.side==='h'&&c.hp>0&&!c.sh);
+   const cost=(i,j)=>{const[x,y]=cellXY(i,j);if(Math.hypot(x-tgt[0],y-tgt[1])<1000)return 0;let c=0;for(const e of foes){const r=Math.hypot(x-e.x,y-e.y);if(r<1100)c+=2*(1-r/1100);}return c;};
+   const cg=astar([yjB.x,yjB.y],tgt,cost); let L=0;for(let k=1;k<cg.length;k++)L+=Math.hypot(cg[k][0]-cg[k-1][0],cg[k][1]-cg[k-1][1]);
+   const sec=Math.round(L/360), arr=(a.m-1)*60+sec, mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+   ov+=`<path d="${curveD(cg)}" fill="none" stroke="#5aa8ff" stroke-width="9" opacity=".15" stroke-linecap="round"/><path d="${curveD(cg)}" fill="none" stroke="#5aa8ff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`+headAt(cg,'#5aa8ff',14);
+   const yjD=Ds.find(c=>c.side==='y'&&c.role==='J'); let msg='Counter-gank: '+yjB.full+' needs ~'+sec+'s';
+   if(gk){const lb=gk[0]*60-sec; msg+=lb>=(a.m-1)*60?' · leave by '+mmss(lb):' · too far, ward + ping instead';}
+   if(yjD&&yjD.hp>0){const d0=Math.hypot(yjB.x-tgt[0],yjB.y-tgt[1]),d1=Math.hypot(yjD.x-tgt[0],yjD.y-tgt[1]); msg+=d1<d0-800?' · he came ✓':' · he did not come ✗';}
+   lab([yjB.x,yjB.y],msg,'#8ec5ff');}}
+ // ward spots: where a ward would spot Shaco's route earliest (900 sight, walls block, can't see into brush from outside)
+ if(NAV&&route&&route.length>1){const SPD=360,pts=[];let acc=0;
+  for(let k=1;k<route.length;k++){const[a0,b0]=route[k-1],[a1,b1]=route[k],d=Math.hypot(a1-a0,b1-b0),n=Math.max(1,Math.ceil(d/60));for(let u=0;u<n;u++){pts.push([a0+(a1-a0)*u/n,b0+(b1-b0)*u/n,acc+d*u/n]);}acc+=d;}
+  pts.push([...route[route.length-1],acc]);
+  const rc=(x,y)=>{const[i,j]=cellOf(x,y);return(i>=0&&j>=0&&i<NAV.nx&&j<NAV.nz)?NAV.rows[j][i]:'0'};
+  const seen=(w,p)=>{const d=Math.hypot(p[0]-w[0],p[1]-w[1]);if(d>900)return false;if(rc(p[0],p[1])==='2'&&(rc(w[0],w[1])!=='2'||d>600))return false;
+   const st=Math.ceil(d/40);for(let u=1;u<st;u++){if(rc(w[0]+(p[0]-w[0])*u/st,w[1]+(p[1]-w[1])*u/st)==='0')return false;}return true;};
+  const enT=flip?TW.f:TW.e, inEnT=(x,y)=>enT.some(q=>Math.hypot(q[0]-x,q[1]-y)<900);
+  const C=[];for(let x=view[0]+100;x<view[2];x+=180)for(let y=view[1]+100;y<view[3];y+=180){if(rc(x,y)==='0'||inEnT(x,y))continue; if(flip?(x+y<M-1400):(x+y>M+1400))continue;   // your half + river only
+   const f=pts.find(p=>seen([x,y],p));if(!f)continue;C.push({x,y,s:(acc-f[2])/SPD,f});}
+  const MIN=5;const good=C.filter(c=>c.s>=MIN);
+  if(good.length){const mxS=Math.max(...good.map(c=>c.s));
+   const dc=c=>Math.hypot(c.x-cx,c.y-cy), end=route[route.length-1], de=c=>Math.hypot(c.x-end[0],c.y-end[1]);
+   const best=good.filter(c=>c.s>=mxS*.9).sort((p,q)=>dc(p)-dc(q))[0], low=good.slice().sort((p,q)=>de(p)-de(q))[0];
+   good.forEach(c=>{const f=Math.min(1,(c.s-MIN)/Math.max(1,mxS-MIN));ov+=`<circle cx="${X(c.x)}" cy="${Y(c.y)}" r="2.2" fill="hsl(${50+f*90},85%,55%)" opacity="${.18+.35*f}"/>`;});
+   const wd=(c,col,txt)=>`<circle cx="${X(c.x)}" cy="${Y(c.y)}" r="${900/(view[2]-view[0])*S}" fill="${col}" fill-opacity=".06" stroke="${col}" stroke-dasharray="3 4" stroke-opacity=".6"/>
+     <line x1="${X(c.x)}" y1="${Y(c.y)}" x2="${X(c.f[0])}" y2="${Y(c.f[1])}" stroke="${col}" stroke-width="1.2" opacity=".7"/><circle cx="${X(c.f[0])}" cy="${Y(c.f[1])}" r="3.5" fill="${col}"/>
+     <g transform="translate(${X(c.x)},${Y(c.y)})"><path d="M0,-9 L7,0 L0,9 L-7,0Z" fill="#0b0e13" stroke="${col}" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="900" fill="${col}" font-family="Inter,sans-serif">${txt}</text></g>`;
+   ov+=wd(low,'#ffd166','2')+wd(best,'#7ff0b5','1');
+   lab([best.x,best.y],'Ward 1 (max): '+Math.round(best.s)+'s warning','#7ff0b5');
+   lab([low.x,low.y],'Ward 2 (min): '+Math.round(low.s)+'s warning','#ffd166');}
+  else lab([cx,cy],'No ward spot gives 5s+ warning','#ff8f91');}
+ ev.filter(e=>e[0]<=SM+0.0001).forEach(e=>{ov+=`<g transform="translate(${X(e[5])},${Y(e[6])})"><path d="M-5,-5 L5,5 M5,-5 L-5,5" stroke="${e[3]==='you'?'#ff6b6e':'#5aa8ff'}" stroke-width="3" stroke-linecap="round"/></g>`;});
+ if(gk){ ov+=`<circle cx="${X(gk[5])}" cy="${Y(gk[6])}" r="13" fill="none" stroke="#ffd166" stroke-width="2.5"/>`;lab([gk[5],gk[6]],'GANK '+Math.floor(gk[0])+':'+String(Math.round((gk[0]%1)*60)).padStart(2,'0')+' · '+gk[2]+' dies','#ffd166');}
+ // other enemies: faded icon where they were the other minute
+ champs.filter(c=>c.side==='h'&&!c.sh).forEach((c,ci)=>{const o=posIn(before?Ds:Bs,c);if(!o||Math.hypot(o.x-c.x,o.y-c.y)<300)return;
+   ov+=`<line x1="${X(o.x)}" y1="${Y(o.y)}" x2="${X(c.x)}" y2="${Y(c.y)}" stroke="#ff6b6e" stroke-width="1.6" stroke-dasharray="5 4" opacity=".55"/><clipPath id="gp${ci}"><circle cx="${X(o.x)}" cy="${Y(o.y)}" r="7"/></clipPath><circle cx="${X(o.x)}" cy="${Y(o.y)}" r="8.5" fill="#ff6b6e" opacity=".45"/><image href="../../assets/champ/${c.key}.png" x="${X(o.x)-7}" y="${Y(o.y)-7}" width="14" height="14" clip-path="url(#gp${ci})" opacity=".5"/>`;});
+ champs.forEach((c,ci)=>{const x=X(c.x),y=Y(c.y),col=c.side==='y'?'#5aa8ff':'#ff6b6e',f=Math.max(0,Math.min(1,c.hp/c.hpm)),R=c.sh?14:12,dead=c.hp<=0;
+  ov+=`<g transform="translate(${x},${y})" ${dead?'opacity=".55"':''}><clipPath id="cp${ci}"><circle r="${R}"/></clipPath><circle r="${R+2.5}" fill="${col}" ${c.sh?'stroke="#fff" stroke-width="1.5"':''}/>
+   <image href="../../assets/champ/${c.key}.png" x="${-R}" y="${-R}" width="${2*R}" height="${2*R}" clip-path="url(#cp${ci})" ${dead?'style="filter:grayscale(1)"':''}><title>${c.full} · Lv ${c.lv}</title></image>
+   <circle cx="${R*.72}" cy="${R*.72}" r="6" fill="#0b0e13" stroke="${col}" stroke-width="1"/><text x="${R*.72}" y="${R*.72+3}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="Inter,sans-serif">${c.lv}</text>
+   ${dead?`<text y="${R+12}" text-anchor="middle" font-size="9" font-weight="800" fill="#ff8f91" font-family="Inter,sans-serif">DEAD</text>`:`<rect x="-15" y="${R+4}" width="30" height="${RC(c)?9:5}" rx="2.5" fill="#0b0e13"/><rect x="-14.5" y="${R+4.5}" width="${29*f}" height="4" rx="2" fill="${f<.5?'#ff5a3c':'#3ed492'}"/>${RC(c)?`<rect x="-14.5" y="${R+9}" width="${29*Math.max(0,Math.min(1,c.pw/c.pwm))}" height="3" rx="1.5" fill="${RC(c)}"/>`:''}`}</g>`;});
+ const AV=champs.map(c=>[X(c.x),Y(c.y),c.sh?22:20]).concat([[X(view[0]+span*.03)+100,Y(view[3]-span*.05)-3,0]]); AV.push(...[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30].map(k=>[12+k*8,16,8]));
+ svg=svg.replace('</g></svg>',ov+'</g></svg>');
+ const row=c=>`<tr><td><img class="pt ${c.side}" src="../../assets/champ/${c.key}.png" alt="">${c.full}</td><td>${c.role==='S'?'Sup':c.role==='B'?'Bot':c.role==='J'?'JG':c.role==='M'?'Mid':'Top'}</td><td>${c.lv}</td><td>${c.hp<=0?'<span class="kr">dead</span>':`<div class="hb"><i style="width:${Math.round(100*c.hp/c.hpm)}%;background:${c.hp/c.hpm<.5?'#ff5a3c':'#3ed492'}"></i></div>${Math.round(100*c.hp/c.hpm)}%`}</td><td>${RC(c)?`<div class="hb"><i style="width:${Math.round(100*c.pw/c.pwm)}%;background:${RC(c)}"></i></div>${Math.round(100*c.pw/c.pwm)}%`:'<span style="color:var(--dim)">—</span>'}</td><td>${c.cs}</td><td>${(c.gold/1000).toFixed(1)}k</td></tr>`;
+ const tags=[flip?'<span class="tg2">you were red side · real map</span>':'<span class="tg2">you were blue side</span>',low?'<span class="tg2 bad">a laner under 50% HP</span>':'<span class="tg2">laners healthy</span>', jgd!==null&&jgd>5000?'<span class="tg2 bad">your jungler far ('+jgd+')</span>':'<span class="tg2">your jungler '+jgd+' away</span>', a.w<0?'':a.w<=1?'<span class="tg2 bad">'+a.w+' bot wards in last 2 min</span>':'<span class="tg2">'+a.w+' bot wards in last 2 min</span>'];
+ b.innerHTML=`<div class="sgrid"><div>${svg}<div class="lgd">${LB.sort((p,q)=>RANK(p.text)-RANK(q.text)).map(l=>`<span style="color:${l.col};border-color:${l.col}55"><i style="background:${l.col}"></i>${l.text}</span>`).join('')}</div><div class="cap">Positions at <b>${SM}:00</b> on the real map (Riot logs one snapshot a minute). <b style="color:#ff8f91">Red</b> = ${ON}'s route ${a.m-1}:00 → ${a.m}:00 → takedown, routed around walls. <b style="color:#7ff0b5">Green</b> = the best angle from the same start: cuts the target off from their turret, uses brush, stays out of your champions' sight. <b style="color:#8ec5ff">Blue dotted</b> = counter-gank: your jungler's fastest route from his spot at the first minute to the gank, around walls and away from enemy sight (time at ~360 move speed; "leave by" = last moment to start and still beat the kill). <b>Ward ◆1</b> = most warning (spots on your half + river only). <b>Ward ◆2</b> = closest to the fight that still gives 5 s to walk out. Dot = where the ward first sees him; faint dots = all 5 s+ spots. Normal ward, 900 sight, walls block; stealth hides him from it. Small squares = <b>estimated</b> wave (Riot logs no minions). ✕ = kill. Bars = health and mana; number = level.</div></div>
+ <div><div class="no">GAME SNAPSHOT · ${a.lane.toUpperCase()} · ${a.ok?'GANK WORKED':'GANK FAILED'}</div><div class="mt">${[a.m-1,a.m].map(v=>`<button class="${v===SM?'on':''}" onclick="openSnap(${SI},${v})">${v}:00${v===a.m-1?' · before':' · during'}</button>`).join('')}</div><div class="tags">${tags.join('')}</div>
+ <table class="tb"><tr><th>Champion</th><th>Role</th><th>Lv</th><th>Health</th><th>Mana</th><th>CS</th><th>Gold</th></tr>${[...yb,...(yj?[yj]:[])].map(row).join('')}<tr class="sp"><td colspan="7"></td></tr>${[...hb,sh].map(row).join('')}</table>
+ <div class="wv"><b>Wave (estimate):</b> your ${a.lane==='bot'?'duo':'laner'} ${ycs} CS vs his ${a.lane==='bot'?'duo':'laner'} ${hcs} CS; your ${a.lane==='bot'?'duo':'laner'} stood ${yt} from your nearest turret.</div>
+ <div class="evs"><div class="sh2">WHAT HAPPENED</div>${ev.length?ev.map(e=>`<div><b>${Math.floor(e[0])}:${String(Math.round((e[0]%1)*60)).padStart(2,'0')}</b> ${e[1]}${e[4].length?' + '+e[4].join(', '):''} killed <span class="${e[3]==='you'?'kr':'kb'}">${e[2]}</span></div>`).join(''):'No kills in this window.'}</div></div></div>`;}
+
+// ---- Ward map: combine all bot ganks, find the wards that see Shaco earliest most often ----
+function gankWardCells(a,roles=['B','S']){const flip=a.team===100,TP=(x,y)=>flip?[M-y,M-x]:[x,y];
+ const cv=arr=>(arr||[]).map(r=>{const[x,y]=TP(r[3],r[4]);return{side:r[0],role:r[1],x,y,sh:r[10],hp:r[6]}});
+ const Bs=cv(a.snap[a.m-1]),Ds=cv(a.snap[a.m]),shB=Bs.find(c=>c.sh),shD=Ds.find(c=>c.sh);if(!shB||!shD)return null;
+ const g=a.ev.find(e=>e[3]==='you'&&(e[1]===ON||e[4].includes(ON))),gk=g?TP(g[5],g[6]):null;
+ const yb=Ds.filter(c=>c.side==='y'&&roles.includes(c.role));if(!yb.length)return null;const cx=yb.reduce((s,c)=>s+c.x,0)/yb.length,cy=yb.reduce((s,c)=>s+c.y,0)/yb.length;
+ const route=[...astar([shB.x,shB.y],[shD.x,shD.y]),...(gk?astar([shD.x,shD.y],gk).slice(1):[])];
+ const pts=[];let acc=0;for(let k=1;k<route.length;k++){const[a0,b0]=route[k-1],[a1,b1]=route[k],d=Math.hypot(a1-a0,b1-b0),n=Math.max(1,Math.ceil(d/60));for(let u=0;u<n;u++)pts.push([a0+(a1-a0)*u/n,b0+(b1-b0)*u/n,acc+d*u/n]);acc+=d;}
+ pts.push([...route[route.length-1],acc]);
+ const rc=(x,y)=>{const[i,j]=cellOf(x,y);return(i>=0&&j>=0&&i<NAV.nx&&j<NAV.nz)?NAV.rows[j][i]:'0'};
+ const seen=(w,p)=>{const d=Math.hypot(p[0]-w[0],p[1]-w[1]);if(d>900)return false;if(rc(p[0],p[1])==='2'&&(rc(w[0],w[1])!=='2'||d>600))return false;const st=Math.ceil(d/40);for(let u=1;u<st;u++){if(rc(w[0]+(p[0]-w[0])*u/st,w[1]+(p[1]-w[1])*u/st)==='0')return false;}return true;};
+ const enT=flip?TW.f:TW.e,inEnT=(x,y)=>enT.some(q=>Math.hypot(q[0]-x,q[1]-y)<900);
+ const out={};const G=180;
+ for(let gx=Math.floor((cx-5500)/G);gx<=Math.ceil((cx+5500)/G);gx++)for(let gy=Math.floor((cy-5500)/G);gy<=Math.ceil((cy+5500)/G);gy++){
+  // grid lives in the "you = blue" frame so every game lines up; test the real-map spot for this game
+  const bx=gx*G,by=gy*G,[x,y]=TP(bx,by);
+  if(rc(x,y)==='0'||inEnT(x,y)||(flip?(x+y<M-1400):(x+y>M+1400)))continue;
+  const f=pts.find(p=>seen([x,y],p));if(!f)continue;const s=(acc-f[2])/360;if(s>=5)out[gx+','+gy]=s;}
+ return out;}
+let RT=null,WMlayer='wards';
+async function loadRT(){if(!RT){const o=await loadOppRoutes();RT=o.lanes.all;}return RT;}
+let OPR=null;async function loadOppRoutes(){if(!OPR)OPR=await (await fetch(D+'routes_opp.json')).json();return OPR;}
+function routeLayer(TP,view,R=RT,capF=.6,pal='hot',op=1){const G=R.G,cap=Math.max(2,R.games*capF),w=G/(view[2]-view[0])*S+.6;let o='';
+ for(const[a,b,n]of R.cells){if(n<2)continue;const[x,y]=TP(a*G,b*G);if(x<view[0]-G||x>view[2]+G||y<view[1]-G||y>view[3]+G)continue;const f=Math.min(1,n/cap);
+  o+=`<rect x="${X(x)-w/2}" y="${Y(y)-w/2}" width="${w}" height="${w}" fill="${pal==='gold'?`hsl(${20+f*30},95%,${35+f*35}%)`:pal==='cool'?`hsl(${215-f*35},95%,${40+f*35}%)`:`hsl(${270+f*130},90%,${45+f*20}%)`}" opacity="${(.15+.7*f)*op}"/>`;}return o;}
+const layerBtns=(fn,piv)=>`<div class="mt" style="margin-left:8px">${[...(piv?[['pivot','Pivot wards']]:[]),['wards','Ward spots'],['routes','His routes']].map(([k,n])=>`<button class="${k===(WMlayer==='pivot'&&!piv?'wards':WMlayer)?'on':''}" onclick="WMlayer='${k}';${fn}">${n}</button>`).join('')}</div>`;
+const routeKey=`<div class="rkey"><span>Fewer games</span><i></i><span>Most games</span></div>`;
+let WMC={},WMside='blue';
+const WLANE={bot:{file:'',roles:['B','S'],vb:[6200,-120,14870,8550],name:'BOT SIDE'},mid:{file:'snaps_mid.json',roles:['M'],vb:[3000,3000,11800,11800],name:'MID'},top:{file:'snaps_top.json',roles:['T'],vb:[-120,6320,8550,14980],name:'TOP SIDE'}};
+const wardIcon=(x,y,col,n,R)=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${col}" fill-opacity=".07" stroke="${col}" stroke-dasharray="4 4" stroke-opacity=".8"/><g transform="translate(${x},${y})"><path d="M0,-12 L9,0 L0,12 L-9,0Z" fill="#0b0e13" stroke="${col}" stroke-width="2.5"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="${col}" font-family="Inter,sans-serif">${n}</text></g>`;
+const sideBtns=fn=>`<div class="mt">${['blue','red'].map(s=>`<button class="${s===WMside?'on':''}" onclick="WMside='${s}';${fn}">I'm ${s} side</button>`).join('')}</div>`;
+async function buildWardMap(lane){const el=document.getElementById('wm-'+lane);if(!el)return;const L=WLANE[lane];
+ if(!WMC[lane]){el.innerHTML='<div class="wmh">Working out the ward map…</div>';
+  if(!SN)SN=await (await fetch(D+'snaps.json')).json(); const data=SN.filter(a=>a.lane===lane); await loadNav();
+  const per=data.map(a=>gankWardCells(a,L.roles)).filter(Boolean);const T=8;
+  const keys=new Set();per.forEach(o=>Object.keys(o).forEach(k=>keys.add(k)));
+  const heat=[...keys].map(k=>({k,n:per.filter(o=>o[k]>=T).length}));
+  let left=per.map((o,i)=>i);const picks=[];
+  for(let r=0;r<3;r++){let best=null;for(const h of heat){const c=left.filter(i=>per[i][h.k]>=T);if(!c.length)continue;const avg=c.reduce((s,i)=>s+per[i][h.k],0)/c.length;
+    if(!best||c.length>best.c.length||(c.length===best.c.length&&avg>best.avg))best={k:h.k,c,avg};}
+   if(!best)break;const all=per.filter(o=>o[best.k]>=T).length,sec=per.map(o=>o[best.k]).filter(Boolean).sort((p,q)=>p-q);
+   picks.push({...best,all,med:sec[Math.floor(sec.length/2)]});left=left.filter(i=>!best.c.includes(i));}
+  WMC[lane]={per,heat,picks,cov:per.length-left.length,T,ok:data.filter(a=>a.ok).length};}
+ if(document.getElementById('wm-'+lane)!==el)return;
+ const {per,heat,picks,cov,T,ok}=WMC[lane],G=180,flip=WMside==='red',TP=(x,y)=>flip?[M-y,M-x]:[x,y],pt=k=>{const[a,b]=k.split(',').map(Number);return TP(a*G,b*G)};
+ const vb=L.vb,c1=TP(vb[0],vb[1]),c2=TP(vb[2],vb[3]),view=[Math.min(c1[0],c2[0]),Math.min(c1[1],c2[1]),Math.max(c1[0],c2[0]),Math.max(c1[1],c2[1])];
+ let svg=map({view,flip}),ov='';V=view;const mxN=Math.max(1,...heat.map(h=>h.n));
+ if(WMlayer==='routes'){await loadRT();ov+=routeLayer(TP,view);} else heat.filter(h=>h.n>=2).forEach(h=>{const[x,y]=pt(h.k),f=h.n/mxN;ov+=`<rect x="${X(x)-3.2}" y="${Y(y)-3.2}" width="6.4" height="6.4" rx="1.5" fill="hsl(${50+f*90},85%,55%)" opacity="${.12+.6*f}"/>`;});
+ const cols=['#7ff0b5','#ffd166','#8ec5ff'];
+ picks.forEach((p,i)=>{const[x,y]=cellXY(...nearestWalk(...cellOf(...pt(p.k))));ov+=wardIcon(X(x),Y(y),cols[i],i+1,900/(view[2]-view[0])*S);});
+ svg=svg.replace('</g></svg>',ov+'</g></svg>');
+ const names=['First ward','Second ward','Third ward'];
+ el.innerHTML=`<div class="no">${L.name} · ALL ${per.length} ${ON.toUpperCase()} GANK ATTEMPTS (${ok} WORKED)</div><div class="wmt">Anti-${ON} ward map</div><div class="bar">${sideBtns(`buildWardMap('${lane}')`)}${layerBtns(`buildWardMap('${lane}')`)}</div>${WMlayer==='routes'?routeKey:''}
+ <div class="wmg"><div>${svg}</div><div>
+ ${picks.length?picks.map((p,i)=>`<div class="wp" style="border-color:${cols[i]}55"><b style="color:${cols[i]}">◆${i+1} ${names[i]}</b><div>Sees him ${T}s+ early in <b>${p.all} of ${per.length}</b> ganks · median warning <b>${Math.round(p.med)}s</b></div><div class="dim">${i===0?'Place this first.':'Adds '+p.c.length+' ganks the ward'+(i>1?'s':'')+' above miss.'}</div></div>`).join('')+`<div class="wp"><b>Together:</b> ${cov} of ${per.length} ganks seen ${T}s+ early.</div>`:'<div class="wp">No spot on your side gives 8 s+ warning.</div>'}
+ <div class="cap">${WMlayer==='routes'?'<b>His routes:</b> where '+ON+' walked in minutes 1–14, across all '+RT.games+' games. Brighter = he walked there in more games. Paths are routed around walls between his once-a-minute positions. ':''}Colored squares (Ward spots view) = how often a ward there sees him 8 s+ early (greener = more ganks). Picks are made one at a time: each new ward covers the ganks the earlier ones miss. Normal ward (900 sight, walls block, no sight into brush), spots on your half + river only, ${ON} at ~360 speed. Stealth hides him from normal wards — a control ward on ◆1 also catches it. Gank attempt = ${ON} within 2200 of your laner in lane, before 15:00.</div></div></div>`;}
+let RP=null,RPph='all';
+let RPwho='shaco',RPres='all',RPal='camps',RPL=null,RPC=null,SBL='yi',SBR='pro';
+// Best-Yi filters: by enemy jungler (matchup) and by player. Per-game route cells from common/elite_games.json.
+let EG=null,RPopp='all',RPpl='all';
+async function loadEG(){if(!EG)EG=await (await fetch('common/elite_games.json')).json();return EG;}
+const egOn=()=>RPopp!=='all'||RPpl!=='all';
+const egPass=(g,o=RPopp,p=RPpl)=>(o==='all'||g.o===o)&&(p==='all'||g.n===p);
+function egLayer(key,lo,hi,res){const cnt={};let n=0;
+ for(const g of EG){if(!egPass(g))continue;if((res==='W'&&!g.w)||(res==='L'&&g.w))continue;n++;const s=new Set();
+  for(const m in g[key]){const mm=+m;if(mm<lo||mm>hi-1)continue;for(const k of g[key][m])for(const d of[0,200,-200,1,-1])s.add(k+d);}
+  s.forEach(k=>cnt[k]=(cnt[k]||0)+1);}
+ return{G:150,games:n,cells:Object.entries(cnt).map(([k,c])=>[Math.floor(k/200)-5,k%200-5,c])};}
+function egRP(RP0,key){if(!egOn())return RP0;const RP={...RP0},PHR={all:[1,14],early:[1,4],mid:[4,8],late:[8,14]};
+ for(const[b,r]of[['pro','all'],['proW','W'],['proL','L']]){RP[b]={};for(const ph in PHR)RP[b][ph]=egLayer(key,PHR[ph][0],PHR[ph][1],r);}return RP;}
+// ---- Camp order: which camps each group took, in what order (from once-a-minute positions + wall-aware routes)
+let MEP=null,OPP_P=null;const CSC=new Map();
+const CORD=[['blue',C.blue,'Blue','blue.png',0],['gromp',C.gromp,'Gromp','camp.png',0],['wolves',C.wolves,'Wolves','camp.png',0],['raptors',C.raptors,'Raptors','camp.png',0],['red',C.red,'Red','blue.png',0],['krugs',C.krugs,'Krugs','camp.png',0],
+ ['tscut',C.tscut,'Top scuttle','smallcamp.png',0],['bscut',C.bscut,'Bot scuttle','smallcamp.png',0],['drag',C.drag,'Dragon','dragon.png',0],['grubs',C.grubs,'Grubs','baron.png',0],
+ ...['blue','gromp','wolves','raptors','red','krugs'].map(k=>['e'+k,E[k],'Enemy '+({blue:'blue',gromp:'gromp',wolves:'wolves',raptors:'raptors',red:'red',krugs:'krugs'}[k]),k==='blue'||k==='red'?'blue.png':'camp.png',1]),
+ ['base',[400,420],'Back (base)','',2],['gap',[0,0],'… not seen','',3]];
+const CRAD={tscut:800,bscut:800,drag:900,grubs:900,base:1900};
+const PHW={all:[1,8,'1:00–8:00 · first clear, back, second clear'],early:[1,4,'1:00–4:00 · first clear'],mid:[4,8,'4:00–8:00'],late:[8,14,'8:00–14:00']};
+const CHAIN=['bscut','krugs','red','raptors','wolves','blue','gromp','tscut'];
+function snapCamp(x,y){let b=null,bd=1e9;for(const c of CORD){if(c[0]==='gap')continue;const d=Math.hypot(c[1][0]-x,c[1][1]-y),lim=c[0]==='base'?2200:1300;if(d<lim&&d<bd){bd=d;b=c;}}return b;}
+// Visits: the camp nearest each once-a-minute position, plus the camps on the usual clear line between two
+// minute marks (e.g. wolves at 2:00 and top scuttle at 3:00 → blue and gromp in between). Fill-ins are marked.
+function gameVisits(g,lo,hi){const key=lo+'-'+hi;let m=CSC.get(g);if(!m){m={};CSC.set(g,m);}if(m[key])return m[key];
+ const fl=(g.t??g.team)===200,F=([x,y])=>fl?[14866-x,14987-y]:[x,y],out=[];let prev=null;
+ for(const[mm,x,y]of g.p){if(mm<lo||mm>hi)continue;const c=snapCamp(...F([x,y]));if(!c){prev=null;continue;}
+  if(prev&&prev.m===mm-1&&prev.k!==c[0]){const a=CHAIN.indexOf(prev.k),b=CHAIN.indexOf(c[0]);
+   if(a>=0&&b>=0&&Math.abs(b-a)>1&&Math.abs(b-a)<=4){const st=b>a?1:-1,mid=[];for(let i=a+st;i!==b;i+=st)mid.push(CHAIN[i]);
+    mid.forEach((k,i)=>out.push([k,mm-1+(i+1)/(mid.length+1),1]));}
+   else if(a>=0&&b>=0&&Math.abs(b-a)>4)out.push(['gap',mm-.5,1]);}
+  else if(!prev&&out.length)out.push(['gap',mm-.5,1]);
+  if(!prev||prev.k!==c[0]||prev.m!==mm-1)out.push([c[0],mm,0]);else if(prev.k===c[0]){} prev={k:c[0],m:mm};}
+ return m[key]=out;}
+function campStats(games,ph){const[lo,hi]=PHW[ph]||PHW.all,first={},seq={};let n=0;
+ for(const g of games){n++;const v=gameVisits(g,lo,hi),seen=new Set(),s=[];
+  for(const[k,tm]of v){if(k==='gap'){if(s.length&&s[s.length-1]!=='gap'&&s.length<(ph==='early'?7:10))s.push('gap');continue;}if(seen.has(k))continue;seen.add(k);(first[k]=first[k]||[]).push(tm);if(s.length<(ph==='early'?7:10))s.push(k);}while(s[s.length-1]==='gap')s.pop();const sk=s.join('>');seq[sk]=(seq[sk]||0)+1;}
+ const med=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1];};
+ const list=CORD.filter(c=>c[0]!=='gap').map(c=>({k:c[0],pos:c[1],name:c[2],ico:c[3],side:c[4],share:n?(first[c[0]]||[]).length/n:0,t:first[c[0]]?med(first[c[0]]):99})).filter(o=>o.share>=.3).sort((a,b)=>a.t-b.t);
+ list.forEach((o,i)=>o.i=i+1);const tops=Object.entries(seq).filter(([s])=>s).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([s,c])=>({s:s.split('>'),c}));
+ return{n,list,tops,top:tops[0]||null};}
+const mmss=t=>{const m=Math.floor(t),s=Math.round((t-m)*60);return m+':'+String(s===60?59:s).padStart(2,'0');};
+const cIco=(k,sz)=>{const c=CORD.find(q=>q[0]===k);return c[3]?`<img src="icons/${c[3]}" alt="" style="width:${sz}px;height:${sz}px;vertical-align:middle${c[4]?';filter:sepia(1) hue-rotate(-50deg) saturate(4)':''}">`:'<span style="font-size:'+(sz-2)+'px">🏠</span>';};
+function campStrip(st,label,col){if(!st.n)return `<div class="cord"><span class="cl" style="color:${col}">${label}</span> <span class="dim">no games</span></div>`;
+ const nm=k=>CORD.find(q=>q[0]===k)[2],side=k=>CORD.find(q=>q[0]===k)[4];
+ const route=(r,j)=>`<div class="crow"><span class="crk${j?'':' c1'}" style="${j?'':'background:'+col+';color:#0b0e13'}">#${j+1}</span><span class="cpct">${Math.round(100*r.c/st.n)}%<i>${r.c} game${r.c>1?'s':''}</i></span><div class="cchips">${r.s.map((k,i)=>`${k==='gap'?'<span class="cchip gp" title="Between two minute marks the position was not near a camp, so the camps here are unknown">… ?</span>':`<span class="cchip${side(k)===1?' en':side(k)===2?' bs':''}"><b style="background:${j?'#8b93a3':col}">${r.s.slice(0,i+1).filter(q=>q!=='gap').length}</b>${cIco(k,16)}${nm(k)}</span>`}`).join('<span class="car">→</span>')}</div></div>`;
+ const rows=st.tops.filter(r=>r.c>1).map(route).join('')||'<div class="dim">Every game took a different route in this window — try a shorter time window.</div>';
+ const when=st.list.map(o=>`<span class="cw${o.side===1?' en':''}">${cIco(o.k,13)}${o.name} <i>~${mmss(o.t)} · ${Math.round(o.share*100)}%</i></span>`).join('');
+ return `<div class="cord"><div class="ch"><span class="cl" style="color:${col}">${label}</span> <span class="dim">camp order · ${(PHW[RPph]||PHW.all)[2]} · ${st.n} games · most common routes</span></div>${rows}${when?`<div class="cwh"><span class="dim">Camps taken in 30%+ of games, typical time:</span> ${when}</div>`:''}</div>`;}
+function campBadges(TP,st,col){if(RPal!=='camps'||!st.top||st.top.c<2)return'';let o='';
+ st.top.s.filter(k=>k!=='gap').forEach((k,i)=>{const c=CORD.find(q=>q[0]===k);if(!c[3])return;const[x,y]=TP(...c[1]),cx=X(x)+9,cy=Y(y)-9;
+  o+=`<g><circle cx="${cx}" cy="${cy}" r="8" fill="${col}" stroke="#0b0e13" stroke-width="1.5"/><text x="${cx}" y="${cy+3.4}" text-anchor="middle" font-size="10" font-weight="800" fill="#0b0e13" font-family="Inter,system-ui,sans-serif">${i+1}</text></g>`;});return o;}
+function campGames(who){const res=RPres==='W'||RPres==='L'?RPres:'all',f=g=>res==='all'||(res==='W'?g.w:!g.w);
+ if(who==='pro')return EG.filter(g=>egPass(g)).filter(f);if(who==='yi')return MEP.filter(f);return OPP_P;}
+function egBar(){const cnt=(f)=>{const c={};EG.forEach(g=>{const k=f(g);if(k)c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]);};
+ const opps=cnt(g=>egPass(g,'all',RPpl)?g.o:null),pls=cnt(g=>egPass(g,RPopp,'all')?g.n:null);
+ const nAll=EG.filter(g=>egPass(g,'all',RPpl)).length,nAllP=EG.filter(g=>egPass(g,RPopp,'all')).length,nON=EG.filter(g=>egPass(g,ON,RPpl)).length;
+ const oOpts=[['all',`All enemy junglers (${nAll})`],...(opps.some(([k])=>k===ON)?[]:[[ON,`vs ${ON} (0)`]]),...opps.map(([k,n])=>[k,`vs ${k} (${n})`])].sort((a,b)=>a[0]==='all'?-1:b[0]==='all'?1:a[0]===ON?-1:b[0]===ON?1:0);
+ const pOpts=[['all',`All players (${nAllP})`],...pls.map(([k,n])=>[k,`${k} (${n})`])];
+ const opt=(arr,cur)=>arr.map(([k,v])=>`<option value="${k.replace(/"/g,'&quot;')}"${k===cur?' selected':''}>${v}</option>`).join('');
+ const n=EG.filter(g=>egPass(g)).length;
+ return `<div class="bar egf"><span class="egl">BEST YI FILTER</span>
+  <label>Matchup <select onchange="RPopp=this.value;buildRoutes()">${opt(oOpts,RPopp)}</select></label>
+  <button class="${RPopp===ON?'on':''}" onclick="RPopp=RPopp===ON?'all':ON;buildRoutes()">vs ${ON} only</button>
+  <label>Player <select onchange="RPpl=this.value;buildRoutes()">${opt(pOpts,RPpl)}</select></label>
+  ${egOn()?`<button onclick="RPopp='all';RPpl='all';buildRoutes()">Clear</button>`:''}
+  <span class="dim">${n} game${n===1?'':'s'}${egOn()&&n>0&&n<5?' · small sample, read with care':''}${n===0?' · no games match — pick another filter':''}</span></div>`;}
+function diffLayer(TP,view,A,B,cA,cB){const G=A.G,w=G/(view[2]-view[0])*S+.6,m={};A.cells.forEach(([a,b,n])=>m[a+','+b]=n/A.games);B.cells.forEach(([a,b,n])=>m[a+','+b]=(m[a+','+b]||0)-n/B.games);let o='';
+ for(const k in m){const d=m[k];if(Math.abs(d)<.13)continue;const[a,b]=k.split(',').map(Number),[x,y]=TP(a*G,b*G),f=Math.min(1,Math.abs(d)/.45);o+=`<rect x="${X(x)-w/2}" y="${Y(y)-w/2}" width="${w}" height="${w}" fill="${d>0?cA:cB}" opacity="${.15+.75*f}"/>`;}return o;}
+async function buildRoutes(){const el=document.getElementById('wm-routes');if(!el)return;
+ if(!RPL){el.innerHTML='<div class="wmh">Loading routes…</div>';const [a,b,o]=await Promise.all([fetch('common/routes_ph.json').then(r=>r.json()),fetch('common/routes_cmp.json').then(r=>r.json()),loadOppRoutes(),loadEG(),loadNav(),fetch('common/me_paths.json').then(r=>r.json()).then(d=>MEP=d),fetch(D+'paths.json').then(r=>r.json()).then(d=>OPP_P=d)]);RPL={...a,shaco:o.lanes};RPC={...b,shaco:o.camps};}
+ const RP=egRP(RPal==='camps'?RPC:RPL,RPal==='camps'?'C':'L');
+ if(document.getElementById('wm-routes')!==el)return;
+ const flip=WMside==='red',TP=(x,y)=>!flip?[x,y]:RPal==='camps'?[14866-x,14987-y]:[M-y,M-x],view=[-120,-120,14870,14980];V=view;
+ const PH={all:['All (1–14)',.6],early:['1:00–4:00 · first clear',.45],mid:['4:00–8:00 · first ganks',.45],late:['8:00–14:00 · objectives',.45]};
+ const WHO={shaco:ON,yi:'Me (Yi)',pro:'Best Yi (Master+)',cmp:'Me vs best',both:'Me vs '+ON,sbs:'Side by side'};
+ if(RPwho==='cmp'&&RPres==='D')RPres='all';
+ const sel=(base)=>RPres==='W'?RP[base+'W']:RPres==='L'?RP[base+'L']:RP[base];
+ const C={me:'#4fb4ff',pro:'#ffc23d',win:'#3ed492',loss:'#ff5a5f'};
+ let lay='',keys='';
+ const k2=(a,ca,b,cb)=>`<div class="rkey"><i style="width:14px;background:${ca}"></i><span>${a}</span><i style="width:14px;background:${cb}"></i><span>${b}</span></div>`;
+ const coolKey=`<div class="rkey"><span>Fewer games</span><i style="background:linear-gradient(90deg,hsl(215,95%,40%),hsl(198,95%,58%),hsl(180,95%,75%))"></i><span>Most games · you</span></div>`;
+ const goldKey=`<div class="rkey"><span>Fewer games</span><i style="background:linear-gradient(90deg,hsl(20,95%,35%),hsl(35,95%,52%),hsl(50,95%,70%))"></i><span>Most games · best Yi</span></div>`;
+ if(RPwho==='shaco'){lay=routeLayer(TP,view,RP.shaco[RPph],PH[RPph][1],'hot');keys=routeKey;}
+ else if(RPwho==='both'){lay=routeLayer(TP,view,RP.shaco[RPph],PH[RPph][1],'hot',.75)+routeLayer(TP,view,sel('yi')[RPph],PH[RPph][1],'cool',.75);keys=routeKey.replace('Most games','Most games · '+ON)+coolKey;}
+ else if(RPwho==='cmp'){lay=diffLayer(TP,view,sel('yi')[RPph],sel('pro')[RPph],C.me,C.pro);keys=k2('you go there more',C.me,'best Yi players go there more',C.pro);}
+ else{const base=RPwho==='yi'?'yi':'pro';
+  if(RPres==='D'){lay=diffLayer(TP,view,RP[base+'W'][RPph],RP[base+'L'][RPph],C.win,C.loss);keys=k2('more in wins',C.win,'more in losses',C.loss);}
+  else{lay=routeLayer(TP,view,sel(base)[RPph],PH[RPph][1],base==='yi'?'cool':'gold');keys=base==='yi'?coolKey:goldKey;}}
+ const CCOL={yi:'#4fb4ff',pro:'#ffc23d',shaco:'#ff8f91'},CLAB={yi:'You',pro:'Best Yi',shaco:ON};
+ const CST={};const cst=w=>CST[w]||(CST[w]=campStats(campGames(w),RPph));
+ const single=['yi','pro','shaco'].includes(RPwho)&&RPres!=='D';
+ if(single)lay+=campBadges(TP,cst(RPwho),CCOL[RPwho]);
+ const strips=RPwho==='sbs'?'':(RPwho==='cmp'?['yi','pro']:RPwho==='both'?['yi','shaco']:[RPwho]).map(w=>campStrip(cst(w),CLAB[w],CCOL[w])).join('')+(RPal!=='camps'&&single?'<div class="dim" style="font-size:11px;margin:2px 0 6px">Numbered badges (route #1) show on the map only in “Line up by camps”.</div>':'');
+ let svg=map({view,flip});svg=svg.replace('</g></svg>',lay+'</g></svg>');
+ const SBN={yi:'Me (Yi)',pro:'Best Yi (Master+)',shaco:ON},SBP={yi:'cool',pro:'gold',shaco:'hot'};
+ const sbsMap=(who)=>{const d=who==='shaco'?RP.shaco:sel(who);let s=map({view,flip});return s.replace('</g></svg>',routeLayer(TP,view,d[RPph],PH[RPph][1],SBP[who])+campBadges(TP,cst(who),CCOL[who])+'</g></svg>')+campStrip(cst(who),CLAB[who],CCOL[who]);};
+ const sbsPick=(side,cur)=>`<div class="mt">${Object.entries(SBN).map(([k,v])=>`<button class="${k===cur?'on':''}" onclick="${side}='${k}';buildRoutes()">${v}</button>`).join('')}</div>`;
+ const sbsN=who=>who==='shaco'?RP.shaco.all.games+' games':(who==='yi'?(RPres==='W'?RP.yiW:RPres==='L'?RP.yiL:RP.yi):(RPres==='W'?RP.proW:RPres==='L'?RP.proL:RP.pro)).all.games+' games';
+ if(RPwho==='sbs'){if(RPres==='D')RPres='all';keys=routeKey.replace('Most games','Most games · '+ON)+coolKey+goldKey;}
+ const nm={yi:RP.yi.all.games,yW:RP.yiW.all.games,yL:RP.yiL.all.games,p:RP.pro.all.games,pW:RP.proW.all.games,pL:RP.proL.all.games,s:RP.shaco.all.games};
+ const resTxt={all:'',W:'won ',L:'lost ',D:''}[RPres];
+ const title={shaco:'His routes',yi:'Your Yi routes',pro:'Best Yi players\' routes',cmp:'You vs the best Yi players',both:'Your routes vs '+ON+'\'s',sbs:'Side by side'}[RPwho];
+ const resBtns=RPwho==='shaco'?'':`<div class="mt" style="margin-left:8px">${[['all','All games'],['W','Wins'],['L','Losses'],...(RPwho==='cmp'||RPwho==='sbs'?[]:[['D','Wins vs losses']])].map(([k,v])=>`<button class="${k===RPres?'on':''}" onclick="RPres='${k}';buildRoutes()">${v}</button>`).join('')}</div>`;
+ const expl={shaco:`<b>${ON}</b> = ${nm.s} ${ON} jungle games.`,
+  yi:`<b>You</b> = your ${RPres==='W'?nm.yW+' won':RPres==='L'?nm.yL+' lost':nm.yi} Master Yi jungle games (Remove Scoundrel).`,
+  pro:`<b>Best Yi</b> = ${RPres==='W'?nm.pW+' won':RPres==='L'?nm.pL+' lost':nm.p} Master Yi jungle games from ${egOn()?[RPpl!=='all'?RPpl:'Master+ Yi players',RPopp!=='all'?'vs '+RPopp:''].filter(Boolean).join(' '):'14 Master, Grandmaster and Challenger Yi players'} (${nm.pW} wins, ${nm.pL} losses).`,
+  cmp:`<b>Me vs best</b> = share of your ${resTxt}games minus share of their ${resTxt}games that walked each spot. Blue = you go there more, gold = they go there more. Shown when the gap is 13%+ of games.`,
+  both:`<b>Both</b> = your routes (blue) over ${ON}'s (orange). Overlap = where you two cross paths.`,sbs:''}[RPwho];
+ const dExpl=RPres==='D'&&RPwho!=='cmp'?' <b>Wins vs losses:</b> share of won games minus share of lost games that walked each spot (green = more in wins, red = more in losses). Shown when the gap is 13%+ of games.':'';
+ el.innerHTML=`<div class="no">ROUTES · MINUTES 1–14</div><div class="wmt">${title} — full map</div>
+ <div class="bar"><div class="mt">${Object.entries(WHO).map(([k,v])=>`<button class="${k===RPwho?'on':''}" onclick="RPwho='${k}';buildRoutes()">${v}</button>`).join('')}</div></div>
+ ${(RPwho==='pro'||RPwho==='cmp'||(RPwho==='sbs'&&(SBL==='pro'||SBR==='pro')))?egBar():''}
+ <div class="bar"><div class="mt">${[['camps','Line up by camps'],['lanes','Line up by lanes']].map(([k,v])=>`<button class="${k===RPal?'on':''}" onclick="RPal='${k}';buildRoutes()">${v}</button>`).join('')}</div><div style="margin-left:8px">${sideBtns('buildRoutes()')}</div><div class="mt" style="margin-left:8px">${Object.entries(PH).map(([k,[v]])=>`<button class="${k===RPph?'on':''}" onclick="RPph='${k}';buildRoutes()">${v}</button>`).join('')}</div>${resBtns}</div>
+ <div style="display:flex;gap:18px;flex-wrap:wrap">${keys}</div>
+ ${strips}${strips?'<div class="dim" style="font-size:11px;margin:0 0 6px">How camp order is read: Riot saves each player\'s position once a minute. Each position is named by the nearest camp; camps between two minute marks are filled in along the usual clear line (wolves at 2:00 and top scuttle at 3:00 → blue and gromp in between). “… ?” = the position was not near a camp, so that part is unknown. Numbered badges on the map = route #1.</div>':''}
+ ${RPwho==='sbs'?`<div class="sbs"><div><div class="sbh">${sbsPick('SBL',SBL)}<span>${sbsN(SBL)}</span></div>${sbsMap(SBL)}</div><div><div class="sbh">${sbsPick('SBR',SBR)}<span>${sbsN(SBR)}</span></div>${sbsMap(SBR)}</div></div><div class="cap">Same time window, side, result and alignment on both maps. Brighter = walked there in more games. ${RPal==='camps'?'Lined up by camps (best for clears).':'Lined up by lanes (best for ganks).'}</div>`:`<div class="rtg"><div>${svg}</div>
+ <div class="cap">${expl}${dExpl} Brighter = walked there in more games. Paths are routed around walls between once-a-minute positions, so they are likely routes, not exact steps. Everyone is shown from your side: your jungle is ${flip?'top right':'bottom left'}. ${RPal==='camps'?'<b>Line up by camps:</b> red-side games are turned 180° so camps match (your red buff on your red buff). Best for clears. Top and bot lane swap for those games.':'<b>Line up by lanes:</b> red-side games are mirrored so lanes match (bot on bot). Best for ganks. Camps do not match for those games, so the first clear blurs.'}</div></div>`}<div id="cc-box"></div>`;clearCheck().then(h=>{const c=document.getElementById('cc-box');if(c)c.innerHTML=h;}).catch(e=>{});}
+let CP=null;
+const CAMPS={'blue buff':[3821,8101],'gromp':[2110,8450],'wolves':[3780,6440],'raptors':[6940,5430],'red buff':[7765,4108],'krugs':[8400,2700],'top scuttle':[4400,9600],'bot scuttle':[10500,5000]};
+function campOf(x,y){if(Math.hypot(x-400,y-420)<2600)return'base';if(x+y>M+900)return'enemy jungle';
+ let b=null,bd=1e9;for(const k in CAMPS){const d=Math.hypot(CAMPS[k][0]-x,CAMPS[k][1]-y);if(d<bd){bd=d;b=k;}}return bd<2300?b:(Math.abs(x-y)<1500?'mid lane':'lane');}
+function clearStats(games,flipTeam){const n=games.length,at={2:{},3:{},4:{}},seq={};
+ for(const g of games){const s=[];for(const m of[2,3,4]){const r=g.p.find(q=>q[0]===m);if(!r)continue;let[x,y]=[r[1],r[2]];if(g.t===flipTeam)[x,y]=[14866-x,14987-y];const c=campOf(x,y);at[m][c]=(at[m][c]||0)+1;s.push(c);}const k=s.join(' → ');seq[k]=(seq[k]||0)+1;}
+ const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);const sq=top(seq);
+ return{n,at:{2:top(at[2]),3:top(at[3]),4:top(at[4])},seq:sq,distinct:sq.length};}
+async function clearCheck(){if(!CP){const [c,o]=await Promise.all([fetch('common/clearpos.json').then(r=>r.json()),fetch(D+'clearpos_opp.json').then(r=>r.json())]);CP={...c,shaco:o};}
+ const res=RPres==='W'||RPres==='L'?RPres:'all',f=g=>res==='all'||(res==='W'?g.w:!g.w);
+ const proG=egOn()&&EG?EG.filter(g=>egPass(g)).map(g=>({t:g.t,w:g.w,p:g.p})):CP.pro;const me=clearStats(CP.yi.filter(f),200),pro=clearStats(proG.filter(f),200),sh=clearStats(CP.shaco,200);
+ const pct=(v,n)=>Math.round(100*v/n)+'%',cell=(s,m)=>s.at[m][0]?`<b>${s.at[m][0][0]}</b> <span class="dim">${pct(s.at[m][0][1],s.n)}</span>`:'—';
+ const tag=res==='W'?' (wins)':res==='L'?' (losses)':'';
+ // plain-language read
+ const say=[];const m2=me.at[2][0]?.[0],p2=pro.at[2][0]?.[0],m3=me.at[3][0],p3=pro.at[3][0];
+ const order=['red buff','krugs','raptors','wolves','blue buff','gromp','top scuttle'];
+ if(m2&&p2&&m2!==p2){const d=order.indexOf(p2)-order.indexOf(m2);say.push(d>0?`At 2:00 you are usually at <b>${m2}</b>; they are at <b>${p2}</b> — about ${d} camp${d>1?'s':''} ahead of you.`:`At 2:00 you are usually at <b>${m2}</b>; they are at <b>${p2}</b>.`);}
+ else if(m2)say.push(`At 2:00 you and the best Yi players are both usually at <b>${m2}</b>.`);
+ if(m3&&p3)say.push(`You reach <b>top scuttle by 3:00</b> in ${pct((me.at[3].find(a=>a[0]==='top scuttle')||[0,0])[1],me.n)} of games; they do in ${pct((pro.at[3].find(a=>a[0]==='top scuttle')||[0,0])[1],pro.n)}.`);
+ say.push(`Your most-used clear covers ${pct(me.seq[0][1],me.n)} of your games (${me.distinct} different routes in ${me.n} games). Theirs covers ${pro.n?pct(pro.seq[0][1],pro.n):'—'} (${pro.distinct} routes in ${pro.n} games).`);
+ return `<div class="cc"><div class="sth">CLEAR CHECK${tag} — where each group is at 2:00, 3:00 and 4:00 (camps lined up)</div>
+ <table class="tb cct"><tr><th></th><th>2:00</th><th>3:00</th><th>4:00</th><th>Most-used route</th></tr>
+ <tr><td><b style="color:#4fb4ff">You</b> <span class="dim">${me.n} games</span></td><td>${cell(me,2)}</td><td>${cell(me,3)}</td><td>${cell(me,4)}</td><td>${me.seq[0][0]} <span class="dim">${pct(me.seq[0][1],me.n)}</span></td></tr>
+ <tr><td><b style="color:#ffc23d">Best Yi</b> <span class="dim">${pro.n} games</span></td><td>${cell(pro,2)}</td><td>${cell(pro,3)}</td><td>${cell(pro,4)}</td><td>${pro.n?pro.seq[0][0]+' <span class="dim">'+pct(pro.seq[0][1],pro.n)+'</span>':'—'}</td></tr>
+ <tr><td><b style="color:#ff8f91">${ON}</b> <span class="dim">${sh.n} games, his side</span></td><td>${cell(sh,2)}</td><td>${cell(sh,3)}</td><td>${cell(sh,4)}</td><td>${sh.seq[0][0]} <span class="dim">${pct(sh.seq[0][1],sh.n)}</span></td></tr></table>
+ <ul class="ccs">${say.map(s=>`<li>${s}</li>`).join('')}</ul>
+ <div class="sth" style="margin-top:12px">HOW TO BE MORE CONSISTENT</div>
+ <ol class="ccs"><li><b>One route every game:</b> red → krugs → raptors → wolves → blue → gromp → scuttle. Change it only for a planned invade or a clear gank.</li>
+ <li><b>Reset every auto:</b> auto → W → auto through the whole clear.</li>
+ <li><b>No dead walking:</b> fight each camp while pulling it toward the next one.</li>
+ <li><b>Practice tool:</b> run the route 5 times. Note your time at wolves and at scuttle. Target: wolves by 2:00, scuttle by 3:00.</li>
+ <li><b>Check in games:</b> after 5 games, ask Shadow to refresh this data from your Lab and compare again.</li></ol>
+ <div class="sth" style="margin-top:12px">WATCH THE CLEAR</div>
+ <div class="ccv"><a href="https://www.youtube.com/watch?v=ebQ3iIvj6zo" target="_blank" rel="noopener">▶ Red start full clear · 2:49 · 1 smite (patch 26.18)</a>
+ <a href="https://www.youtube.com/watch?v=Jo4Hv7BrgU4" target="_blank" rel="noopener">▶ Blue start full clear · 2:46 · 1 smite (patch 26.18)</a>
+ <a href="https://www.youtube.com/watch?v=zK-cvpeK-J4" target="_blank" rel="noopener">▶ Sawyer — how to play Yi jungle, Season 16 (Nov 14, 2026)</a></div>
+ <div class="cap">Positions are Riot's once-a-minute snapshots, named by the nearest camp. "Base" = back in fountain; "enemy jungle" = across the river. Red-side games are turned 180° so camps match. Video clears are practice-tool speedruns; a clean in-game full clear is closer to 3:15.</div></div>`;}
+let DW=null;
+// Pivot wards (hub_build/pivots.js → pivots.json): spots where seeing him tells you which way he goes next.
+let PV=null,PVsel=null;
+const PK={bot:['bot side','#ff6b6e'],top:['top side','#ffb35c'],mid:['mid','#c792ff'],farm:['his jungle','#8d97a6'],invade:['your jungle','#ff4d8d'],base:['his base','#5c6675'],yourbase:['your base','#5c6675']};
+async function buildPivot(el){
+ if(!PV){el.innerHTML='<div class="wmh">Loading pivot wards…</div>';PV=await (await fetch('pivots.json')).json();await loadNav();}
+ if(document.getElementById('wm-deep')!==el)return;
+ const P=PV[OPP.tag]||PV[OPP.key];const flip=WMside==='red',TP=(x,y)=>flip?[14866-x,14987-y]:[x,y];V=[-120,-120,14870,14980];
+ const head0=`<div class="no">FOR YOU · ${P?P.games:0} ${ON.toUpperCase()} GAMES · MINUTES 1–14</div><div class="wmt">Deep wards in ${ON}'s jungle</div><div class="bar">${sideBtns('buildDeep()')}${layerBtns('buildDeep()',1)}</div>`;
+ if(!P||!P.picks.length){el.innerHTML=head0+`<div class="pvnone">Too few ${ON} games for a pivot read yet. More games come with the next Riot API pull.</div>`;return;}
+ const picks=P.picks,cols=['#7ff0b5','#ffd166','#8ec5ff'];
+ if(PVsel==null||PVsel>=picks.length){const i=picks.findIndex(q=>['bot','top','mid','invade'].includes(q.dests[0].k));PVsel=i<0?0:i;}
+ let svg=map({view:V,flip}),ov='';const mx=Math.max(1,...P.heat.map(h=>h[2]));
+ P.heat.forEach(([a,b,v])=>{const[x,y]=TP(a,b),f=v/mx;if(f<.12)return;const w=300/14990*S*.86;ov+=`<rect x="${X(x)-w/2}" y="${Y(y)-w/2}" width="${w}" height="${w}" rx="1.2" fill="hsl(${50+f*90},85%,55%)" opacity="${.08+.5*f}"/>`;});
+ const wardAt=q=>{const[x,y]=cellXY(...nearestWalk(...cellOf(...TP(q.x,q.y))));return[x,y];};
+ const L=[],avoid=[];
+ picks.forEach((q,i)=>{if(i===PVsel)return;const[x,y]=wardAt(q);ov+=`<g opacity=".45" style="cursor:pointer" onclick="PVsel=${i};buildDeep()">${wardIcon(X(x),Y(y),cols[i],i+1,900/14990*S)}</g>`;});
+ const q=picks[PVsel],[wx,wy]=wardAt(q),tot=q.dests.reduce((a,d)=>a+d.n,0);
+ q.dests.filter(d=>d.n/tot>=.12).forEach((d,j)=>{const[tx,ty]=TP(d.x,d.y),[c1,c2]=PK[d.k]||['?','#fff'],f=d.n/tot,main=j===0;
+  if(Math.hypot(tx-wx,ty-wy)<700){ov+=`<circle cx="${X(wx)}" cy="${Y(wy)}" r="${900/14990*S+6}" fill="none" stroke="${c2}" stroke-width="${2+6*f}" opacity=".8"/>`;L.push({p:[wx+300,wy+1100],text:`${c1} ${Math.round(f*100)}%`,col:c2});return;}
+  const mxp=(wx+tx)/2-(ty-wy)*.12,myp=(wy+ty)/2+(tx-wx)*.12,pts=[[wx,wy],[mxp,myp],[tx,ty]],dd=curve(pts),w=2+7*f;
+  ov+=`<path d="${dd}" fill="none" stroke="${c2}" stroke-width="${w+7}" opacity=".13" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="${c2}" stroke-width="${w}" stroke-linecap="round" ${main?'':'stroke-dasharray="9 7"'} opacity="${main?.95:.7}"/>`+head([mxp,myp],[tx,ty],c2,9+w);
+  L.push({p:[tx,ty],text:`${c1} ${Math.round(f*100)}%`,col:c2});avoid.push([X(tx),Y(ty),10]);});
+ const top=q.dests[0],lane=['bot','top','mid'].includes(top.k);let waitXY=null;
+ if(lane){const[tx,ty]=TP(top.x,top.y),hb=TP(900,900),k2=.3;waitXY=cellXY(...nearestWalk(...cellOf(tx+(hb[0]-tx)*k2,ty+(hb[1]-ty)*k2)));
+  ov+=`<circle cx="${X(waitXY[0])}" cy="${Y(waitXY[1])}" r="20" fill="#f7d35c" fill-opacity=".08" stroke="#f7d35c" stroke-dasharray="4 4"/><g transform="translate(${X(waitXY[0])},${Y(waitXY[1])})"><path d="M0,-11 L8,0 L0,11 L-8,0Z" fill="#0b0e13" stroke="#f7d35c" stroke-width="2.5"/><circle r="2.6" fill="#f7d35c"/></g>`;
+  L.push({p:[waitXY[0],waitXY[1]-700],text:'You: wait here',col:'#f7d35c'});avoid.push([X(waitXY[0]),Y(waitXY[1]),14]);}
+ ov+=wardIcon(X(wx),Y(wy),cols[PVsel],PVsel+1,900/14990*S);avoid.push([X(wx),Y(wy),16]);
+ ov+=placeTags(L,avoid);
+ svg=svg.replace('</g></svg>',ov+'</g></svg>');const mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ const CALL={bot:l=>`Ping bot and walk to the wait spot. You get about <b>${l} s</b> warning.`,top:l=>`Ping top and walk to the wait spot. You get about <b>${l} s</b> warning.`,mid:l=>`Ping mid and come through your raptors. About <b>${l} s</b> warning.`,farm:()=>`He's farming his own camps: no gank from here. Play the other side of the map or take scuttle.`,invade:l=>`He's coming into your jungle in about <b>${l} s</b>. Stay near your camps with your laners close.`,base:()=>`He's backing: free window for scuttle or a lane push.`,yourbase:()=>`Rare: he's deep on your side. Group up.`};
+ const cardH=(p,i)=>{const t=p.dests.reduce((a,d)=>a+d.n,0),d0=p.dests[0];
+  return `<button class="pvc${i===PVsel?' on':''}" style="--c:${cols[i]}" onclick="PVsel=${i};buildDeep()">
+  <div class="pvh"><span class="pvd">◆${i+1}</span><span>${p.phase}</span><b>${mmss(p.t)}</b></div>
+  <div class="pvs">Sees him in <b>${p.n} of ${P.games}</b> games${p.n<10?' <span class="pvsm">small sample</span>':''}. When it does, a minute later he is:</div>
+  <div class="pvbar">${p.dests.map(d=>`<i style="flex:${d.n};background:${(PK[d.k]||[0,'#888'])[1]}" title="${(PK[d.k]||[d.k])[0]} ${Math.round(100*d.n/t)}%"></i>`).join('')}</div>
+  <div class="pvl">${p.dests.map(d=>`<span><i style="background:${(PK[d.k]||[0,'#888'])[1]}"></i>${(PK[d.k]||[d.k])[0]} <b>${Math.round(100*d.n/t)}%</b></span>`).join('')}</div>
+  ${i===PVsel?`<div class="pvcall"><span>If you see him here</span>${(CALL[d0.k]||CALL.farm)(d0.lead)}</div>`:''}</button>`;};
+ el.innerHTML=head0+`<div class="wmg"><div>${svg}</div><div>${picks.map(cardH).join('')}
+ <div class="cap"><b>Pivot wards</b> are spots where seeing ${ON} tells you which way he goes next, so you can move before he gets there. Each pick is the best spot and time in its phase: it sees him in many games, and what he does next is most one-sided (lanes count more than farming). Click a card or a faded ◆ to switch. Warning = median seconds from the ward spotting him until he reaches that area. Built from his once-a-minute positions with a 360-speed walk around walls; normal ward (900 sight, walls block, brush hides him), 90 s life. Stealth and dashes are not modelled, so treat it as a lead, not proof.</div></div></div>`;}
+let DWfirst=true;
+async function buildDeep(){const el=document.getElementById('wm-deep');if(!el)return;if(DWfirst){DWfirst=false;WMlayer='pivot'}if(WMlayer==='pivot')return buildPivot(el);
+ if(!DW){el.innerHTML='<div class="wmh">Loading deep wards…</div>';DW=await (await fetch(D+'deepwards.json')).json();await loadNav();}
+ if(document.getElementById('wm-deep')!==el)return;
+ const flip=WMside==='red',TP=(x,y)=>flip?[14866-x,14987-y]:[x,y],G=DW.G;V=[-120,-120,14870,14980];let svg=map({view:V,flip}),ov='';
+ const mxN=Math.max(1,...DW.heat.map(h=>h[2]));
+ if(WMlayer==='routes'){const o=await loadOppRoutes();ov+=routeLayer(TP,V,o.camps.all);} else DW.heat.filter(h=>h[2]>=3).forEach(([a,b,n])=>{const[x,y]=TP(a*G,b*G),f=n/mxN;ov+=`<rect x="${X(x)-2.4}" y="${Y(y)-2.4}" width="4.8" height="4.8" rx="1" fill="hsl(${50+f*90},85%,55%)" opacity="${.1+.6*f}"/>`;});
+ const cols=['#7ff0b5','#ffd166','#8ec5ff'];
+ DW.picks.forEach((p,i)=>{const[x,y]=cellXY(...nearestWalk(...cellOf(...TP(p.a*G,p.b*G))));ov+=wardIcon(X(x),Y(y),cols[i],i+1,900/14990*S);});
+ svg=svg.replace('</g></svg>',ov+'</g></svg>');const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ el.innerHTML=`<div class="no">FOR YOU · ${DW.games} ${ON.toUpperCase()} GAMES · MINUTES 1–14</div><div class="wmt">Deep wards in ${ON}'s jungle</div><div class="bar">${sideBtns('buildDeep()')}${layerBtns('buildDeep()',1)}</div>${WMlayer==='routes'?routeKey:''}
+ <div class="wmg"><div>${svg}</div><div>
+ ${DW.picks.map((p,i)=>`<div class="wp" style="border-color:${cols[i]}55"><b style="color:${cols[i]}">◆${i+1} ${p.phase}</b><div>Place at <b>${mmss(p.t)}</b> → sees him in <b>${p.n} of ${DW.games}</b> games before it expires</div><div class="dim">${p.note}</div></div>`).join('')}
+ <div class="cap">${WMlayer==='routes'?'<b>His routes:</b> where '+ON+' walked in minutes 1–14, across all '+RT.games+' games. Brighter = more games. ':''}Each pick is the spot and time that saw ${ON} in the most games during that phase. A ward is counted for 90 s (trinket ward). Colored squares = best count at any time (greener = more games). Spots are in his half of the map, outside his turrets. Normal ward (900 sight, walls block, no sight into brush). He walks ~360 speed between his once-a-minute positions; stealth and dashes are not modelled. Red side view turns the same data 180° so camps match.</div></div></div>`;}
+async function pickSnap(ids){if(ids.length===1) return openSnap(ids[0]);
+ document.getElementById('snap').classList.add('on');const b=document.getElementById('sbody');
+ if(!SN){try{SN=await (await fetch(D+'snaps.json')).json()}catch(e){b.innerHTML='Could not load snapshots.';return}}
+ b.innerHTML=`<div class="no">${ids.length} GANKS AT THIS SPOT</div><div class="t">Pick one</div><div class="pick">${ids.map(i=>{const a=SN[i];return `<button onclick="openSnap(${i})">${a.m}:00 · ${a.lane} · ${a.snap[a.m].filter(r=>r[0]==='y'&&(a.lane==='mid'?r[1]==='M':a.lane==='top'?r[1]==='T':(r[1]==='B'||r[1]==='S'))).map(r=>r[11]).join(' + ')}</button>`}).join('')}</div>`;}
+function closeSnap(){document.getElementById('snap').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSnap()});
+// start-up runs last, so every tab's code is loaded before the saved tab opens
+async function boot(){
+ document.getElementById('oppname').textContent=ON; document.title='Yi vs '+ON+' — Playbook';
+ document.getElementById('heroImg').src='../../assets/champ/'+OPP.key+'.png';document.getElementById('heroSub').textContent=`${OPP.games} ${ON} jungle games · you are bottom-left, he is top-right${OPP.games<15?' · thin sample':''}`;
+ document.getElementById('opps').innerHTML=`<select id="oppSel" aria-label="Enemy jungler" style="min-height:40px;font-size:16px;background:#0b0e13;color:#e8e2d2;border:1px solid #2a3442;border-radius:8px;padding:4px 8px;max-width:260px">${OPPS.map(o=>`<option value="${o.tag}"${o===OPP?' selected':''}>${o.name} · ${o.games} game${o.games===1?"":"s"}${o.games<15?' (thin)':''}</option>`).join('')}</select><a class="hbtn" href="../../index.html#jg-tracking-${OPP.tag}" target="_top">JG tracking ↗</a><a class="hbtn" href="../../index.html#build-lab" target="_top">Build Lab ↗</a>`;
+ document.getElementById('oppSel').onchange=e=>{location.hash=e.target.value;location.reload()};
+ addEventListener('hashchange',()=>{if(location.hash.slice(1)!==OPP.tag&&OPPS.some(o=>'#'+o.tag===location.hash))location.reload()});
+ const cd=await (await fetch(D+'cards.json')).json();
+ PLAYS=cd.plays; LANES=cd.lanes; GK=cd.gk||{}; ATT=cd.att||[]; ALL=[...PLAYS,...LANES];
+ document.getElementById('foot').innerHTML=cd.foot||'';
+ ['All phases',...PLAYS.map(p=>p.t),...LANES.map(p=>'Gank · '+p.t.split(' ')[0]),'Deep wards (you)','Routes (heat map)'].forEach((n,j)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(j-1);tabs.appendChild(b)});
+ let s=-1;try{s=+(localStorage.getItem('yiPlay')??-1)}catch(e){} show(isNaN(s)||s>ALL.length+1?-1:s);}
+boot().catch(e=>{document.getElementById('grid').innerHTML='<div class="wmh">Could not load this matchup: '+e.message+'</div>';});
+</script>
+<script src="../../assets/counter.js"></script>
+<script>fetch('../draft/counters.json').then(r=>r.json()).then(d=>{const c=d.cards[OPP.tag]||d.cards[OPP.key];if(c&&window.counterCard)document.getElementById('qcWrap').innerHTML=counterCard(c,{build:true});}).catch(()=>{});</script>
+<!-- Yi Hub map skin (Made by: Shadow, 2026-12-05): swaps the flat minimap for the HD top-down Rift stitched from
+     replay camera shots (pages/playbooks/rift_hd.jpg, same game area as map11.png), everything else stays on top. -->
+<style>#yiSkin{position:fixed;right:14px;bottom:14px;z-index:9000;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,12,16,.88);border:1px solid rgba(255,255,255,.14);font:700 12px Inter,system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#yiSkin span{color:#8d97a6;padding:4px 6px 4px 9px}#yiSkin button{border:0;background:transparent;color:#c9d1dc;padding:4px 11px;border-radius:999px;font:inherit;cursor:pointer}
+#yiSkin button.on{background:#ffd166;color:#14110a}</style>
+<script>(function(){const K='yihub-mapskin';let s='hd';try{s=localStorage.getItem(K)||'hd'}catch(e){}
+const HD='saturate(.9) brightness(.62) contrast(1.06)';
+function apply(){document.querySelectorAll('image').forEach(im=>{const h=im.getAttribute('href')||'';
+  if(/map11\.png$/.test(h)&&s==='hd'){if(im.dataset.f===undefined)im.dataset.f=im.getAttribute('style')||'';im.setAttribute('href',h.replace(/map11\.png$/,'rift_hd.jpg'));im.setAttribute('style',(im.dataset.f||'').replace(/filter:[^;"]*;?/,'')+';filter:'+HD)}
+  else if(/rift_hd\.jpg$/.test(h)&&s!=='hd'){im.setAttribute('href',h.replace(/rift_hd\.jpg$/,'map11.png'));im.setAttribute('style',im.dataset.f||'')}})}
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;apply()})}}).observe(document.documentElement,{subtree:true,childList:true});
+function bar(){if(document.getElementById('yiSkin'))return;const b=document.createElement('div');b.id='yiSkin';b.innerHTML='<span>Map</span><button data-v="hd">HD</button><button data-v="classic">Classic</button>';
+  b.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x.dataset.v===s);x.onclick=()=>{s=x.dataset.v;try{localStorage.setItem(K,s)}catch(e){}b.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));apply()}});document.body.appendChild(b)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{bar();apply()});else{bar();apply()}})();</script>
+</body></html>

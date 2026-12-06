@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!--
+  Project:      digital me > Shadow LoL coach app
+  What it does: Master Yi first-clear drill card for TJ's second monitor. Route, done-by
+                times, auto-attack counts and the exact button order per camp, plus the
+                moments to check allies with F2-F5. Two routes: Blue start and Red start.
+  Made by:      Shadow
+  Last edited:  2026-11-11 by Shadow
+  Numbers: a first-clear model calibrated to 197 top Yi players' real games (level 2 at 1:12,
+  level 3 at 1:56, level 4 at 2:56) from TJ's JungleLab warehouse. Counts are +/- 2 autos.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yi First Clear Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* One dark world, made to sit next to the game. Layout: map left, camp-by-camp list right. */
+  :root {
+    --bg: #0d0c09;
+    --panel: #17150f;
+    --line: #2e2a20;
+    --text: #e8ebf0;
+    --dim: #8a93a3;
+    --gold: #e2b65b;      /* accent: Yi's blade gold */
+    --q: #e2b65b; --w: #6fb3ff; --e: #c58bff; --a: #c9ced8; --s: #ff7a59;
+    --good: #45d18a;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: radial-gradient(1100px 600px at 85% -10%, #2a2112 0%, transparent 60%), var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; }
+  .page { display: grid; grid-template-columns: minmax(320px, 470px) 1fr; gap: 20px; padding: 18px 20px 22px; max-width: 1900px; margin: 0 auto; }
+  .page { grid-template-columns: minmax(320px, 820px) 1fr; }
+  @media (max-width: 1500px) { .page { grid-template-columns: 1fr; } .page > :first-child { max-width: 820px; width: 100%; justify-self: center; } }
+  h1 { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; margin: 0; letter-spacing: .5px; text-wrap: balance; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 0 0 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 1.5px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .left { display: flex; flex-direction: column; gap: 14px; }
+
+  /* setup chips */
+  .setup { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .set { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+  .set b { display: block; font-family: var(--display); font-size: 22px; font-weight: 700; }
+  .set span { color: var(--dim); font-size: 13px; }
+  .set.flag { border-color: var(--gold); }
+  .set.flag span em { color: var(--gold); font-style: normal; }
+
+  /* route tabs */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab { font: 600 15px var(--body); color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--gold); color: #1a1408; border-color: var(--gold); }
+  .tab:focus-visible { outline: 3px solid var(--w); outline-offset: 2px; }
+
+  svg text { font-family: var(--body); }
+
+  /* camp list */
+  .right { display: flex; flex-direction: column; gap: 10px; }
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--dim); font-size: 14px; align-items: center; }
+  .camp { display: grid; grid-template-columns: 56px 150px 92px 1fr; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+  @media (max-width: 1100px) { .camp { grid-template-columns: 48px 1fr 80px; } .camp .seq { grid-column: 1 / -1; } }
+  .num { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 26px; color: #10131a; }
+  .name { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; }
+  .name small { display: block; font-family: var(--body); font-weight: 500; font-size: 13px; color: var(--dim); margin-top: 4px; }
+  .done { font-family: var(--display); font-weight: 700; font-size: 34px; font-variant-numeric: tabular-nums; line-height: 1; }
+  .done small { display: block; font-family: var(--body); font-size: 12px; color: var(--dim); font-weight: 500; }
+  .seq { display: flex; flex-direction: column; gap: 7px; }
+  .keys { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .k { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1; padding: 7px 11px 6px; border-radius: 8px; border: 2px solid; min-width: 40px; text-align: center; }
+  .k.q { color: var(--q); border-color: var(--q); }
+  .k.w { color: var(--w); border-color: var(--w); }
+  .k.e { color: var(--e); border-color: var(--e); }
+  .k.a { color: var(--a); border-color: #4a5160; }
+  .k.s { color: var(--s); border-color: var(--s); }
+  .k.hob { color: #10131a; background: var(--a); border-color: var(--a); }
+  .arrow { color: var(--dim); font-size: 18px; }
+  .total { margin-left: 6px; color: var(--dim); font-size: 14px; }
+  .total b { color: var(--text); font-size: 16px; }
+  .tip { color: var(--dim); font-size: 14px; line-height: 1.4; }
+  .tip b { color: var(--text); font-weight: 600; }
+
+  /* scan beats between camps */
+  .scan { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; padding: 2px 16px; }
+  .eye { width: 46px; height: 30px; display: grid; place-items: center; border-radius: 999px; background: #1d2a3c; color: var(--w); font-weight: 700; font-size: 13px; letter-spacing: .5px; }
+  .scan p { margin: 0; font-size: 14.5px; line-height: 1.4; }
+  .scan p b { color: var(--w); }
+  .walk { color: var(--dim); }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 1100px) { .notes { grid-template-columns: 1fr; } }
+  .notes .panel p, .notes .panel li { font-size: 14px; line-height: 1.5; color: var(--dim); margin: 0; }
+  .notes .panel ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .notes .panel b { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a href="index.html" id="suiteBack" style="position:fixed;left:12px;bottom:12px;z-index:99999;font:600 13px 'IBM Plex Sans',system-ui,sans-serif;color:#e2b65b;background:rgba(11,14,19,.85);border:1px solid #2a303b;border-radius:999px;padding:6px 12px;text-decoration:none">&larr; Training Suite</a>
+<div class="page">
+  <aside class="left">
+    <div>
+      <h1>Yi First Clear Drill</h1>
+      <p class="tip" style="margin:6px 0 0">Blue start is <b>spizi's actual clear</b> (Master+ Yi, patch 26.22, done at 2:44), read frame by frame from the replay. Red start is <b>Reportyi1's</b> (done 2:47). Same buttons, same order, every rep.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Setup</h2>
+      <div class="setup">
+        <div class="set flag"><b>Hail of Blades</b><span>Top Yis 194 of 197. <em>You: Lethal Tempo mostly.</em></span></div>
+        <div class="set flag"><b>Q → E → W</b><span>Top Yis 193 of 197. <em>You: Q → E → Q (22 of 30).</em></span></div>
+        <div class="set"><b>Gustwalker</b><span>Top Yis' start, 150+ of 197.</span></div>
+        <div class="set"><b>Every 4th auto</b><span>Double Strike hits twice. Count in 4s.</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Route</h2>
+      <div class="tabs" role="group" aria-label="Pick a route">
+        <button class="tab" id="tabA" aria-pressed="true">Blue start · spizi's real clear</button>
+        <button class="tab" id="tabB" aria-pressed="false">Red start · Reportyi1's real clear</button>
+      </div>
+      <p class="tip" id="sideNote" style="margin:10px 0 6px"></p>
+      <svg id="map" viewBox="0 0 400 400" width="100%" role="img" aria-label="Route on your half of the jungle"></svg>
+    </div>
+  </aside>
+
+  <main class="right">
+    <div class="head">
+      <h2 style="margin:0">Camp by camp · done-by time · buttons in order</h2>
+      <div class="legend">
+        <span class="k hob" style="font-size:15px">A×3</span>Hail of Blades autos
+        <span class="k a" style="font-size:15px">A</span>auto
+        <span class="k q" style="font-size:15px">Q</span>
+        <span class="k e" style="font-size:15px">E</span>
+        <span class="k w" style="font-size:15px">W↺</span>W then right-click: instant next auto
+      </div>
+    </div>
+    <div id="list" style="display:flex;flex-direction:column;gap:8px"></div>
+
+    <div class="notes">
+      <div class="panel" style="grid-column:1 / -1">
+        <h2>Where the seconds are</h2>
+        <ol>
+          <li><b>You vs them:</b> your median clear is 1:14 / 1:57 / 2:57 at levels 2 / 3 / 4. spizi: 1:12 / 1:50 / 2:44. That's <b>13 seconds</b> by Krugs, and almost all of it is spell timing.</li>
+          <li><b>Q the moment it lights up.</b> spizi cast Q 9 times in one clear, each within about 1 s of it coming back. Every second you hold Q pushes every later Q back by that second.</li>
+          <li><b>E is the spell even pros forget.</b> spizi left E ready for ~7.6 s while hitting Gromp and Wolves. Reportyi1 left it ~5 s at Raptors and ~4.5 s at Gromp and Blue. Each wasted E is about one auto, roughly 1 s.</li>
+          <li><b>Level W the instant you hit level 3.</b> Reportyi1 waited 8 s and fought the first 2.5 s of Wolves without W.</li>
+          <li><b>The pros' own room is about 3 s</b>: the E gaps plus a held Q or two. A perfect version of spizi's route is about 2:41. Walking (≈17 s) is fixed by the map. Pulling Raptors toward Red (1 s walk) is the one walk he shortened.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2>How to drill it</h2>
+        <ol>
+          <li><b>Practice Tool</b>, same route, 5 reps a session. Say the counts out loud: "three, Q, four, W, four".</li>
+          <li>Check your <b>done-by time</b> after each camp. Within 3 seconds is a pass.</li>
+          <li>Only add the <b>F-key checks</b> once the buttons need no thought. Then do them every rep.</li>
+          <li>Record one rep and send it. I'll check your counts frame by frame and lock exact numbers.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2>How exact are these</h2>
+        <p>Both routes are real Master+ clears on patch 26.22, read 5 frames a second from the replays: every Q, E, W and Smite from the spell bar, every done-by time from the camps' health. Auto counts are attack speed (0.76–0.80) × time spent hitting, so <b>±1</b>.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="rift.js"></script>
+<script>
+// Camp positions on your half of the jungle (blue-side map units, 0-14870), approximate.
+const POS = { Blue:[3800,7900], Gromp:[2100,8400], Wolves:[3800,6500], Raptors:[7000,5400], Red:[7800,4000], Krugs:[8400,2700] };
+const COLOR = { Blue:"#6fb3ff", Gromp:"#7bd389", Wolves:"#a9b3c4", Raptors:"#ff9f6e", Red:"#ff6b6b", Krugs:"#c7a77a" };
+const SUB = { Blue:"Blue Sentinel", Gromp:"Gromp", Wolves:"3 wolves", Raptors:"6 raptors", Red:"Red Brambleback", Krugs:"Krugs + minis" };
+
+// Model output (calibrated to top Yi players). t = done-by seconds, a = autos, q = uses Q, w = W resets, walk = seconds walking in.
+const ROUTES = {
+  A: { note: "spizi's real clear from the 26.22 replay. On the blue team it ends at Krugs, bot side.",
+       camps: [
+    { c:"Blue",    lvl:1, t:72,  a:14, walk:0,   seq:["A3","Q","A11","S"],
+      tip:"Q the moment you arrive. <b>Smite finishes it</b> (his only Smite charge until 2:20)." },
+    { c:"Gromp",   lvl:2, t:90,  a:12, walk:3,   seq:["E","A3","Q","A9"],
+      tip:"E as you walk in. <b>Q is already back</b>: autos on Blue took the cooldown down." },
+    { c:"Wolves",  lvl:2, t:110, a:13, walk:4,   seq:["A3","A3","E","Q","A7","Q"],
+      tip:"Q comes back mid-camp: fire it with E. It's back <b>again</b> before the end, so use the second Q on the small wolves." },
+    { c:"Raptors", lvl:3, t:131, a:11, walk:7.5, seq:["A2","W","E","Q","A9"],
+      tip:"Level W now. <b>Pull the raptors toward Red</b>: he finished them 1 s from Red's camp." },
+    { c:"Red",     lvl:3, t:149, a:13, walk:1,   seq:["Q","A2","W","A3","E","A3","Q","W","A5"],
+      tip:"No Smite here: it's down. Q opens, W↺ whenever it's up, second Q mid-camp." },
+    { c:"Krugs",   lvl:4, t:164, a:10, walk:2,   seq:["Q","E","A1","W","A6","S","A3","Q"],
+      tip:"Q, E, W↺ in the first second. <b>Smite the big Krug</b> (charge came back at 2:20). Last Q clears the minis." },
+  ],
+  scans: [
+    { after:0, walk:"3 s walk", text:"<b>F-key bot lane</b> (adc + support). Did they leash? Are they in lane yet?" },
+    { after:1, walk:"4 s walk", text:"<b>F-key top lane</b>. If your top laner is late to lane, the enemy jungler may have started top." },
+    { after:2, walk:"7.5 s walk (the long one)", text:"<b>Check all three lanes</b>: whose wave is pushed? <b>Which enemy laner was late</b> to lane: that's where their jungler started." },
+    { after:4, walk:"2 s walk", text:"<b>F-key mid</b>. Mid lead is the one that swings your games." },
+    { after:5, walk:"Done at 2:44", text:"<b>Full map</b> before you decide: Scuttle at 2:55, gank, or reset. From minute 3 the enemy jungler starts showing up in your half." },
+  ] },
+  B: { note: "Reportyi1's real clear from the 26.22 replay (blue team, red-buff start). Ends at Blue, then top Scuttle at 2:55. On the red team the same order ends bot side.",
+       camps: [
+    { c:"Red",     lvl:1, t:73,  a:13, walk:0,   seq:["Q","A3","A6","Q","A4","S"],
+      tip:"Q the second it spawns (0:55.7). Q is back after ~9 autos: <b>second Q</b>. Smite finishes it." },
+    { c:"Krugs",   lvl:2, t:92,  a:13, walk:2,   seq:["E","A3","Q","A10","Q"],
+      tip:"E as you walk in, Q opens. Save the next Q for the minis. He held it 2.5 s for them." },
+    { c:"Raptors", lvl:2, t:114, a:12, walk:6.5, seq:["A3","A4","E","A2","Q","A3"],
+      tip:"<b>His leak:</b> E sat ready for 5 s here. Press E the moment you walk in: about 1 s faster." },
+    { c:"Wolves",  lvl:3, t:134, a:12, walk:6,   seq:["A3","E","W","Q","A9"],
+      tip:"Level W <b>the instant you hit 3</b>. He waited 8 s and lost W for the first 2.5 s of this camp." },
+    { c:"Gromp",   lvl:3, t:153, a:13, walk:0.5, seq:["W","A3","Q","E","A6","W","Q","A4"],
+      tip:"W↺ as the first hit lands, then Q, E. Every spell again the moment it lights up." },
+    { c:"Blue",    lvl:3, t:167, a:11, walk:0.5, seq:["A2","E","A3","W","Q","A6","S"],
+      tip:"Smite (back since 2:20) <b>finishes Blue</b>. Level 4 at 2:47, then Scuttle at 2:55." },
+  ],
+  scans: [
+    { after:0, walk:"2 s walk", text:"<b>F-key bot lane</b>. Did they leash? Are they in lane yet?" },
+    { after:1, walk:"6.5 s walk", text:"<b>Check all three lanes</b>: whose wave is pushed? <b>Which enemy laner was late</b> to lane: that's where their jungler started." },
+    { after:2, walk:"6 s walk", text:"<b>F-key top lane</b>: you're about to end top side." },
+    { after:5, walk:"Scuttle 2:55", text:"<b>Full map</b> before you walk into the river. From minute 3 the enemy jungler starts showing up in your half." },
+  ] },
+};
+
+const mmss = s => `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
+const key = (cls, txt) => `<span class="k ${cls}">${txt}</span>`;
+const arrow = `<span class="arrow">›</span>`;
+
+// Build the button order for one camp from the model's counts.
+function sequence(c) {
+  // Blue start uses spizi's real button order; Red start builds it from the model's counts.
+  if (c.seq) {
+    const tok = x => x === "Q" ? key("q", "Q") : x === "E" ? key("e", "E") : x === "W" ? key("w", "W↺")
+      : x === "S" ? key("s", "Smite") : key(x === "A3" ? "hob" : "a", "A×" + x.slice(1));
+    return c.seq.map(tok).join(arrow) + `<span class="total">≈ <b>${c.a}</b> autos · lvl ${c.lvl}</span>`;
+  }
+  const parts = [];
+  if (c.lvl >= 2) parts.push(key("e", "E"));
+  parts.push(key("hob", "A×3"));
+  // Q opens the camp; if it's still on cooldown it comes back after a couple of autos.
+  parts.push(key("q", c.q ? "Q" : "Q when back"));
+  let rest = c.a - 3;
+  const chunks = c.w + 1;
+  for (let i = 0; i < chunks; i++) {
+    const n = Math.round(rest / (chunks - i));
+    rest -= n;
+    if (n > 0) parts.push(key("a", `A×${n}`));
+    if (i < c.w) parts.push(key("w", "W↺"));
+  }
+  return parts.join(arrow) + `<span class="total">≈ <b>${c.a}</b> autos · lvl ${c.lvl}</span>`;
+}
+
+function drawList(r) {
+  const R = ROUTES[r];
+  let html = "";
+  R.camps.forEach((c, i) => {
+    html += `<div class="camp">
+      <div class="num" style="background:${COLOR[c.c]}">${i + 1}</div>
+      <div class="name">${c.c}<small>${SUB[c.c]}${c.walk ? ` · ${c.walk} s walk in` : " · spawns 0:55"}</small></div>
+      <div class="done">${mmss(c.t)}<small>done by</small></div>
+      <div class="seq"><div class="keys">${sequence(c)}</div><div class="tip">${c.tip}</div></div>
+    </div>`;
+    const s = R.scans.find(x => x.after === i);
+    if (s) html += `<div class="scan"><div class="eye">F2–F5</div><p>${s.text} <span class="walk">· ${s.walk}</span></p></div>`;
+  });
+  document.getElementById("list").innerHTML = html;
+  document.getElementById("sideNote").textContent = R.note;
+}
+
+const RIFT_IMG = {};
+function riftImg(flip) {
+  if (RIFT_IMG[flip]) return RIFT_IMG[flip];
+  const n = 900, c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d"), k = n / 14870;
+  const P = flip ? (x, y) => [(14870 - x) * k, y * k] : (x, y) => [x * k, n - y * k];
+  try { RIFT.draw(g, P, [0, 0, 14870, 14870], k * 2.2, 2, n, n); RIFT.aura(g, n, n, 2, 0.6); } catch (e) {}
+  return (RIFT_IMG[flip] = c.toDataURL("image/jpeg", 0.85));
+}
+const FCBASE={"A": "<svg x=\"17.09\" y=\"17.34\" width=\"362.91\" height=\"365.57\" viewBox=\"0 0 380 380\" preserveAspectRatio=\"none\" pointer-events=\"none\"><defs> <linearGradient id=\"rivA\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#173a57\"/><stop offset=\"1\" stop-color=\"#12314a\"/></linearGradient> <radialGradient id=\"bfA\" cx=\"0\" cy=\"1\" r=\"1\"><stop offset=\"0\" stop-color=\"#1f4f86\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#1f4f86\" stop-opacity=\"0\"/></radialGradient> <radialGradient id=\"beA\" cx=\"1\" cy=\"0\" r=\"1\"><stop offset=\"0\" stop-color=\"#7a2a2e\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#7a2a2e\" stop-opacity=\"0\"/></radialGradient> <filter id=\"tbA\"><feFlood flood-color=\"#5aa8ff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/><feBlend in2=\"SourceGraphic\" mode=\"multiply\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter> <filter id=\"trA\"><feFlood flood-color=\"#ff6b6e\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/><feBlend in2=\"SourceGraphic\" mode=\"multiply\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter> <filter id=\"glowA\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\"><feGaussianBlur stdDeviation=\"3\" result=\"b\"/><feMerge><feMergeNode in=\"b\"/><feMergeNode in=\"SourceGraphic\"/></feMerge></filter> </defs> <clipPath id=\"clA\"><rect width=\"380\" height=\"380\" rx=\"14\"/></clipPath><g clip-path=\"url(#clA)\"><image href=\"../playbooks/map11.png\" x=\"0\" y=\"0\" width=\"380\" height=\"380\" style=\"filter:saturate(.75) brightness(.62) contrast(1.05)\"/> <rect width=\"380\" height=\"380\" fill=\"#0b0e13\" opacity=\".12\"/> <image href=\"../playbooks/brush.png\" x=\"3.0141427618412275\" y=\"3.704370860927213\" width=\"373.91594396264173\" height=\"372.45033112582774\" preserveAspectRatio=\"none\"/> <image href=\"../playbooks/icons/blue.png\" x=\"88.90527018012008\" y=\"162.1139072847682\" width=\"22\" height=\"22\"/><image href=\"../playbooks/icons/blue.png\" x=\"271.68045363575715\" y=\"190.0728476821192\" width=\"22\" height=\"22\"/><image href=\"../playbooks/icons/blue.png\" x=\"188.81054036024017\" y=\"265.041059602649\" width=\"22\" height=\"22\"/><image href=\"../playbooks/icons/blue.png\" x=\"172.054036024016\" y=\"91.6754966887417\" width=\"22\" height=\"22\"/><image href=\"../playbooks/icons/camp.png\" x=\"52.043362241494336\" y=\"155.38145695364238\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"316.0660440293529\" y=\"205.83841059602648\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"89.94196130753836\" y=\"204.52980132450332\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"273.0973982655103\" y=\"156.91655629139072\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"173.0400266844563\" y=\"233.97350993377484\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"193.0920613742495\" y=\"127.22119205298011\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"206.8318879252835\" y=\"301.51788079470197\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"154.17945296864576\" y=\"62.31920529801323\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/smallcamp.png\" x=\"107.58305537024683\" y=\"128.39072847682118\" width=\"14\" height=\"14\"/><image href=\"../playbooks/icons/smallcamp.png\" x=\"262.21947965310204\" y=\"239.87417218543047\" width=\"14\" height=\"14\"/><image href=\"../playbooks/icons/dragon.png\" x=\"239.64743162108073\" y=\"252.39933774834435\" width=\"27\" height=\"27\"/><image href=\"../playbooks/icons/baron.png\" x=\"116.47064709806537\" y=\"99.97152317880796\" width=\"27\" height=\"27\"/> <circle cx=\"111.56637758505671\" cy=\"345.4476821192053\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"178.44029352901933\" cy=\"339.6596026490066\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"269.320880587058\" cy=\"351.0847682119205\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"95.59573048699133\" cy=\"283.9682119205298\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"131.01000667111407\" cy=\"255.88344370860926\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"47.354236157438294\" cy=\"319.8543046357616\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"58.22948632421614\" cy=\"331.50596026490064\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"151.2394929953302\" cy=\"216.02119205298015\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"32.676450967311546\" cy=\"269.09536423841064\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"41.37158105403602\" cy=\"208.39602649006622\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"27.910607071380923\" cy=\"114.22649006622515\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"348.41360907271513\" cy=\"110.92980132450333\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"340.88458972648436\" cy=\"169.9682119205298\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"354.54836557705136\" cy=\"263.6092715231788\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"285.2915276851234\" cy=\"94.94966887417218\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"250.63775850567046\" cy=\"122.48079470198678\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"322.7338225483656\" cy=\"47.7139072847682\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"333.91327551701136\" cy=\"59.59205298013245\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"230.05336891260842\" cy=\"162.82119205298014\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"268.7378252168112\" cy=\"33.47019867549665\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"204.3989326217478\" cy=\"39.48476821192054\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"112.50433622414944\" cy=\"27.807947019867584\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><image href=\"../playbooks/icons/tower.png\" x=\"103.06637758505671\" y=\"336.9476821192053\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"169.94029352901933\" y=\"331.1596026490066\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"260.820880587058\" y=\"342.5847682119205\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"87.09573048699133\" y=\"275.4682119205298\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"122.51000667111407\" y=\"247.38344370860926\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"38.854236157438294\" y=\"311.3543046357616\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"49.72948632421614\" y=\"323.00596026490064\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"142.7394929953302\" y=\"207.52119205298015\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"24.176450967311546\" y=\"260.59536423841064\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"32.87158105403602\" y=\"199.89602649006622\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"19.410607071380923\" y=\"105.72649006622515\" width=\"17\" height=\"17\" filter=\"url(#tbA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"339.91360907271513\" y=\"102.42980132450333\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"332.38458972648436\" y=\"161.4682119205298\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"346.04836557705136\" y=\"255.1092715231788\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"276.7915276851234\" y=\"86.44966887417218\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"242.13775850567046\" y=\"113.98079470198678\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"314.2338225483656\" y=\"39.2139072847682\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"325.41327551701136\" y=\"51.09205298013245\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"221.55336891260842\" y=\"154.32119205298014\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"260.2378252168112\" y=\"24.970198675496647\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"195.8989326217478\" y=\"30.98476821192054\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/><image href=\"../playbooks/icons/tower.png\" x=\"104.00433622414944\" y=\"19.307947019867584\" width=\"17\" height=\"17\" filter=\"url(#trA)\"/> </g></svg></g></svg>", "B": "<svg x=\"17.09\" y=\"17.34\" width=\"362.91\" height=\"365.57\" viewBox=\"0 0 380 380\" preserveAspectRatio=\"none\" pointer-events=\"none\"><defs> <linearGradient id=\"rivB\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#173a57\"/><stop offset=\"1\" stop-color=\"#12314a\"/></linearGradient> <radialGradient id=\"bfB\" cx=\"0\" cy=\"1\" r=\"1\"><stop offset=\"0\" stop-color=\"#1f4f86\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#1f4f86\" stop-opacity=\"0\"/></radialGradient> <radialGradient id=\"beB\" cx=\"1\" cy=\"0\" r=\"1\"><stop offset=\"0\" stop-color=\"#7a2a2e\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#7a2a2e\" stop-opacity=\"0\"/></radialGradient> <filter id=\"tbB\"><feFlood flood-color=\"#5aa8ff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/><feBlend in2=\"SourceGraphic\" mode=\"multiply\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter> <filter id=\"trB\"><feFlood flood-color=\"#ff6b6e\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/><feBlend in2=\"SourceGraphic\" mode=\"multiply\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter> <filter id=\"glowB\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\"><feGaussianBlur stdDeviation=\"3\" result=\"b\"/><feMerge><feMergeNode in=\"b\"/><feMergeNode in=\"SourceGraphic\"/></feMerge></filter> </defs> <clipPath id=\"clB\"><rect width=\"380\" height=\"380\" rx=\"14\"/></clipPath><g clip-path=\"url(#clB)\"><image href=\"../playbooks/map11.png\" x=\"0\" y=\"0\" width=\"380\" height=\"380\" style=\"filter:saturate(.75) brightness(.62) contrast(1.05)\"/> <rect width=\"380\" height=\"380\" fill=\"#0b0e13\" opacity=\".12\"/> <image href=\"../playbooks/brush.png\" x=\"3.0141427618412275\" y=\"3.704370860927213\" width=\"373.91594396264173\" height=\"372.45033112582774\" preserveAspectRatio=\"none\"/> <image href=\"../playbooks/icons/blue.png\" x=\"88.90527018012008\" y=\"162.1139072847682\" width=\"22\" height=\"22\"/><image href=\"../playbooks/icons/blue.png\" x=\"271.68045363575715\" y=\"190.0728476821192\" width=\"22\" height=\"22\"/><image href=\"../playbooks/icons/blue.png\" x=\"188.81054036024017\" y=\"265.041059602649\" width=\"22\" height=\"22\"/><image href=\"../playbooks/icons/blue.png\" x=\"172.054036024016\" y=\"91.6754966887417\" width=\"22\" height=\"22\"/><image href=\"../playbooks/icons/camp.png\" x=\"52.043362241494336\" y=\"155.38145695364238\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"316.0660440293529\" y=\"205.83841059602648\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"89.94196130753836\" y=\"204.52980132450332\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"273.0973982655103\" y=\"156.91655629139072\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"173.0400266844563\" y=\"233.97350993377484\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"193.0920613742495\" y=\"127.22119205298011\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"206.8318879252835\" y=\"301.51788079470197\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/camp.png\" x=\"154.17945296864576\" y=\"62.31920529801323\" width=\"18\" height=\"18\"/><image href=\"../playbooks/icons/smallcamp.png\" x=\"107.58305537024683\" y=\"128.39072847682118\" width=\"14\" height=\"14\"/><image href=\"../playbooks/icons/smallcamp.png\" x=\"262.21947965310204\" y=\"239.87417218543047\" width=\"14\" height=\"14\"/><image href=\"../playbooks/icons/dragon.png\" x=\"239.64743162108073\" y=\"252.39933774834435\" width=\"27\" height=\"27\"/><image href=\"../playbooks/icons/baron.png\" x=\"116.47064709806537\" y=\"99.97152317880796\" width=\"27\" height=\"27\"/> <circle cx=\"111.56637758505671\" cy=\"345.4476821192053\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"178.44029352901933\" cy=\"339.6596026490066\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"269.320880587058\" cy=\"351.0847682119205\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"95.59573048699133\" cy=\"283.9682119205298\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"131.01000667111407\" cy=\"255.88344370860926\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"47.354236157438294\" cy=\"319.8543046357616\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"58.22948632421614\" cy=\"331.50596026490064\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"151.2394929953302\" cy=\"216.02119205298015\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"32.676450967311546\" cy=\"269.09536423841064\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"41.37158105403602\" cy=\"208.39602649006622\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"27.910607071380923\" cy=\"114.22649006622515\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"348.41360907271513\" cy=\"110.92980132450333\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"340.88458972648436\" cy=\"169.9682119205298\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"354.54836557705136\" cy=\"263.6092715231788\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"285.2915276851234\" cy=\"94.94966887417218\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"250.63775850567046\" cy=\"122.48079470198678\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"322.7338225483656\" cy=\"47.7139072847682\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"333.91327551701136\" cy=\"59.59205298013245\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"230.05336891260842\" cy=\"162.82119205298014\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"268.7378252168112\" cy=\"33.47019867549665\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"204.3989326217478\" cy=\"39.48476821192054\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"112.50433622414944\" cy=\"27.807947019867584\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><image href=\"../playbooks/icons/tower.png\" x=\"103.06637758505671\" y=\"336.9476821192053\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"169.94029352901933\" y=\"331.1596026490066\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"260.820880587058\" y=\"342.5847682119205\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"87.09573048699133\" y=\"275.4682119205298\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"122.51000667111407\" y=\"247.38344370860926\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"38.854236157438294\" y=\"311.3543046357616\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"49.72948632421614\" y=\"323.00596026490064\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"142.7394929953302\" y=\"207.52119205298015\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"24.176450967311546\" y=\"260.59536423841064\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"32.87158105403602\" y=\"199.89602649006622\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"19.410607071380923\" y=\"105.72649006622515\" width=\"17\" height=\"17\" filter=\"url(#trB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"339.91360907271513\" y=\"102.42980132450333\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"332.38458972648436\" y=\"161.4682119205298\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"346.04836557705136\" y=\"255.1092715231788\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"276.7915276851234\" y=\"86.44966887417218\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"242.13775850567046\" y=\"113.98079470198678\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"314.2338225483656\" y=\"39.2139072847682\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"325.41327551701136\" y=\"51.09205298013245\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"221.55336891260842\" y=\"154.32119205298014\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"260.2378252168112\" y=\"24.970198675496647\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"195.8989326217478\" y=\"30.98476821192054\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/><image href=\"../playbooks/icons/tower.png\" x=\"104.00433622414944\" y=\"19.307947019867584\" width=\"17\" height=\"17\" filter=\"url(#tbB)\"/> </g></svg></g></svg>"};
+function drawMap(r) {
+  const R = ROUTES[r];
+  const X = v => 20 + v / 14870 * 360, Y = v => 380 - v / 14870 * 360;
+  // Red start: your jungle is the top-right half of the same map (points mirrored).
+  const F = r === "B" ? p => [14870 - p[0], 14870 - p[1]] : p => p;
+  const crab = F([10500, 5100]), drake = [9866, 4414], VB = r === "B" ? [95, 15, 385, 305] : [15, 95, 305, 385];
+  let s = `<rect x="0" y="0" width="400" height="400" fill="#0b0e13"/>` + FCBASE[r === "B" ? "B" : "A"];
+  const tag = (x, y, t, col, anchor) => { const w = t.length * 6.4 + 14, lx = Math.max(VB[0] + 3, Math.min(VB[2] - w - 3, anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x)); y = Math.max(VB[1] + 14, Math.min(VB[3] - 8, y));
+    return `<g><rect x="${lx}" y="${y - 11}" width="${w}" height="17" rx="8.5" fill="#0b0e13" fill-opacity=".82" stroke="${col}" stroke-opacity=".5"/><text x="${lx + 7}" y="${y + 2}" fill="${col}" font-size="10.5" font-weight="700" font-family="Inter,system-ui,sans-serif">${t}</text></g>`; };
+  // route: smooth curve with a soft glow, like the playbook maps
+  const pts = R.camps.map(c => F(POS[c.c])).map(q => [X(q[0]), Y(q[1])]);
+  const cv = P => { let d = `M${P[0][0]},${P[0][1]}`; for (let i = 0; i < P.length - 1; i++) { const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`; } return d; };
+  const head = (a, b, col, sz) => { const t = Math.atan2(b[1] - a[1], b[0] - a[0]), q = [[b[0] + Math.cos(t) * sz * .55, b[1] + Math.sin(t) * sz * .55], [b[0] + Math.cos(t + 2.35) * sz * .75, b[1] + Math.sin(t + 2.35) * sz * .75], [b[0] + Math.cos(t - 2.35) * sz * .75, b[1] + Math.sin(t - 2.35) * sz * .75]];
+    return `<polygon points="${q.map(v => v.join(",")).join(" ")}" fill="${col}" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`; };
+  const d = cv(pts);
+  s += `<path d="${d}" fill="none" stroke="#5aa8ff" stroke-width="13" opacity=".16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5aa8ff" stroke-width="4.5" stroke-linecap="round" filter="url(#glow${r === "B" ? "B" : "A"})"/>`;
+  const last = pts[pts.length - 1], cx = [X(crab[0]), Y(crab[1])];
+  s += `<path d="M${last[0]},${last[1]} L${cx[0]},${cx[1]}" stroke="#9ccaff" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>` + head(last, cx, "#9ccaff", 12);
+  s += `<circle cx="${cx[0]}" cy="${cx[1]}" r="10" fill="#5aa8ff" fill-opacity=".1" stroke="#9ccaff" stroke-width="1.6" stroke-dasharray="3 3"/>` + tag(cx[0], cx[1] + (r === "B" ? 24 : -18), "crab 2:55", "#9ccaff", "middle");
+  // the dragon pit icon is on the base map
+  // camps: numbered markers + name tags
+  const SIDE = { Blue: 1, Gromp: -1, Wolves: -1, Raptors: 1, Red: 1, Krugs: 1 };
+  R.camps.forEach((c, i) => {
+    const [x, y] = pts[i], side = (r === "B" ? -1 : 1) * SIDE[c.c];
+    s += `<circle cx="${x}" cy="${y}" r="11.5" fill="#0b0e13" stroke="${COLOR[c.c]}" stroke-width="2.5"/><text x="${x}" y="${y + 4.5}" fill="${COLOR[c.c]}" font-size="12.5" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">${i + 1}</text>`
+       + tag(x + side * 16, y, c.c, "#e8ebf0", side > 0 ? "start" : "end");
+  });
+  document.getElementById("map").setAttribute("viewBox", r === "B" ? "95 15 290 290" : "15 95 290 290");
+  document.getElementById("map").innerHTML = s;
+}
+
+function show(r) {
+  document.getElementById("tabA").setAttribute("aria-pressed", r === "A");
+  document.getElementById("tabB").setAttribute("aria-pressed", r === "B");
+  drawList(r); drawMap(r);
+  try { localStorage.setItem("yiRoute", r); } catch (e) {}
+}
+document.getElementById("tabA").onclick = () => show("A");
+document.getElementById("tabB").onclick = () => show("B");
+let start = "A";
+try { start = localStorage.getItem("yiRoute") || "A"; } catch (e) {}
+show(start);
+</script>
+</body>
+</html>

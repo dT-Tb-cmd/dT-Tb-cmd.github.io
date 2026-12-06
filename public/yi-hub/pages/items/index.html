@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<!--
+=============================================================================
+  Project:      digital me > Shadow LoL coach app > Item browser
+  File:         index.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-11-19 by Shadow
+  What it does: Every Summoner's Rift item on the current patch (Riot Data
+                Dragon 16.23.1): search, category, stat filters, Yi-build filter,
+                sort, unique-effect filter, Master Yi kit panel (how items work with his passive and abilities), and a detail panel with full text and build path.
+                Data: items.json (built by build_items.py), icons/<id>.png.
+=============================================================================
+-->
+<html lang="en"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Lab — patch 16.23</title>
+<style>
+:root{--bg:#0b0e13;--card:#12161d;--card2:#171c25;--line:rgba(255,255,255,.08);--txt:#e9edf3;--dim:#8d97a5;--gold:#e8c26a;--blue:#5aa8ff;--red:#ff6b6e;--green:#3ed492}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 24px 8px;max-width:1400px;margin:auto}h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}h1 span{color:var(--dim);font-weight:600}
+.sub{color:var(--dim);font-size:13px;margin-top:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 24px 12px;max-width:1400px;margin:auto;box-shadow:0 10px 14px -10px rgba(0,0,0,.8)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input[type=search]{flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font:inherit;outline:none}
+input[type=search]:focus{border-color:rgba(90,168,255,.5)}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:999px;padding:5px 11px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--txt)}.chip.on{color:var(--txt);border-color:rgba(90,168,255,.55);background:rgba(90,168,255,.12)}
+.chip.yi.on{border-color:rgba(232,194,106,.6);background:rgba(232,194,106,.12)}
+.chip b{color:var(--dim);font-weight:600;margin-left:4px}
+select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit}
+.count{color:var(--dim);font-size:12.5px;margin-left:auto}
+.kit{margin:16px 0 4px;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(232,194,106,.05),transparent)}
+.kith{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kith h2{margin:0;font-size:16px;font-weight:800}.kith span{color:var(--dim);font-size:12.5px}
+.kith button{margin-left:auto}
+.abil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.ab{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;transition:border-color .15s}
+.ab:hover{border-color:rgba(255,255,255,.22)}.ab.on{border-color:var(--gold);background:rgba(232,194,106,.07)}
+.abt{display:flex;gap:9px;align-items:center}.abt img{width:44px;height:44px;border-radius:8px;border:1px solid rgba(0,0,0,.6)}
+.abt b{display:block;font-size:13.5px;line-height:1.2}.abt small{color:var(--dim);font-size:11.5px}
+.key{display:inline-block;min-width:18px;text-align:center;font:800 11px Inter,sans-serif;color:#111;background:var(--gold);border-radius:5px;padding:1px 4px;margin-right:5px}
+.ab p{margin:8px 0 6px;font-size:12px;color:#c6ced9;line-height:1.45}
+.ab ul{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.45}.ab li{margin:3px 0;padding-left:0}
+.src{display:inline-block;font:700 10px Inter,sans-serif;border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px}
+.src.lab{background:rgba(62,212,146,.18);color:#7ff0b5}.src.riot{background:rgba(90,168,255,.18);color:#9fcaff}.src.play{background:rgba(232,194,106,.18);color:#f0d48e}.src.unt{background:rgba(255,138,90,.16);color:#ffb8a0;border:1px dashed rgba(255,160,120,.6);cursor:pointer;font:inherit;font-size:10px;font-weight:700}.src.unt:hover{background:rgba(255,138,90,.3)}.src.logic{background:rgba(255,255,255,.08);color:#aab3bf}
+.ab .cnt{margin-top:8px;font-size:11.5px;color:var(--gold);font-weight:700}
+.kitlegend{margin-top:10px;font-size:11.5px;color:var(--dim)}
+.yx{width:100%;margin-top:6px;padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45}.yx div{margin:3px 0}
+.yxs img{width:22px;height:22px;border-radius:5px;vertical-align:-6px;margin-right:6px}.yxs div{margin:7px 0;font-size:15px;line-height:1.5}
+.it .mini{display:inline-flex;gap:3px;margin-left:8px;vertical-align:-3px}.it .mini img{width:16px;height:16px;border-radius:3px;border:0;opacity:.9}
+@media(max-width:1100px){.abil{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.abil{grid-template-columns:1fr}}
+.fxl{color:var(--dim);font:700 12.5px Inter,system-ui,sans-serif}#fx{min-width:240px}
+.it{flex-wrap:wrap;align-content:flex-start;align-items:flex-start}.it .main{display:flex;gap:10px;width:100%}.fxs{display:flex;flex-wrap:wrap;gap:5px;width:100%;margin-top:2px;align-items:flex-start}
+.fx{font:600 11.5px Inter,system-ui,sans-serif;padding:2px 8px;border-radius:999px;border:1px solid rgba(232,194,106,.28);color:#e8d3a0;background:rgba(232,194,106,.06)}
+.fx.a{border-color:rgba(90,168,255,.35);color:#b9d8ff;background:rgba(90,168,255,.07)}.fx.hit{border-color:var(--gold);color:#111;background:var(--gold)}
+.fxd{width:100%;margin-top:6px;padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:#cfd6e0}.fxd>div+div{margin-top:6px}.fxd .pas{color:var(--gold)}.fxd .act{color:#8ec5ff}
+.dpic{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none;width:120px}.dpic .fxs{justify-content:center}.dpic .fx{font-size:12.5px;cursor:pointer}
+main{max-width:1400px;margin:auto;padding:4px 24px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.it{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;transition:border-color .15s,background .15s;position:relative}
+.it:hover{border-color:rgba(255,255,255,.2);background:var(--card2)}.it.sel{border-color:rgba(90,168,255,.6)}
+.it img{width:44px;height:44px;border-radius:8px;border:1px solid rgba(0,0,0,.6);flex:none}
+.it .nm{font-weight:700;font-size:13.5px;line-height:1.25}.it .g{color:var(--gold);font-weight:700;font-size:12.5px}
+.it .st{color:var(--dim);font-size:12px;line-height:1.35;margin-top:2px}.it .st i{font-style:normal;color:var(--txt)}
+.star{position:absolute;top:8px;right:9px;color:var(--gold);font-size:12px}
+.empty{grid-column:1/-1;color:var(--dim);padding:30px;text-align:center}
+.cat{grid-column:1/-1;font:800 11px Inter,sans-serif;letter-spacing:.14em;color:var(--dim);margin:12px 0 0}
+aside{position:fixed;top:0;right:0;height:100%;width:min(720px,100%);background:#0f131a;border-left:1px solid var(--line);transform:translateX(102%);transition:transform .2s;z-index:10;overflow:auto;padding:28px 32px;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+aside.on{transform:none}.x{position:absolute;top:14px;right:18px;background:none;border:0;color:var(--dim);font-size:30px;cursor:pointer}
+.dh{display:flex;gap:18px;align-items:flex-start;padding-right:30px}.dh img{width:96px;height:96px;border-radius:14px;border:1px solid rgba(0,0,0,.6)}.dh .nm{font-size:28px;font-weight:800;line-height:1.15}
+.cost{color:var(--gold);font-weight:700;font-size:20px;margin-top:4px}.cost span{color:var(--dim);font-weight:500;font-size:14px}
+.pl{color:var(--dim);font-style:italic;margin:16px 0 6px;font-size:16px}
+.stats{margin:16px 0;padding:14px 18px;background:var(--card);border-radius:12px;border:1px solid var(--line);font-size:17px}.stats div{display:flex;justify-content:space-between;padding:4px 0}.stats b{color:var(--txt);font-size:18px}
+.body{font-size:17px;line-height:1.65}.body .pas,.body .act{font-size:18px}.body .pas,.body .act{color:var(--gold)}.body .act::after{content:" (active)";color:var(--dim);font-weight:500;font-size:14px}
+.phy{color:#ff9f6b}.mag{color:#8fb8ff}.tru{color:#fff}.heal{color:var(--green)}.shd{color:#c9d6e8}.sts{color:#e3a8ff}.onh{color:#ffcf6b}.kw{color:#ffd98f}.spd{color:#9fe0c4}.mana{color:#6fb5ff}
+.sec{font:800 13px Inter,sans-serif;letter-spacing:.14em;color:var(--dim);margin:26px 0 10px}
+.tree{display:flex;flex-wrap:wrap;gap:10px}.tree a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 14px 7px 7px;color:var(--txt);text-decoration:none;font-size:15px;cursor:pointer}
+.tree a:hover{border-color:rgba(255,255,255,.25)}.tree img{width:42px;height:42px;border-radius:8px}.tree small{color:var(--gold);font-size:13px}
+.note{font-size:14px;color:var(--dim);margin-top:18px;padding:8px 10px;border-radius:8px;background:rgba(232,194,106,.06);border:1px solid rgba(232,194,106,.2)}
+.tg{display:inline-block;font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:0 4px 4px 0}
+footer{max-width:1400px;margin:auto;padding:0 24px 30px;color:var(--dim);font-size:12px}
+@media(max-width:600px){header,.bar,main,footer{padding-left:12px;padding-right:12px}}
+.hero{max-width:1400px;margin:14px auto 0;padding:26px 28px 22px;border-radius:18px;min-height:600px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;
+ background:linear-gradient(180deg,rgba(11,14,19,.82) 0%,rgba(11,14,19,.25) 22%,rgba(11,14,19,.15) 45%,rgba(11,14,19,.78) 78%,rgba(11,14,19,.95) 100%),linear-gradient(90deg,rgba(11,14,19,.55) 0%,rgba(11,14,19,0) 45%),url(yi/splash.jpg) 68% 30%/cover no-repeat;border:1px solid var(--line)}
+.hero h1{font-size:30px;text-shadow:0 2px 12px rgba(0,0,0,.8)}.hero .sub{color:#c3ccd8;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.hero .kit{margin:0;background:none;border:0;padding:0}.hero .kit.open{margin-top:180px}.hero .kith h2,.hero .kith span{text-shadow:0 1px 6px rgba(0,0,0,.9)}.hero .kith span{color:#c3ccd8}
+.hero .ab{background:rgba(12,15,21,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgba(255,255,255,.12)}
+.hero .ab.on{background:rgba(40,32,12,.78)}.hero .kitlegend{color:#aab4c1;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+@media(max-width:600px){.hero{margin:8px;padding:18px 14px;min-height:0}}
+.ab{position:relative}
+.ab .hz{position:absolute;left:0;top:0;bottom:0;width:18px;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;border-radius:12px 0 0 12px;background:linear-gradient(90deg,rgba(232,194,106,.16),transparent)}
+.ab .hz i{width:3px;height:3px;border-radius:50%;background:rgba(232,194,106,.7)}
+.ab .abt{padding-left:6px;padding-right:62px}.ab p,.ab .cnt{padding-left:6px}
+.ab .facts{position:absolute;left:0;top:0;width:100%;min-height:100%;z-index:6;padding:12px 12px 10px 14px;border-radius:12px;background:rgba(9,12,17,.97);border:1px solid rgba(232,194,106,.45);box-shadow:0 18px 40px rgba(0,0,0,.6);
+ opacity:0;transform:translateX(-14px);pointer-events:none;transition:opacity .18s,transform .18s}
+.ab .hz:hover~.facts,.ab .facts:hover,.ab.peek .facts{opacity:1;transform:none;pointer-events:auto}
+.ab .facts ul{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.45}.ab .facts li{margin:4px 0}
+.fh{font:800 11px Inter,sans-serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.fl{margin-top:8px;font-size:10.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.hero{position:relative}.hero:has(.ab:hover),.hero:has(.ab.peek){z-index:7}.ab:hover{z-index:2}
+main.compact{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+main.compact .it{padding:6px 8px;gap:8px;align-items:center}main.compact .it .main{align-items:center;gap:8px}
+main.compact .it img{width:34px;height:34px;border-radius:6px}main.compact .it .nm{font-size:12px;line-height:1.2}
+main.compact .it .g{font-size:11.5px}main.compact .it .st{display:none}main.compact .it .mini{display:none}main.compact .star{top:4px;right:6px;font-size:10px}
+main.compact .cat{margin:8px 0 0}
+.build{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(10,13,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12)}
+.bh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.bh h3{margin:0;font-size:14px;font-weight:800}.bh span{color:#b9c2ce;font-size:12px}.bh .pre{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.slots{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.slot{position:relative;width:64px;height:64px;border-radius:10px;border:1px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;color:var(--dim);background:rgba(255,255,255,.03)}
+.slot.full{border:1px solid rgba(232,194,106,.55);cursor:pointer}.slot.full img{width:62px;height:62px;border-radius:9px}
+.slot span{position:absolute;bottom:-1px;left:-1px;right:-1px;font-size:9.5px;line-height:1.1;text-align:center;background:rgba(0,0,0,.75);color:#fff;padding:2px;border-radius:0 0 9px 9px;opacity:0;transition:opacity .15s}.slot.full:hover span{opacity:1}
+.slot .rm{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:0;background:#2a2f39;color:#fff;font-size:13px;line-height:20px;cursor:pointer;opacity:0;transition:opacity .15s}.slot.full:hover .rm{opacity:1}
+.tot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-left:12px;flex:1;min-width:260px}.tot .gold{color:var(--gold);font-weight:800;font-size:18px}
+.sum{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#c6ced9}.sum b{color:#fff}
+.abl{display:flex;gap:8px;margin-left:auto}.abl span{display:flex;align-items:center;gap:3px;font-weight:800;font-size:12px;color:var(--gold)}.abl img{width:20px;height:20px;border-radius:4px}
+@media(max-width:600px){.slot{width:52px;height:52px}.slot.full img{width:50px;height:50px}.tot{margin-left:0}}
+#bsel{min-width:210px;padding:6px 10px;font-size:13px}
+.ib{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:17px;line-height:1;cursor:pointer}
+.ib.add{color:#111;background:var(--gold);border-color:var(--gold);font-weight:800}.ib.add:hover{filter:brightness(1.1)}.ib.del:hover{border-color:rgba(255,107,110,.6)}.ib:disabled{opacity:.35;cursor:default}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}.modal.on{display:flex}
+.mbox{width:min(400px,100%);background:#141922;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mbox h4{margin:0 0 8px;font-size:17px}.mbox p{margin:0 0 12px;color:#c6ced9}.mbox input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font:inherit;outline:none}
+.mbox input:focus{border-color:rgba(232,194,106,.6)}.mbox .err{color:#ff8f91;font-size:12.5px;min-height:16px;margin-top:6px}
+.mb{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.chip.pri{color:#111;background:var(--gold);border-color:var(--gold)}.chip.danger{color:#fff;background:#c9363a;border-color:#c9363a}
+.syn{margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px}.syn .sh{font:800 11px Inter,sans-serif;letter-spacing:.14em;color:var(--gold);margin:6px 0}
+.sl{margin:0 0 8px;padding:0;list-style:none;font-size:13px;line-height:1.5;color:#d6dce5}.sl li{margin:5px 0}
+.sgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.sa{background:rgba(12,15,21,.7);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px}
+.sat{display:flex;align-items:center;gap:6px;font-size:12.5px}.sat img{width:22px;height:22px;border-radius:5px}.sat span{margin-left:auto;color:var(--gold);font-weight:800}
+.sai{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}.sai img{width:24px;height:24px;border-radius:5px}.sai .dim{color:var(--dim);font-size:11.5px}
+.sa ul{margin:0;padding-left:14px;font-size:11.5px;line-height:1.4;color:#c6ced9}.sa li{margin:2px 0}
+@media(max-width:1100px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.sgrid{grid-template-columns:1fr}}
+.arr{color:rgba(232,194,106,.6);font-size:14px;margin:0 -4px}
+.slot .ord{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#111;font:800 11px/20px Inter,sans-serif;text-align:center;font-style:normal}
+.slot .mv{position:absolute;bottom:16px;width:18px;height:22px;border:0;border-radius:5px;background:rgba(0,0,0,.75);color:#fff;font-size:15px;line-height:20px;cursor:pointer;opacity:0;transition:opacity .15s;padding:0}
+.slot .mv.l{left:2px}.slot .mv.r{right:2px}.slot.full:hover .mv{opacity:1}.slot.full{cursor:grab}
+body.dragging .slot{border-color:rgba(232,194,106,.7);box-shadow:0 0 0 2px rgba(232,194,106,.15)}.slot.hov{background:rgba(232,194,106,.18)!important;border-style:solid}
+.it[draggable=true]{cursor:grab}
+.fbtn{position:absolute;top:8px;right:8px;z-index:3;font:700 11px Inter,sans-serif;color:var(--gold);background:rgba(0,0,0,.45);border:1px solid rgba(232,194,106,.4);border-radius:8px;padding:3px 7px;cursor:pointer}.fbtn:hover{background:rgba(232,194,106,.18)}
+.focus{position:fixed;inset:0;z-index:25;display:none;overflow:auto;background:radial-gradient(circle at 35% 50%,rgba(40,30,8,.55),rgba(5,7,10,.96) 60%),url(yi/splash.jpg) center/cover;}
+.focus.on{display:block}.fwrap{min-height:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:30px;padding:30px;position:relative}
+.fx-x{position:fixed;top:14px;right:20px;font-size:34px;z-index:2}
+.ring{position:relative;flex:none}.ring svg{position:absolute;inset:0}.ring line{stroke:rgba(255,255,255,.12);stroke-width:2}.ring line.gl{stroke:var(--gold);stroke-width:3;filter:drop-shadow(0 0 6px rgba(232,194,106,.9))}
+.ring .arc{fill:none;stroke:rgba(232,194,106,.35);stroke-width:2;stroke-dasharray:4 5}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:200px;text-align:center}
+.core img{width:140px;height:140px;border-radius:24px;border:2px solid rgba(255,255,255,.2);box-shadow:0 0 calc(10px + 50px*var(--p)) rgba(232,194,106,calc(.15 + .75*var(--p)));transition:box-shadow .3s}
+.core.lit img{border-color:var(--gold)}.cn{margin-top:10px;font-weight:800;font-size:18px;text-shadow:0 2px 8px #000}.cs{color:var(--gold);font-weight:700;font-size:13px;margin-top:3px}
+.fs{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:16px;border:2px dashed rgba(255,255,255,.3);background:rgba(10,13,18,.8);display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:26px;transition:box-shadow .25s,border-color .25s}
+.fs.full{border:2px solid rgba(255,255,255,.25);cursor:grab}.fs img{width:80px;height:80px;border-radius:13px}
+.fs.glow{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,194,106,.25),0 0 28px 6px rgba(232,194,106,.65);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px rgba(232,194,106,.35),0 0 40px 10px rgba(232,194,106,.85)}}
+.fs.hov{background:rgba(232,194,106,.2);border-style:solid}.fs .ord{position:absolute;top:-9px;left:-9px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#111;font:800 12px/24px Inter,sans-serif;text-align:center;font-style:normal;z-index:2}
+.fs .rm{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;border:0;background:#2a2f39;color:#fff;cursor:pointer;opacity:0}.fs.full:hover .rm{opacity:1}
+.fs .fn{position:absolute;top:88px;width:120px;left:-20px;text-align:center;font-size:11.5px;color:#e9edf3;text-shadow:0 1px 4px #000;line-height:1.2}
+body.dragging .fs{border-color:rgba(232,194,106,.7)}
+.fside{width:min(460px,100%);background:rgba(10,13,18,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;max-height:calc(100vh - 60px);overflow:auto}
+.fside h3{margin:0 0 6px;font-size:20px}.fd{color:#c6ced9;font-size:13px;margin:0 0 10px}.fside .sh{font:800 11px Inter,sans-serif;letter-spacing:.14em;color:var(--gold);margin:14px 0 8px}
+.fi{display:flex;gap:10px;margin:8px 0;font-size:13px;line-height:1.45}.fi img{width:34px;height:34px;border-radius:7px;flex:none}.fi b{display:block}
+.fside .dim{color:var(--dim);font-size:12.5px}.fact{display:flex;gap:8px;margin-top:10px}
+#fq{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:7px 10px;font:inherit;margin-bottom:8px}
+.fpool{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.fp{display:flex;align-items:center;gap:6px;padding:5px;border-radius:9px;background:var(--card);border:1px solid var(--line);cursor:grab;font-size:11.5px;line-height:1.2}
+.fp:hover{border-color:rgba(232,194,106,.5)}.fp.in{opacity:.4}.fp img{width:28px;height:28px;border-radius:6px;flex:none}
+@media(max-width:700px){.ring{transform:scale(.66);margin:-90px}}
+.tbtn{background:none;border:0;padding:0;cursor:pointer;margin:0}.tbtn .src{outline:1px solid transparent;transition:outline-color .15s}.tbtn:hover .src{outline-color:#7ff0b5}.tbtn.on .src{background:#3ed492;color:#06240f}
+.tbtn .src::after{content:" ▸";font-size:9px}
+.maxb{margin:12px 0 4px;padding:10px 12px;border-radius:10px;border:1px solid rgba(62,212,146,.45);background:rgba(62,212,146,.08);font-size:12.5px;line-height:1.45}.maxb .chip{margin-top:8px}
+.fp span{display:flex;flex-direction:column}.fp small{color:#7ff0b5;font-size:10.5px;margin-top:1px}
+.src.wiki{background:rgba(180,140,255,.18);color:#cdb6ff}
+.calc{margin:6px 0 10px;padding:12px;border-radius:12px;border:1px solid rgba(232,194,106,.45);background:rgba(232,194,106,.06)}
+.calc .big{display:flex;gap:10px;margin:6px 0 10px}.calc .big>div{flex:1;background:rgba(0,0,0,.35);border-radius:10px;padding:8px 10px}.calc .big small{display:block;font:700 10px Inter,sans-serif;letter-spacing:.1em;color:var(--dim)}
+.calc .big b{font-size:24px}.calc .big b.g{color:var(--gold)}
+.cr{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 6px;border-radius:6px}.cr b{white-space:nowrap}.cr.hi{background:rgba(62,212,146,.14);outline:1px solid rgba(62,212,146,.4)}
+.cnote{font-size:11.5px;color:#aab4c1;margin-top:6px;line-height:1.4}.cnote.warn{color:#ffb8a0}
+.cin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:11.5px;color:var(--dim)}.cin label{display:flex;align-items:center;gap:4px}.cin input{width:62px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:3px 5px}
+.runes{margin-top:8px;align-self:flex-start;width:min(560px,100%);padding:12px 14px;border-radius:14px;background:rgba(10,13,18,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12)}
+
+.rh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.rh h3{margin:0;font-size:14px;font-weight:800}.rh span{color:#b9c2ce;font-size:11.5px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}.rtrees{display:flex;gap:6px;margin-bottom:8px}
+.rt{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.4);padding:3px;cursor:pointer;opacity:.45}.rt img{width:100%;height:100%}.rt.on{opacity:1;border-color:var(--gold);box-shadow:0 0 10px rgba(232,194,106,.5)}.rt.off{opacity:.15;cursor:default}
+.rrow{display:flex;gap:6px;margin:5px 0;justify-content:flex-start}.rrow.krow .ri{width:46px;height:46px}
+.ri{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.45);padding:2px;cursor:pointer;filter:grayscale(1) brightness(.6);transition:filter .15s}
+.ri img{width:100%;height:100%;border-radius:50%}.ri:hover{filter:grayscale(.3)}.ri.on{filter:none;border-color:var(--gold);box-shadow:0 0 10px rgba(232,194,106,.55)}
+.shards{margin-top:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:6px}.sp{font:600 10.5px Inter,sans-serif;padding:3px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.4);color:#9aa4b1;cursor:pointer}.sp.on{color:#111;background:var(--gold);border-color:var(--gold)}
+@media(max-width:600px){.rgrid{grid-template-columns:1fr}}
+.rtog{margin-left:auto;font:700 11px Inter,sans-serif;padding:4px 10px;border-radius:999px;border:1px solid rgba(232,194,106,.5);background:rgba(232,194,106,.12);color:var(--gold);cursor:pointer}
+.rh{cursor:pointer}
+.rdet{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;display:flex;gap:10px;min-height:70px}.rdet img{width:40px;height:40px;border-radius:50%;flex:none;border:1px solid var(--gold)}.rdet b{font-size:13px}.rdet p{margin:3px 0 0;font-size:12px;line-height:1.45;color:#d3dae3;white-space:pre-line}.rdet p i{color:#8f99a6}
+.rall{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.rall>div{display:flex;gap:8px;background:rgba(0,0,0,.35);border-radius:10px;padding:8px}.rall img{width:30px;height:30px;border-radius:50%;flex:none}.rall b{font-size:12px}.rall p{margin:2px 0 0;font-size:11.5px;line-height:1.4;color:#c9d1db;white-space:pre-line}
+.rtog2{font:700 10.5px Inter,sans-serif;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.4);color:#c9d1db;cursor:pointer}.rtog2.on{color:#111;background:var(--gold);border-color:var(--gold)}
+@media(max-width:600px){.rall{grid-template-columns:1fr}}.runes.min{padding:8px 12px}.rmini{display:flex;gap:4px;align-items:center}.rmini img{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.45)}.rmini img.k{width:32px;height:32px;border-color:var(--gold)}
+#ztip{position:fixed;right:16px;bottom:16px;z-index:60;background:#141922;border:1px solid rgba(232,194,106,.5);color:#e8c26a;font:700 13px Inter,sans-serif;padding:7px 10px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}#ztip.on{opacity:1;pointer-events:auto}#ztip button{margin-left:6px;font:600 11px Inter,sans-serif;background:none;border:1px solid rgba(255,255,255,.2);color:#ddd;border-radius:6px;padding:2px 6px;cursor:pointer}
+.vbtn{font:700 10px Inter,sans-serif;margin:0 6px 0 -2px;padding:1px 7px;border-radius:5px;border:1.5px solid #3ed492;background:rgba(62,212,146,.1);color:#7ff0b5;cursor:pointer;vertical-align:1px}.vbtn:hover{background:rgba(62,212,146,.28)}
+.mbox:has(.vwrap){width:min(980px,100%)}.vwrap video{width:100%;max-height:74vh;object-fit:contain;border-radius:10px;background:#000;display:block;margin:8px 0}.vh{display:flex;gap:8px;align-items:center}.vh b{flex:1}.vsp{display:flex;gap:6px;align-items:center}.vwrap p{font-size:13px;line-height:1.45;margin:8px 0 0}
+.pw{margin:8px 0 2px;padding:6px 10px;border-radius:8px;font-size:12px;background:rgba(62,212,146,.10);border:1px solid rgba(62,212,146,.35);color:#cfeedd}.pw.bad{background:rgba(255,120,90,.12);border-color:rgba(255,140,110,.5);color:#ffd2c4}
+.spk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 2px}.spk>div{font-size:10.5px;color:#c8d0da;background:rgba(0,0,0,.35);border-radius:8px;padding:5px 6px;line-height:1.35;min-height:20px}.spk img{width:16px;height:16px;vertical-align:-3px;border-radius:3px;margin:0 3px}.spk em{color:var(--gold);font-style:normal}.spk span{color:#8f99a6}
+.voltag{font:700 10px Inter,sans-serif;padding:1px 6px;border-radius:5px;background:rgba(180,120,255,.15);color:#d4b8ff;margin-left:4px}.vdot{font-size:11px}.volp{font-size:13px;line-height:1.45;color:#d6dbe3;margin:4px 0 10px}
+.jlab{margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(10,13,18,.62);border:1px solid rgba(255,255,255,.12)}.jlab ul{margin:6px 0 0;padding:0;list-style:none}.jlab li{font-size:12.5px;padding:3px 0}
+@media(max-width:700px){.spk{grid-template-columns:repeat(3,1fr)}}
+.rpc{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.rpb{font:600 10.5px Inter,sans-serif;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);color:#c9d1db;cursor:pointer}.rpb.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.egt{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}.egt th{text-align:left;color:var(--dim);font:700 10px Inter,sans-serif;letter-spacing:.08em;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.12)}.egt td{padding:6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;line-height:1.4}.g1{color:#8fd3ff}.g2{color:#7ff0b5}.g3{color:#f0d48e}.egn{font-size:12.5px;margin:8px 0 0;color:#d6dbe3}
+</style>
+<style>
+/* Items / Runes tabs (2026-12-04) */
+.btabs{display:flex;gap:6px;margin:10px 0 4px}
+.btabs button{min-height:42px;padding:8px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-weight:700;font-size:15px;cursor:pointer}
+.btabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#111}
+body[data-tab=runes] #kit,body[data-tab=runes] #build,body[data-tab=runes] #jlab,body[data-tab=runes] #egroups,body[data-tab=runes] .bar,body[data-tab=runes] #grid,body[data-tab=runes] #whichb,body[data-tab=runes] #bnotes,body[data-tab=runes] footer{display:none!important}
+body:not([data-tab=runes]) #runelab{display:none}
+.wsec{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.wsec h3{margin:0 0 8px;font-size:17px}
+.wr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.wr:first-of-type{border-top:0}
+.wr b{color:var(--gold)}.wr small{display:block;color:#8f99a6;font-size:12.5px}
+.wr button{min-height:36px;padding:6px 12px;border-radius:9px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;cursor:pointer;white-space:nowrap}
+.wr .ri2{display:flex;gap:3px}.wr .ri2 img{width:24px;height:24px;border-radius:50%}
+details.bnotes{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px}
+details.bnotes summary{cursor:pointer;font-weight:800;color:var(--gold)}details.bnotes p{margin:8px 0 0}
+#runelab .kt{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}
+.rk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:14px}
+.rk .h{display:flex;gap:10px;align-items:center}.rk .h img{width:36px;height:36px;border-radius:50%}.rk .h b{font-size:16px}
+.rk .h .on{margin-left:auto;font-size:11.5px;color:#111;background:var(--gold);border-radius:999px;padding:2px 8px;font-weight:800}
+.rk .riot{color:#8f99a6;font-size:12.5px}
+.rk .yi{border-left:3px solid var(--gold);padding-left:8px}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:6px}
+.tag.riot{background:#24344a;color:#c9d4e2}.tag.lab{background:#1f3a24;color:#7fe08f}.tag.logic{background:#3a3320;color:#f0d79a}.tag.untested{background:#4a2020;color:#ffb3b4}.tag.data{background:#1f3a33;color:#7fe0c8}
+.rk details summary{cursor:pointer;color:var(--gold);font-size:12.5px}.rk ol{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#c9d4e2}
+.ks{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.ks td,.ks th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}.ks td.n{text-align:right;white-space:nowrap}
+.ks .kb{display:block;height:8px;border-radius:4px;background:var(--gold)}
+.rfilter{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rfilter button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;font-size:13px}.rfilter button.on{border-color:var(--gold);color:var(--gold)}
+@media(max-width:700px){.wr{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="hero"><div class="ht"><h1>Build Lab <span id="ver">· patch …</span></h1><div class="sub" id="sub">Loading…</div></div>
+ <div class="btabs" role="tablist" aria-label="Build Lab"><button role="tab" id="tabItems" aria-selected="true" onclick="setTab('items')">Items</button><button role="tab" id="tabRunes" aria-selected="false" onclick="setTab('runes')">Runes</button></div>
+ <section class="runes" id="runes"></section>
+ <section class="runelab" id="runelab"></section>
+ <section class="kit" id="kit"></section>
+ <section class="wsec" id="whichb"></section>
+ <section class="build" id="build"></section><section class="jlab" id="jlab"></section><section class="jlab" id="egroups"></section>
+ <details class="bnotes" id="bnotes"><summary>Notes</summary>
+  <p><b>Boots.</b> Inspired's rule 10 says no boots in an even game. Berserker's sits in builds 1, 2, 5 and 6 because attack speed drives Q resets. If you skip boots, skip them on purpose. Into two or more hard CCs, buy Mercury's second, no exceptions.</p>
+  <p><b>First item, your data.</b> Top Yi players buy Kraken first 99% of the time and finish it at 9:06. In Plat II, Kraken first wins 55% (132 games) and BotRK first wins 43% (30). You mostly go BotRK and finish it at 10:22.</p>
+  <p><b>Source.</b> The six standard builds come from "Master Yi – Every Item Rundown (Patch 26.19)": <a href="https://claude.ai/artifact/1MxAa9gf15wW4CyQT5sXTW" target="_blank" rel="noopener">open the doc</a>.</p>
+ </details></header>
+<div class="bar">
+ <div class="row"><input id="q" type="search" placeholder="Search items, nicknames or effects (e.g. bork, on-hit, grievous)" autocomplete="off"><button class="chip" id="dense" title="Switch between small tiles and full cards">Show item details</button><select id="sort"><option value="g-">Cost: high → low</option><option value="g+">Cost: low → high</option><option value="n">Name A → Z</option></select></div>
+ <div class="row" id="cats"></div>
+ <div class="row" id="stats"></div>
+ <div class="row"><label class="fxl" for="fx">Unique effect</label><select id="fx"><option value="">Any</option></select><button class="chip" id="fxshow">Show all effects + details on cards</button></div>
+</div>
+<main id="grid"></main>
+<div id="focus" class="focus"></div>
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"></div>
+<aside id="det"><button class="x" onclick="closeDet()" aria-label="Close">×</button><div id="dbody"></div></aside>
+<footer>Source: Riot Data Dragon (the data the in-game shop uses). Where Data Dragon lists the same item twice with different prices, the main price is shown and the other is noted. "Special" = items Data Dragon marks for Summoner's Rift that are not in the normal shop list (mode or event items). ★ = in one of your Yi builds.</footer>
+<script>
+const CATS=[['all','All'],['legendary','Legendary'],['epic','Epic'],['basic','Basic'],['boots','Boots'],['starter','Starter'],['support','Support quest'],['consumable','Consumables'],['trinket','Trinkets'],['special','Special']];
+const STATS=[['Damage','AD'],['AttackSpeed','Attack speed'],['CriticalStrike','Crit'],['OnHit','On-hit'],['ArmorPenetration','Armor pen'],['LifeSteal','Life steal'],['SpellDamage','AP'],['MagicPenetration','Magic pen'],['Health','Health'],['Armor','Armor'],['SpellBlock','Magic resist'],['AbilityHaste','Ability haste'],['NonbootsMovement','Move speed'],['Tenacity','Tenacity'],['Mana','Mana'],['Active','Has active'],['Slow','Slow']];
+const ORDER=['legendary','epic','basic','boots','starter','support','consumable','trinket','special'];
+const NAMES=Object.fromEntries(CATS);
+let D=null,BY={},cat='all',on=new Set(),yi=false,sel=null,fx='',fxShow=false,yk='',kitOpen=false,compact=true;
+const PRESETS=[['Reset Chain + R',['6672','3006','6675','3073','3748','3031']],['Reset Chain',['6672','3006','6675','3748','3031','3036']],['Energized lab',['3087','3095','2510','3091','3006','6699']],['Energized Fleet (zone)',['3087','3006','3095','3091','3124','3153']],['Shred Zone (Titanic + Cleaver)',['3087','3006','3748','3124','3071','3153']],['Shred Zone vs AP (Wit\'s End)',['3087','3006','3748','3124','3071','3091']],['Last-Stand Sustain',['3153','3008','3124','6675','2517','6333']],['Anti-Burst / CC',['6672','3111','6675','3748','3156','3031']],['Executioner Crit',['6676','3006','3031','3036','6675','3026']],['On-Hit',['6672','3006','3124','3091','3153','3302']]];
+let BUILD=[null,null,null,null,null,null];try{const s=JSON.parse(localStorage.getItem('yiBuild')||'null');if(Array.isArray(s)&&s.length===6)BUILD=s;}catch(e){}
+const saveBuild=()=>{try{localStorage.setItem('yiBuild',JSON.stringify(BUILD))}catch(e){}};
+let BUILDS=null;try{BUILDS=JSON.parse(localStorage.getItem('yiBuilds')||'null')}catch(e){}
+if(!Array.isArray(BUILDS))BUILDS=PRESETS.map(([n,ids])=>({n,ids:ids.slice()}));
+if(!BUILDS.some(b=>b.n==='Energized lab'))BUILDS.push({n:'Energized lab',ids:['3087','3095','2510','3091','3006','6699']});
+{const z=BUILDS.find(b=>b.n==='Shred Zone (Titanic + Cleaver)');if(!z)BUILDS.push({n:'Shred Zone (Titanic + Cleaver)',ids:['3087','3006','3748','3124','3071','3153']});else if(z.ids[5]==='3091')z.ids[5]='3153';}
+if(!BUILDS.some(b=>b.n==="Shred Zone vs AP (Wit's End)"))BUILDS.push({n:"Shred Zone vs AP (Wit's End)",ids:['3087','3006','3748','3124','3071','3091']});
+if(!BUILDS.some(b=>b.n==='Energized Fleet (zone)'))BUILDS.push({n:'Energized Fleet (zone)',ids:['3087','3006','3095','3091','3124','3153']});
+let curB=-1;const saveBuilds=()=>{try{localStorage.setItem('yiBuilds',JSON.stringify(BUILDS))}catch(e){}};
+const SRC={lab:'✓ Tested',riot:'Riot text',play:'Your play',logic:'Logic',wiki:'Wiki'};
+const UT={
+'Not E: Wuju Style is true damage, armor pen does nothing to it.':{v:'yes',why:'True damage ignores armor completely, so armor pen has nothing to cut. This is a game rule, not a guess.',t:['Practice Tool → dummy armor 100+.','Turn E on, auto 5 times, note the true-damage numbers.','Buy the armor-pen item, repeat.','Pass: the true numbers stay the same.']},
+'Stacks with Wuju Style: every hit carries both.':{v:'yes',why:'Wuju Style true damage and the item\'s on-hit are separate effects on the same attack, so both should land on every hit, including Double Strike\'s 2nd hit.',t:['Buy the item. Turn E on.','Auto the dummy and watch the numbers.','Pass: each hit shows a true-damage number AND the item\'s number. Check the Double Strike swing too (both hits).']},
+'Each attack cuts 15% of E\'s remaining cooldown.':{v:'yes',why:'Navori\'s text says basic abilities. E is a basic ability.',t:['Use E, let the active end, note the cooldown left.','Auto the dummy 3 times.','Pass: the timer drops faster than normal (about 15% of what is left per auto).']},
+'More attack speed = Double Strike every 3rd auto comes sooner.':{v:'yes',why:'Double Strike counts autos, so more autos per second means it fires more often. Simple math; only risk is the count resetting if you stop attacking.',t:['Time 10 autos on the dummy without the item, then with it.','Count Double Strike procs in each run.','Pass: same count of procs in less time.']},
+'Double Strike\'s 2nd hit counts as an attack for Navori.':{v:'unclear',why:'From your play, not measured. Navori triggers on attacks; the 2nd strike is a bonus hit and may or may not count as its own attack.',t:['Buy Navori. Put W on cooldown and note the seconds.','Auto until a Double Strike swing.','Record a clip. Compare the drop on the Double Strike swing vs a normal swing.','Pass: the Double Strike swing cuts about twice as much.']},
+'Armor pen / lethality raises Q\'s physical damage (and autos).':{v:'yes',why:'Alpha Strike deals physical damage, and armor pen works on all physical damage.',t:['Dummy armor 100. Q it, note the number.','Buy the item (LDR, Serylda\'s…). Q again.','Pass: the Q number goes up.']},
+'Omnivamp heals off Q and E damage too, not only autos.':{v:'limit',why:'Omnivamp heals from all damage you deal, true damage too. Not sure if Q hitting several targets heals at full value on each.',t:['Take tower shots to lower your HP.','Spawn 3 dummies close together. Q them.','Watch the green heal numbers on Yi.','Pass: you heal on each Q hit. Compare 1 dummy vs 3 to check for a reduction.']},
+'Alpha Strike can crit, so crit chance raises Q damage.':{v:'yes',why:'Riot\'s ability text says Q can crit.',t:['Build to high crit (IE + crit items).','Q the dummy 5–10 times.','Pass: some Q hits show big crit numbers.']},
+'Any ability arms Spellblade, Q included. The next auto procs it.':{v:'yes',why:'Spellblade arms on any ability cast. Q is not an attack, so it should not use the proc up itself.',t:['Buy Sheen / Trinity.','Q the dummy. Look for the glow on the item icon.','Auto once.','Pass: the auto after Q shows the Spellblade bonus number.']},
+'Autos lower Q\'s cooldown, so faster autos = more Qs.':{v:'yes',why:'Riot\'s Q text: basic attacks lower Alpha Strike\'s cooldown.',t:['Q, note the cooldown.','Auto 3 times.','Pass: the timer dropped by more than 3 seconds.']},
+'Each attack cuts 15% of Q\'s remaining cooldown.':{v:'yes',why:'Navori\'s text says basic abilities. Should stack with Q\'s own auto reduction.',t:['Buy Navori. Q, note the cooldown.','Auto 3 times.','Pass: it drops more than without Navori.']},
+'Move speed stacks with Highlander\'s move speed.':{v:'limit',why:'Move speed bonuses add up, but the game shaves speed above about 415 and again above 490 (soft caps). With R on you are often past those.',t:['Open the stats panel (C). Note move speed with R on.','Buy the item, repeat.','Pass: speed goes up, but by less than the item says when you are already fast.']},
+'Ability haste lowers Q, W, E and R cooldowns.':{v:'yes',why:'Ability haste is a game rule for every ability with a cooldown.',t:['Note R\'s cooldown with no haste.','Buy the haste item, check again.','Pass: R\'s cooldown is shorter.']},
+'Does NOT lower R (basic abilities only).':{v:'yes',why:'Navori\'s text says basic abilities only. R is your ultimate.',t:['Buy Navori. Use R, note the cooldown.','Auto 5 times.','Pass: R ticks down at normal speed.']},
+'Highlander does not stop crowd control; tenacity covers that gap.':{v:'limit',why:'Highlander only stops slows. Tenacity shortens stuns, roots, slows and taunts, but NOT knock-ups or suppression (Malzahar, Warwick, Skarner R).',t:['Needs a real CC source: custom game vs a bot, or a friend.','Get hit by the same root without tenacity, then with Mercury\'s.','Record and time the root.','Pass: the root is shorter with tenacity.']},
+'Increases Meditate\'s healing (more healing received).':{v:'yes',why:'Spirit Visage boosts all healing you receive. Meditate heals you.',t:['Lower your HP. Full W channel, note the total heal.','Buy Spirit Visage, start at the same HP, repeat.','Pass: the heal is bigger.']},
+'Using this active during W cancels the channel (Titanic does, in lab).':{v:'unclear',why:'Your lab: Titanic cancels W, Youmuu\'s does not. So it depends on the item. Attack-reset actives likely cancel; others are unknown.',t:['Start W.','Press this item\'s active mid-channel.','Pass (cancels): the W bar disappears and the heal stops. If W keeps going, it is safe to use.']},
+'Each attack cuts 15% of W\'s remaining cooldown (W back in ~3.5–4 s).':{v:'limit',why:'Navori\'s text says basic abilities, so the cut should work. The 3.5–4 s number is from your play and depends on your attack speed.',t:['Buy Navori. W, cancel it, note the cooldown.','Auto non-stop.','Time how long until W is back.']},
+'Can crit. Autos lower its cooldown.':{v:'yes',why:'Both come from Riot\'s Q text.',t:['High crit: Q the dummy several times, look for crit numbers.','Q, note cooldown, auto 3 times: it should drop more than 3 s.']},
+'Does NOT keep Double Strike stacks alive.':{v:'unclear',why:'From your play, not measured. Q is not an attack, so it may not refresh the stack timer.',t:['Auto twice to get 2 stacks (watch the buff bar).','Wait about 2 s, then Q.','Wait again and check if the stacks drop off.','Pass: the stacks fall off on the normal timer even after Q.']},
+'Immune to slows only. Does NOT stop stuns, roots, taunts or knock-ups.':{v:'yes',why:'Riot\'s R text says slow immunity only.',t:['Set up: Custom game (not Practice Tool, its dummies cannot cast). Summoner\'s Rift, you vs 1 enemy bot. Bots with clear CC: Lux (Q root, slow zone), Morgana (Q root), Annie (stun every 4th spell), Ashe (slows on every auto).','Turn on recording (or Win+Alt+R) so you can scrub the clip after.','Test 1, slow, no R: walk into Ashe autos or Lux E. Press C to open the stats panel. You should see a slow icon in your buff bar and your move speed number drop.','Test 2, slow, R on: pop R, walk into the same slow. You should see NO slow icon and your move speed stays at the R value. This is the part R stops.','Test 3, root/stun, R on: pop R, walk into Lux Q or Morgana Q. You should still get rooted: you cannot walk, a root timer shows over your head, and the R buff stays on (R does not end).','Bonus: while rooted, try Q and W. Note if Q works. That answer is worth a ✓ Tested line.','Optional: buy Mercury\'s, repeat Test 3 and compare the root timer in the clip (it should be clearly shorter).','Pass: slow ignored with R, root/stun still lands with R. Tell me the result + the Q-while-rooted answer.']},
+'Takedowns cut Q/W/E cooldowns (passive) and extend R (active).':{v:'yes',why:'Riot\'s R text.',t:['Dummies do not give takedowns: use a custom game vs bots.','Note cooldowns, get a kill or assist.','Pass: Q/W/E drop and the R timer goes up.']},
+'syn:navori':{n:'Navori: cuts Q/W/E cooldowns; W back in about 3.5-4 s. Not R.',v:'limit',why:'The Q/E cut is Riot text. The W time and Navori on Double Strike are from your play.',t:['See the Navori tests in each ability line (W, E, passive).']},
+'syn:navtit':{n:'Navori + Titanic: the Titanic swing counts as an attack for Navori.',v:'unclear',why:'From your play, not measured. Titanic\'s active is an attack reset, which may or may not count as an attack for Navori.',t:['Put W on cooldown, note the seconds.','Use Titanic\'s active on the dummy.','Pass: the W timer drops right after the Titanic swing.']},
+'syn:acts':{n:'Other item actives used during W likely cancel the channel.',v:'unclear',why:'Titanic cancels W and Youmuu\'s does not (your lab). Other actives are not tested.',t:['For each active: start W, press the item mid-channel.','Pass (cancels): the W bar disappears.']},
+'syn:crit':{n:'Crit: Q can crit and Double Strike\'s 2nd hit rolls its own crit.',v:'limit',why:'Q crit is Riot text. Double Strike\'s 2nd hit rolling its own crit is not tested.',t:['Build to ~50% crit. Auto the dummy for 30 s and record.','Look at the Double Strike swings: do the 2 hits sometimes crit separately?']},
+'syn:as':{n:'More attack speed: Double Strike and Q cooldown come faster.',v:'yes',why:'More autos per second means more Double Strikes and faster Q cooldown. Simple math.',t:['Compare Double Strike procs in 10 s with and without the items.']},
+'syn:dup':{n:'Same unique effect on two items does not stack.',v:'yes',why:'Riot rule: a unique effect with the same name only applies once.',t:['Buy both items and hit the dummy.','Pass: you only see the effect once per hit.']},
+'syn:ten':{n:'No tenacity: Highlander stops slows only, not stuns/roots/knock-ups.',v:'yes',why:'Riot\'s R text says Highlander makes you immune to slows. Nothing in it stops stuns, roots, taunts or knock-ups. Tenacity (Mercury\'s, Tenacity shard) shortens those, except knock-ups and suppression.',t:['Set up: Custom game (not Practice Tool, its dummies cannot cast). Summoner\'s Rift, you vs 1 enemy bot. Bots with clear CC: Lux (Q root, slow zone), Morgana (Q root), Annie (stun every 4th spell), Ashe (slows on every auto).','Turn on recording (or Win+Alt+R) so you can scrub the clip after.','Test 1, slow, no R: walk into Ashe autos or Lux E. Press C to open the stats panel. You should see a slow icon in your buff bar and your move speed number drop.','Test 2, slow, R on: pop R, walk into the same slow. You should see NO slow icon and your move speed stays at the R value. This is the part R stops.','Test 3, root/stun, R on: pop R, walk into Lux Q or Morgana Q. You should still get rooted: you cannot walk, a root timer shows over your head, and the R buff stays on (R does not end).','Bonus: while rooted, try Q and W. Note if Q works. That answer is worth a ✓ Tested line.','Optional: buy Mercury\'s, repeat Test 3 and compare the root timer in the clip (it should be clearly shorter).','Pass: slow ignored with R, root/stun still lands with R. Tell me the result + the Q-while-rooted answer.']},
+'syn:heal':{n:'No anti-heal in the build.',v:'yes',why:'Advice, not an interaction: anti-heal comes only from Grievous Wounds items.',t:['Nothing to test. Check whether the enemy team has a healer during the game.']}
+};
+const UTV={yes:['✓ Should work','#7ff0b5'],limit:['◐ Works, with limits','#f0d48e'],unclear:['? Unclear — test it','#ffb8a0'],no:['✕ Probably not','#ff8a8a']};
+const UTK=[];const utIdx=k=>{let i=UTK.indexOf(k);if(i<0)i=UTK.push(k)-1;return i;};
+function showUT(i){const k=UTK[i],u=UT[k]||UT[Object.keys(UT).find(p=>p.length>12&&k.startsWith(p))],src=UTS[i];const SN={riot:'Riot item / ability text',play:'Your own play (not measured)',logic:'Follows from the item text',wiki:'League wiki data'};
+ const title=u&&u.n?esc(u.n):(k.startsWith('syn:')?'Build synergy line':esc(k));
+ modal(`<h4 style="margin:0 0 6px"><span class="src unt">⚠ Untested</span></h4><p style="font-size:13px;margin:0 0 10px"><b>${title}</b></p>${u?`<div style="font-weight:800;color:${UTV[u.v][1]};margin-bottom:6px">${UTV[u.v][0]}</div><p style="font-size:12.5px;line-height:1.45;margin:0 0 10px">${esc(u.why)}</p><div style="font:700 10px Inter,sans-serif;letter-spacing:.1em;color:var(--dim)">HOW TO TEST</div><ol style="font-size:12.5px;line-height:1.5;padding-left:18px;margin:6px 0 10px">${u.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<p style="font-size:12.5px">No test plan written for this line yet.</p>`}<p style="font-size:11px;color:var(--dim);margin:0">Where it comes from: ${u&&u.src?esc(u.src):(SN[src]||src)}. Once you test it, tell me the result and it becomes ✓ Tested.</p><div class="mb"><button class="chip pri" onclick="closeModal()">Got it</button></div>`);}
+const UTS=[];
+
+const VC={
+'164444':'Lethal Tempo page, 1.98 attack speed. Chains to the right-hand dummies at about 3.7, 6.4, 8.5, 11.2, 13.9, 16.3, 18.7 and 21.4 s — one every ~2.5 s, vs ~3.7 s in the Fleet clip (164029, 1.37 attack speed).',
+'164029':'Health test: Yi at 2,761 HP (level 2). The top-right dummy, reached only by the chain, takes 90 magic + 27 physical (Titanic) on every chain (2.2 s, 9.7 s, 13.5 s, 20.3 s) — vs 17 at 705 HP in clip 161342.',
+'163157':'Shiv + BotRK only, 3 bounce dummies. Chain at 2.2 s: each bounce dummy takes 90 magic + 90 physical (BotRK). Chain at 5.1 s: 90 + 73 — less physical because their health was lower. After they heal to full, the 8.2 s chain is 90 + 90 again.',
+'161342':'Shiv + Titanic + Black Cleaver, 3 dummies. The top-right dummy is reached only by the chain: before the first chain (7.6 s) it has no Black Cleaver icon; the chain hits it for 90 magic + 17 physical (Titanic via the chain) and the Carve (armor shred) icon appears right after. The near-right dummy also gets Titanic\'s normal splash (53 → 58 as the shred stacks).',
+'160230':'Shiv + Kraken Slayer, 4 dummies. Chains at 2.3 s, 5.4 s and 8.4 s: each time two bounce dummies take 90 and ONE takes 90 + 150–160 (Kraken proc) — a different dummy each time.',
+'154456':'Yun Tal + Shiv. Watch the Yun Tal cooldown on the item icon (bottom strip) after Flurry ends at 8.4 s: 11 → 10 → 9 (auto) → 8 (Double Strike/chain swing) → 7 (auto) … 5 (auto) → 4 at 11.02 s exactly on the Double Strike 2nd hit … ready at 12.4 s. Chain bounces add no extra cut.',
+'153908':'Voltaic Cyclosword only. Charged (100) → Q at 1.1 s: the first Q mark shows 15 + 23 = 39 (Firmament + Q), the next marks ~24, and the charge counter is gone by 1.7 s. Later, an auto with the charge back fires it on the auto instead.',
+'153500':'Shiv + Rageblade, E on at 2.3 s. Charged swing: target takes 280; each of the 2 bounce dummies takes 136 — up from 90 without E (60 chain + 30 Wrath), so +46 E true damage rides the chain.',
+'152712':'Hop range: Yi walks to fill the charge (no attacks), then one swing on the middle dummy = 190 magic + 193 physical = 384. The single dummy ~320 px to the right takes nothing — out of hop range. Later a dummy pair placed slightly closer (~270 px) is hit for 90 each.',
+'151956':'Shiv range test: 4 dummies in a line. Yi hits the left one (Total 577); the chain hops to all 3 others, each showing Total 90 (60 chain + 30 on-hit). The farthest dummy was still hit, so no range limit was reached in this layout.',
+'150742':'Shiv + Stormrazor, level 3, 2 dummies. First charged swing (3.05 s): dummy 1 shows 160 magic (100 Stormrazor bolt + 60 Shiv chain) + 163 physical = 324 in one hit; dummy 2 takes 60 from the chain bounce at the same moment.',
+'130540':'Shiv + Rageblade (fully stacked), standing still. Autos ~0.76 s apart, each followed by a bonus hit: Phantom Hit (~32) or Double Strike 2nd hit (~108). Counter: auto +15, Double Strike 2nd hit +15, Phantom Hit +0. Double Strike now lands every other auto, so the counter fills 15 → 100 in ~2.9 s (8.2 → 11.1 s).',
+'125745':'Stormrazor + Dusk and Dawn, level 3. Before the swing: Energized counter 100 and Dusk and Dawn glowing. Loaded swing at 7.7 s = 157 magic + 118 physical, then the Double Strike 2nd hit 119 (crit). Stormrazor\'s bolt is a flat 100 magic, so 157 = one bolt + ~57 Spellblade — no second bolt.',
+'124309':'Shiv only (Wit\'s End sold), no E. Dummy 2 bounce = 60 (was 105 with Wit\'s End → the chain carries on-hit to bounce targets). Dummy 1: first swing 172 = 112 auto + 60 chain — the same ~60 extra as with Wit\'s End, so no on-hit repeat on the main target. Double Strike 2nd hits = 56–61.',
+'123352':'Shiv + Wit\'s End, 2 dummies, E at the start. Normal swing on dummy 1 = 48 magic (Wit\'s End) + 120 physical = 169. Chain swings (≈3.0 s, 9.1 s, 12.9 s): dummy 1 takes 113 magic + 60 physical = 174 instead of the usual 109 Double Strike 2nd hit — about 65 extra — and dummy 2 takes 105 from the bounce.',
+'122321':'Fleet Footwork baseline, no items, level 1: watch the Fleet counter in the buff row climb 12 → 18 → 24 … 96 → 100 — +6 per auto.',
+'122503':'Statikk Shiv: the Fleet/Energized counter now climbs +15 per auto (15 → 30), jumps +30 on the Double Strike swing (30 → 60), fills at 100 in about 5 s, then restarts. Shiv chain and Fleet proc together.',
+'054053':'Double Strike loop, no items. Count the autos: the double hit lands on autos 4, 7, 10, 13… (every 3rd after the first).',
+'055432':'E (Wuju Style) on, autos into the dummy. Watch the true-damage numbers: they never crit, and the Double Strike 2nd hit carries the full E damage.',
+'060016':'Crit build. Pause on each Double Strike: the 2 hits roll crit on their own (e.g. 234 then crit 269; crit 538 then 117).',
+'060455':'Q, then E and R pressed while vanished. E adds true damage to the later Q marks; R turns on before Yi comes back.',
+'060913':'Q into Gromp, Smite pressed mid-Q. Smite fires while Yi is untargetable.',
+'062742':'R, then W. Watch the R buff timer: it freezes while Yi channels W (R 7.5 s became 11.2 s).',
+'063014':'Q on cooldown, then autos on the enemy turret. Q cooldown drops 18 → 8 in 5.2 s.',
+'064128':'W, then Youmuu\'s active mid-channel. CHANNELING never drops: Youmuu\'s does not break W.',
+'064531':'Minion wave. A 453 auto kills a minion; 0.24 s later the 2nd strike jumps to the next minion (crit 529).',
+'065549':'W held ~4 s, then auto. The first auto after W is a Double Strike.',
+'070221':'Second W-charge rep: W, then auto, first auto double-strikes.',
+'073139':'Titanic: auto → W → Titanic. Pressing Titanic right after W cancels the W channel.',
+'073651':'Titanic pressed right after an auto: an extra 142 hit lands ~0.2 s later, and the next auto still lands on time (177 → 142 → 177).',
+'073938':'Plain autos ~0.55 s apart, then auto → W → auto: the post-W hit lands in 0.39 s (about 0.16 s saved).',
+'075100':'Dusk and Dawn + Rageblade: 10 reps of W → auto. Post-W auto = 258 (Spellblade) then 30 Wrath; at 9.7 s the Rageblade 3rd attack adds 60 (Wrath twice).',
+'082752':'W pressed while an auto is winding up: that auto eats the Spellblade proc. Press S before W.',
+'083634':'Loaded opener (S → W 3 s → auto), 4 reps: Spellblade + Double Strike on the same swing, 258 + 30 + 99 = 387 (≈2x). At 19.6 s Rageblade lines up too: 417.'};
+const VMAP=[
+['Chain rate follows attack speed','164444'],
+['Its Cleave rides Statikk Shiv','164029'],
+['Chain carries Blade of the Ruined King','163157'],['Rides Statikk Shiv','163157'],
+['Chain carries Titanic Hydra','161342'],['With Statikk Shiv + Titanic Hydra, the chain spreads','161342'],
+['Chain carries Kraken Slayer','160230'],['Double Strike\'s 2nd hit cuts Flurry','154456'],
+['Q fires Firmament on its FIRST hit','153908'],
+['Shiv chain carries Wuju Style','153500'],
+['Hop range is short','152712'],['Walk-in charge works','152712'],
+['Chain reaches up to 4 targets','151956'],
+['Stacks with Statikk Shiv: both fire','150742'],
+['Speeds up Energized (Shiv/Fleet)','130540'],
+['Does NOT double Stormrazor','125745'],
+['Chain applies On-Hit only to the targets it bounces to','124309'],
+['Chain hits the target you attack too','123352'],
+['Energized +15 per attack','122503'],['Electroshock feeds Fleet Footwork','122503'],['Fleet baseline','122321'],
+["Double Strike's 2nd hit rolls its own crit",'060016'],["The 2nd strike rolls its own crit",'060016'],
+["Double Strike's 2nd hit applies this item's on-hit",'083634'],["The 2nd strike carries full E",'055432'],
+['W → auto lands the Spellblade','075100'],['If Spellblade lines up with Double Strike','083634'],
+["Its active cancels W's channel",'073139'],['The active gives one extra hit','073651'],['Stacks with Double Strike: from about auto 6','075100'],
+["Its active does NOT break W",'064128'],['Procs on every 3rd auto','054053'],['If the 1st hit kills','064531'],
+['W charges it','065549'],['Hitting a turret lowers it','063014'],['E, R and Smite work while','060455'],
+['Real auto reset','073938'],['Pauses Highlander','062742'],['Charges Double Strike','070221'],["Item actives cancel the channel",'073139'],
+['An auto already winding up','082752'],['E true damage never crits','055432'],['The Double Strike 2nd hit gets full E','055432'],
+['Pressed during Q','060455'],['Lasts 7.5 s; W pauses it','062742'],['Turns on even while vanished','060455'],
+['syn:oh','083634'],['syn:rage','075100'],['syn:sb','083634'],['syn:tit','073139'],['syn:you','064128'],
+['Spellblade: Dusk and Dawn','075100'],['Dusk and Dawn: on-hit applied again','075100'],['Rageblade 3rd attack','075100'],
+['Double Strike 2nd hit: 50% AD','083634'],["On-hit: Guinsoo's Rageblade",'075100'],["On-hit: Guinsoo&#39;s Rageblade",'075100'],['A full single-target Q','proof-conq']];
+const vidFor=k=>{if(!k)return null;const h=VMAP.find(([a])=>k.startsWith(a)||k===a);return h?h[1]:null;};
+const vidBtn=k=>{const c=vidFor(k);return c?`<button class="vbtn" onclick="event.stopPropagation();showVid('${c}')" title="${c.startsWith('proof-')?'See the test result (no clip was saved)':'Watch the lab clip'}">${c.startsWith('proof-')?'▶ Proof':'▶ Video'}</button>`:'';};
+// Tests read from screenshots / frame timings, with no clip saved: show the result instead (proof.json, from the Hidden mechanics lab).
+let PROOF=null;async function showProof(k){if(!PROOF){try{PROOF=await (await fetch('proof.json')).json()}catch(e){PROOF={}}}const p=PROOF[k];if(!p)return;
+ modal(`<h4>Practice Tool result</h4>${p.img?`<img src="${p.img}" alt="Test frame" style="width:100%;border-radius:8px;margin:6px 0">${p.cap?`<p style="font-size:12.5px;color:#8f99a6">${p.cap}</p>`:''}`:''}${p.autos?`<div style="display:flex;gap:4px;margin:6px 0">${Array.from({length:p.autos},(_,i)=>`<span style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:800;${p.procs.includes(i+1)?'background:#c8aa6e;color:#111':'background:#24344a'}">${i+1}</span>`).join('')}</div><p style="font-size:12.5px;color:#8f99a6">Gold = Double Strike</p>`:''}<p>${p.note}</p><p style="font-size:12.5px;color:#8f99a6">No video was saved for this test. Re-record it from the Hidden mechanics lab to get one.</p><div class="mb"><button class="chip pri" onclick="closeModal()">Close</button></div>`);}
+let VRATE=1;
+function showVid(c){if(String(c).startsWith('proof-'))return showProof(c.slice(6));modal(`<div class="vwrap"><div class="vh"><span class="src lab">✓ Tested</span><b>Lab clip ${c}</b><button class="chip" onclick="closeModal()">✕</button></div><video id="lv" src="vids/${c}.mp4" autoplay loop muted playsinline controls></video><div class="vsp">${[1,.5,.25].map(r=>`<button class="chip${VRATE===r?' pri':''}" onclick="setRate(${r})">${r===1?'Normal':r*100+'%'}</button>`).join('')}<span class="dim">loops</span></div><p>${esc(VC[c]||'')}</p></div>`);const v=document.getElementById('lv');v.playbackRate=VRATE;v.addEventListener('loadedmetadata',()=>v.playbackRate=VRATE);}
+function setRate(r){VRATE=r;const v=document.getElementById('lv');if(v)v.playbackRate=r;document.querySelectorAll('.vsp .chip').forEach((b,i)=>b.classList.toggle('pri',[1,.5,.25][i]===r));}
+const srcTag=(s,k)=>{if(s==='lab'&&k)return srcTag0(s)+vidBtn(k);if(s!=='lab'&&k){const i=utIdx(k);UTS[i]=s;return `<button class="src unt" onclick="event.stopPropagation();showUT(${i})" title="Not tested yet — click for verdict + how to test">⚠ Untested</button>`;}return srcTag0(s);};
+const srcTag0=s=>`<span class="src ${s}" title="${{lab:'Confirmed in your Practice Tool lab',riot:'Riot item / ability text',play:'From your own play, not measured',logic:'Follows from the text, not tested',wiki:'League wiki item data (not in Riot\'s shop text)'}[s]}">${SRC[s]}</span>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function boot(){
+ D=await (await fetch('items.json')).json(); D.items.forEach(it=>BY[it.id]=it);addExtraYx();if(window._energizedBuild){const j=BUILDS.findIndex(b=>b.n==='Energized lab');if(j>=0){BUILD=BUILDS[j].ids.slice();curB=j;saveBuild();try{localStorage.setItem('yiBuilds',JSON.stringify(BUILDS))}catch(e){}}}
+ document.getElementById('ver').textContent='· patch '+D.ver.split('.').slice(0,2).join('.');
+ document.getElementById('sub').innerHTML=`${D.items.length} Summoner's Rift items from Riot Data Dragon ${esc(D.ver)}. ${D.changed?D.changed+' changed since '+D.old:'No item changes in Data Dragon since '+D.old+'.'} Click any item for full text and build path.`;
+ drawKit();drawBuild();loadRunes();
+ {const go=()=>{const h=location.hash.match(/^#(std|mine)(\d+)$/);if(!h)return;if(h[1]==='std')loadStd(+h[2]);else{curS=-1;loadBuild(+h[2]);}};setTimeout(go,0);addEventListener('hashchange',go);}
+ const cc={};D.items.forEach(it=>cc[it.c]=(cc[it.c]||0)+1);
+ document.getElementById('cats').innerHTML=CATS.filter(([k])=>k==='all'||cc[k]).map(([k,n])=>`<button class="chip${k===cat?' on':''}" data-c="${k}">${n}<b>${k==='all'?D.items.length:cc[k]}</b></button>`).join('')+`<button class="chip yi" id="yi">★ My Yi items</button>`;
+ document.getElementById('stats').innerHTML=STATS.map(([k,n])=>`<button class="chip" data-s="${k}">${n}</button>`).join('');
+ document.getElementById('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='yi'){yi=!yi;b.classList.toggle('on',yi);}else{cat=b.dataset.c;document.querySelectorAll('#cats [data-c]').forEach(x=>x.classList.toggle('on',x===b));}draw();};
+ document.getElementById('stats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s;on.has(k)?on.delete(k):on.add(k);b.classList.toggle('on',on.has(k));draw();};
+ const fc={};D.items.forEach(it=>it.u.forEach(([n])=>fc[n]=(fc[n]||0)+1));
+ const multi=Object.keys(fc).filter(n=>fc[n]>1).sort((a,b)=>fc[b]-fc[a]||a.localeCompare(b)),single=Object.keys(fc).filter(n=>fc[n]===1).sort();
+ document.getElementById('fx').innerHTML='<option value="">Any</option>'+`<optgroup label="On 2+ items">${multi.map(n=>`<option value="${esc(n)}">${esc(n)} (${fc[n]})</option>`).join('')}</optgroup><optgroup label="One item">${single.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`;
+ document.getElementById('fx').onchange=e=>{fx=e.target.value;draw();};
+ document.getElementById('fxshow').onclick=e=>{fxShow=!fxShow;e.target.classList.toggle('on',fxShow);draw();};
+ document.getElementById('dense').onclick=e=>{compact=!compact;e.target.textContent=compact?'Show item details':'Hide item details';e.target.classList.toggle('on',!compact);draw();};
+ document.getElementById('q').oninput=draw;document.getElementById('sort').onchange=draw;
+ const h=decodeURIComponent(location.hash.slice(1));draw();if(h&&BY[h])openDet(h);}
+const fxTags=(it,click)=>it.u.length?`<div class="fxs">${it.u.map(([n,k])=>`<span class="fx${k==='a'?' a':''}${n===fx?' hit':''}" title="${k==='a'?'Active':'Passive'}"${click?` onclick="pickFx(event,'${esc(n).replace(/'/g,"\\'")}')"`:''}>${esc(n)}${k==='a'?' ⚡':''}</span>`).join('')}</div>`:'';
+const fxDetails=it=>{const L=it.u.filter(([n])=>fxShow||n===fx);return L.length?`<div class="fxd">${L.map(([n,k,x])=>`<div><b class="${k==='a'?'act':'pas'}">${esc(n)}${k==='a'?' ⚡':''}</b> ${x||'<span style="color:var(--dim)">(no text)</span>'}</div>`).join('')}</div>`:'';};
+function drawKit(){const el=document.getElementById('kit');if(!D.kit||!D.kit.length){el.remove();return;}el.classList.toggle('open',kitOpen);
+ const cnt=k=>D.items.filter(it=>it.yx.some(([kk])=>kk===k)).length;
+ el.innerHTML=`<div class="kith"><img src="yi/P.png" alt="" style="width:28px;height:28px;border-radius:6px"><h2>Master Yi · how items work with his kit</h2><span>Click an ability to see the items that change it. Hover the left edge for tested facts. ⤢ Focus builds around one ability.</span><button class="chip" onclick="kitOpen=!kitOpen;drawKit()">${kitOpen?'Hide details':'Show details'}</button></div>
+ <div class="abil">${D.kit.map(a=>`<div class="ab${yk===a.k?' on':''}" onclick="pickYk('${a.k}')"><div class="abt"><img src="yi/${a.k}.png" alt=""><div><b><span class="key">${a.k==='P'?'Passive':a.k}</span>${esc(a.n)}</b><small>${a.cd?'Cooldown '+esc(a.cd)+' s':'Passive'}</small></div></div>
+  ${kitOpen?`<p>${esc(a.d)}</p>`:''}<div class="hz" title="Hover for tested facts" onclick="event.stopPropagation();this.parentNode.classList.toggle('peek')"><i></i><i></i><i></i></div><div class="facts" onclick="event.stopPropagation()"><div class="fh">${esc(a.n)} · what's known</div><ul>${a.facts.map(([s,x])=>`<li>${srcTag(s,x)}${esc(x)}</li>`).join('')}</ul><div class="fl">${srcTag('lab')}your lab · <span class="src unt">⚠ Untested</span> click it for how to test</div></div><button class="fbtn" onclick="event.stopPropagation();openFocus('${a.k}')" title="Build around this ability">⤢ Focus</button><div class="cnt">${yk===a.k?'Showing ':''}${cnt(a.k)} items ${yk===a.k?'· click again to clear':'change this →'}</div></div>`).join('')}</div>
+ ${false?`<div class="kitlegend">${srcTag('lab')} confirmed in your Practice Tool lab (2026-11-15) · ${srcTag('riot')} Riot's own item or ability text · ${srcTag('play')} from your own play, not measured · ${srcTag('logic')} follows from the item text, not tested on Yi. Ability text: Data Dragon ${esc(D.ver)}.</div>`:''}`;}
+
+const RUNECH=[];   // rune text changes 16.22 -> 16.23 (none)
+const VOL={"Kraken Slayer":"Every 3rd attack procs, but the counter does not care who you hit. Double Strike's 2nd hit can jump to a nearby target when the 1st hit kills — the proc can land on the wrong target. Untested on Yi.",
+"Runaan's Hurricane":"Bolts hit random nearby enemies (minions too), so its damage on your real target varies.",
+"Statikk Shiv":"The chain picks nearby targets; in the jungle or a wave much of it lands on minions. Whether it also hits the target you attack is untested on Yi.",
+};
+
+const EXTRA_YX={
+'Titanic Hydra':[['P','Its Cleave rides Statikk Shiv\'s chain, and grows with your max health — but slowly: 17 physical per bounce at 705 HP, 27 at 2,761 HP (about +5 per 1,000 HP).','lab']],
+'Blade of The Ruined King':[['P','Rides Statikk Shiv\'s chain to every bounce target (% current health physical on each) — strongest on the first chain into a full-health backline.','lab']],
+'Black Cleaver':[['P','With Statikk Shiv + Titanic Hydra, the chain spreads Black Cleaver\'s armor shred to every bounce target (Titanic\'s physical on-hit rides the chain). Without Titanic the chain is magic only and should not shred.','lab']],
+'Yun Tal Wildarrows':[['P','Double Strike\'s 2nd hit cuts Flurry\'s cooldown like an attack (-1 s); Shiv\'s chain does not. At ~1.5 attack speed Flurry is up 6 s, down ~4 s (≈60% uptime); more attack speed and crits push it toward permanent.','lab']],
+"Guinsoo's Rageblade":[['P','Speeds up Energized (Shiv/Fleet): Phantom Hit adds no charge itself, but it makes Double Strike fire about every other auto, and each Double Strike 2nd hit adds +15 — full charge in ~2.9 s vs ~5.2 s with Shiv alone.','lab']],
+'Stormrazor':[['P','Stacks with Statikk Shiv: both fire on the same full charge — 160 magic on your target (100 bolt + 60 chain) + 163 physical = 324 on one swing, and 60 on the bounce target.','lab'],['P','Loaded swing: walk in charged → S → W 3 s → auto puts Energized, Spellblade and Double Strike on one swing.']],
+'Voltaic Cyclosword':[['Q','Q fires Firmament on its FIRST hit when charged (first Q mark 15 + 23 = 39, later marks ~24; the charge is used during Q). An auto fires it instead if it lands first.','lab'],['Q','Firmament Lethality (4 s) then covers the rest of Q + the autos after it — not measured yet.']],
+'Statikk Shiv':[['P','Chain rate follows attack speed: at 1.37 attack speed a chain every ~3.7 s (Fleet clip); at 1.98 (Lethal Tempo clip) every ~2.5 s — the ratio matches the attack-speed ratio.','lab'],['P','Chain carries Blade of the Ruined King to EVERY bounce target: 90 magic + 90 physical on full-health dummies, dropping to 73 physical on the next chain as their health fell (% current health).','lab'],['P','Chain carries Titanic Hydra\'s Cleave to every bounce target (a far dummy only the chain reached took 90 magic + 17 physical) — and that physical hit applies Black Cleaver\'s armor shred: the Carve icon appeared on that dummy after the first chain.','lab'],['P','Chain carries Kraken Slayer: on every chain, exactly ONE bounce target took an extra ~150–160 physical (Kraken), the others 90 — a different target each time. The bounces seem to count toward Kraken\'s 3-hit counter.','lab'],['P','Hop range is short: a dummy ~320 px from your target (1080p screen) was missed; one ~270 px away was hit. Enemies must stand fairly close together for the chain to carry.','lab'],['P','Walk-in charge works: walking alone filled the charge, then one swing hit 384 (190 magic = 100 bolt + 60 chain + 30 Wrath, + 193 physical).','lab'],['P','Chain reaches up to 4 targets, hopping dummy to dummy along a line — all 3 extra dummies were hit (90 each = 60 chain + 30 on-hit). In-game text: 60 magic to up to 4 targets (90 vs minions/monsters), applies On-Hit to secondary bounce targets; Electroshock = +9 Energized per attack.','lab'],['P','Energized +15 per attack, and Double Strike counts twice (+30 on a proc swing).','lab'],['P','Electroshock feeds Fleet Footwork: Fleet charges +15 per attack with Shiv (+6 without), so both fire on the same swing.','lab'],['P','Chain hits the target you attack too: +~65 magic on that target on every chain swing (lands with the Double Strike 2nd hit), plus 105 on a nearby dummy.','lab'],['P','Chain applies On-Hit only to the targets it bounces to (105 with Wit\'s End vs 60 without). On your main target it adds chain damage only (~60–65) — no extra on-hit repeat.','lab'],['E','Shiv chain carries Wuju Style (E) true damage to every bounce target: bounces went from 90 to 136 with E on (+46).','lab']],
+'Dusk and Dawn':[['W','Does NOT double Stormrazor\'s bolt: loaded swing magic = 157 = 100 bolt + ~57 Spellblade (level 3). Two bolts would need 200+.','lab']]};
+function addExtraYx(){for(const it of D.items){const ex=EXTRA_YX[it.n];if(ex)ex.forEach(([k,x,src])=>{if(!it.yx.some(y=>y[1]===x))it.yx.push([k,x,src||'logic']);});}}
+Object.assign(UT,{
+'Does the chain re-apply Wit':{v:'unclear',src:'Clip 123352 (your test)',why:'On chain swings your target took about 65 extra magic. A full extra on-hit application with Wit\'s End would add ~48 on top of the chain itself, so the 65 looks like chain damage only. One more clip settles it.',t:['Same 2-dummy setup, but SELL Wit\'s End (keep Shiv).','F9, auto dummy 1 through 2–3 chains.','Compare the bounce on dummy 2: if it drops from 105 to ~57, the chain applies Wit\'s End to targets it hits.','Compare the extra on dummy 1: if it stays ~65, the chain does not repeat on-hit on your target.']},
+'Energized +15 per attack':{v:'yes',src:'Your Practice Tool test (2026-11-19) — clip did not save, redo with F9',why:'You saw the Energized counter go up 15 per attack with Shiv, and the Double Strike swing add 30 — so the 2nd strike counts as its own attack for Energized. At +15 the charge fills in about 7 attacks (fewer when Double Strike lands). This is also strong evidence that the 2nd strike counts for other on-attack effects like Navori.',t:['Press F9, stand still, auto the dummy with Shiv.','Read the counter after each auto; mark which autos were Double Strikes.','Pass: +15 per normal auto, +30 on Double Strike swings.']},
+'Syncs with Fleet Footwork':{v:'yes',src:'Your Practice Tool test (2026-11-19), not on clip yet',why:'You saw Shiv\'s chain proc on the same attack as Fleet Footwork every time. Both use the same Energized charge (Fleet shows +6 per attack), so with Shiv every Fleet heal + speed burst comes with a chain lightning — and the loaded opener gets both. Once a clip confirms it, this becomes ✓ Tested.',t:['Press F9, then auto the dummy until 2–3 Fleet procs.','Pass: the chain lightning and the Fleet heal/speed land on the same auto each time.','Also note Fleet\'s gain per attack with Shiv (still +6 or more?).']},
+'Loaded swing: walk in charged':{v:'limit',src:'Stormrazor text + your loaded-opener lab',why:'Energized builds from moving and attacking and stays ready until your next attack. W is not an attack, so the charge should wait through the 3 s channel and land on the same swing as Double Strike + Spellblade. Mid-fight it recharges on its own rhythm and drifts off Double Strike.',t:['Buy Stormrazor (+ Dusk and Dawn if you want Spellblade too).','Walk around until the item shows Energized ready.','Press S, hold W 3 s next to the dummy, then auto once.','Pass: one swing shows the bolt (magic number) + the Double Strike 2nd hit. Bonus: does the 2nd strike get a bolt too? (Probably not.)']},
+'Q fires Energized (Galvanize)':{v:'unclear',src:'Voltaic Cyclosword text',why:'Galvanize says ability damage to a champion triggers Energized. Q is ability damage, so Firmament should proc on Q, before the auto — you cannot save it for the loaded swing, but its 4 s Lethality then buffs the rest of Q and the next autos. Untested: which Q hit procs it, and whether it works while vanished. Needs a champion target (dummies count as champions in Practice Tool).',t:['Buy Voltaic Cyclosword. Walk until Energized is ready.','S → W 3 s → Q the dummy.','Watch the first Q hit for the extra %-current-health number and the Lethality buff icon.','Pass: Firmament procs during Q, not on the auto after.']},
+'Energized chain applies On-Hit':{v:'unclear',src:'Statikk Shiv text',why:'Electrospark chain applies On-Hit to nearby targets. If it also hits the target you attack, that is one more on-hit application — like Dusk and Dawn — and on Yi that multiplies Wit\'s End, BotRK and E. If it skips the main target, it only matters in fights and the jungle.',t:['Spawn 2 dummies side by side. Buy Statikk Shiv + Wit\'s End, turn E on.','Auto dummy 1 until the chain fires.','Pass: dummy 1 shows an extra set of on-hit numbers when the chain fires. Dummy 2 shows what the bounce carries.','Also count autos between chains (Electroshock) at your attack speed.']},
+'Shiv chain may carry Wuju Style':{v:'yes',src:'Clips 123352 + 124309: the chain carries Wit\'s End to bounce targets',why:'Your clips show the chain applies On-Hit to the targets it bounces to (Wit\'s End added ~45 to the bounce). Wuju Style true damage is on-hit too, so it should ride along. One clip with E on and Wit\'s End sold confirms it.',t:['Same 2-dummy setup with E on.','Pass: dummy 2 shows a true-damage number when the chain hits it.']},
+'Repeats On-Hit only':{v:'yes',src:'Item text + your Dusk and Dawn lab (Wrath landed twice)',why:'Dusk and Dawn applies On-Hit effects an additional time. Energized effects trigger on the Energized Attack and are not labelled On-Hit, so they should fire once. Riot\'s coding does not always match the text — one clip settles it.',t:['Buy Stormrazor + Dusk and Dawn. Walk until Energized.','S → W 3 s → auto.','Pass (no doubling): one bolt number. If you see TWO bolts, that is a big find — tell me.']}});
+function volTag(it){return VOL[it.n]?`<span class="voltag" title="${esc(VOL[it.n])}">🎲 Volatile</span>`:'';}
+function rUptime(extraAH){const cd=85*100/(100+30+extraAH);return {cd,up:8/cd};}
+function patchWatch(){const ids=new Set([...BUILD.filter(Boolean),...BUILDS.flatMap(b=>b.ids||[]).filter(Boolean)]);const ch=[...ids].map(id=>BY[id]).filter(it=>it&&it.ch&&it.ch.length);
+ const rs=RUNECH.filter(n=>[RS.k,...RS.r,...RS.s2].some(id=>{const r=rn(id);return r&&r.n===n;}));
+ const bad=ch.length||rs.length;
+ return `<div class="pw${bad?' bad':''}" title="Pros lose games by missing patch notes (T1 Doran's Hexplate, Worlds 2026). This checks every item in your slots + saved builds and your rune page."><b>${bad?'⚠':'✓'} Patch watch · ${esc(D.old)} → ${esc(D.ver)}</b> ${bad?`Changed: ${ch.map(it=>esc(it.n)).concat(rs.map(esc)).join(', ')} — open them and re-read before you queue.`:'None of your build items or runes changed this patch.'}</div>`;}
+function spikeRow(its){let run=0;return `<div class="spk">${its.map((it,i)=>{if(!it)return `<div></div>`;const comps=(it.f||[]).map(id=>BY[id]).filter(Boolean).sort((a,b)=>b.g-a.g);run+=it.g;const big=comps[0];
+ return `<div title="Biggest piece to buy first, then the full price. Running total = gold spent by this slot."><b>${i+1}</b> ${big?`<img src="../../assets/item/${big.id}.png" alt="">${esc(big.n)} <em>${big.g}g</em>`:'—'}<br><span>done ${it.g}g · Σ ${run.toLocaleString()}g</span></div>`;}).join('')}</div>`;}
+function drawBuild(){const el=document.getElementById('build');if(!el)return;setTimeout(drawFocus,0);
+ const its=BUILD.map(id=>id&&BY[id]?BY[id]:null),got=its.filter(Boolean),gold=got.reduce((s,it)=>s+it.g,0);
+ const sum={};got.forEach(it=>it.s.forEach(([v,l])=>{const n=parseFloat(v);if(isNaN(n))return;const k=l+(v.includes('%')?'%':'');sum[k]=(sum[k]||0)+n;}));
+ const order=['Attack Damage','Attack Speed%','Critical Strike Chance%','Critical Strike Damage%','Health','Armor','Magic Resist','Ability Haste','Life Steal%','Omnivamp%','Lethality','Armor Penetration%','Move Speed%','Move Speed','Tenacity%','Ability Power'];
+ const keys=Object.keys(sum).sort((a,b)=>((order.indexOf(a)+1)||99)-((order.indexOf(b)+1)||99));
+ const abil={};got.forEach(it=>new Set(it.yx.map(y=>y[0])).forEach(k=>abil[k]=(abil[k]||0)+1));
+ el.innerHTML=`<div class="bh"><h3>Build order · 1 → 6</h3><span>Open an item → <b>Add to build</b>. Drag items from the list into a slot. Drag a slot or use ‹ › to change the buy order. ＋ saves these slots as a build; 🗑 deletes the chosen one.</span>
+  <div class="pre"><select id="bsel" onchange="pickBuild(this.value)" aria-label="Saved builds"><option value="-1">Choose a build…</option><optgroup label="Standard builds (Builds and runes)">${STD.map((b,i)=>`<option value="s${i}"${i===curS?' selected':''}>${esc(b[0])}</option>`).join('')}</optgroup><optgroup label="Your saved builds">${BUILDS.map((b,i)=>`<option value="${i}"${i===curB&&curS<0?' selected':''}>${esc(b.n)}</option>`).join('')}</optgroup></select>
+  <button class="ib add" onclick="askSave()" title="Save the current slots as a new build" aria-label="Save as new build">＋</button>
+  <button class="ib del" onclick="askDelete()" title="Delete the selected build" aria-label="Delete selected build"${curB<0?' disabled':''}>🗑</button>
+  <button class="chip" onclick="BUILD=[null,null,null,null,null,null];curB=-1;curS=-1;saveBuild();drawBuild()">Clear slots</button><button class="chip" onclick="document.getElementById('whichb').scrollIntoView({behavior:'smooth',block:'start'})">Which build? ↑</button></div></div>${patchWatch()}
+  <div class="slots">${its.map((it,i)=>(i?'<span class="arr">→</span>':'')+(it?`<div class="slot full" draggable="true" ondragstart="dragFrom=${i};event.dataTransfer.setData('text/plain','slot')" ondragover="event.preventDefault();this.classList.add('hov')" ondragleave="this.classList.remove('hov')" ondrop="dropOn(event,${i})" onclick="openDet('${it.id}')" title="${i+1}. ${esc(it.n)} — drag to change order"><img src="../../assets/item/${it.id}.png" alt=""><em class="ord">${i+1}</em><button class="rm" onclick="event.stopPropagation();BUILD[${i}]=null;saveBuild();drawBuild()" aria-label="Remove">×</button>${i?`<button class="mv l" onclick="event.stopPropagation();moveSlot(${i},-1)" aria-label="Buy earlier">‹</button>`:''}${i<5?`<button class="mv r" onclick="event.stopPropagation();moveSlot(${i},1)" aria-label="Buy later">›</button>`:''}<span>${esc(it.n)}</span></div>`:`<div class="slot" ondragover="event.preventDefault();this.classList.add('hov')" ondragleave="this.classList.remove('hov')" ondrop="dropOn(event,${i})" title="Empty slot ${i+1}"><b>${i+1}</b></div>`)).join('')}
+  ${got.length?spikeRow(its):''}
+  <div class="tot"><div class="gold">${gold?gold.toLocaleString()+'g':'—'}</div><div class="sum">${keys.map(k=>`<span><b>${Math.round(sum[k]*100)/100}${k.endsWith('%')?'%':''}</b> ${esc(k.replace(/%$/,''))}</span>`).join('')||'<span style="color:var(--dim)">Stats add up here</span>'}</div>
+  ${got.length?`<div class="abl">${['P','Q','W','E','R'].map(k=>`<span title="${abil[k]||0} of your items change this ability"><img src="yi/${k}.png" alt="">${abil[k]||0}</span>`).join('')}</div>`:''}</div></div>${synergy(got)}`;}
+function synergy(got){if(!got.length)return '';
+ const has=n=>got.find(it=>it.n===n),tag=k=>got.filter(it=>it.t.includes(k)),fxN=n=>got.filter(it=>it.u.some(u=>u[0]===n));
+ const oh=tag('OnHit'),cr=tag('CriticalStrike'),as=tag('AttackSpeed'),sb=fxN('Spellblade'),acts=got.filter(it=>it.u.some(u=>u[1]==='a'));
+ const crit=got.reduce((s,it)=>s+it.s.filter(([v,l])=>l==='Critical Strike Chance').reduce((a,[v])=>a+parseFloat(v),0),0);
+ const nm=L=>L.map(it=>esc(it.n)).join(', '),L=[];const add=(s,x,k)=>L.push([s,x,k]);
+ if(oh.length) add('lab',`<b>${oh.length} on-hit item${oh.length>1?'s':''}</b> (${nm(oh)}): Double Strike's 2nd hit applies ${oh.length>1?'all of them':'it'} again, and Wuju Style (E) true damage rides on every hit.`,'syn:oh');
+ if(has("Guinsoo's Rageblade")){const o=oh.filter(it=>it.n!=="Guinsoo's Rageblade");add('lab',`<b>Rageblade + Double Strike:</b> from about auto 6, every auto gets a bonus hit${o.length?` — that repeats ${nm(o)} too`:''}.`,'syn:rage');}
+ if(sb.length) add('lab',`<b>Spellblade</b> (${nm(sb)}): W → auto lands it with the W reset.${oh.length?' Lined up with Double Strike, one swing applies on-hit ~4 times (≈2x damage). Press S before W so the auto in flight does not eat it.':''}`,'syn:sb');
+ if(has('Navori Flickerblade')){add('play','<b>Navori:</b> each attack cuts 15% of Q/W/E remaining cooldown; W comes back in about 3.5–4 s. Does not touch R.','syn:navori');if(has('Titanic Hydra'))add('play','<b>Navori + Titanic:</b> the Titanic swing counts as an attack for Navori.','syn:navtit');}
+ if(has('Titanic Hydra')) add('lab','<b>Titanic order:</b> auto → W → auto → Titanic → auto. Titanic right after W cancels the W channel.','syn:tit');
+ const other=acts.filter(it=>it.n!=='Titanic Hydra'&&it.n!=="Youmuu's Ghostblade");if(other.length) add('logic',`<b>Item actives</b> (${nm(other)}): using them during W likely cancels the channel, like Titanic.`,'syn:acts');
+ if(has("Youmuu's Ghostblade")) add('lab',"<b>Youmuu's</b> active does not break W — safe to use mid-Meditate.",'syn:you');
+ if(crit) add(crit>=50?'riot':'logic',`<b>${crit}% crit chance:</b> Q can crit and Double Strike's 2nd hit rolls its own crit.${crit<50?' Under 50%, crit procs are unreliable.':''}${oh.length&&cr.length?' Build mixes crit and on-hit — each half is weaker than going all-in.':''}`,'syn:crit');
+ if(as.length>=3) add('logic',`<b>${as.length} attack-speed items:</b> more autos → Double Strike every 3rd auto comes faster and Q cooldown drops faster.`,'syn:as');
+ const dup={};got.forEach(it=>it.u.forEach(([n])=>dup[n]=(dup[n]||[]).concat(it.n)));Object.entries(dup).filter(([n,l])=>l.length>1).forEach(([n,l])=>add('riot',`<b>${esc(n)}</b> is on ${l.map(esc).join(' and ')} — the same unique effect does not stack; you only get it once.`,'syn:dup'));
+ got.filter(it=>VOL[it.n]).forEach(it=>add('logic',`<b>🎲 ${esc(it.n)} is high volatility:</b> ${esc(VOL[it.n])}`));
+ if(has('Experimental Hexplate')){const ah=got.reduce((t,it)=>t+it.s.filter(([v,l])=>l==='Ability Haste').reduce((a,[v])=>a+parseFloat(v),0),0);const u=rUptime(ah);add('logic',`<b>Hexplate Overdrive uptime ≈ ${Math.round(u.up*100)}%:</b> it only runs 8 s after you cast R. R cooldown with Hexcharged + ${ah} haste ≈ ${Math.round(u.cd)} s. Kills extend Highlander, but Overdrive is still only on in R fights — don't count it as always-on.`);}
+ if(!got.some(it=>it.t.includes('Tenacity'))) add('riot','<b>No tenacity:</b> Highlander stops slows only, not stuns/roots/knock-ups. Into 2+ hard CC, swap boots to Mercury\'s Treads.','syn:ten');
+ if(!got.some(it=>it.u.some(u=>u[0]==='Grievous Wounds'))) add('logic','<b>No anti-heal:</b> into a healer, add Mortal Reminder or an Executioner\'s Calling.','syn:heal');
+ const AB={P:'Double Strike',Q:'Alpha Strike',W:'Meditate',E:'Wuju Style',R:'Highlander'};
+ const per=['P','Q','W','E','R'].map(k=>{const its=got.filter(it=>it.yx.some(y=>y[0]===k));const lines=[...new Set(got.flatMap(it=>it.yx.filter(y=>y[0]===k).map(y=>y[1])))];
+  return `<div class="sa"><div class="sat"><img src="yi/${k}.png" alt=""><b>${AB[k]}</b><span>${its.length}/${got.length}</span></div><div class="sai">${its.map(it=>`<img src="../../assets/item/${it.id}.png" title="${esc(it.n)}" alt="">`).join('')||'<span class="dim">nothing in this build</span>'}</div><ul>${lines.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;}).join('');
+ return `<div class="syn"><div class="sh">BUILD SYNERGY</div><ul class="sl">${L.map(([s,x,k])=>`<li>${srcTag(s,k)}${x}</li>`).join('')}</ul><div class="sh">HOW IT FITS YI'S KIT</div><div class="sgrid">${per}</div></div>`;}
+let dragFrom=-1;
+function moveSlot(i,d){const j=i+d;if(j<0||j>5)return;[BUILD[i],BUILD[j]]=[BUILD[j],BUILD[i]];saveBuild();drawBuild();}
+function dragItem(e,id){dragFrom=-1;e.dataTransfer.setData('text/plain','item:'+id);e.dataTransfer.effectAllowed='copy';document.body.classList.add('dragging');}
+document.addEventListener('dragend',()=>document.body.classList.remove('dragging'));
+function dropOn(e,i){e.preventDefault();document.body.classList.remove('dragging');const d=e.dataTransfer.getData('text/plain')||'';
+ if(d.startsWith('item:')){const id=d.slice(5);if(!BY[id])return;const k=BUILD.indexOf(id);if(k>=0&&k!==i&&(BY[id].c==='legendary'||BY[id].c==='boots'))BUILD[k]=null;BUILD[i]=id;saveBuild();drawBuild();return;}
+ if(dragFrom<0||dragFrom===i)return;const x=BUILD.splice(dragFrom,1)[0];BUILD.splice(i,0,x);dragFrom=-1;saveBuild();drawBuild();}
+let FK='',FQ='';
+function openFocus(k){FK=k;FQ='';FM='';document.getElementById('focus').classList.add('on');document.body.style.overflow='hidden';drawFocus();}
+function closeFocus(){FK='';document.getElementById('focus').classList.remove('on');document.body.style.overflow='';}
+function drawFocus(){if(!FK)return;const el=document.getElementById('focus'),a=D.kit.find(x=>x.k===FK);if(!a)return;
+ const hit=id=>id&&BY[id]&&BY[id].yx.some(y=>y[0]===FK),its=BUILD.map(id=>id&&BY[id]?BY[id]:null),n=BUILD.filter(hit).length;
+ const R=200,C=260,pos=i=>{const ang=(-90+i*60)*Math.PI/180;return[C+R*Math.cos(ang),C+R*Math.sin(ang)];};
+ const lines=its.map((it,i)=>{const[x,y]=pos(i);return `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" class="${it&&hit(it.id)?'gl':''}"/>`;}).join('');
+ const arcs=[0,1,2,3,4,5].map(i=>{const a1=(-90+i*60+12)*Math.PI/180,a2=(-90+(i+1)*60-12)*Math.PI/180,r=R+48;return `<path d="M${C+r*Math.cos(a1)},${C+r*Math.sin(a1)} A${r},${r} 0 0 1 ${C+r*Math.cos(a2)},${C+r*Math.sin(a2)}" class="arc" marker-end="url(#ah)"/>`;}).slice(0,5).join('');
+ const slots=its.map((it,i)=>{const[x,y]=pos(i);const g=it&&hit(it.id);return `<div class="fs${it?' full':''}${g?' glow':''}" style="left:${x}px;top:${y}px" ondragover="event.preventDefault();this.classList.add('hov')" ondragleave="this.classList.remove('hov')" ondrop="dropOn(event,${i})"${it?` draggable="true" ondragstart="dragFrom=${i};event.dataTransfer.setData('text/plain','slot')" title="${i+1}. ${esc(it.n)}"`:` title="Slot ${i+1}"`}>
+  <em class="ord">${i+1}</em>${it?`<img src="../../assets/item/${it.id}.png" alt=""><button class="rm" onclick="BUILD[${i}]=null;saveBuild();drawBuild()" aria-label="Remove">×</button><span class="fn">${esc(it.n)}</span>`:`<b>+</b>`}</div>`;}).join('');
+ const lines2=its.map((it,i)=>it&&hit(it.id)?`<div class="fi"><img src="../../assets/item/${it.id}.png" alt=""><div><b>${i+1}. ${esc(it.n)}</b>${it.yx.filter(y=>y[0]===FK).map(([k,x,s])=>`<div>${s==='lab'?`<button class="tbtn${FM===x?' on':''}" onclick="setMax(${MX.indexOf(x)<0?MX.push(x)-1:MX.indexOf(x)})" title="Show the items that get the most out of this">${srcTag0(s)}</button>${vidBtn(x)}`:srcTag(s,x)}${esc(x)}</div>`).join('')}</div></div>`:'').join('');
+ const miss=its.map((it,i)=>it&&!hit(it.id)?esc(it.n):'').filter(Boolean);
+ const q=FQ.toLowerCase(),okc=it=>(it.c==='legendary'||it.c==='boots'||it.c==='epic')&&(!q||it.n.toLowerCase().includes(q)||it.q.includes(q));
+ const mr=FM?maxRule(FM):null;
+ const pool=mr?D.items.filter(okc).map(it=>{const r=mr.score(it);return[it,r[0],r[1]];}).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]||y[0].g-x[0].g)
+  :D.items.filter(it=>it.yx.some(y=>y[0]===FK)&&okc(it)).map(it=>[it,it.yx.filter(y=>y[0]===FK).length+(it.yx.some(y=>y[0]===FK&&y[2]==='lab')?1:0),'']).sort((x,y)=>y[1]-x[1]||y[0].g-x[0].g);
+ el.innerHTML=`<div class="fwrap"><button class="x fx-x" onclick="closeFocus()" aria-label="Close">×</button>
+ <div class="ring" style="width:${2*C}px;height:${2*C}px"><svg width="${2*C}" height="${2*C}"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="rgba(232,194,106,.55)"/></marker></defs>${lines}${arcs}</svg>
+  <div class="core${n?' lit':''}" style="--p:${n/6}"><img src="yi/${FK}.png" alt=""><div class="cn"><span class="key">${FK==='P'?'Passive':FK}</span>${esc(a.n)}</div><div class="cs">${n}/6 items power this up</div></div>${slots}</div>
+ <div class="fside"><h3>Build around ${esc(a.n)}</h3><p class="fd">${esc(a.d)}</p>
+  ${calcBox()}<div class="sh">IN YOUR BUILD · ${n}/6 INTERACT</div>${lines2||'<p class="dim">Drag items onto the ring. Slots glow gold when the item works with this ability.</p>'}
+  ${miss.length?`<p class="dim">No interaction: ${miss.join(', ')}</p>`:''}
+  <div class="fact"><button class="chip yi on" onclick="askSave()">＋ Save as build</button><button class="chip" onclick="BUILD=[null,null,null,null,null,null];curB=-1;saveBuild();drawBuild()">Clear slots</button></div>
+  ${mr?`<div class="maxb"><div><b>Maximizing:</b> ${esc(FM)}</div><div class="dim">${esc(mr.why)}</div><button class="chip" onclick="FM='';drawFocus()">✕ Show all</button></div><div class="sh">BEST ITEMS FOR THIS · ${pool.length}</div>`:`<div class="sh">ITEMS THAT WORK WITH ${esc(a.n).toUpperCase()} · ${pool.length} <span class="dim" style="letter-spacing:0;font-weight:500">· click a ✓ Tested tag to rank items for it</span></div>`}<input type="search" id="fq" placeholder="Filter…" value="${esc(FQ)}" oninput="FQ=this.value;drawFocus();const f=document.getElementById('fq');f.focus();f.setSelectionRange(f.value.length,f.value.length)">
+  <div class="fpool">${pool.map(([it,sc,why])=>`<div class="fp${BUILD.includes(it.id)?' in':''}" draggable="true" ondragstart="dragItem(event,'${it.id}')" onclick="addFocus('${it.id}')" title="${esc(it.n)} · ${it.g}g — drag onto a slot or click to add"><img src="../../assets/item/${it.id}.png" alt=""><span>${esc(it.n)}${mr&&why?`<small>${esc(why)}</small>`:''}</span></div>`).join('')}</div>
+  <p class="dim">Build order goes clockwise from the top (1 → 6). Drag between slots to reorder.</p></div></div>`;}
+let FM='';const MX=[];
+function setMax(i){const x=MX[i];FM=FM===x?'':x;FQ='';drawFocus();const p=document.querySelector('.fside .calc')||document.querySelector('.fside .maxb');if(p)p.scrollIntoView({block:'start',behavior:'smooth'});}
+const stat=(it,l)=>it.s.filter(([v,n])=>n===l).reduce((s,[v])=>s+(parseFloat(v)||0),0);
+const isOH=it=>it.t.includes('OnHit'),isSB=it=>it.u.some(u=>u[0]==='Spellblade');
+function maxRule(x){const inSB=BUILD.some(id=>id&&BY[id]&&isSB(BY[id]));const asT=it=>{const a=stat(it,'Attack Speed');return a?` · ${a}% AS`:'';};
+ if(x.startsWith("Double Strike's 2nd hit applies this item's on-hit"))return{why:'On-hit items first (each one is applied again by the 2nd strike), then by attack speed (more Double Strikes).',score:it=>isOH(it)?[10+stat(it,'Attack Speed')/10,'on-hit'+asT(it)]:[0]};
+ if(x.startsWith("Double Strike's 2nd hit rolls its own crit"))return{why:'Ranked by crit chance (each strike rolls separately), then crit damage.',score:it=>{const c=stat(it,'Critical Strike Chance'),d=stat(it,'Critical Strike Damage');return c?[c+d/10,`${c}% crit${d?' · +'+d+'% crit dmg':''}`]:[0];}};
+ if(x.startsWith('If Spellblade lines up with Double Strike'))return{why:inSB?'You already have Spellblade (it does not stack), so: on-hit items — every extra on-hit is repeated ~4 times on the loaded swing.':'Spellblade item first (you need one), then on-hit items — every extra on-hit is repeated ~4 times on the loaded swing.',score:it=>{let s=0,w=[];if(isSB(it)&&inSB&&!BUILD.includes(it.id))return[0];if(isSB(it)&&!inSB){s+=20;w.push('Spellblade');}if(isOH(it)){s+=10;w.push('on-hit');}if(s)s+=stat(it,'Attack Speed')/20;return[s,w.join(' + ')+asT(it)];}};
+ if(x.startsWith('Stacks with Double Strike: from about auto 6'))return{why:'Rageblade doubles on-hit, so on-hit items first, then attack speed to reach full stacks faster.',score:it=>isOH(it)?[10+stat(it,'Attack Speed')/10,'on-hit'+asT(it)]:(stat(it,'Attack Speed')?[stat(it,'Attack Speed')/10,`${stat(it,'Attack Speed')}% AS`]:[0])};
+ if(x.startsWith('W → auto lands the Spellblade proc'))return{why:'Spellblade items (pick one — it does not stack), then on-hit items so the proc hits harder.',score:it=>{let s=0,w=[];if(isSB(it)){s+=inSB?2:20;w.push('Spellblade');}if(isOH(it)){s+=8;w.push('on-hit');}return[s,w.join(' + ')];}};
+ if(x.startsWith('The active gives one extra hit'))return{why:'Navori (the Titanic swing counts for it), then on-hit items (the extra hit applies them).',score:it=>it.n==='Navori Flickerblade'?[30,'cuts Q/W/E per hit']:(isOH(it)?[10,'on-hit'+asT(it)]:[0])};
+ return{why:'Items with the same tested interaction.',score:it=>it.yx.some(y=>y[1]===x)?[10,'same effect']:[0]};}
+let CALC={lv:11,bad:128,thp:2000,ap:0};
+let RD=null,RS={p:8100,k:9923,r:[8143,8137,8106],s:8200,s2:[8210,8224],sh:['ah','ad','hp']};
+try{const s=JSON.parse(localStorage.getItem('yiRunes')||'null');if(s&&s.p)RS=s;}catch(e){}
+let RALL=false,RHOV=null;let RMIN=true;try{RMIN=localStorage.getItem('yiRunesMin')!=='0';}catch(e){}
+function rLong(r){if(!r)return'';const t=esc(r.l||r.d);return t.replace(/'([^']{12,})'$/,"<i>'$1'</i>");}
+function hovRune(id){RHOV=id;const b=document.getElementById('rdet');if(b)b.innerHTML=rdetHTML();}
+function rdetHTML(){const r=rn(RHOV||RS.k);return r?`<img src="${r.i}" alt=""><div><b>${esc(r.n)}</b><p>${rLong(r)}</p></div>`:'';}
+function togAll(e){e.stopPropagation();RALL=!RALL;drawRunes();}
+function togRunes(e){if(e)e.stopPropagation();RMIN=!RMIN;try{localStorage.setItem('yiRunesMin',RMIN?'1':'0')}catch(x){}drawRunes();}
+const SHARDS=[[['ad','Adaptive +9'],['as','Attack Speed +10%'],['ah','Ability Haste +8']],[['ad','Adaptive +9'],['ms','Move Speed +2%'],['hps','Health 10–180']],[['hp','Health +65'],['ten','Tenacity +10%'],['hps','Health 10–180']]];
+async function loadRunes(){try{RD=await (await fetch('runes.json')).json();}catch(e){return;}drawRunes();}
+const rn=id=>{for(const t of RD||[])for(const s of t.s)for(const r of s)if(r.id===id)return r;return null;};
+const hasR=n=>{const ids=[RS.k,...RS.r,...RS.s2];return ids.some(id=>{const r=rn(id);return r&&r.n===n;});};
+function pickRune(kind,a,b){if(kind==='p'){if(a===RS.p)return;RS.p=a;const t=RD.find(x=>x.id===a);RS.k=t.s[0][0].id;RS.r=[t.s[1][0].id,t.s[2][0].id,t.s[3][0].id];if(RS.s===a){RS.s=RD.find(x=>x.id!==a).id;RS.s2=[];}}
+ else if(kind==='k')RS.k=a;else if(kind==='r')RS.r[b]=a;
+ else if(kind==='s'){if(a===RS.p||a===RS.s)return;RS.s=a;RS.s2=[];}
+ else if(kind==='s2'){const t=RD.find(x=>x.id===RS.s),row=t.s.findIndex(s=>s.some(r=>r.id===a));const keep=RS.s2.filter(id=>t.s.findIndex(s=>s.some(r=>r.id===id))!==row);RS.s2=[...keep.slice(-1),a];}
+ else if(kind==='sh')RS.sh[b]=a;
+ try{localStorage.setItem('yiRunes',JSON.stringify(RS))}catch(e){}drawRunes();drawFocus();}
+
+const RPRESETS=[
+ ['Hail of Blades (your default)',{p:8100,k:9923,r:[8143,8137,8106],s:8200,s2:[8210,8224],sh:['ah','ad','hp']}],
+ ['Energized: Fleet',{p:8000,k:8021,r:[9111,9104,8014],s:8200,s2:[8234,8232],sh:['as','ms','hp']}],
+ ['Energized: Lethal Tempo',{p:8000,k:8008,r:[9111,9104,8014],s:8200,s2:[8234,8232],sh:['as','ms','hp']}],
+ ['Shred Zone: Lethal Tempo',{p:8000,k:8008,r:[9111,9104,8017],s:8200,s2:[8234,8232],sh:['as','ms','hp']}],
+ ['Cyclosword: Lethal Tempo',{p:8000,k:8008,r:[9111,9104,8014],s:8200,s2:[8210,8224],sh:['as','ms','hp']}]];
+function setRunePreset(i,e){if(e)e.stopPropagation();RS=JSON.parse(JSON.stringify(RPRESETS[i][1]));try{localStorage.setItem('yiRunes',JSON.stringify(RS))}catch(x){}drawRunes();if(typeof drawFocus==='function')drawFocus();}
+function rpChips(){const cur=JSON.stringify(RS);return `<div class="rpc">${RPRESETS.map(([n,v],i)=>`<button class="rpb${JSON.stringify(v)===cur?' on':''}" onclick="setRunePreset(${i},event)">${esc(n)}</button>`).join('')}</div>`;}
+// one-time setup for TJ's Energized test (2026-11-19)
+try{if(!localStorage.getItem('yiEnergizedSetup')){RS=JSON.parse(JSON.stringify(RPRESETS[1][1]));localStorage.setItem('yiRunes',JSON.stringify(RS));localStorage.setItem('yiEnergizedSetup','1');window._energizedBuild=1;}}catch(e){}
+function drawRunes(){const el=document.getElementById('runes');if(!RD||!el)return;const P=RD.find(t=>t.id===RS.p),S=RD.find(t=>t.id===RS.s);
+ const ic=(r,on,kind,b)=>`<button class="ri${on?' on':''}" onclick="pickRune('${kind}',${r.id}${b!==undefined?','+b:''})" onmouseenter="hovRune(${r.id})" title="${esc(r.n)}"><img src="${r.i}" alt="${esc(r.n)}"></button>`;
+ const trees=(cur,kind,skip)=>RD.map(t=>`<button class="rt${t.id===cur?' on':''}${t.id===skip?' off':''}" onclick="pickRune('${kind}',${t.id})" title="${esc(t.n)}"><img src="${t.i}" alt="${esc(t.n)}"></button>`).join('');
+ const names=[RS.k,...RS.r,...RS.s2].map(id=>rn(id)).filter(Boolean).map(r=>r.n);
+ el.classList.toggle('min',RMIN);
+ if(RMIN){const ids=[RS.k,...RS.r,...RS.s2];el.innerHTML=`<div class="rh" onclick="togRunes(event)"><h3>Runes</h3><div class="rmini">${ids.map((id,i)=>{const r=rn(id);return r?`<img class="${i?'':'k'}" src="${r.i}" alt="${esc(r.n)}" title="${esc(r.n)}
+
+${esc(r.l||r.d)}">`:''}).join('')}</div><span>${esc(names[0]||'')}</span><button class="rtog" onclick="togRunes(event)">✎ Edit</button></div>${rpChips()}`;return;}
+ el.innerHTML=`<div class="rh" onclick="togRunes(event)"><h3>Runes</h3><span>${names.map(esc).join(' · ')}</span><button class="rtog" onclick="togRunes(event)">✓ Done</button></div>${rpChips()}<div class="rgrid">
+ <div class="rcol"><div class="rtrees">${trees(RS.p,'p',0)}</div><div class="rrow krow">${P.s[0].map(r=>ic(r,r.id===RS.k,'k')).join('')}</div>${[1,2,3].map(i=>`<div class="rrow">${P.s[i].map(r=>ic(r,r.id===RS.r[i-1],'r',i-1)).join('')}</div>`).join('')}</div>
+ <div class="rcol"><div class="rtrees">${trees(RS.s,'s',RS.p)}</div>${[1,2,3].map(i=>`<div class="rrow">${S.s[i].map(r=>ic(r,RS.s2.includes(r.id),'s2')).join('')}</div>`).join('')}
+ <div class="shards">${SHARDS.map((row,i)=>`<div class="rrow">${row.map(([k,l])=>`<button class="sp${RS.sh[i]===k?' on':''}" onclick="pickRune('sh','${k}',${i})">${l}</button>`).join('')}</div>`).join('')}</div></div></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><small style="color:#8f99a6;font-size:11px">Hover a rune for full details</small><button class="rtog2${RALL?' on':''}" onclick="togAll(event)">${RALL?'Hide':'Show'} advanced details for my page</button></div>
+ ${RALL?`<div class="rall">${[RS.k,...RS.r,...RS.s2].map(id=>rn(id)).filter(Boolean).map(r=>`<div><img src="${r.i}" alt=""><div><b>${esc(r.n)}</b><p>${rLong(r)}</p></div></div>`).join('')}</div>`:`<div class="rdet" id="rdet">${rdetHTML()}</div>`}`;}
+const lerp=(a,b,L)=>a+(b-a)*(L-1)/17;
+function runeMods(L,bonusAD,ap){const m={ad:0,oh:0,ohT:[],first:0,amp:1,rows:[]};const add=(l,v,s)=>m.rows.push([l,v,s||'riot']);
+ const ads=RS.sh.filter(x=>x==='ad').length;if(ads){m.ad+=5.4*ads;add(`Shards: Adaptive ×${ads} (+${(5.4*ads).toFixed(1)} AD)`,'');}
+ if(hasR('Conqueror')){const v=lerp(1.8,4,L)*12*.6;m.ad+=v;add(`Conqueror full 12 stacks (+${v.toFixed(0)} AD)`,'');}
+ if(hasR('Absolute Focus')){const v=lerp(1.8,18,L);m.ad+=v;add(`Absolute Focus above 70% HP (+${v.toFixed(0)} AD)`,'');}
+ if(hasR('Hail of Blades')){m.hob=1;}
+ if(hasR('Lethal Tempo')){m.lt=lerp(9,30,L);}
+ if(hasR('Sudden Impact')){m.first+=Math.round(lerp(20,80,L));add('Sudden Impact (auto after Q)','+'+Math.round(lerp(20,80,L)));}
+ if(hasR('Press the Attack')){m.amp*=1.08;add('Press the Attack proc\'d (+8% damage)','×1.08');}
+ if(hasR('Coup de Grace')){m.amp*=1.08;add('Coup de Grace: target under 40% HP (+8%)','×1.08');}
+ if(hasR('Cut Down')){m.amp*=1.08;add('Cut Down: target over 60% HP (+8%)','×1.08');}
+ if(hasR('Last Stand')){m.amp*=1.11;add('Last Stand: you at 30% HP (+11%)','×1.11');}
+ return m;}
+const OH={ "Recurve Bow":{f:15,t:'p',s:'wiki'},"Guinsoo's Rageblade":{f:30,t:'m',s:'lab'},"Wit's End":{f:45,t:'m',s:'wiki'},"Terminus":{f:30,t:'m',s:'wiki'},"Nashor's Tooth":{f:15,apr:.15,t:'m',s:'wiki'},
+ "Blade of The Ruined King":{chp:.09,t:'p',s:'wiki'},"Titanic Hydra":{mhp:.01,t:'p',s:'wiki'} };
+const SB={"Sheen":{bad:1,t:'p'},"Trinity Force":{bad:2,t:'p'},"Iceborn Gauntlet":{bad:1.5,t:'p'},"Lich Bane":{bad:.75,apr:.4,t:'m'},"Dusk and Dawn":{flat:120,t:'m',again:1,s:'lab'}};
+function dmgCalc(){const its=BUILD.filter(id=>id&&BY[id]).map(id=>BY[id]),C=CALC,L=C.lv;
+ const sum=l=>its.reduce((s,it)=>s+stat(it,l),0),iad=sum('Attack Damage'),ap=sum('Ability Power')+C.ap,ihp=sum('Health');
+ const RM=runeMods(L,iad,ap),AD=Math.round(C.bad+iad+RM.ad),hp=Math.round(640+105*(L-1)*(0.7025+0.0175*(L-1))+ihp);
+ const cc=Math.min(100,sum('Critical Strike Chance'))/100,cdm=.75+sum('Critical Strike Damage')/100,cmul=1+cc*cdm;
+ const parts=[],miss=[];let oh=0;
+ its.forEach(it=>{const o=OH[it.n];if(o){const v=Math.round((o.f||0)+(o.apr||0)*ap+(o.chp||0)*C.thp+(o.mhp||0)*hp);oh+=v;parts.push([it.n,v,o.s]);}
+  else if(isOH(it)&&!SB[it.n]&&it.n!=='Kraken Slayer')miss.push(it.n);});
+ if(RM.hob){const v=Math.round(lerp(2,20,L)+.12*(AD-C.bad)+.1*ap);oh+=v;parts.push(['Hail of Blades (true, on-hit)',v,'riot']);}
+ if(its.some(it=>it.n==='Kraken Slayer'))miss.push('Kraken Slayer (every 3rd hit — Riot gives no number)');
+ const sbi=its.find(it=>SB[it.n]);let sb=0,sbAgain=0;if(sbi){const s=SB[sbi.n];sb=Math.round((s.flat||0)+(s.bad||0)*C.bad+(s.apr||0)*ap);sbAgain=s.again||0;}
+ if(its.some(it=>it.n==='Essence Reaver'&&!sbi))miss.push('Essence Reaver Spellblade (no number in data)');
+ const rage=its.some(it=>it.n==="Guinsoo's Rageblade");
+ const auto=Math.round(AD*cmul),normal=auto+oh;
+ const ohApps=1+sbAgain+(rage?1:0);const first=auto+sb+oh*ohApps;
+ let lt=0;if(RM.lt){const bas=sum('Attack Speed')+36;lt=Math.round(RM.lt*(1+bas/100));}
+ const ds2=Math.round(AD*.5*cmul)+oh;const raw=first+ds2+RM.first+lt*2;const loaded=Math.round(raw*RM.amp);const normalR=Math.round((normal+lt)*RM.amp);
+ return{RM,lt,normalR,AD,hp,cc,cdm,auto,oh,parts,miss,sbi,sb,sbAgain,rage,normal,ohApps,first,ds2,loaded};}
+function calcBox(){if(!FM)return '';const r=dmgCalc(),f=FM,pct=x=>Math.round(x*100);
+ const row=(l,v,s,hi)=>`<div class="cr${hi?' hi':''}"><span>${s?(s==='lab'?srcTag0(s)+vidBtn(l):srcTag0(s)):''}${l}</span><b>${v}</b></div>`;
+ let rows=[],head='',sel='';
+ if(f.startsWith("Double Strike's 2nd hit rolls its own crit")){sel=`2nd strike = 50% AD × crit (${pct(r.cc)}% chance, +${pct(r.cdm)}% dmg)`;}
+ if(f.startsWith('The active gives one extra hit')){const ti=BUILD.some(id=>id&&BY[id]&&BY[id].n==='Titanic Hydra');const v=ti?Math.round(.04*r.hp)+r.auto:0;
+  return `<div class="calc"><div class="sh">DAMAGE · TITANIC EXTRA HIT</div>${ti?row('Titanic Crescent hit (4% of your '+r.hp+' max HP + auto)',v+'','wiki',1)+row('Normal auto for comparison',r.normal+'','',0)+`<div class="cnote">One extra hit per Titanic press with no lost auto tempo (your lab).</div>`:'<p class="dim">Add Titanic Hydra to see this.</p>'}${calcIn()}</div>`;}
+ rows.push(row('Auto: '+r.AD+' AD'+(r.cc?` × crit avg ${(1+r.cc*r.cdm).toFixed(2)}`:''),r.auto,'',0));
+ r.parts.forEach(([n,v,s])=>rows.push(row('On-hit: '+esc(n),'+'+v,s,0)));
+ if(r.sbi)rows.push(row('Spellblade: '+esc(r.sbi.n),'+'+r.sb,r.sbi.n==='Dusk and Dawn'?'lab':'wiki',f.includes('Spellblade')));
+ if(r.sbAgain)rows.push(row(esc(r.sbi.n)+': on-hit applied again','+'+r.oh,'lab',f.includes('Spellblade')));
+ if(r.rage)rows.push(row('Rageblade 3rd attack: on-hit again','+'+r.oh,'lab',f.startsWith('Stacks with Double Strike')));
+ rows.push(row(`Double Strike 2nd hit: 50% AD${r.cc?' (own crit)':''} + all on-hit`,'+'+r.ds2,'lab',f.startsWith("Double Strike's 2nd hit")||f.includes('Spellblade')));
+ const x=(r.loaded/Math.max(1,r.normalR)).toFixed(1);
+ if(r.lt)rows.push(row('Lethal Tempo max stacks (on-attack, both strikes)','+'+r.lt*2,'riot',0));
+ r.RM.rows.forEach(([l,v,s])=>rows.push(row('Rune: '+esc(l),v,s,0)));
+ head=`<div class="big"><div><small>ONE LOADED SWING</small><b>${r.loaded}</b></div><div><small>NORMAL AUTO</small><b>${r.normalR}</b></div><div><small>MULTIPLIER</small><b class="g">${x}×</b></div></div>`;
+ return `<div class="calc"><div class="sh">DAMAGE · ONE SWING WITH THIS BUILD</div>${head}${sel?`<div class="cnote">${esc(sel)}</div>`:''}${rows.join('')}
+ <div class="cnote">Loaded swing = W-charged Double Strike${r.sbi?' + Spellblade':''}${r.rage?' + Rageblade 3rd attack':''} on the same swing (your lab opener). On-hit applied ${r.ohApps}× on the first hit, once more on the 2nd. Target dummy: no armor/MR, crit as an average. Rune conditions (stacks, HP thresholds) are assumed met.</div>
+ ${r.miss.length?`<div class="cnote warn">Not counted (no numbers): ${r.miss.map(esc).join(', ')}.</div>`:''}${calcIn()}</div>`;}
+function calcIn(){const C=CALC;const inp=(k,l,min,max)=>`<label>${l}<input type="number" value="${C[k]}" min="${min}" max="${max}" onchange="CALC['${k}']=+this.value||0;drawFocus()"></label>`;
+ return `<div class="cin">${inp('lv','Level',1,18)}${inp('bad','Yi base AD',60,250)}${inp('thp','Target HP',500,6000)}<span class="dim">Base AD 128 = what your lab clips show (Riot lists no AD growth for Yi).</span></div>`;}
+function addFocus(id){if(BUILD.includes(id))return;const i=BUILD.indexOf(null);if(i<0)return;BUILD[i]=id;saveBuild();drawBuild();}
+// The six standard builds from "Builds and runes" in the Yi Hub. Always listed, can't be deleted; loading one also sets its rune page.
+const RP_A={p:8100,k:9923,r:[8143,8137,8106],s:8200,s2:[8210,8224],sh:['ah','ad','hp']},RP_B={p:8000,k:8008,r:[9111,9105,8299],s:8200,s2:[8210,8224],sh:['ah','ad','hp']};
+const STD=[['1. Reset Chain + R',['6672','3006','6675','3073','3748','3031'],RP_A],['2. Reset Chain',['6672','3006','6675','3748','3031','3036'],RP_A],['3. Last-Stand Sustain',['3153','3008','3124','6675','2517','6333'],RP_B],['4. Anti-Burst / CC',['6672','3111','6675','3748','3156','3031'],RP_A],['5. Executioner Crit',['6676','3006','3031','3036','6675','3026'],RP_A],['6. On-Hit',['6672','3006','3124','3091','3153','3302'],RP_B]];
+let curS=-1;
+function loadStd(i){const b=STD[i];if(!b)return;curS=i;curB=-1;BUILD=b[1].slice();saveBuild();RS=JSON.parse(JSON.stringify(b[2]));try{localStorage.setItem('yiRunes',JSON.stringify(RS))}catch(e){}if(typeof drawRunes==='function')drawRunes();if(typeof drawFocus==='function')drawFocus();drawBuild();}
+function pickBuild(v){if(String(v).startsWith('s'))loadStd(+String(v).slice(1));else{curS=-1;loadBuild(+v);}}
+function loadBuild(i){curB=i;if(i>=0&&BUILDS[i]){BUILD=BUILDS[i].ids.slice(0,6);while(BUILD.length<6)BUILD.push(null);saveBuild();}drawBuild();}
+function modal(html){const m=document.getElementById('modal');m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true">${html}</div>`;m.classList.add('on');const f=m.querySelector('input,button.pri');if(f)setTimeout(()=>f.focus(),30);}
+function closeModal(){const m=document.getElementById('modal');m.classList.remove('on');m.innerHTML='';}
+function askSave(){if(!BUILD.some(Boolean)){modal(`<h4>Nothing to save</h4><p>Put at least one item in the build slots first.</p><div class="mb"><button class="chip pri" onclick="closeModal()">OK</button></div>`);return;}
+ modal(`<h4>Save build</h4><p>Name for this build:</p><input id="bname" maxlength="40" placeholder="e.g. Vs tanks" onkeydown="if(event.key==='Enter')doSave();if(event.key==='Escape')closeModal()"><div class="err" id="berr"></div><div class="mb"><button class="chip" onclick="closeModal()">Cancel</button><button class="chip pri" onclick="doSave()">Save</button></div>`);}
+function doSave(){const n=document.getElementById('bname').value.trim();if(!n){document.getElementById('berr').textContent='Type a name.';return;}
+ const j=BUILDS.findIndex(b=>b.n.toLowerCase()===n.toLowerCase());const rec={n,ids:BUILD.slice()};if(j>=0){BUILDS[j]=rec;curB=j;}else{BUILDS.push(rec);curB=BUILDS.length-1;}saveBuilds();closeModal();drawBuild();}
+function askDelete(){if(curB<0||!BUILDS[curB])return;modal(`<h4>Delete build?</h4><p>Delete <b>${esc(BUILDS[curB].n)}</b>? This cannot be undone.</p><div class="mb"><button class="chip pri" onclick="closeModal()">Cancel</button><button class="chip danger" onclick="doDelete()">Delete</button></div>`);}
+function doDelete(){BUILDS.splice(curB,1);curB=-1;saveBuilds();closeModal();drawBuild();}
+function addToBuild(id){let i=BUILD.indexOf(null);if(BUILD.includes(id)&&!confirmDup(id))return;if(i<0)i=5;BUILD[i]=id;saveBuild();drawBuild();openDet(id);}
+function confirmDup(id){return BY[id]&&BY[id].c!=='legendary'&&BY[id].c!=='boots';}
+function pickYk(k){yk=yk===k?'':k;drawKit();draw();}
+function pickFx(e,n){e.stopPropagation();fx=fx===n?'':n;document.getElementById('fx').value=fx;draw();if(sel)openDet(sel);}
+function card(it){const st=it.s.slice(0,3).map(([v,l])=>v?`<i>${esc(v)}</i> ${esc(l)}`:esc(l)).join(' · ');
+ return `<div class="it${sel===it.id?' sel':''}" draggable="true" ondragstart="dragItem(event,'${it.id}')" onclick="openDet('${it.id}')">${it.yi?'<span class="star" title="In your Yi builds">★</span>':''}<div class="main"><img src="../../assets/item/${it.id}.png" alt="" loading="lazy"><div><div class="nm">${esc(it.n)}${VOL[it.n]?' <span class="vdot" title="High volatility">🎲</span>':''}</div><div class="g">${it.g?it.g+'g':'free'}${it.yx.length?`<span class="mini" title="Changes these Yi abilities">${[...new Set(it.yx.map(y=>y[0]))].map(k=>`<img src="yi/${k}.png" alt="${k}">`).join('')}</span>`:''}</div><div class="st">${st||esc(it.p)}</div></div></div>${fx||fxShow?fxTags(it,false)+fxDetails(it):''}${yk?`<div class="yx">${it.yx.filter(([k])=>k===yk).map(([k,x,s])=>`<div>${srcTag(s,x)}${esc(x)}</div>`).join('')}</div>`:''}</div>`;}
+function draw(){const q=document.getElementById('q').value.trim().toLowerCase(),so=document.getElementById('sort').value;
+ let L=D.items.filter(it=>(cat==='all'||it.c===cat)&&(!yi||it.yi)&&[...on].every(k=>it.t.includes(k))&&(!fx||it.u.some(([n])=>n===fx))&&(!yk||it.yx.some(([k])=>k===yk)));
+ if(q)L=L.filter(it=>(it.n+' '+it.q+' '+it.p+' '+it.b.replace(/<[^>]+>/g,' ')+' '+it.s.map(s=>s.join(' ')).join(' ')).toLowerCase().includes(q));
+ L.sort(so==='n'?(a,b)=>a.n.localeCompare(b.n):so==='g+'?(a,b)=>a.g-b.g||a.n.localeCompare(b.n):(a,b)=>b.g-a.g||a.n.localeCompare(b.n));
+ const g=document.getElementById('grid');g.classList.toggle('compact',compact&&!fx&&!fxShow&&!yk);
+ if(!L.length){g.innerHTML='<div class="empty">No items match. Clear a filter or the search.</div>';return;}
+ if(cat==='all'&&!q&&so!=='n'){g.innerHTML=ORDER.map(c=>{const l=L.filter(it=>it.c===c);return l.length?`<div class="cat">${NAMES[c].toUpperCase()} · ${l.length}</div>`+l.map(card).join(''):''}).join('');}
+ else g.innerHTML=L.map(card).join('');}
+function link(id){const it=BY[id];return it?`<a onclick="openDet('${id}')"><img src="../../assets/item/${id}.png" alt="">${esc(it.n)} <small>${it.g}g</small></a>`:'';}
+function openDet(id){const it=BY[id];if(!it)return;sel=id;history.replaceState(null,'','#'+id);
+ const comp=it.f.reduce((s,x)=>s+(BY[x]?BY[x].g:0),0);
+ document.getElementById('dbody').innerHTML=`<div class="dh"><div class="dpic"><img src="../../assets/item/${it.id}.png" alt="">${fxTags(it,true)}</div><div><div class="nm">${esc(it.n)}${it.yi?' <span style="color:var(--gold)">★</span>':''}</div>
+  <div class="cost">${it.g?it.g+'g':'free'} <span>· ${NAMES[it.c]}${it.f.length?' · combine '+it.gb+'g':''} · sells for ${it.gs}g</span></div></div></div>
+  <div style="margin-top:12px">${BUILD.includes(it.id)?`<button class="chip on" onclick="BUILD[BUILD.indexOf('${it.id}')]=null;saveBuild();drawBuild();openDet('${it.id}')">✓ In your build · remove</button>`:`<button class="chip yi on" onclick="addToBuild('${it.id}')">＋ Add to build</button>`}</div>
+  ${it.p?`<div class="pl">${esc(it.p)}</div>`:''}
+  ${it.s.length?`<div class="stats">${it.s.map(([v,l])=>`<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}
+  ${it.b?`<div class="body">${it.b}</div>`:''}
+  ${it.f.length?`<div class="sec">BUILDS FROM · ${comp}g in parts + ${it.gb}g</div><div class="tree">${it.f.map(link).join('')}</div>`:''}
+  ${it.into.length?`<div class="sec">BUILDS INTO · ${it.into.length}</div><div class="tree">${it.into.map(link).join('')}</div>`:''}
+  ${VOL[it.n]?`<div class="sec">VOLATILITY</div><p class="volp">🎲 ${esc(VOL[it.n])}</p>`:''}${it.n==='Experimental Hexplate'?`<div class="sec">UPTIME ON YI</div><p class="volp">Overdrive runs 8 s per R. R cooldown 85 s → ${Math.round(rUptime(0).cd)} s with Hexcharged (30 ult haste) ≈ ${Math.round(rUptime(0).up*100)}% uptime before other haste.</p>`:''}${it.yx.length?`<div class="sec">WITH MASTER YI</div><div class="yxs">${it.yx.map(([k,x,s])=>`<div><img src="yi/${k}.png" alt=""><span class="key">${k}</span>${srcTag(s,x)}${esc(x)}</div>`).join('')}</div>`:''}
+  <div class="sec">TAGS</div>${it.t.map(t=>`<span class="tg">${esc(t)}</span>`).join('')||'<span class="tg">none</span>'}
+  ${it.alt.length?`<div class="note">Data Dragon also lists this item at ${it.alt.join(' / ')}g (a mode or variant entry). Check the in-game shop if the price matters.</div>`:''}
+  ${it.c==='special'?`<div class="note">Marked for Summoner's Rift in Data Dragon but not part of the normal shop list (mode or event item).</div>`:''}`;
+ document.getElementById('det').classList.add('on');document.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));draw();}
+function closeDet(){sel=null;document.getElementById('det').classList.remove('on');history.replaceState(null,'',location.pathname);draw();}
+// click anywhere on the main page (not on another item) closes the open item
+document.addEventListener('click',e=>{const det=document.getElementById('det');if(!det.classList.contains('on'))return;const path=e.composedPath();if(path.includes(document.getElementById('focus'))||path.includes(document.getElementById('modal'))||path.includes(det)||path.some(n=>n.classList&&n.classList.contains('it')))return;closeDet();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modal').classList.contains('on')){closeModal();return;}if(e.key==='Escape'&&FK){closeFocus();return;}if(e.key==='Escape')closeDet();if(e.key==='/'&&document.activeElement.id!=='q'){e.preventDefault();document.getElementById('q').focus();}});
+boot().catch(e=>{document.getElementById('sub').textContent='Could not load items: '+e.message;});
+
+let ZM=1;try{ZM=parseFloat(localStorage.getItem('yiZoom'))||1;}catch(e){}
+const zMin=()=>{const h=document.querySelector('.hero');const w=h?Math.min(1400,h.scrollWidth||1400)+48:1448;return Math.min(1,Math.max(.5,Math.ceil(innerWidth/w*100)/100));};
+function setZoom(z,show){ZM=Math.min(2,Math.max(zMin(),Math.round(z*100)/100));document.body.style.zoom=ZM;try{localStorage.setItem('yiZoom',ZM)}catch(e){}
+ if(show){let t=document.getElementById('ztip');if(!t){t=document.createElement('div');t.id='ztip';document.documentElement.appendChild(t);}t.innerHTML=`${Math.round(ZM*100)}% <button onclick="setZoom(1,true)">Reset</button>`;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600);}}
+window.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(ZM*(e.deltaY<0?1.1:1/1.1),true);},{passive:false});
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;if(e.key==='='||e.key==='+'){e.preventDefault();setZoom(ZM*1.1,true);}else if(e.key==='-'){e.preventDefault();setZoom(ZM/1.1,true);}else if(e.key==='0'){e.preventDefault();setZoom(1,true);}});
+setZoom(ZM,false);window.addEventListener('resize',()=>{if(ZM<zMin())setZoom(ZM,false);});
+
+Object.assign(UT,{
+'jl:pet':{src:'xPetu, "Pets Were Controllable All Along" (his + his brother\'s Practice Tool tests)',n:'Jungle pet hits 2 camps (xPetu, "Pets Were Controllable All Along")',v:'limit',why:'xPetu and his brother tested it for days: the pet follows MOVEMENT commands, not attacks. S puts it on your left side, a click under yourself pulls it under you. If you then attack with the auto-attack setting (no movement command), the pet stays put and its attack range can reach the camp next to you. Works for him on blue + Gromp; it is position-sensitive and not 100% consistent.',t:['Settings → Game → turn ON "Auto Attack". Bind "Player Stop Position" (S) if it is not bound.','Practice Tool, blue side. Stand at blue buff on the Gromp side.','Press S (pet goes to your left), then click once under yourself.','Aggro blue, then let auto-attack hit it — do NOT right-click (that is a move command and resets the pet).','Watch Gromp: you should see small pet damage numbers (~22) on it while you hit blue.','Pass: pet damage on Gromp during the blue clear. Record it with labcap so we can time how much faster the clear is.']},
+'jl:krug':{src:'xPetu, "I Got Challenger and Proved Everyone Wrong About Shen Jungle"',n:'Krugs at 5:30+ for the bigger smite (xPetu Shen jungle)',v:'yes',why:'He delays his Krug camp to 5:30 so the clear gives the empowered smite before dragon. Timing rules for smite upgrades change often — check the current number in game.',t:['Custom game or a real game: look at the Krug respawn and the smite icon.','Clear Krugs before and after 5:30 and compare the smite damage shown on the summoner icon.','Pass: the post-5:30 clear upgrades smite.']},
+'jl:home':{src:'xPetu (his own feeling, no data)',n:'Walk down a lane to objectives (homeguard)',v:'unclear',why:'xPetu says leaving base through the lane keeps homeguard speed and is faster than cutting through the jungle — but in the Sylas video he admits he has no data on it ("just a feeling").',t:['Custom game: recall, then walk to dragon through bot lane, time it.','Recall again, walk through the jungle, time it.','Pass: lane route arrives first. Tell me both times.']}});
+function drawJlab(){const el=document.getElementById('jlab');if(!el)return;el.innerHTML=`<div class="bh"><h3>Clear tricks to test</h3><span>From xPetu's videos. Click a tag for why it should work and the exact Practice Tool steps.</span></div><ul>${['jl:pet','jl:krug','jl:home'].map(k=>`<li>${srcTag('logic',k)}${esc(UT[k].n)}</li>`).join('')}</ul>`;}
+setTimeout(drawJlab,0);
+
+function drawGroups(){const el=document.getElementById('egroups');if(!el)return;el.innerHTML=`<div class="bh"><h3>How effects trigger · from your lab</h3><span>Why some things double and others don't. Click ▶ for the proof clip.</span></div>
+<table class="egt"><tr><th>Group</th><th>Fires</th><th>Examples</th><th>Proof</th></tr>
+<tr><td><b class="g1">On-attack</b></td><td>Once per attack. <b>Double Strike's 2nd hit counts as its own attack.</b></td><td>Energized / Fleet charge, Navori (likely), Rageblade stacks. <b>Not</b> Rageblade's Phantom Hit (+0 charge) ${vidBtn('Speeds up Energized (Shiv/Fleet)')}</td><td>Charge +15 per auto, <b>+30</b> on a Double Strike swing ${vidBtn('Energized +15 per attack')}</td></tr>
+<tr><td><b class="g2">On-hit</b></td><td>Every on-hit application — <b>repeated</b> by Dusk and Dawn and Rageblade's Phantom Hit</td><td>Wit's End, BotRK, Kraken, Rageblade Wrath, Wuju Style (E)</td><td>Wrath twice on the loaded swing ${vidBtn('Spellblade: Dusk and Dawn')}; Shiv chain carries Wit's End to bounce targets (105 vs 60) ${vidBtn('Chain applies On-Hit only to the targets it bounces to')}</td></tr>
+<tr><td><b class="g3">Energized attack</b></td><td>Once per charged swing — <b>never copied</b></td><td>Stormrazor bolt, Shiv chain, Fleet heal/speed, Cyclosword Firmament</td><td>Dusk and Dawn did not double the bolt (157 = 100 + Spellblade) ${vidBtn('Does NOT double Stormrazor')}</td></tr></table>
+<p class="egn">So: more <b>attacks</b> (attack speed, Double Strike) → Energized fires <b>more often</b>. More <b>on-hit</b> → each chain bounce hits <b>harder</b>. Spellblade/Phantom Hit make on-hit stronger but never add a second bolt or chain.</p>`;}
+setTimeout(drawGroups,0);
+</script>
+<script>
+{
+// ---------- Items / Runes tabs ----------
+window.setTab=t=>{document.body.dataset.tab=t;document.getElementById('tabItems').setAttribute('aria-selected',t!=='runes');document.getElementById('tabRunes').setAttribute('aria-selected',t==='runes');
+ try{localStorage.setItem('yiLabTab',t)}catch(e){} if(t==='runes'){if(typeof RMIN!=='undefined'&&RMIN){RMIN=false;drawRunes();}drawRuneLab();}};
+// ---------- Which build? (Items tab) ----------
+const WB=[['Two or more tanks or bruisers','Long fights into a frontline',2],['Two or more hard CCs (taunt, suppress, point stun)',"Plus Mercury's second and a Tenacity shard",3],['Burst assassins','Kill them first',3],['Attack-speed punishers (Rammus, Jax E, Frozen Heart)','Hit harder, not faster',4],['A healer or heavy self-heal',"Any build, plus Executioner's early → Mortal Reminder",-1],['Heavy AP',"Any build, plus Wit's End or Maw",-1],['None of the above','The default',0]];
+function drawWhich(){const el=document.getElementById('whichb');if(!el)return;
+ el.innerHTML=`<h3>Which build? <small style="color:#8f99a6;font-weight:400">Find their team, load the build (items + runes)</small></h3>`+WB.map(([t,n,i])=>`<div class="wr"><span>${t}</span><span>${i<0?`<small>${n}</small>`:`<b>${esc(STD[i][0])}</b><small>${n}</small>`}</span>${i<0?'<span></span>':`<button onclick="loadStd(${i});document.getElementById('build').scrollIntoView({behavior:'smooth',block:'start'})">Load build</button>`}</div>`).join('');}
+// ---------- Runes tab ----------
+const RP_A_TEN={...RP_A,sh:['ah','ad','ten']},RP_B_TEN={...RP_B,sh:['ah','ad','ten']};
+const WP=[['Default, or a squishy team','Page A: Hail of Blades',RP_A,'Builds 1, 2, 4, 5. Fast first trade, W resets add a 4th fast attack.'],
+ ['Two or more tanks or bruisers / long fights','Page B: Lethal Tempo + Last Stand',RP_B,'Builds 3 and 6. Long fights where attack speed stacks.'],
+ ['Two or more hard CCs','Same page, Tenacity shard',null,'Swap the third shard from Health to Tenacity.'],
+ ['On-hit build (6) or Rageblade first','Page B: Lethal Tempo + Last Stand',RP_B,'Attack speed past the cap feeds on-hit.']];
+// Your keystones: 56 ranked Yi games, May–Sep 2026 (knowledge/2026-09-28-master-yi-profile). Matchup-confounded.
+const KS=[['Lethal Tempo',8008,32,17],['Hail of Blades',9923,14,6],['Conqueror',8010,10,8]];
+// How each rune works with Yi. tag: riot = Riot's own text, logic = follows from Riot text, untested = needs a Practice Tool test, data = your games.
+const RY=[
+ [9923,'Hail of Blades','lab',"Tested in Practice Tool: Double Strike's 2nd hit does not use up a Hail charge. W first so Double Strike is loaded, and your opener is Double Strike plus 3 fast Hail autos.",'logic',"Q is not a basic attack, so it doesn't use up a Hail hit either. W (Meditate) resets your auto, and Riot's text says each reset adds one more fast attack."],
+ [8008,'Lethal Tempo','riot',"Stacks on every attack on a champion. At 6 stacks your attacks deal extra damage that grows with bonus attack speed, so it fits Rageblade, Berserker's and long fights.",'untested',"Does Double Strike's 2nd hit add a stack, and does it deal the max-stack bonus damage?",['Practice Tool, Lethal Tempo page, one dummy.','Auto 6 times to max stacks, then watch the next Double Strike.','Read the damage numbers: the 2nd hit should show the Tempo bonus if it counts as an attack.']],
+ [8010,'Conqueror','lab',"Tested in Practice Tool: Q only counts its first hit, so one Q gives 2 stacks, not 2 per hit. Each auto adds 2. Don't count on Q to stack it; save Q for dodging and closing gaps.",'riot','At 12 stacks it heals for 8% of the damage you deal to champions.'],
+ [8143,'Sudden Impact','untested',"Riot counts dashes, leaps and blinks. Q (Alpha Strike) moves you onto the target, so the auto after Q should trigger it. Build Lab's damage numbers assume it does.",'untested','Does the auto right after Q get the Sudden Impact true damage?',['Practice Tool, Hail of Blades page with Sudden Impact.','Q a dummy, then auto right away.','Pass: a true-damage number (20–80 by level) appears on the first auto.']],
+ [8137,'Sixth Sense','riot','Finds one nearby enemy ward for your team; from level 11 it also reveals it for 10 s. Cooldown 250 s. Helps you invade without walking into a ward.'],
+ [8106,'Ultimate Hunter','riot','R gets 6 ability haste plus 5 per champion you get a first takedown on. Highlander is 85 s, so 5 stacks (31 haste) cuts it to about 65 s.','logic','More Highlander up time = more fights where you are slow immune.'],
+ [9111,'Triumph','riot','Every takedown heals 5% missing + 2.5% max health and gives 20 gold. Keeps you alive through a reset chain.'],
+ [9105,'Legend: Haste','riot','Up to 15 basic ability haste. Q, W and E come back faster; R is not affected.'],
+ [9104,'Legend: Alacrity','riot','Up to 18% attack speed. More autos between Q resets.'],
+ [8299,'Last Stand','riot','5–11% more damage to champions while you are under 60% health, full at 30%. Yi fights at low health a lot.'],
+ [8017,'Cut Down','riot','8% more damage to champions above 60% health. Better into tanks you hit while they are full.'],
+ [8014,'Coup de Grace','riot','8% more damage to champions under 40% health. Helps finish the reset.'],
+ [8210,'Transcendence','riot','+5 ability haste at 5 and 8. From 11, takedowns cut your basic ability cooldowns by 20%.','logic',"Yi's passive on R already cuts basic cooldowns on takedowns; Transcendence stacks on top, so Q is back even faster in a reset chain."],
+ [8224,'Axiom Arcanist','logic',"Highlander deals no damage, so the 12% damage part does nothing for Yi. The value is the 7% R cooldown cut on every takedown.",'untested','Does the 7% cut show on R after a takedown?',['Practice Tool, Axiom in the secondary tree, No cooldowns OFF.','Use R, get a takedown, read R\'s cooldown before and after.','Pass: about 6 s off.']],
+ [8234,'Celerity','logic',"All movement bonuses are 7% stronger, so Highlander's move speed and Berserker's get bigger."],
+ [8232,'Waterwalking','riot','10 move speed and adaptive force in the river. Good for scuttle and dragon fights.'],
+ [8139,'Taste of Blood','riot','Small heal when you damage a champion, 20 s cooldown.'],
+ [8135,'Treasure Hunter','riot','Extra gold on your first takedown of each champion.'],
+];
+let RF='all';const PK={9923:'hob',8010:'conq'};
+function rIcon(id){const r=typeof rn==='function'?rn(id):null;return r?`<img src="${r.i}" alt="">`:''}
+window.useRunePage=(i,ten)=>{const pg=WP[i][2];if(!pg)return;RS=JSON.parse(JSON.stringify(ten?{...pg,sh:['ah','ad','ten']}:pg));try{localStorage.setItem('yiRunes',JSON.stringify(RS))}catch(e){}drawRunes();if(typeof drawFocus==='function')drawFocus();drawRuneLab();};
+window.setRF=f=>{RF=f;drawRuneLab();};
+function drawRuneLab(){const el=document.getElementById('runelab');if(!el||document.body.dataset.tab!=='runes')return;
+ const mine=new Set([RS.k,...RS.r,...RS.s2]);const mx=Math.max(...KS.map(k=>k[2]));
+ const tg=t=>`<span class="tag ${t}">${{riot:'Riot text',logic:'Logic',untested:'Untested',data:'Your data',lab:'✓ Tested'}[t]}</span>`;
+ const list=RY.filter(r=>RF==='all'||(RF==='mine'&&mine.has(r[0]))||(RF==='untested'&&(r[2]==='untested'||r[4]==='untested')));
+ el.innerHTML=`<div class="wsec"><h3>Which rune page?</h3>${WP.map(([t,n,pg,why],i)=>`<div class="wr"><span>${t}</span><span><b>${n}</b><small>${why}</small></span>${pg?`<button onclick="useRunePage(${i})">Use this page</button>`:'<button onclick="RS.sh[2]=\'ten\';try{localStorage.setItem(\'yiRunes\',JSON.stringify(RS))}catch(e){};drawRunes();drawRuneLab()">Set Tenacity</button>'}</div>`).join('')}</div>
+ <div class="wsec"><h3>Your keystones <small style="color:#8f99a6;font-weight:400">56 ranked Yi games, May–Sep 2026</small></h3>
+ <table class="ks"><thead><tr><th>Keystone</th><th>Games</th><th class="n">Won</th><th style="width:40%"></th></tr></thead><tbody>${KS.map(([n,id,g,w])=>`<tr><td>${rIcon(id).replace('<img','<img style="width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px"')}${n}</td><td>${g}</td><td class="n">${w} · ${Math.round(100*w/g)}%</td><td><span class="kb" style="width:${g/mx*100}%"></span></td></tr>`).join('')}</tbody></table>
+ <p style="font-size:12.5px;color:#8f99a6;margin:8px 0 0">Small samples, and you pick keystones by matchup, so the matchup is part of these numbers. Read them as leads, not proof.</p></div>
+ <div class="wsec"><h3>How each rune works with Yi</h3><div class="rfilter">${[['all','All'],['mine','On my page'],['untested','Needs a test']].map(([k,l])=>`<button class="${RF===k?'on':''}" onclick="setRF('${k}')">${l}</button>`).join('')}</div>
+ <div class="kt">${list.map(([id,n,t,yi,t2,yi2,steps])=>{const r=rn(id);return `<div class="rk"><div class="h">${rIcon(id)}<b>${esc(n)}</b>${mine.has(id)?'<span class="on">On your page</span>':''}</div>
+ <div class="riot">${r?esc((r.l||r.d||'').split('\n')[0].slice(0,220)):''}</div>
+ <div class="yi">${tg(t)}${esc(yi)}${t==='lab'&&PK[id]?` <button class="vbtn" onclick="showProof('${PK[id]}')">▶ Proof</button>`:''}</div>${yi2?`<div class="yi">${tg(t2)}${esc(yi2)}</div>`:''}
+ ${steps?`<details><summary>How to test it in Practice Tool</summary><ol>${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div style="font-size:12px;color:#8f99a6;margin-top:4px">Also in the Hidden mechanics lab under RUNES.</div></details>`:''}</div>`}).join('')||'<p>No runes match.</p>'}</div></div>`;}
+// redraw the runes tab when the page changes
+const _dr=drawRunes;drawRunes=function(){_dr.apply(this,arguments);drawRuneLab();};
+// start-up: tab from hash or last visit
+const start=()=>{drawWhich();let t='items';try{t=localStorage.getItem('yiLabTab')||'items'}catch(e){} if(location.hash==='#runes')t='runes';else if(/^#(std|mine)\d+$/.test(location.hash))t='items';setTab(t);};
+const wait=setInterval(()=>{if(typeof STD!=='undefined'&&typeof RS!=='undefined'){clearInterval(wait);start();const t2=setInterval(()=>{if(typeof RD!=='undefined'&&RD){clearInterval(t2);drawRuneLab();}},200);}},100);
+addEventListener('hashchange',()=>{if(location.hash==='#runes')setTab('runes');else if(/^#(std|mine)\d+$/.test(location.hash))setTab('items');});
+}
+</script>
+</body></html>

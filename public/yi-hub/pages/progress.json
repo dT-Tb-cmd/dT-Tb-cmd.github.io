@@ -1,0 +1,575 @@
+{
+"built": "2026-12-05 19:34",
+"window": "last 10 games vs the 20 before them",
+"habits": [
+{
+"key": "r_on_time",
+"label": "R ranked at 6/11/16",
+"status": "LOCKED IN",
+"recent": [
+9,
+10
+],
+"before": [
+7,
+20
+],
+"last5": [
+5,
+5
+],
+"locked_since": "Dec 05",
+"trend": [
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+1,
+1,
+1,
+0,
+1,
+0,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1
+]
+},
+{
+"key": "w_use",
+"label": "Using Meditate (W) like elite",
+"status": "LOCKED IN",
+"recent": [
+9,
+10
+],
+"before": [
+12,
+20
+],
+"last5": [
+4,
+5
+],
+"locked_since": "Dec 05",
+"trend": [
+0,
+0,
+1,
+0,
+1,
+1,
+1,
+0,
+1,
+0,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+0,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+1
+]
+},
+{
+"key": "d15",
+"label": "One death or fewer before 15",
+"status": "WORK ON IT",
+"recent": [
+5,
+10
+],
+"before": [
+8,
+20
+],
+"last5": [
+0,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+1,
+1,
+1,
+1,
+0,
+0,
+1,
+1,
+1,
+1,
+1,
+0,
+0,
+0,
+0,
+0
+]
+},
+{
+"key": "deaths3",
+"label": "3 deaths or fewer all game",
+"status": "WORK ON IT",
+"recent": [
+4,
+10
+],
+"before": [
+6,
+20
+],
+"last5": [
+0,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+1,
+1,
+1,
+0,
+0,
+0,
+0,
+0
+]
+},
+{
+"key": "cs10",
+"label": "CS at 10 within 12 of elite",
+"status": "SOLID",
+"recent": [
+9,
+10
+],
+"before": [
+18,
+20
+],
+"last5": [
+4,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1
+]
+},
+{
+"key": "lvl6",
+"label": "Level 6 on time",
+"status": "SOLID",
+"recent": [
+9,
+10
+],
+"before": [
+18,
+20
+],
+"last5": [
+4,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1
+]
+},
+{
+"key": "item1",
+"label": "First item on time",
+"status": "SOLID",
+"recent": [
+7,
+10
+],
+"before": [
+16,
+20
+],
+"last5": [
+4,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+0,
+1,
+0,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+0,
+1,
+1,
+0,
+1,
+1
+]
+},
+{
+"key": "dp0",
+"label": "No deaths in river at 0-4 min",
+"status": "SOLID",
+"recent": [
+9,
+10
+],
+"before": [
+17,
+20
+],
+"last5": [
+4,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+1,
+1,
+0,
+0,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+1
+]
+},
+{
+"key": "dp1",
+"label": "No deaths in river at 4-8 min",
+"status": "SOLID",
+"recent": [
+9,
+10
+],
+"before": [
+16,
+20
+],
+"last5": [
+5,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+1,
+0,
+1,
+1,
+1,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1
+]
+},
+{
+"key": "dp2",
+"label": "No deaths in river at 8-12 min",
+"status": "SOLID",
+"recent": [
+8,
+10
+],
+"before": [
+14,
+20
+],
+"last5": [
+3,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+0,
+1,
+1,
+0,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+0,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+0,
+1
+]
+},
+{
+"key": "dp3",
+"label": "No deaths in your jungle at 12-15 min",
+"status": "SOLID",
+"recent": [
+10,
+10
+],
+"before": [
+15,
+20
+],
+"last5": [
+5,
+5
+],
+"locked_since": null,
+"trend": [
+1,
+0,
+1,
+1,
+0,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+1,
+0,
+1,
+1,
+1,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1
+]
+},
+{
+"key": "dodge",
+"label": "Dodging skillshots like elite",
+"status": "NOT ENOUGH GAMES",
+"recent": [
+0,
+0
+],
+"before": [
+0,
+0
+],
+"last5": [
+0,
+0
+],
+"locked_since": null,
+"trend": []
+}
+]
+}

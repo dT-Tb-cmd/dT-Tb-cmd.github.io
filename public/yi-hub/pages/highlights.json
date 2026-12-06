@@ -1,0 +1,197 @@
+{
+ "_about": "Yi Hub > Highlights. TJ's best plays (Remove Scoundrel#NA1), found by best_plays.py in warehouse.db; every number is from Riot's match timeline. Made by: Shadow. Last edited: 2026-12-05.",
+ "plays": [
+  {
+   "id": "g2-quadra",
+   "match": "NA1_5691240722",
+   "game": "Dec 4 · Game 2",
+   "at": "23:14",
+   "champ": "Master Yi",
+   "level": 14,
+   "title": "QUADRA KILL + ACE",
+   "kills": [
+    [
+     1394.3,
+     "Yasuo"
+    ],
+    [
+     1401.7,
+     "Gwen"
+    ],
+    [
+     1402.3,
+     "Dr. Mundo"
+    ],
+    [
+     1409.5,
+     "Janna"
+    ]
+   ],
+   "span": 15.2,
+   "survived": true,
+   "ace": true,
+   "clip": "pages/clips/NA1_5691240722_1394_hype_narrated.mp4",
+   "cc": "pages/clips/NA1_5691240722_1394_hype_narrated.vtt",
+   "blurb": "Gwen and Mundo went down 0.6 s apart, and Janna was the last one standing.",
+   "music": {
+    "title": "Above The Clouds",
+    "artist": "Jeremy Black",
+    "mood": "Dramatic",
+    "source": "YouTube Audio Library",
+    "also": "John Stetson and Castle Kelly · A Person Unknown (banjo gag)"
+   },
+   "kill_at": [
+    40.65,
+    47.95,
+    48.55,
+    58.85
+   ]
+  },
+  {
+   "id": "g2-triple-lv4",
+   "match": "NA1_5691240722",
+   "game": "Dec 4 · Game 2",
+   "at": "06:44",
+   "champ": "Master Yi",
+   "level": 4,
+   "title": "TRIPLE KILL AT LEVEL 4",
+   "kills": [
+    [
+     404.2,
+     "Yasuo"
+    ],
+    [
+     405.3,
+     "Janna"
+    ],
+    [
+     409.8,
+     "Dr. Mundo"
+    ]
+   ],
+   "span": 5.6,
+   "survived": true,
+   "clip": "pages/clips/NA1_5691240722_404_hype_narrated.mp4",
+   "blurb": "Three kills in 5.6 seconds, six and a half minutes into the game.",
+   "cc": "pages/clips/NA1_5691240722_404_hype_narrated.vtt",
+   "music": {
+    "title": "Unchained",
+    "artist": "The Soundlings",
+    "mood": "Angry",
+    "also": "If I Had a Chicken · Kevin MacLeod (gag)"
+   },
+   "kill_at": [
+    34.28,
+    35.39,
+    41.93
+   ]
+  },
+  {
+   "id": "g1-triple",
+   "match": "NA1_5691217624",
+   "game": "Dec 4 · Game 1",
+   "at": "18:20",
+   "champ": "Master Yi",
+   "level": 12,
+   "title": "TRIPLE KILL",
+   "kills": [
+    [
+     1100.6,
+     "Lux"
+    ],
+    [
+     1103.7,
+     "Kai'Sa"
+    ],
+    [
+     1107.3,
+     "Yasuo"
+    ]
+   ],
+   "span": 6.7,
+   "survived": true,
+   "clip": "pages/clips/NA1_5691217624_1100_hype_narrated.mp4",
+   "blurb": "Yasuo killed Sion, and you killed Yasuo 0.9 s later.",
+   "cc": "pages/clips/NA1_5691217624_1100_hype_narrated.vtt",
+   "music": {
+    "title": "Death Command",
+    "artist": "The Soundlings",
+    "mood": "Angry",
+    "also": "Hall of the Mountain King · Kevin MacLeod (gag)",
+    "credit": "\"Hall of the Mountain King\" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0"
+   },
+   "kill_at": [
+    37.72,
+    40.78,
+    46.15
+   ]
+  },
+  {
+   "id": "g3-triple",
+   "match": "NA1_5691422755",
+   "game": "Dec 4 · Game 3",
+   "at": "20:50",
+   "champ": "Master Yi",
+   "level": 13,
+   "title": "TRIPLE KILL",
+   "kills": [
+    [
+     1250.5,
+     "Varus"
+    ],
+    [
+     1254.9,
+     "Tahm Kench"
+    ],
+    [
+     1261.3,
+     "Nocturne"
+    ]
+   ],
+   "span": 10.8,
+   "survived": true,
+   "clip": "pages/clips/NA1_5691422755_1250_hype_narrated.mp4",
+   "blurb": "The Varus game: he killed you twice in bot lane earlier. This time he was your first kill.",
+   "cc": "pages/clips/NA1_5691422755_1250_hype_narrated.vtt",
+   "music": {
+    "title": "Final Boss",
+    "artist": "Myuu",
+    "mood": "Angry",
+    "also": "Apprehensive at Best · Biz Baz Studio (intro)"
+   },
+   "kill_at": [
+    35.26,
+    39.69,
+    49.22
+   ]
+  },
+  {
+   "id": "nov12-triple",
+   "match": "NA1_5674632535",
+   "game": "Nov 12",
+   "at": "15:18",
+   "champ": "Master Yi",
+   "level": 9,
+   "title": "TRIPLE KILL",
+   "kills": [
+    [
+     918.1,
+     "Fizz"
+    ],
+    [
+     924.0,
+     "Briar"
+    ],
+    [
+     927.0,
+     "Lucian"
+    ]
+   ],
+   "span": 8.9,
+   "survived": true,
+   "clip": null,
+   "blurb": "Fizz, Briar and Lucian in 8.9 seconds.",
+   "note": "This replay is from patch 16.22, and the game client only plays replays from the current patch, so it can't be recorded."
+  }
+ ]
+}
