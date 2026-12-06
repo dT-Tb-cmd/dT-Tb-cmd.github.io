@@ -403,7 +403,7 @@
 
   window.wujuTour = which => play(which);
   /* ---------- ? on every section: Wuju explains just that one ---------- */
-  const QCSS = `.wjGlow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:49;transition:box-shadow .35s,opacity .35s;
+  const QCSS = `.wjGlow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:49;background:none!important;border:0!important;padding:0!important;margin:0!important;transition:box-shadow .35s,opacity .35s;
       box-shadow:0 0 0 1px #ff3df266,0 0 10px #ff3df233,0 0 26px #00e5ff1f,inset 0 0 14px #00e5ff14}
     .wjGlow.seen{box-shadow:none;opacity:0}
     .wjGlow.upd{animation:wjNeon 1.8s ease-in-out infinite}

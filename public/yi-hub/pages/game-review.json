@@ -1,5 +1,5 @@
 {
-"built": "2026-12-06 18:03",
+"built": "2026-12-06 18:12",
 "games": [
 {
 "id": "NA1_5691422755",
@@ -132,7 +132,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"R ranked on time at 6/11/16."
+"R ranked on time at 6/11/16.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 22,
@@ -1069,7 +1070,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -1093,6 +1094,12 @@
 "id": "gr_2af4c9827b"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 107 skillshots dodged, 3.62 a minute. Elite Yis dodge 0.70. 15 of yours were close calls.",
+"id": "gr_31fd5fe701"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 50 gold under elite Yi. Biggest drop: 15:24: Your team took herald; You died to Riven. You were 50 under the elite gold path, two minutes later 696 under. About 646 gold of tempo went with it. Biggest gain: 27:42: You got a kill on Tahm Kench; You got a kill on Ezreal; You got an assist on Varus; Your team took baron. Gap went from 389 over to 1,346 over. That's a good play bending the curve up.",
@@ -1101,9 +1108,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16.",
+"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_8e0facb6ee"
+"id": "gr_0723510c44"
 }
 ]
 },
@@ -2143,7 +2150,7 @@
 "cs10": false,
 "lvl6": false,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -2179,6 +2186,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 2.7, elite 2.8. Meditate 2.1, elite 2.5. Highlander 0.33, elite 0.30. Smite 0.59, elite 0.60.",
 "id": "gr_aacd5d7378"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 24 skillshots dodged, 0.89 a minute. Elite Yis dodge 0.70. 2 of yours were close calls.",
+"id": "gr_8a9f024d45"
 },
 {
 "t": "#cScale",
@@ -3291,7 +3304,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -3320,6 +3333,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 2.7, elite 2.8. Meditate 2.2, elite 2.5. Highlander 0.38, elite 0.30. Smite 0.61, elite 0.60.",
 "id": "gr_21d1272eef"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 19 skillshots dodged, 0.55 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_81296fc446"
 },
 {
 "t": "#cScale",
@@ -3476,6 +3495,11 @@
 2,
 "farm",
 "12 CS behind elite at 10 minutes (64 vs 76)."
+],
+[
+2,
+"dodging",
+"You dodged 0.40 skillshots a minute (11 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -4366,7 +4390,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -4396,6 +4420,12 @@
 "say": "12 CS behind elite at 10 minutes (64 vs 76).",
 "spray": null,
 "id": "gr_cd5609ba6f"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 11 skillshots dodged, 0.40 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_6c2897cdee"
 },
 {
 "t": "#cScale",
@@ -4558,7 +4588,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"R ranked on time at 6/11/16."
+"R ranked on time at 6/11/16.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 17,
@@ -5528,7 +5559,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -5559,6 +5590,12 @@
 "id": "gr_9ffe79640c"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 32 skillshots dodged, 0.84 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_e9f0f83a05"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 1,003 gold under elite Yi. Biggest drop: 17:09: a fight. You got an assist on Shyvana; You died to Xerath; Your team took drake. Gap 1,198 under before, 1,646 under after. You lost the trade. Biggest gain: 12:02: They took drake; You got a kill on Shyvana; You got a kill on Ezreal. Gap went from 1,128 under to 860 under. That's a good play bending the curve up.",
@@ -5567,9 +5604,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16.",
+"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_8e0facb6ee"
+"id": "gr_0723510c44"
 }
 ]
 },
@@ -7525,7 +7562,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -7561,6 +7598,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 2.5, elite 2.8. Meditate 1.8, elite 2.5. Highlander 0.39, elite 0.30. Smite 0.50, elite 0.60.",
 "id": "gr_4e14b0a16d"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 103 skillshots dodged, 1.98 a minute. Elite Yis dodge 0.70. 6 of yours were close calls.",
+"id": "gr_9c87c3343d"
 },
 {
 "t": "#cScale",
@@ -7718,7 +7761,8 @@
 ]
 ],
 "good": [
-"You used Highlander more than elite players do."
+"You used Highlander more than elite players do.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 29,
@@ -8639,7 +8683,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -8677,6 +8721,12 @@
 "id": "gr_17a93ff4c6"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 37 skillshots dodged, 1.26 a minute. Elite Yis dodge 0.70. 1 of yours were close calls.",
+"id": "gr_5002b2002b"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 6 gold over elite Yi. Biggest drop: 24:26: You died to Graves. You were 159 over the elite gold path, two minutes later 382 under. About 541 gold of tempo went with it. Biggest gain: 27:02: You got an assist on Yone; You got an assist on Ekko; You got an assist on Graves. Gap went from 669 under to 514 over. That's a good play bending the curve up.",
@@ -8685,9 +8735,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do.",
+"say": "What went right: You used Highlander more than elite players do. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d765039ccb"
+"id": "gr_46f7406f03"
 }
 ]
 },
@@ -8851,7 +8901,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"R ranked on time at 6/11/16."
+"R ranked on time at 6/11/16.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 20,
@@ -9869,7 +9920,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -9907,6 +9958,12 @@
 "id": "gr_5b00b4a962"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 35 skillshots dodged, 0.87 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_6d8aba8987"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 435 gold under elite Yi. Biggest drop: 11:13: You died to Vi. You were 592 under the elite gold path, two minutes later 1,112 under. About 520 gold of tempo went with it. Biggest gain: 14:24: You got an assist on Jinx; You got a kill on Senna. Gap went from 880 under to 114 under. That's a good play bending the curve up.",
@@ -9915,9 +9972,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16.",
+"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_8e0facb6ee"
+"id": "gr_0723510c44"
 }
 ]
 },
@@ -10058,7 +10115,8 @@
 ]
 ],
 "good": [
-"1 death before 15."
+"1 death before 15.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 18,
@@ -10914,7 +10972,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -10945,6 +11003,12 @@
 "id": "gr_2920246585"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 55 skillshots dodged, 2.21 a minute. Elite Yis dodge 0.70. 8 of yours were close calls.",
+"id": "gr_082782055d"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 934 gold under elite Yi. Biggest drop: 12:23: You got an assist on Volibear. Gap went from 148 under to 740 under. Gold-wise it barely moved you. Biggest gain: 3:44: You got a kill on Volibear. Gap went from 0 over to 164 over. That's a good play bending the curve up.",
@@ -10953,9 +11017,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: 1 death before 15.",
+"say": "What went right: 1 death before 15. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d102677e93"
+"id": "gr_94ba90aae0"
 }
 ]
 },
@@ -11094,7 +11158,8 @@
 ]
 ],
 "good": [
-"1 death before 15."
+"1 death before 15.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 7,
@@ -11977,7 +12042,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -12008,6 +12073,12 @@
 "id": "gr_cc17388876"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 26 skillshots dodged, 0.85 a minute. Elite Yis dodge 0.70. 3 of yours were close calls.",
+"id": "gr_440760220c"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 1,216 gold under elite Yi. Biggest drop: 23:57: You died to Kayn. You were 2,309 under the elite gold path, two minutes later 3,028 under. About 719 gold of tempo went with it.",
@@ -12016,9 +12087,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: 1 death before 15.",
+"say": "What went right: 1 death before 15. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d102677e93"
+"id": "gr_94ba90aae0"
 }
 ]
 },
@@ -13259,7 +13330,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -13289,6 +13360,12 @@
 "say": "No anti-heal into Soraka.",
 "spray": null,
 "id": "gr_a435177c52"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 21 skillshots dodged, 0.62 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_bfa25d8a96"
 },
 {
 "t": "#cScale",
@@ -13453,7 +13530,8 @@
 ]
 ],
 "good": [
-"You used Highlander more than elite players do."
+"You used Highlander more than elite players do.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 14,
@@ -14313,7 +14391,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -14345,6 +14423,12 @@
 "id": "gr_ed8342a15a"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 86 skillshots dodged, 3.27 a minute. Elite Yis dodge 0.70. 7 of yours were close calls.",
+"id": "gr_663ebd0bfb"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 468 gold under elite Yi. Biggest drop: 23:04: You died to Graves; They took drake. You were 2,233 under the elite gold path, two minutes later 2,973 under. About 740 gold of tempo went with it. Biggest gain: 13:48: You got an assist on Graves; You got an assist on Seraphine; You got an assist on Ashe. Gap went from 750 under to 468 under. That's a good play bending the curve up.",
@@ -14353,9 +14437,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do.",
+"say": "What went right: You used Highlander more than elite players do. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d765039ccb"
+"id": "gr_46f7406f03"
 }
 ]
 },
@@ -14477,7 +14561,9 @@
 "5 deaths this game, over your 3-death win rule."
 ]
 ],
-"good": [],
+"good": [
+"You dodged more skillshots than elite players do."
+],
 "dmgsrc": {
 "n": 16,
 "total": 12402,
@@ -15335,7 +15421,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -15359,10 +15445,23 @@
 "id": "gr_a505534335"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 38 skillshots dodged, 1.40 a minute. Elite Yis dodge 0.70. 1 of yours were close calls.",
+"id": "gr_1c700101b6"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 1,309 gold under elite Yi. Biggest drop: 8:31: They took a grub; Your team took drake. Gap 54 under before, 620 under after. You weren't there for it. Biggest gain: 1:15: You got a kill on Pyke. Gap went from 0 over to 221 over. That's a good play bending the curve up.",
 "id": "gr_871e6bc1a8"
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: You dodged more skillshots than elite players do.",
+"after": "thumbs",
+"id": "gr_7ebbd87b58"
 }
 ]
 },
@@ -15496,7 +15595,8 @@
 ],
 "good": [
 "R ranked on time at 6/11/16.",
-"No deaths before 15."
+"No deaths before 15.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 17,
@@ -16423,7 +16523,7 @@
 "cs10": false,
 "lvl6": false,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -16461,6 +16561,12 @@
 "id": "gr_8bbc870c40"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 35 skillshots dodged, 1.12 a minute. Elite Yis dodge 0.70. 1 of yours were close calls.",
+"id": "gr_b2ed6afb5b"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 1,744 gold under elite Yi. Biggest drop: 15:11: You died to Galio; They took herald. You were 1,744 under the elite gold path, two minutes later 2,230 under. About 486 gold of tempo went with it. Biggest gain: 20:54: You got a kill on Udyr; You got an assist on Pyke; You got a kill on Galio. Gap went from 2,579 under to 2,105 under. That's a good play bending the curve up.",
@@ -16469,9 +16575,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: R ranked on time at 6/11/16. No deaths before 15.",
+"say": "What went right: R ranked on time at 6/11/16. No deaths before 15. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_92dfcb3da5"
+"id": "gr_de33eef064"
 }
 ]
 },
@@ -16604,6 +16710,11 @@
 2,
 "build",
 "First item (Blade of The Ruined King) done at 11.3 min. Elite players finish theirs at 9.0."
+],
+[
+2,
+"dodging",
+"You dodged 0.48 skillshots a minute (9 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ]
 ],
 "good": [],
@@ -17328,7 +17439,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -17358,6 +17469,12 @@
 "say": "W (Meditate): 1.67 casts a minute, elite players use it 2.50 a minute (33% less).",
 "spray": null,
 "id": "gr_e16be9eb64"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 9 skillshots dodged, 0.48 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_8b523ba2a6"
 },
 {
 "t": "#cScale",
@@ -17499,6 +17616,11 @@
 2,
 "skills",
 "You didn't put a point in R at level 11. Every level-11 R point is a stronger ult right away."
+],
+[
+2,
+"dodging",
+"You dodged 0.14 skillshots a minute (3 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ]
 ],
 "good": [],
@@ -18292,7 +18414,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -18315,6 +18437,13 @@
 "say": "You didn't put a point in R at level 11. Every level-11 R point is a stronger ult right away.",
 "spray": null,
 "id": "gr_72fede56c1"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.14 skillshots a minute (3 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_30af9bc87f"
 },
 {
 "t": "#cCasts",
@@ -19382,7 +19511,7 @@
 "cs10": true,
 "lvl6": false,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -19418,6 +19547,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 3.0, elite 2.8. Meditate 2.6, elite 2.5. Highlander 0.38, elite 0.30. Smite 0.61, elite 0.60.",
 "id": "gr_bfdc07212c"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 14 skillshots dodged, 0.53 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_f206777bbd"
 },
 {
 "t": "#cScale",
@@ -19583,7 +19718,8 @@
 ]
 ],
 "good": [
-"You used Highlander more than elite players do."
+"You used Highlander more than elite players do.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 23,
@@ -20543,7 +20679,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -20574,6 +20710,12 @@
 "id": "gr_da55d93b91"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 60 skillshots dodged, 1.99 a minute. Elite Yis dodge 0.70. 6 of yours were close calls.",
+"id": "gr_63f8fcb056"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 112 gold under elite Yi. Biggest drop: 11:17: You died to Ashe. You were 166 under the elite gold path, two minutes later 842 under. About 676 gold of tempo went with it. Biggest gain: 28:20: You died to Ashe. You were 530 over the elite gold path, two minutes later 1,796 over. The gap held, so it didn't cost you much.",
@@ -20582,9 +20724,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do.",
+"say": "What went right: You used Highlander more than elite players do. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d765039ccb"
+"id": "gr_46f7406f03"
 }
 ]
 },
@@ -20728,6 +20870,11 @@
 2,
 "build",
 "First item (Blade of The Ruined King) done at 12.2 min. Elite players finish theirs at 9.0."
+],
+[
+2,
+"dodging",
+"You dodged 0.10 skillshots a minute (3 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -21680,7 +21827,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -21705,11 +21852,11 @@
 "id": "gr_bace994c42"
 },
 {
-"t": "#cBuild",
-"tag": "BUILD",
-"say": "No anti-heal into Warwick.",
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.10 skillshots a minute (3 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
 "spray": null,
-"id": "gr_e760f43586"
+"id": "gr_48c03900ca"
 },
 {
 "t": "#cCasts",
@@ -21855,6 +22002,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Ornn, Rammus)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.21 skillshots a minute (7 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -22816,7 +22968,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -22832,6 +22984,13 @@
 "say": "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Ornn, Rammus)), starting Blade of The Ruined King. You opened Kraken Slayer.",
 "spray": null,
 "id": "gr_d9c2789399"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.21 skillshots a minute (7 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_6c0296e770"
 },
 {
 "t": "#cDeaths",
@@ -23003,6 +23162,11 @@
 2,
 "casts",
 "W (Meditate): 1.49 casts a minute, elite players use it 2.50 a minute (40% less)."
+],
+[
+2,
+"dodging",
+"You dodged 0.34 skillshots a minute (11 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ]
 ],
 "good": [],
@@ -23912,7 +24076,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -23942,6 +24106,12 @@
 "say": "Q (Alpha Strike): 1.98 casts a minute, elite players use it 2.80 a minute (29% less).",
 "spray": null,
 "id": "gr_d92f729efc"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 11 skillshots dodged, 0.34 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_a1343e103d"
 },
 {
 "t": "#cScale",
@@ -24087,6 +24257,11 @@
 2,
 "skills",
 "You didn't put a point in R at level 11. Every level-11 R point is a stronger ult right away."
+],
+[
+2,
+"dodging",
+"You dodged 0.07 skillshots a minute (2 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ]
 ],
 "good": [
@@ -25059,7 +25234,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -25075,6 +25250,13 @@
 "say": "You didn't put a point in R at level 11. Every level-11 R point is a stronger ult right away.",
 "spray": null,
 "id": "gr_72fede56c1"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.07 skillshots a minute (2 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_3e368bc870"
 },
 {
 "t": "#cCasts",
@@ -25235,6 +25417,11 @@
 2,
 "casts",
 "W (Meditate): 1.74 casts a minute, elite players use it 2.50 a minute (30% less)."
+],
+[
+2,
+"dodging",
+"You dodged 0.19 skillshots a minute (6 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -26185,7 +26372,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -26210,11 +26397,11 @@
 "id": "gr_48b0ef8506"
 },
 {
-"t": "#cDeaths",
-"tag": "DEATHS",
-"say": "7 deaths this game, over your 3-death win rule.",
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.19 skillshots a minute (6 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
 "spray": null,
-"id": "gr_87b8c24e70"
+"id": "gr_e6a8a84ae9"
 },
 {
 "t": "#cScale",
@@ -26355,6 +26542,11 @@
 2,
 "skills",
 "You didn't put a point in R at level 11. Every level-11 R point is a stronger ult right away."
+],
+[
+2,
+"dodging",
+"You dodged 0.43 skillshots a minute (9 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ]
 ],
 "good": [],
@@ -27135,7 +27327,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -27158,6 +27350,13 @@
 "say": "You didn't put a point in R at level 11. Every level-11 R point is a stronger ult right away.",
 "spray": null,
 "id": "gr_72fede56c1"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.43 skillshots a minute (9 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_f862d9a3c0"
 },
 {
 "t": "#cCasts",
@@ -27309,6 +27508,11 @@
 2,
 "skills",
 "You didn't put a point in R at level 11 and 16. Every level-11 R point is a stronger ult right away."
+],
+[
+2,
+"dodging",
+"You dodged 0.28 skillshots a minute (8 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -28260,7 +28464,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -28276,6 +28480,13 @@
 "say": "You didn't put a point in R at level 11 and 16. Every level-11 R point is a stronger ult right away.",
 "spray": null,
 "id": "gr_df12fab5ac"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.28 skillshots a minute (8 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_495cd75d80"
 },
 {
 "t": "#cBuild",
@@ -28444,6 +28655,11 @@
 2,
 "skills",
 "You didn't put a point in R at level 11 and 16. Every level-11 R point is a stronger ult right away."
+],
+[
+2,
+"dodging",
+"You dodged 0.03 skillshots a minute (1 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -29461,7 +29677,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -29479,18 +29695,18 @@
 "id": "gr_df12fab5ac"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.03 skillshots a minute (1 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_789b88bb6b"
+},
+{
 "t": "#cDeaths",
 "tag": "DEATHS",
 "say": "7 deaths this game, over your 3-death win rule.",
 "spray": null,
 "id": "gr_87b8c24e70"
-},
-{
-"t": "#cBuild",
-"tag": "BUILD",
-"say": "No anti-heal into Darius, Kayn.",
-"spray": null,
-"id": "gr_33b094f64d"
 },
 {
 "t": "#cCasts",
@@ -30580,7 +30796,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -30610,6 +30826,12 @@
 "say": "12 CS behind elite at 10 minutes (64 vs 76).",
 "spray": null,
 "id": "gr_cd5609ba6f"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 25 skillshots dodged, 0.85 a minute. Elite Yis dodge 0.70. 1 of yours were close calls.",
+"id": "gr_d45daeaf8f"
 },
 {
 "t": "#cScale",
@@ -30745,6 +30967,11 @@
 2,
 "skills",
 "You didn't put a point in R at level 11. Every level-11 R point is a stronger ult right away."
+],
+[
+2,
+"dodging",
+"You dodged 0.34 skillshots a minute (7 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -31551,7 +31778,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -31569,18 +31796,18 @@
 "id": "gr_72fede56c1"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.34 skillshots a minute (7 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_cddc02ea20"
+},
+{
 "t": "#cDeaths",
 "tag": "DEATHS",
 "say": "7 deaths this game, over your 3-death win rule.",
 "spray": null,
 "id": "gr_87b8c24e70"
-},
-{
-"t": "#cBuild",
-"tag": "BUILD",
-"say": "No anti-heal into Zac, Senna.",
-"spray": null,
-"id": "gr_ac803eadff"
 },
 {
 "t": "#cCasts",
@@ -31724,6 +31951,11 @@
 2,
 "farm",
 "18 CS behind elite at 10 minutes (58 vs 76)."
+],
+[
+2,
+"dodging",
+"You dodged 0.39 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -32567,7 +32799,7 @@
 "cs10": false,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -32592,11 +32824,11 @@
 "id": "gr_ea93b47153"
 },
 {
-"t": "#cDeaths",
-"tag": "DEATHS",
-"say": "5 deaths this game, over your 3-death win rule.",
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.39 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
 "spray": null,
-"id": "gr_d97a45860d"
+"id": "gr_d5a708d0f9"
 },
 {
 "t": "#cScale",
@@ -32758,7 +32990,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"1 death before 15."
+"1 death before 15.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 19,
@@ -33726,7 +33959,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -33758,6 +33991,12 @@
 "id": "gr_d3bb8aa866"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 29 skillshots dodged, 0.91 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_226f10cff2"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 627 gold under elite Yi. Biggest drop: 21:32: You died to Lee Sin. You were 699 under the elite gold path, two minutes later 1,347 under. About 648 gold of tempo went with it. Biggest gain: 26:00: You got a kill on Sion; You got a kill on Zeri; You got a kill on Nautilus. Gap went from 1,130 under to 57 under. That's a good play bending the curve up.",
@@ -33766,9 +34005,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. 1 death before 15.",
+"say": "What went right: You used Highlander more than elite players do. 1 death before 15. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_5a09004c97"
+"id": "gr_996022babb"
 }
 ]
 },
@@ -33913,6 +34152,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 4 tanky picks (Mordekaiser, Sejuani, Nasus)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.36 skillshots a minute (11 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -34911,7 +35155,7 @@
 "cs10": false,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -34936,11 +35180,11 @@
 "id": "gr_4f80c558bf"
 },
 {
-"t": "#cDeaths",
-"tag": "DEATHS",
-"say": "5 deaths this game, over your 3-death win rule.",
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.36 skillshots a minute (11 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
 "spray": null,
-"id": "gr_d97a45860d"
+"id": "gr_bbf8bb29fe"
 },
 {
 "t": "#cCasts",
@@ -36224,7 +36468,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -36253,6 +36497,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 3.3, elite 2.8. Meditate 2.2, elite 2.5. Highlander 0.41, elite 0.30. Smite 0.63, elite 0.60.",
 "id": "gr_06254623f7"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 54 skillshots dodged, 1.69 a minute. Elite Yis dodge 0.70. 4 of yours were close calls.",
+"id": "gr_3e0c84c9e5"
 },
 {
 "t": "#cScale",
@@ -36753,7 +37003,9 @@
 "7 deaths this game, over your 3-death win rule."
 ]
 ],
-"good": [],
+"good": [
+"You dodged more skillshots than elite players do."
+],
 "dmgsrc": {
 "n": 7,
 "total": 9775,
@@ -37586,7 +37838,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -37611,10 +37863,23 @@
 "id": "gr_87b8c24e70"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 20 skillshots dodged, 0.79 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_98daa84747"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 870 gold under elite Yi. Biggest drop: 18:55: a fight. They took drake; You died to Cho'Gath; You got an assist on Cho'Gath. Gap 1,412 under before, 2,564 under after. You lost the trade. Biggest gain: 2:54: You got a kill on LeBlanc. Gap went from 19 under to 194 over. That's a good play bending the curve up.",
 "id": "gr_d35c88b5b5"
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: You dodged more skillshots than elite players do.",
+"after": "thumbs",
+"id": "gr_7ebbd87b58"
 }
 ]
 },
@@ -38659,7 +38924,7 @@
 "cs10": true,
 "lvl6": false,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -38695,6 +38960,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 3.1, elite 2.8. Meditate 2.2, elite 2.5. Highlander 0.32, elite 0.30. Smite 0.64, elite 0.60.",
 "id": "gr_ee6aa007c0"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 42 skillshots dodged, 1.50 a minute. Elite Yis dodge 0.70. 3 of yours were close calls.",
+"id": "gr_a94dd35422"
 },
 {
 "t": "#cScale",
@@ -38848,6 +39119,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Nasus, Kayn)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.31 skillshots a minute (9 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -39774,7 +40050,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -39804,6 +40080,12 @@
 "say": "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Nasus, Kayn)), starting Blade of The Ruined King. You opened Kraken Slayer.",
 "spray": null,
 "id": "gr_6704732f0b"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 9 skillshots dodged, 0.31 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_3b678ff84b"
 },
 {
 "t": "#cScale",
@@ -39957,6 +40239,11 @@
 2,
 "build",
 "First item (Blade of The Ruined King) done at 11.0 min. Elite players finish theirs at 9.0."
+],
+[
+2,
+"dodging",
+"You dodged 0.24 skillshots a minute (7 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -40849,7 +41136,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -40879,6 +41166,12 @@
 "say": "First item (Blade of The Ruined King) done at 11.0 min. Elite players finish theirs at 9.0.",
 "spray": null,
 "id": "gr_6cebe13431"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 7 skillshots dodged, 0.24 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_2d32fa5d30"
 },
 {
 "t": "#cScale",
@@ -41999,7 +42292,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -42035,6 +42328,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 2.7, elite 2.8. Meditate 1.9, elite 2.5. Highlander 0.44, elite 0.30. Smite 0.50, elite 0.60.",
 "id": "gr_511c4bf91f"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 41 skillshots dodged, 1.27 a minute. Elite Yis dodge 0.70. 4 of yours were close calls.",
+"id": "gr_77299d510f"
 },
 {
 "t": "#cScale",
@@ -42183,6 +42482,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 4 tanky picks (Malphite, Vi, Yasuo)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.18 skillshots a minute (7 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -43167,7 +43471,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -43183,6 +43487,13 @@
 "say": "Their comp called for Last-Stand Sustain (they had 4 tanky picks (Malphite, Vi, Yasuo)), starting Blade of The Ruined King. You opened Kraken Slayer.",
 "spray": null,
 "id": "gr_da2ecc56ce"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.18 skillshots a minute (7 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_250a9adafe"
 },
 {
 "t": "#cDeaths",
@@ -43340,6 +43651,11 @@
 },
 "smite_note": "3 dragons, 2 grubs, 1 Herald, 1 Baron",
 "findings": [
+[
+2,
+"dodging",
+"You dodged 0.44 skillshots a minute (14 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
+],
 [
 2,
 "deaths",
@@ -44286,7 +44602,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -44295,6 +44611,13 @@
 "move": "wave",
 "say": "Oct 05, Master Yi versus Rengar, a win, 13 7 6 in 32 minutes. Here's what the numbers say.",
 "id": "gr_52315adcb7"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.44 skillshots a minute (14 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_a43f810fd2"
 },
 {
 "t": "#cDeaths",
@@ -45361,7 +45684,7 @@
 "cs10": false,
 "lvl6": false,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -45391,6 +45714,12 @@
 "say": "Level 6 at 8.0 min. Elite players hit it at 6.6.",
 "spray": null,
 "id": "gr_78faad27ab"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 18 skillshots dodged, 0.65 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_9344c54095"
 },
 {
 "t": "#cScale",
@@ -46778,7 +47107,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -46807,6 +47136,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 2.8, elite 2.8. Meditate 2.0, elite 2.5. Highlander 0.42, elite 0.30. Smite 0.58, elite 0.60.",
 "id": "gr_fd6f3b01b9"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 14 skillshots dodged, 0.54 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_7e1eca40a1"
 },
 {
 "t": "#cScale",
@@ -46970,7 +47305,8 @@
 ]
 ],
 "good": [
-"You used Highlander more than elite players do."
+"You used Highlander more than elite players do.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 21,
@@ -47850,7 +48186,7 @@
 "cs10": false,
 "lvl6": false,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -47888,6 +48224,12 @@
 "id": "gr_1caf1acb14"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 19 skillshots dodged, 0.78 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_ac12ccfe97"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 401 gold under elite Yi. Biggest drop: 16:12: They took drake. Gap 794 under before, 1,404 under after. You weren't there for it. Biggest gain: 23:32: You got a kill on Briar; You got a kill on Lucian; You got a kill on Hecarim; You got a kill on Milio. Gap went from 507 under to 431 over. That's a good play bending the curve up.",
@@ -47896,9 +48238,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do.",
+"say": "What went right: You used Highlander more than elite players do. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d765039ccb"
+"id": "gr_46f7406f03"
 }
 ]
 },
@@ -48034,6 +48376,11 @@
 2,
 "tempo",
 "Level 6 at 8.0 min. Elite players hit it at 6.6."
+],
+[
+2,
+"dodging",
+"You dodged 0.40 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -48861,7 +49208,7 @@
 "cs10": true,
 "lvl6": false,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -48886,11 +49233,11 @@
 "id": "gr_78faad27ab"
 },
 {
-"t": "#cBuild",
-"tag": "BUILD",
-"say": "No anti-heal into Aatrox.",
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.40 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
 "spray": null,
-"id": "gr_5bffbb4492"
+"id": "gr_7c37939a0f"
 },
 {
 "t": "#cCasts",
@@ -49054,6 +49401,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Renekton, Kayn)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.32 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -50018,7 +50370,7 @@
 "cs10": true,
 "lvl6": false,
 "item1": false,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -50054,6 +50406,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 3.1, elite 2.8. Meditate 2.1, elite 2.5. Highlander 0.54, elite 0.30. Smite 0.51, elite 0.60.",
 "id": "gr_ef962d3ef2"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 10 skillshots dodged, 0.32 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_39d7d2fb0a"
 },
 {
 "t": "#cScale",
@@ -50207,7 +50565,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"R ranked on time at 6/11/16."
+"R ranked on time at 6/11/16.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 12,
@@ -51093,7 +51452,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -51124,6 +51483,12 @@
 "id": "gr_882dfc1eaf"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 30 skillshots dodged, 1.11 a minute. Elite Yis dodge 0.70. 2 of yours were close calls.",
+"id": "gr_6b97a06265"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 961 gold under elite Yi. Biggest drop: 11:21: You got a kill on Ashe; Your team took drake. Gap went from 802 under to 1,192 under. Gold-wise it barely moved you. Biggest gain: 20:51: You got a kill on Nasus; You got a kill on Riven. Gap went from 1,434 under to 872 under. That's a good play bending the curve up.",
@@ -51132,9 +51497,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16.",
+"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_8e0facb6ee"
+"id": "gr_0723510c44"
 }
 ]
 },
@@ -51286,7 +51651,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"R ranked on time at 6/11/16."
+"R ranked on time at 6/11/16.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 21,
@@ -52266,7 +52632,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -52304,6 +52670,12 @@
 "id": "gr_a0e2964d32"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 38 skillshots dodged, 1.13 a minute. Elite Yis dodge 0.70. 4 of yours were close calls.",
+"id": "gr_a703605396"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 473 gold over elite Yi. Biggest drop: 20:50: a fight. You died to Xerath; You got an assist on Xerath. Gap 279 over before, 280 under after. You lost the trade. Biggest gain: 13:06: You got a kill on Garen. Gap went from 180 under to 473 over. That's a good play bending the curve up.",
@@ -52312,9 +52684,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16.",
+"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_8e0facb6ee"
+"id": "gr_0723510c44"
 }
 ]
 },
@@ -53416,7 +53788,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -53438,6 +53810,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 3.5, elite 2.8. Meditate 2.1, elite 2.5. Highlander 0.33, elite 0.30. Smite 0.54, elite 0.60.",
 "id": "gr_e1f67b95b1"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 22 skillshots dodged, 0.66 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_0d9e0c7d93"
 },
 {
 "t": "#cScale",
@@ -53599,7 +53977,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"R ranked on time at 6/11/16."
+"R ranked on time at 6/11/16.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 27,
@@ -54554,7 +54933,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -54586,6 +54965,12 @@
 "id": "gr_70f831d2e5"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 43 skillshots dodged, 1.35 a minute. Elite Yis dodge 0.70. 5 of yours were close calls.",
+"id": "gr_a22cfc97b8"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 192 gold over elite Yi. Biggest drop: 19:09: You got a kill on Teemo. Gap went from 1,528 over to 1,123 over. Gold-wise it barely moved you. Biggest gain: 17:07: You got a kill on Kayn; You got a kill on Akshan; Your team took drake. Gap went from 804 over to 1,528 over. That's a good play bending the curve up.",
@@ -54594,9 +54979,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16.",
+"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_8e0facb6ee"
+"id": "gr_0723510c44"
 }
 ]
 },
@@ -54734,6 +55119,11 @@
 2,
 "build",
 "First item (Kraken Slayer) done at 12.2 min. Elite players finish theirs at 9.0."
+],
+[
+2,
+"dodging",
+"You dodged 0.10 skillshots a minute (2 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -55489,7 +55879,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -55519,6 +55909,12 @@
 "say": "First item (Kraken Slayer) done at 12.2 min. Elite players finish theirs at 9.0.",
 "spray": null,
 "id": "gr_d30301bd8d"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 2 skillshots dodged, 0.10 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_06c5a79f6d"
 },
 {
 "t": "#cScale",
@@ -56548,7 +56944,7 @@
 "cs10": false,
 "lvl6": false,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -56584,6 +56980,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 3.7, elite 2.8. Meditate 2.7, elite 2.5. Highlander 0.31, elite 0.30. Smite 0.55, elite 0.60.",
 "id": "gr_ec393f41c4"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 13 skillshots dodged, 0.51 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_953d54447e"
 },
 {
 "t": "#cScale",
@@ -56901,6 +57303,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 3 tanky picks (Fiora, Cho'Gath, Diana)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.44 skillshots a minute (15 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -57849,7 +58256,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -57865,6 +58272,13 @@
 "say": "Their comp called for Last-Stand Sustain (they had 3 tanky picks (Fiora, Cho'Gath, Diana)), starting Blade of The Ruined King. You opened Kraken Slayer.",
 "spray": null,
 "id": "gr_c57f3e2e81"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.44 skillshots a minute (15 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_45c8901b1a"
 },
 {
 "t": "#cDeaths",
@@ -59108,7 +59522,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -59144,6 +59558,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 3.3, elite 2.8. Meditate 2.7, elite 2.5. Highlander 0.43, elite 0.30. Smite 0.53, elite 0.60.",
 "id": "gr_dc423e7b1e"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 34 skillshots dodged, 0.69 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_3fd7390b07"
 },
 {
 "t": "#cScale",
@@ -59286,6 +59706,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 3 tanky picks (Tryndamere, Ambessa, Leona)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.45 skillshots a minute (13 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ]
 ],
 "good": [
@@ -60162,7 +60587,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -60178,6 +60603,13 @@
 "say": "Their comp called for Last-Stand Sustain (they had 3 tanky picks (Tryndamere, Ambessa, Leona)), starting Blade of The Ruined King. You opened Kraken Slayer.",
 "spray": null,
 "id": "gr_baaa2fbf04"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.45 skillshots a minute (13 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_5a3a6e2399"
 },
 {
 "t": "#cCasts",
@@ -60509,6 +60941,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Briar, Leona)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.30 skillshots a minute (9 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -61439,7 +61876,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -61455,6 +61892,13 @@
 "say": "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Briar, Leona)), starting Blade of The Ruined King. You opened Kraken Slayer.",
 "spray": null,
 "id": "gr_2639b35962"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.30 skillshots a minute (9 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_90661e33ca"
 },
 {
 "t": "#cBuild",
@@ -62607,7 +63051,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -62643,6 +63087,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 2.8, elite 2.8. Meditate 1.9, elite 2.5. Highlander 0.35, elite 0.30. Smite 0.45, elite 0.60.",
 "id": "gr_bab481239c"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 41 skillshots dodged, 1.10 a minute. Elite Yis dodge 0.70. 3 of yours were close calls.",
+"id": "gr_e415cafc0b"
 },
 {
 "t": "#cScale",
@@ -63750,7 +64200,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -63779,6 +64229,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 2.6, elite 2.8. Meditate 1.9, elite 2.5. Highlander 0.34, elite 0.30. Smite 0.53, elite 0.60.",
 "id": "gr_0cfb0c062a"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 20 skillshots dodged, 0.53 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_1d57531550"
 },
 {
 "t": "#cScale",
@@ -63922,7 +64378,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"R ranked on time at 6/11/16."
+"R ranked on time at 6/11/16.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 15,
@@ -64790,7 +65247,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -64814,6 +65271,12 @@
 "id": "gr_3831e95ea2"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 65 skillshots dodged, 2.46 a minute. Elite Yis dodge 0.70. 4 of yours were close calls.",
+"id": "gr_e2923878b3"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 385 gold under elite Yi. Biggest drop: 5:32: You died to Orianna. You were 236 under the elite gold path, two minutes later 480 under. About 244 gold of tempo went with it. Biggest gain: 8:17: You got a kill on Draven; You got a kill on Talon; You got a kill on Nami. Gap went from 444 under to 157 over. That's a good play bending the curve up.",
@@ -64822,9 +65285,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16.",
+"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_8e0facb6ee"
+"id": "gr_0723510c44"
 }
 ]
 },
@@ -64952,6 +65415,11 @@
 },
 "smite_note": "4 dragons, 3 grubs, 1 Herald",
 "findings": [
+[
+2,
+"dodging",
+"You dodged 0.17 skillshots a minute (6 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
+],
 [
 2,
 "deaths",
@@ -65932,7 +66400,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -65941,6 +66409,13 @@
 "move": "wave",
 "say": "Oct 02, Master Yi versus Aurelion Sol, a win, 12 6 7 in 36 minutes. Here's what the numbers say.",
 "id": "gr_8d114bd5bc"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.17 skillshots a minute (6 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_a29a9af7cb"
 },
 {
 "t": "#cDeaths",
@@ -66086,7 +66561,13 @@
 "dodged_close": 0
 },
 "smite_note": "3 grubs, 3 dragons, 1 Herald, 1 Baron",
-"findings": [],
+"findings": [
+[
+2,
+"dodging",
+"You dodged 0.21 skillshots a minute (5 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
+]
+],
 "good": [
 "You used Highlander more than elite players do.",
 "R ranked on time at 6/11/16.",
@@ -66934,7 +67415,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -66943,6 +67424,13 @@
 "move": "wave",
 "say": "Oct 02, Master Yi versus Wukong, a win, 11 1 6 in 24 minutes. Here's what the numbers say.",
 "id": "gr_22bbc0251a"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.21 skillshots a minute (5 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_188fd90da4"
 },
 {
 "t": "#cCasts",
@@ -66955,13 +67443,6 @@
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 204 gold under elite Yi. Biggest drop: 23:30: You got an assist on Viktor; Your team took drake. Gap went from 1,489 over to 1,183 over. Gold-wise it barely moved you. Biggest gain: 22:06: You got a kill on Katarina; You got a kill on Wukong; You got an assist on Renekton; You got a kill on Viktor; You got a kill on Xerath; Your team took baron. Gap went from 597 over to 1,706 over. That's a good play bending the curve up.",
 "id": "gr_fcb71be840"
-},
-{
-"t": "#gFind",
-"tag": "CLEAN",
-"say": "Nothing big to fix in this one by the numbers.",
-"after": "thumbs",
-"id": "gr_57bb1c2a51"
 },
 {
 "t": "#gGood",
@@ -68049,7 +68530,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -68071,6 +68552,12 @@
 "tag": "ABILITY USE",
 "say": "Ability use, per minute: Alpha Strike 2.6, elite 2.8. Meditate 1.9, elite 2.5. Highlander 0.38, elite 0.30. Smite 0.51, elite 0.60.",
 "id": "gr_b6a0bce2bf"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 25 skillshots dodged, 0.80 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_b6f07b1cc6"
 },
 {
 "t": "#cScale",
@@ -68208,6 +68695,11 @@
 2,
 "build",
 "First item (Kraken Slayer) done at 11.3 min. Elite players finish theirs at 9.0."
+],
+[
+2,
+"dodging",
+"You dodged 0.45 skillshots a minute (14 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -69105,7 +69597,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -69123,18 +69615,18 @@
 "id": "gr_f09fa8e18a"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.45 skillshots a minute (14 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_9041ae6593"
+},
+{
 "t": "#cDeaths",
 "tag": "DEATHS",
 "say": "5 deaths this game, over your 3-death win rule.",
 "spray": null,
 "id": "gr_d97a45860d"
-},
-{
-"t": "#cBuild",
-"tag": "BUILD",
-"say": "No anti-heal into Dr. Mundo.",
-"spray": null,
-"id": "gr_cb9dcd1d36"
 },
 {
 "t": "#cCasts",
@@ -69637,6 +70129,11 @@
 2,
 "casts",
 "W (Meditate): 1.60 casts a minute, elite players use it 2.50 a minute (36% less)."
+],
+[
+2,
+"dodging",
+"You dodged 0.33 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -70561,7 +71058,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -70579,18 +71076,18 @@
 "id": "gr_09e0740c45"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.33 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_57b14864df"
+},
+{
 "t": "#cDeaths",
 "tag": "DEATHS",
 "say": "6 deaths this game, over your 3-death win rule.",
 "spray": null,
 "id": "gr_716de92c57"
-},
-{
-"t": "#cBuild",
-"tag": "BUILD",
-"say": "No anti-heal into Briar, Zac.",
-"spray": null,
-"id": "gr_9d87a09779"
 },
 {
 "t": "#cScale",
@@ -70766,7 +71263,8 @@
 ]
 ],
 "good": [
-"You used Highlander more than elite players do."
+"You used Highlander more than elite players do.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 31,
@@ -71757,7 +72255,7 @@
 "cs10": true,
 "lvl6": false,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -71789,6 +72287,12 @@
 "id": "gr_d7379c90cc"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 88 skillshots dodged, 2.46 a minute. Elite Yis dodge 0.70. 8 of yours were close calls.",
+"id": "gr_a9e16ff889"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 900 gold under elite Yi. Biggest drop: 12:39: You died to Ahri. You were 18 under the elite gold path, two minutes later 676 under. About 658 gold of tempo went with it. Biggest gain: 22:03: You got a kill on Qiyana; You got an assist on Garen; You got an assist on Nautilus; You got a kill on Aphelios; You got a kill on Ahri; Your team took baron. Gap went from 868 over to 2,492 over. That's a good play bending the curve up.",
@@ -71797,9 +72301,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do.",
+"say": "What went right: You used Highlander more than elite players do. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d765039ccb"
+"id": "gr_46f7406f03"
 }
 ]
 },
@@ -71959,7 +72463,8 @@
 ],
 "good": [
 "1156 more gold than elite at 15.",
-"You used Highlander more than elite players do."
+"You used Highlander more than elite players do.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 24,
@@ -72808,7 +73313,7 @@
 "cs10": false,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -72840,6 +73345,12 @@
 "id": "gr_12c9a45662"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 22 skillshots dodged, 0.94 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_1f4efc0adb"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 1,156 gold over elite Yi. Biggest drop: 16:06: You got an assist on Sylas. Gap went from 1,214 over to 800 over. Gold-wise it barely moved you. Biggest gain: 18:05: You got a kill on Samira; You got a kill on Camille; You got a kill on Sylas; You got a kill on Thresh; You got a kill on Graves. Gap went from 800 over to 2,280 over. That's a good play bending the curve up.",
@@ -72848,9 +73359,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: 1156 more gold than elite at 15. You used Highlander more than elite players do.",
+"say": "What went right: 1156 more gold than elite at 15. You used Highlander more than elite players do. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_8f4534cb79"
+"id": "gr_473b85be7f"
 }
 ]
 },
@@ -72998,6 +73509,11 @@
 2,
 "farm",
 "14 CS behind elite at 10 minutes (62 vs 76)."
+],
+[
+2,
+"dodging",
+"You dodged 0.29 skillshots a minute (9 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -73957,7 +74473,7 @@
 "cs10": false,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -73987,6 +74503,12 @@
 "say": "Q (Alpha Strike): 2.00 casts a minute, elite players use it 2.80 a minute (29% less).",
 "spray": null,
 "id": "gr_a4a2f4768e"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 9 skillshots dodged, 0.29 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_d1c7afb447"
 },
 {
 "t": "#cScale",
@@ -74156,7 +74678,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"1 death before 15."
+"1 death before 15.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 25,
@@ -75165,7 +75688,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -75197,6 +75720,12 @@
 "id": "gr_87b8c24e70"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 128 skillshots dodged, 3.24 a minute. Elite Yis dodge 0.70. 20 of yours were close calls.",
+"id": "gr_06084a5503"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 283 gold over elite Yi. Biggest drop: 17:16: You died to Zed. You were 182 over the elite gold path, two minutes later 509 under. About 691 gold of tempo went with it. Biggest gain: 25:44: You got a kill on Zed; You got a kill on Ziggs; You got a kill on Blitzcrank; You got a kill on Miss Fortune. Gap went from 876 over to 2,348 over. That's a good play bending the curve up.",
@@ -75205,9 +75734,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. 1 death before 15.",
+"say": "What went right: You used Highlander more than elite players do. 1 death before 15. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_5a09004c97"
+"id": "gr_996022babb"
 }
 ]
 },
@@ -75350,7 +75879,8 @@
 ]
 ],
 "good": [
-"1 death before 15."
+"1 death before 15.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 15,
@@ -76203,7 +76733,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -76234,6 +76764,12 @@
 "id": "gr_c1bcecfc55"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 20 skillshots dodged, 0.80 a minute. Elite Yis dodge 0.70. 1 of yours were close calls.",
+"id": "gr_9c6f9b51cb"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 334 gold under elite Yi. Biggest drop: 3:20: You got an assist on Zeri. Gap went from 60 over to 226 under. Gold-wise it barely moved you. Biggest gain: 20:40: You got a kill on Mordekaiser; You got a kill on Nunu & Willump; You got a kill on Braum. Gap went from 80 over to 1,251 over. That's a good play bending the curve up.",
@@ -76242,9 +76778,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: 1 death before 15.",
+"say": "What went right: 1 death before 15. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d102677e93"
+"id": "gr_94ba90aae0"
 }
 ]
 },
@@ -76369,6 +76905,11 @@
 2,
 "skills",
 "You didn't put a point in R at level 11 and 16. Every level-11 R point is a stronger ult right away."
+],
+[
+2,
+"dodging",
+"You dodged 0.20 skillshots a minute (5 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ]
 ],
 "good": [
@@ -77232,7 +77773,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -77248,6 +77789,13 @@
 "say": "You didn't put a point in R at level 11 and 16. Every level-11 R point is a stronger ult right away.",
 "spray": null,
 "id": "gr_df12fab5ac"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.20 skillshots a minute (5 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_60468fbc76"
 },
 {
 "t": "#cCasts",
@@ -77407,7 +77955,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"No deaths before 15."
+"No deaths before 15.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 15,
@@ -78299,7 +78848,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -78330,6 +78879,12 @@
 "id": "gr_447244f10c"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 34 skillshots dodged, 1.16 a minute. Elite Yis dodge 0.70. 3 of yours were close calls.",
+"id": "gr_47acc15206"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 850 gold under elite Yi. Biggest drop: 11:27: You got an assist on Ekko. Gap went from 104 under to 470 under. Gold-wise it barely moved you. Biggest gain: 18:10: a fight. Your team took herald; You got a kill on Seraphine; You got a kill on Talon; You died to Ashe; You got an assist on Ashe. Gap 810 under before, 447 under after. You won the trade.",
@@ -78338,9 +78893,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. No deaths before 15.",
+"say": "What went right: You used Highlander more than elite players do. No deaths before 15. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_ebd016fd9e"
+"id": "gr_852f0cba26"
 }
 ]
 },
@@ -79315,7 +79870,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -79345,6 +79900,12 @@
 "say": "E (Wuju Style): 1.32 casts a minute, elite players use it 2.10 a minute (37% less).",
 "spray": null,
 "id": "gr_04695c72ba"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 19 skillshots dodged, 0.70 a minute. Elite Yis dodge 0.70. 1 of yours were close calls.",
+"id": "gr_272cd512bc"
 },
 {
 "t": "#cScale",
@@ -79490,6 +80051,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Camille, Pantheon)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.35 skillshots a minute (9 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -80291,7 +80857,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -80321,6 +80887,12 @@
 "say": "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Camille, Pantheon)), starting Blade of The Ruined King. You opened Kraken Slayer.",
 "spray": null,
 "id": "gr_51839038bf"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 9 skillshots dodged, 0.35 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_72993c1aa2"
 },
 {
 "t": "#cScale",
@@ -80841,6 +81413,11 @@
 2,
 "build",
 "First item (Blade of The Ruined King) done at 12.4 min. Elite players finish theirs at 9.0."
+],
+[
+2,
+"dodging",
+"You dodged 0.11 skillshots a minute (2 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 2,
@@ -81562,7 +82139,7 @@
 "cs10": false,
 "lvl6": false,
 "item1": false,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -81592,6 +82169,12 @@
 "say": "Level 6 at 8.4 min. Elite players hit it at 6.6.",
 "spray": null,
 "id": "gr_5781a4e8f7"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 2 skillshots dodged, 0.11 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_9ff553470b"
 },
 {
 "t": "#cScale",
@@ -81735,6 +82318,11 @@
 2,
 "skills",
 "You didn't put a point in R at level 11 and 16. Every level-11 R point is a stronger ult right away."
+],
+[
+2,
+"dodging",
+"You dodged 0.49 skillshots a minute (12 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -82625,7 +83213,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -82641,6 +83229,13 @@
 "say": "You didn't put a point in R at level 11 and 16. Every level-11 R point is a stronger ult right away.",
 "spray": null,
 "id": "gr_df12fab5ac"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.49 skillshots a minute (12 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
+"spray": null,
+"id": "gr_c908eb1a0d"
 },
 {
 "t": "#cBuild",
@@ -82821,7 +83416,8 @@
 ],
 "good": [
 "You used Highlander more than elite players do.",
-"1 death before 15."
+"1 death before 15.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 19,
@@ -83731,7 +84327,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": false,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -83763,6 +84359,12 @@
 "id": "gr_04becc57b9"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 27 skillshots dodged, 0.87 a minute. Elite Yis dodge 0.70. 1 of yours were close calls.",
+"id": "gr_675d64acf3"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 22 gold under elite Yi. Biggest drop: 22:43: You died to Kayle. You were 91 under the elite gold path, two minutes later 523 under. About 432 gold of tempo went with it. Biggest gain: 24:51: You got a kill on Kayle. Gap went from 523 under to 494 over. That's a good play bending the curve up.",
@@ -83771,9 +84373,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do. 1 death before 15.",
+"say": "What went right: You used Highlander more than elite players do. 1 death before 15. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_5a09004c97"
+"id": "gr_996022babb"
 }
 ]
 },
@@ -83916,6 +84518,11 @@
 2,
 "build",
 "Their comp called for Last-Stand Sustain (they had 2 tanky picks (Nasus, Udyr)), starting Blade of The Ruined King. You opened Kraken Slayer."
+],
+[
+2,
+"dodging",
+"You dodged 0.32 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
 ],
 [
 1,
@@ -84838,7 +85445,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": false
 },
 "wuju": [
 {
@@ -84863,11 +85470,11 @@
 "id": "gr_159c326147"
 },
 {
-"t": "#cBuild",
-"tag": "BUILD",
-"say": "No anti-heal into Nasus.",
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "You dodged 0.32 skillshots a minute (10 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count.",
 "spray": null,
-"id": "gr_555610fa6f"
+"id": "gr_c1250f6397"
 },
 {
 "t": "#cCasts",
@@ -85962,7 +86569,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -85992,6 +86599,12 @@
 "say": "8 deaths this game, over your 3-death win rule.",
 "spray": null,
 "id": "gr_0410ff494b"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 21 skillshots dodged, 0.68 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_39df8c8d23"
 },
 {
 "t": "#cScale",
@@ -86135,7 +86748,8 @@
 ]
 ],
 "good": [
-"You used Highlander more than elite players do."
+"You used Highlander more than elite players do.",
+"You dodged more skillshots than elite players do."
 ],
 "dmgsrc": {
 "n": 18,
@@ -86987,7 +87601,7 @@
 "cs10": true,
 "lvl6": true,
 "item1": true,
-"dodge": null
+"dodge": true
 },
 "wuju": [
 {
@@ -87018,6 +87632,12 @@
 "id": "gr_fb4b970514"
 },
 {
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 73 skillshots dodged, 3.10 a minute. Elite Yis dodge 0.70. 6 of yours were close calls.",
+"id": "gr_c04162344d"
+},
+{
 "t": "#cScale",
 "tag": "SCALING",
 "say": "Your scaling path: at fifteen you were 13 gold over elite Yi. Biggest drop: 11:09: You died to Talon; Your team took a grub. You were 592 over the elite gold path, two minutes later 120 over. About 472 gold of tempo went with it. Biggest gain: 17:25: You got a kill on Ashe. Gap went from 216 under to 469 over. That's a good play bending the curve up.",
@@ -87026,9 +87646,9 @@
 {
 "t": "#gGood",
 "tag": "GOOD",
-"say": "What went right: You used Highlander more than elite players do.",
+"say": "What went right: You used Highlander more than elite players do. You dodged more skillshots than elite players do.",
 "after": "thumbs",
-"id": "gr_d765039ccb"
+"id": "gr_46f7406f03"
 }
 ]
 }
@@ -87049,6 +87669,10 @@
 "lvl6": 6.6,
 "item1": 9.0,
 "item2": 15.4,
+"dodge": 0.7,
+"dodge_close": 0.0,
+"abil": 7.7,
+"lowhp": 0.0,
 "curve": {
 "g": [
 [
