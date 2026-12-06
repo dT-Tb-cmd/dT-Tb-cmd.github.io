@@ -462,7 +462,7 @@
   function sectionButtons() {
     if (T) return; let C; try { C = chapters()[0]; } catch (e) { return; } if (!C || !C.steps) return;
     const extra = (window.WJ_EXPLAIN || {})[C.key] || [];
-    for (const S of C.steps.concat(extra)) {
+    for (const S of extra.concat(C.steps)) {                    // the 'why it matters' explain lines first, tour lines fill any gaps
       if (!S.t || S.t === '.wj' || /\.wj-pill/.test(S.t)) continue;
       const D = docOf(S); if (!D) continue;
       let els; if (S.t.startsWith('all:')) { try { els = [...D.d.querySelectorAll(S.t.slice(4))]; } catch (e) { els = []; } } else { const e1 = find(D.d, S.t); els = e1 ? [e1] : []; }
@@ -495,6 +495,12 @@
     const h = document.querySelector('#dmBox .dm-h'); if (!h || h.querySelector('.wj-dr') || !(window.WJ_TOURS || {}).deathrun) return;
     const b = document.createElement('button'); b.className = 'wj-pill wj-dr'; b.textContent = '▶ Wuju: run down my deaths'; b.title = 'Wuju walks through your death map, window by window';
     b.style.cssText = 'position:static;margin-left:10px;vertical-align:middle'; b.onclick = e => { e.stopPropagation(); play('deathrun'); }; h.appendChild(b);
+  }, 1200);
+  setInterval(() => {                                              // "how it all wins" lives on the win-condition box
+    const h = document.querySelector('.wc'); if (!h || h.querySelector('.wj-hw') || !(window.WJ_TOURS || {})['how-to-win']) return;
+    const b = document.createElement('button'); b.className = 'wj-pill wj-hw'; b.textContent = '▶ Wuju: how it all wins'; b.title = 'Wuju explains how the whole hub works together to get you the win';
+    b.style.cssText = 'position:absolute;top:10px;right:12px;z-index:51'; b.onclick = e => { e.stopPropagation(); play('how-to-win'); };
+    if (getComputedStyle(h).position === 'static') h.style.position = 'relative'; h.appendChild(b);
   }, 1200);
   // ?tour=page | ?tour=all : start the tour by itself once Wuju is loaded (used to record the tour video)
   (async () => { const q = new URLSearchParams(location.search).get('tour'); if (!q) return; for (let i = 0; i < 60 && !(window.WUJU && window.WUJU.Actor && window.WUJU.M); i++) await sleep(250); await sleep(3000); play(q === "page" ? undefined : q); })();

@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\run\tour_steps.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-05 by Shadow (v1: how-to tours for every page)
+   Last edited:  2026-12-06 by Shadow (+ 'how-to-win': how the whole hub works together)
    What it does: The script for Wuju's presenter tours (run by tour.js).
                  One chapter per hub page; each step = what to frame, what he
                  says, what he does. Voice: pages/run/tour/<id>.mp3.
@@ -17,7 +17,20 @@
                  at      timed beats [{t, knock, move, spray, arrow, demo}]
    ============================================================================= */
 window.WJ_TOURS = {
-  _order: ['profile', 'draft', 'build-lab', 'item-impact', 'matchup-lab', 'playbooks', 'jg-tracking', 'game-review', 'pathing-review', 'highlights', 'training', 'mechanics', 'invade-protocol', 'wall'],
+  'how-to-win': { title: 'How it all wins', route: 'profile', steps: [
+    {"id": "hw01", "say": "Here's how all of this fits together. One goal: more games where you take *first drake* and die *three times or less*. Everything in this hub feeds those two rules.", "move": "wave"},
+    {"id": "hw02", "say": "Start here. These two rules come from your own games. With both, you're *fourteen and zero*. So the whole plan is simple: make these two things happen more often.", "t": ".wc", "tag": "WIN CONDITION", "block": "start"},
+    {"id": "hw03", "say": "Before the game: Draft check gives you the build and fight rules for their team. Then JG tracking and the playbook tell you where their jungler will *probably* be at three minutes."},
+    {"id": "hw04", "say": "How can we guess that? Junglers are creatures of habit. We map where that champion usually is at that minute, from every game of his in your data. It's not mind reading, it's *odds*, and odds are enough to pick the safe side."},
+    {"id": "hw05", "say": "In the game: clear fast and track him. If he's on the far side, take scuttle and set up drake. If he's close, farm and ping. That's how you get rule one."},
+    {"id": "hw06", "say": "Rule two is staying alive. The death map shows where you die, the invade protocol says when *not* to go in, and the ward timer says where to look. Fewer deaths means fewer free objectives for them.", "t": "#dmBox", "tag": "DEATH MAP", "block": "start"},
+    {"id": "hw07", "say": "After the game: Game review finds the three moments where your win chance swung most. That's your homework, not the whole game."},
+    {"id": "hw08", "say": "How do we know who's winning? The win-chance model learned from about twelve hundred games. Each minute it compares gold, levels, kills, towers and objectives, and asks: when games looked like this, how often did this team win? When it says *eighty-five*, those teams really won about eighty-four."},
+    {"id": "hw09", "say": "Early leads snowball. Gold buys items, items win fights, fights win objectives, objectives give more gold. That's why the early game is so predictable. But it's odds, not fate: about *three calls in ten* still flip."},
+    {"id": "hw10", "say": "Your goals track whether the habits stick. Last ten games past the target, it goes *green*. That's the loop: plan, play, review, practice, repeat.", "t": "#impBox", "tag": "GOALS", "block": "start"},
+    {"id": "hw11", "say": "Run that loop and the rank card at the top moves. That's the whole hub. Now go get your *first drake*.", "move": "thumbs"}
+  ] },
+  _order: ['how-to-win', 'profile', 'draft', 'build-lab', 'item-impact', 'matchup-lab', 'playbooks', 'jg-tracking', 'game-review', 'pathing-review', 'highlights', 'training', 'mechanics', 'invade-protocol', 'wall'],
 
   profile: { title: 'Home', steps: [
     { id: 'h01', move: 'wave', say: "Yo. I'm Wuju. Forget the boring tour. I'm gonna show you how to actually *use* this thing." },

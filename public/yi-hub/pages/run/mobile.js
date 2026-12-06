@@ -156,6 +156,7 @@
     function fill() {
       const s = skin(), side = mqV.matches;
       pan.innerHTML = `<h4>WUJU OS // MENU</h4>${installed() ? '' : `<button data-a="install" class="inst"><img src="assets/app/icon-192.png" alt="">Install Yi Hub<b>Wuju on your home screen, opens like an app</b></button><p id="wjInstOut" class="tip" style="margin:0 4px 10px"></p>`}<div class="g">
+        <button data-a="hw" style="grid-column:1/-1">🏆 How it all wins<b>How every page works together to get you the win</b></button>
         <button data-a="page">🎙 Tour this page<b>Wuju explains what's on screen</b></button>
         <button data-a="full">🎬 Full hub tour<b>Every page, start to end</b></button>
         <button data-a="run">🎙 Coaching Run<b>Your last game, walked through</b></button>
@@ -191,6 +192,7 @@
       if (a === 'upd') { const o = document.getElementById('wjUpdOut'); o.textContent = 'Checking...'; checkUpdate(true).then(t => { o.textContent = t; if (document.getElementById('wjUpd')) sheet.classList.remove('on'); }); return; }
       if (a === 'install') { install(document.getElementById('wjInstOut')); return; }
       sheet.classList.remove('on');
+      if (a === 'hw') { if (window.wujuTour) wujuTour('how-to-win'); return; }
       if (a === 'page') press('wuTourBtn'); else if (a === 'full') press('wjFullBtn'); else if (a === 'run') press('wuRunBtn');
       else if (a === 'look') { if (window.WJ_WORLD) WJ_WORLD.look(true); }
       else { const sb = document.querySelector(`#yiSkin button[data-v="${a}"]`); if (sb) sb.click(); }

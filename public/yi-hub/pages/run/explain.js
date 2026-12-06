@@ -2,105 +2,106 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\run\explain.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-05 by Shadow (v1)
+   Last edited:  2026-12-06 by Shadow (v2: every line says what it is, how it leads to wins,
+                 how to read your number, and what to do)
    What it does: Wuju's plain-language explanation for every box in the hub.
                  tour.js puts a "▶ Wuju" button on each box; click it and Wuju
                  explains just that box (what it is, how to read it, what to do).
-                 Boxes that already have a tour line use that line (with voice);
-                 these add the rest (captions only until they are voiced).
+                 Since v2 these lines come first on every box (tour.js); a box with
+                 no line here falls back to its tour line. Captions until voiced.
    Fields:       t    target: CSS selector, "head:<heading text>" (the box around
                       that heading) or "all:<selector>" (same line on every match)
                  tag  button / spotlight label     say  the line (*word* = gold)
                  doc  'top' (the hub) or 'route' (the page inside the hub frame)
    ============================================================================= */
 window.WJ_EXPLAIN = {
-  profile: [
-    { t: 'head:Remove Scoundrel#NA1', tag: 'ACCOUNT', say: "Your account card. Rank, LP and your season record. It's the scoreboard you're trying to move. Check it between sessions, not between games." },
-    { t: 'all:.wc-part', tag: 'WIN RULE', say: "One of your two win rules. The first record is when you *do* it, the second is when you don't. Under that: the exact habit that makes it happen." },
-    { t: 'all:.sg', tag: 'STAT', say: "One signature stat. The big number is you. The bar puts you against Plat Two and one-tricks, *further right is better*. The tag says which group you're level with. Red tags first." },
-    { t: 'all:.ig', tag: 'GOAL', say: "One goal. Baseline is your frozen twenty games, then your last ten, then the target. Get the last ten past the target and it goes *green*." },
-    { t: '#dmBox', tag: 'DEATH MAP', say: "Every death you've had, on the map. Filter by champion or by how you died. A cluster is a *habit*, not bad luck. Hit run down my deaths and I'll walk you through it." },
-    { t: '#ppBox', tag: 'CHAMP POOL', say: "Your jungle champs, scored on *your* results. Pulled toward fifty percent so a champ with two games can't top the list. Top score is your best pick when Yi is banned." },
-    { t: 'head:Your champions', tag: 'YOUR CHAMPS', say: "Click a champion to load your stats on it. The tag says its job in your pool: *main*, keep, or backup." },
-    { t: '.ch-nums', tag: 'YOU VS OTPS', say: "You next to Challenger one-tricks on this champ, row by row. Find the *biggest gap*. That's the habit to copy." },
-    { t: 'head:Fix first', tag: 'FIX FIRST', say: "Your single biggest leak, with your win rate when it happens and when it doesn't. Fix *this* before anything else on the page." },
-    { t: 'head:Controls', tag: 'CONTROLS', say: "Your binds and camera keys, so the advice matches how you actually play. The ally camera keys are your *map check* routine." }
+  "profile": [
+    {"t": "head:Remove Scoundrel#NA1", "tag": "ACCOUNT", "say": "Your account card: rank, LP and season record. Everything else in this hub exists to move *this one number*. LP comes from wins, and wins come from the two rules right below. Check it between sessions, not between games, or you'll start playing scared."},
+    {"t": "all:.wc-part", "tag": "WIN RULE", "say": "One of your two win rules. It's here because it's what your wins have in common: do it, and your odds jump. The first record is when you *do* it, the second when you don't. The line underneath is the habit that makes it happen, so that's what you practice."},
+    {"t": "all:.sg", "tag": "STAT", "say": "A signature stat: one habit, measured. Each of these feeds *gold, tempo or survival*, and those three decide fights. The big number is you; the bar puts you against Plat Two and one-tricks, further right is better. Fix the red tags first, they cost you the most."},
+    {"t": "all:.ig", "tag": "GOAL", "say": "A goal you're building. A habit only counts if it shows up game after game, so this tracks it. Baseline is your frozen twenty games, then your last ten, then the target. When the last ten pass the target it goes *green*, and that habit is locked in."},
+    {"t": "#dmBox", "tag": "DEATH MAP", "say": "Every early death you've had, on the map. Deaths matter most for you: keep it to three or fewer and you win *eighty-two percent*. A cluster here is a habit, not bad luck. Find your biggest cluster: that's the spot to ward, or to stop walking into."},
+    {"t": "#ppBox", "tag": "CHAMP POOL", "say": "Your jungle champs, scored on *your* results. It's for when Yi gets banned or countered, so you still play something you win on. Scores lean toward fifty percent so two lucky games can't fool you. Top score is your backup pick."},
+    {"t": "head:Your champions", "tag": "YOUR CHAMPS", "say": "Click a champion to load your numbers on it. Your pool is your safety net in draft. The tag tells its job: *main*, keep, or backup. Keep the backup list short so you actually get good at it."},
+    {"t": ".ch-nums", "tag": "YOU VS OTPS", "say": "You next to Challenger one-tricks on this champ, row by row. The gaps are the difference between your rank and theirs. Find the *biggest gap*: that's the habit to copy first, because it's worth the most."},
+    {"t": "head:Fix first", "tag": "FIX FIRST", "say": "Your single biggest leak, with your win rate when it happens and when it doesn't, so you see what it *costs* you. Fix this before anything else: one big leak beats ten small ones."},
+    {"t": "head:Controls", "tag": "CONTROLS", "say": "Your binds and camera keys, so the advice fits your hands. Your ally camera keys are your *map checks*: a quick tap shows your laners, and that's how you spot ganks and fights before they happen."}
   ],
-  draft: [
-    { t: 'head:Your synergy', tag: 'TEAMS', say: "Fill both teams like the loading screen, top to support. Your synergy reads what your teammates bring, *engage, peel, frontline*, and what Yi needs from them." },
-    { t: '#out', tag: 'THE CALL', say: "The call for this enemy team: build, runes and fight rules. It updates every time you add a champion. No enemies yet? It keeps the *default* build." }
+  "draft": [
+    {"t": "head:Your synergy", "tag": "TEAMS", "say": "Fill both teams like the loading screen. Draft decides what game you're in before minute one: who's strong early, who scales, who can fight you. Your synergy shows what your teammates bring, so you know *who to play around*."},
+    {"t": "#out", "tag": "THE CALL", "say": "The call for this enemy team: build, runes and fight rules. It turns the draft into a *plan*, so you're not guessing in game. Read the top line before you load in, and stick to it until the game tells you otherwise."}
   ],
-  'build-lab': [
-    { doc: 'route', t: '#runes', tag: 'RUNES', say: "The rune page for the loaded build. Hail of Blades is your default. The other names show *which build* swaps it. Edit to try a different page." },
-    { doc: 'route', t: '#kit', tag: 'KIT', say: "Yi's four abilities. Click one and you get the items that *change* it. Hover the left edge for facts you've already tested." },
-    { doc: 'route', t: '#whichb', tag: 'WHICH BUILD', say: "Find the line that matches their team, tanks, burst, AP, healing, and *load* that build in one click." },
-    { doc: 'route', t: '#build', tag: 'BUILD ORDER', say: "Your six slots, in buy order. Drag items in from the list, drag slots to reorder. *Save* it and the draft check uses it." },
-    { doc: 'route', t: '#jlab', tag: 'CLEAR TRICKS', say: "Clear tricks from xPetu's videos you *haven't tested* yet. Click a tag for why it should work and the exact Practice Tool steps." },
-    { doc: 'route', t: '#egroups', tag: 'EFFECTS', say: "Why some effects fire twice with Double Strike and others don't, grouped by trigger. Hit play for the *proof clip*." }
+  "build-lab": [
+    {"doc": "route", "t": "#runes", "tag": "RUNES", "say": "The rune page for the loaded build. Runes decide how strong your first fights are, and your first fights decide the *first drake*. Hail of Blades is your default; the names show which build swaps it out."},
+    {"doc": "route", "t": "#kit", "tag": "KIT", "say": "Yi's four abilities. Click one to see which items *change* it. Knowing what each item does to your kit is how you pick the right one for this game, not the same build every time."},
+    {"doc": "route", "t": "#whichb", "tag": "WHICH BUILD", "say": "Match their team, tanks, burst, AP or healing, and *load* that build in one click. The wrong build loses fights you should win. The right one makes your power spike land when the objectives come up."},
+    {"doc": "route", "t": "#build", "tag": "BUILD ORDER", "say": "Your six slots in buy order. Order matters: your *first item* decides when you can start taking fights. Save it and the draft check uses it."},
+    {"doc": "route", "t": "#jlab", "tag": "CLEAR TRICKS", "say": "Clear tricks you *haven't tested* yet. A faster clear means level three and the first scuttle before their jungler, and that's how you get drake on your terms. Test one at a time in the Practice Tool."},
+    {"doc": "route", "t": "#egroups", "tag": "EFFECTS", "say": "Why some effects fire twice with Double Strike and others don't. This is where Yi's damage really comes from, so it tells you which items are worth *more on you* than they look."}
   ],
-  'item-impact': [
-    { doc: 'route', t: 'head:How to read it', tag: 'READ FIRST', say: "Read this first. Win rate lies: late items get bought in games you're already winning. *WPA* is how much your win chance moved in the three minutes after the item finished." },
-    { doc: 'route', t: 'head:Master Yi items', tag: 'YI ITEMS', say: "Every item Yi players finished, best WPA on top. The plus-minus is how sure we are. *Wide range, don't trust it yet.* Tabs split it by first, second, third item and boots." },
-    { doc: 'route', t: 'head:Into the enemy team', tag: 'VS THEIR TEAM', say: "Same score, split by their team: tanky, AP heavy or mixed. Use it to pick your *second item* once you've seen their comp." },
-    { doc: 'route', t: 'head:Patch changes', tag: 'PATCH', say: "Item changes in recent patches, straight from Riot's item data. If your item changed, its numbers above may be from the *old version*." },
-    { doc: 'route', t: 'head:All junglers', tag: 'ALL JUNGLERS', say: "Every jungler's items with thirty buys or more. Good for spotting an item that works for others that *Yi players skip*." }
+  "item-impact": [
+    {"doc": "route", "t": "head:How to read it", "tag": "READ FIRST", "say": "Read this first. Win rate lies: late items get bought in games that are already won. *WPA* asks a fairer question: how much did your team's win chance move in the three minutes after you finished the item. That's the number to trust."},
+    {"doc": "route", "t": "head:Master Yi items", "tag": "YI ITEMS", "say": "Every finished Yi item, best WPA on top. Items are how gold turns into fight power, so this shows which ones actually *swing games*. The plus-minus is how sure we are: if the range crosses zero, it's not proven yet."},
+    {"doc": "route", "t": "head:Into the enemy team", "tag": "VS THEIR TEAM", "say": "Same score, split by their team: tanky, AP heavy or mixed. Use it to pick your *second item* once you've seen their builds, because the right answer changes with who you're hitting."},
+    {"doc": "route", "t": "head:Patch changes", "tag": "PATCH", "say": "Item changes in recent patches, straight from Riot's data. If your item changed, the numbers above may be *out of date*, so trust newer games more."},
+    {"doc": "route", "t": "head:All junglers", "tag": "ALL JUNGLERS", "say": "Every jungler's items with thirty buys or more. It's here to spot items that work for others but *Yi players skip*. That's where hidden edges come from."}
   ],
-  'matchup-lab': [
-    { doc: 'route', t: 'head:Game plan', tag: 'GAME PLAN', say: "Your loading-screen cheat sheet for this matchup. Build, three or four rules, when you're stronger and when they gank. *Glance, then play.*" },
-    { doc: 'route', t: 'head:Matchup web', tag: 'WEB', say: "Who beats who. Pick a champion, then change gold or objectives and watch the lines turn *green* or orange." },
-    { doc: 'route', t: 'head:Timeline', tag: 'TIMELINE', say: "Minute by minute, you against the opponent. Scroll over the graph to read any minute. Look for the *windows where you're stronger*. That's when you fight." },
-    { doc: 'route', t: 'head:Levers', tag: 'LEVERS', say: "The conditions that swing this matchup. Change them and the web and timeline update." },
-    { doc: 'route', t: 'head:You', tag: 'YOU', say: "Your own games on this champion next to Plat Two and top players. Where you die, replays of each game, and your trend." },
-    { doc: 'route', t: 'head:Map', tag: 'MAP', say: "The matchup on the map. Where you meet their jungler, ward spots, first clears and deaths. Toggle layers to put *you* next to Plat Two." },
-    { doc: 'route', t: 'head:Game review', tag: 'GAMES', say: "Newest game first. Each cell is one minute of gold against their jungler. *Green ahead, red behind*, darker means a bigger gap." },
-    { doc: 'route', t: 'head:Your trend', tag: 'TREND', say: "Your games on this champ, oldest to newest, as a five-game average. Dots on the bottom: green wins, red losses." }
+  "matchup-lab": [
+    {"doc": "route", "t": "head:Game plan", "tag": "GAME PLAN", "say": "Your loading-screen cheat sheet for this matchup: when you're stronger, and when to stay away. The whole early game is fighting in *your* windows and farming in his."},
+    {"doc": "route", "t": "head:Matchup web", "tag": "WEB", "say": "Who beats who. Pick a champion, change gold or objectives, and watch lines turn *green* or orange. It shows how big a lead you need before a fight turns in your favor."},
+    {"doc": "route", "t": "head:Timeline", "tag": "TIMELINE", "say": "Minute by minute, you against the opponent. Look for the *windows where you're stronger*: that's when you invade, contest and fight. Outside them, you farm."},
+    {"doc": "route", "t": "head:Levers", "tag": "LEVERS", "say": "The conditions that swing this matchup. Change them and the web and timeline update. These are the things you can *actually control*: items and objectives."},
+    {"doc": "route", "t": "head:You", "tag": "YOU", "say": "Your own games on this champion next to Plat Two and top players. It's proof of what works *for you*, not just in theory. Look where you die, then watch those replays."},
+    {"doc": "route", "t": "head:Map", "tag": "MAP", "say": "The matchup on the map: where you meet their jungler, ward spots, first clears and deaths. Use it to plan your first clear around *where he'll be*."},
+    {"doc": "route", "t": "head:Game review", "tag": "GAMES", "say": "Newest game first. Each cell is one minute of gold against their jungler: *green ahead, red behind*. Find the minute it turned red; that's the moment to review."},
+    {"doc": "route", "t": "head:Your trend", "tag": "TREND", "say": "Your games on this champion over time, as a five-game average. It tells you if you're actually *getting better* at it, or just playing it more."}
   ],
-  playbooks: [
-    { doc: 'route', t: 'head:Yi vs', tag: 'PLAYBOOK', say: "A playbook for one enemy jungler. Pick him at the top. You're bottom-left, he's top-right. Learn his usual paths, and *your answer* to each." }
+  "playbooks": [
+    {"doc": "route", "t": "head:Yi vs", "tag": "PLAYBOOK", "say": "A playbook for one enemy jungler. Junglers are *creatures of habit*, and this shows his usual path from his past games. Learn where he starts, and you know where he'll be at three minutes before you ever see him."}
   ],
-  'jg-tracking': [
-    { doc: 'route', t: 'head:If you see him here', tag: 'TRACKER', say: "Where he's likely to be, read from his past games. Use it to guess his side *before* you see him." },
-    { doc: 'route', t: 'head:Right now', tag: 'RIGHT NOW', say: "His most likely spots at this minute, and the gank risk. When the risk says *rising*, your laners need to know." },
-    { doc: 'route', t: 'head:Where he ganks before 15:00', tag: 'GANKS', say: "Which lane he ganks and how often it works. The bar is how often he goes there. The color and percent is how often it *pays off*." },
-    { doc: 'route', t: 'all:.tile', tag: 'RULE', say: "One rule for playing against him. First line: what he wants. After the arrow: *what you do* about it." }
+  "jg-tracking": [
+    {"doc": "route", "t": "head:If you see him here", "tag": "TRACKER", "say": "Where he's likely to be, read from his past games. It only makes a call with five or more games and one direction that keeps coming up. Use it to *guess his side* before he shows, so you never walk into him and your laners don't get surprised."},
+    {"doc": "route", "t": "head:Right now", "tag": "RIGHT NOW", "say": "His most likely spots this minute, and the gank risk. When risk is *rising*, ping your laners. Every gank you stop is a death they don't give, and deaths are what flip games."},
+    {"doc": "route", "t": "head:Where he ganks before 15:00", "tag": "GANKS", "say": "Which lanes he ganks before fifteen and how often it works. The bar is how often he goes there, the color how often it works. Ward that side, or be there to *counter-gank*."},
+    {"doc": "route", "t": "all:.tile", "tag": "RULE", "say": "One rule for playing him. First what he wants, then *what you do* about it. Take away what he wants and his game plan falls apart."}
   ],
-  'game-review': [
-    { doc: 'route', t: 'all:.mo', tag: 'MOMENT', say: "One swing. The minute, what happened, your HP and level for micro, what you were doing for macro, and where their jungler was. The bottom box *guesses* the root cause. Check it in the replay, then tag how it felt." },
-    { doc: 'route', t: '#cDodge', tag: 'DODGING', say: "How many skillshots you dodged against elite Yi. It fills in after the next Riot data pull." },
-    { doc: 'route', t: '#cEcon', tag: 'GOLD CS XP', say: "Gold, CS and XP at ten and fifteen next to elite Yi, and when you hit six. *Small gaps at ten turn into big ones at fifteen.*" },
-    { doc: 'route', t: '#cDeaths', tag: 'DEATHS', say: "Your deaths before fifteen, with times. The win rule is *three or fewer* all game. The death map on Home shows where." }
+  "game-review": [
+    {"doc": "route", "t": "all:.mo", "tag": "MOMENT", "say": "One of the three biggest swings in your win chance. Micro: your HP and level. Macro: what you were doing. And their view. These three moments are *where the game was decided*, so that's where your review time goes."},
+    {"doc": "route", "t": "#cDodge", "tag": "DODGING", "say": "How many skillshots you dodged, against elite Yi. Every dodge is a fight you *stay in*. It fills in after the next Riot data pull."},
+    {"doc": "route", "t": "#cEcon", "tag": "GOLD CS XP", "say": "Gold, CS and XP at ten and fifteen next to elite Yi, and when you hit six. *Small gaps at ten turn into big ones at twenty*, because gold buys items and items win fights."},
+    {"doc": "route", "t": "#cDeaths", "tag": "DEATHS", "say": "Your deaths before fifteen, with times. Your rule is *three or fewer* all game. An early death hands them gold and a free objective: the fastest way to flip the win chance."},
+    {"t": "head:Win chance", "tag": "WIN CHANCE", "say": "Your team's win chance, minute by minute. It comes from about twelve hundred games: each minute it compares gold, levels, kills, towers and objectives, and asks how often teams in that spot *won*. When it says eighty-five, those teams won about eighty-four. It's odds, not fate: the dips show where the game slipped."},
+    {"t": "head:Habits", "tag": "HABITS", "say": "Your habits, last ten games against the twenty before. *Locked in* means it's sticking, climbing means it's improving, slipping means it's fading. Habits are what win games over a season, not single plays."},
+    {"t": "head:Pro stats", "tag": "PRO STATS", "say": "The numbers pros and coaches look at, next to elite Yi: leads at fifteen, kill participation, damage, deaths. They show *how* you won or lost, not just that you did. The biggest gap is the next thing to work on."},
+    {"t": "head:Pings", "tag": "PINGS", "say": "Your pings, against your own winning games and elite Yi. Pings are how *four other people* know what you know: where their jungler is, when drake is coming. More info for your team means fewer surprise fights."}
   ],
-  'pathing-review': [
-    { doc: 'route', t: 'head:You vs Elite Yi', tag: 'YOU VS ELITE', say: "Your jungle CS, gold and level at three, five, eight and ten minutes, next to elite Yi. Fall behind at three and it *stacks* by ten." },
-    { doc: 'route', t: 'head:Enemy jungler', tag: 'THEIR JUNGLER', say: "How on-script their jungler was, minute by minute: how often he was in the same spot in his past games. High means *predictable*. Track him." },
-    { doc: 'route', t: 'head:Ward timer check', tag: 'WARD TIMER', say: "Each ward the timer would have told you to place, its odds, and whether it would have *caught him*." }
+  "pathing-review": [
+    {"doc": "route", "t": "head:You vs Elite Yi", "tag": "YOU VS ELITE", "say": "Your jungle CS, gold and level at three, five, eight and ten, next to elite Yi. Fall behind at three and you're late to the first scuttle and the *first drake*. Your first clear sets the tempo for the whole early game."},
+    {"doc": "route", "t": "head:Enemy jungler", "tag": "THEIR JUNGLER", "say": "How on-script their jungler was, minute by minute: how often he was where his past games said. High means *predictable*, and predictable junglers are the ones you can invade and counter-gank."},
+    {"doc": "route", "t": "head:Ward timer check", "tag": "WARD TIMER", "say": "Each ward the timer would have told you to place, its odds, and whether it would have *caught him*. A ward at the right minute shows his path, and knowing his path is how you take objectives safely."}
   ],
-  highlights: [
-    { doc: 'route', t: 'head:Your Highlights', tag: 'HIGHLIGHTS', say: "Your best plays from the match data, biggest first. Each one has my narration. Hit play and *enjoy yourself* for a second." }
+  "highlights": [
+    {"doc": "route", "t": "head:Your Highlights", "tag": "HIGHLIGHTS", "say": "Your best plays, biggest first, with my narration. Rewatch what went *right* too: it shows what your winning games look like, so you can do it on purpose."}
   ],
-  training: [
-    { doc: 'route', t: 'head:Custom game vs skillshot bots', tag: 'BOT DODGING', say: "How to set up bots that throw skillshots, so you dodge the *real* animations and hitboxes." },
-    { doc: 'route', t: 'head:With a friend', tag: 'WITH A FRIEND', say: "The best dodge practice there is. A friend fakes casts and aims where you're walking. *Humans bait, bots don't.*" }
+  "training": [
+    {"doc": "route", "t": "head:Custom game vs skillshot bots", "tag": "BOT DODGING", "say": "How to set up bots that throw skillshots, so you dodge real animations and hitboxes. Dodging keeps you *alive* in fights, and alive is your win condition."},
+    {"doc": "route", "t": "head:With a friend", "tag": "WITH A FRIEND", "say": "The best dodge practice there is. A friend fakes casts and aims where you're walking. *Humans bait, bots don't*, so this is the closest thing to a real fight."}
   ],
-  mechanics: [
-    { doc: 'route', t: 'head:YI HIDDEN MECHANICS LAB', tag: 'LAB', say: "Your Practice Tool test sheet. Do the inputs, record a clip, send it back, and each test gets *graded*. The counts on top show what's confirmed." },
-    { doc: 'route', t: 'all:.card', tag: 'TEST', say: "One mechanic. What's claimed, what to buy or set up, the exact steps, and what you should see. A *star* means it matters in your games." }
+  "mechanics": [
+    {"doc": "route", "t": "head:YI HIDDEN MECHANICS LAB", "tag": "LAB", "say": "Your Practice Tool test sheet. Do the inputs, record a clip, send it back, and each test gets *graded*. Every confirmed test is a trick you can trust in a real fight."},
+    {"doc": "route", "t": "all:.card", "tag": "TEST", "say": "One mechanic: what's claimed, what to set up, the steps, and what you should see. A *star* means it changes how you play, so test those first."}
   ],
-  'invade-protocol': [
-    { doc: 'route', t: 'head:Outranks everything below', tag: 'RULE ZERO', say: "The rule above all the others. Never be in their jungle when the first objective is coming. *Take it, then invade.*" },
-    { doc: 'route', t: 'head:Go / No-go', tag: 'GO / NO-GO', say: "Three yes-or-no checks, run while your last camp dies. *Three yes, go.* Anything else, keep farming." },
-    { doc: 'route', t: 'head:On the way in', tag: 'WAY IN', say: "Two things to do *before* you commit to the invade, not after." },
-    { doc: 'route', t: 'head:Inside', tag: 'INSIDE', say: "Once you're in: take the back camps, and get out inside about *sixty seconds*." },
-    { doc: 'route', t: '.abort', tag: 'ABORT', say: "Turn around if any of these are true. Each one shows how often you *survived* it. Low number, don't do it." }
+  "invade-protocol": [
+    {"doc": "route", "t": "head:Outranks everything below", "tag": "RULE ZERO", "say": "The rule above all the others: never be in their jungle when the first objective is coming. *Take it, then invade.* Your first-drake record is why: drake first is how you win most of your games."},
+    {"doc": "route", "t": "head:Go / No-go", "tag": "GO / NO-GO", "say": "Three yes-or-no checks while your last camp dies. *Three yes, go.* Anything else, keep farming. A bad invade is a death, and deaths are your losing condition."},
+    {"doc": "route", "t": "head:On the way in", "tag": "WAY IN", "say": "Two things to do *before* you commit, not after. They're how you see their jungler coming before he sees you."},
+    {"doc": "route", "t": "head:Inside", "tag": "INSIDE", "say": "Once you're in: back camps, out inside about *sixty seconds*. Every camp you steal is gold he doesn't get, but staying long is how invades turn into deaths."},
+    {"doc": "route", "t": ".abort", "tag": "ABORT", "say": "Turn around if any of these are true. Each one shows how often you *survived* it. Low number, don't do it."}
   ],
-  wall: [
-    { doc: 'route', t: 'head:the wall', tag: 'THE WALL', say: "Every tag I've sprayed on your last-game card. *Orange* is the goal you missed worst that game. Green is a goal you hit." }
+  "wall": [
+    {"doc": "route", "t": "head:the wall", "tag": "THE WALL", "say": "Every tag I've sprayed on your last-game card. *Orange* is the goal you missed worst, green one you hit. It's your history on one wall, so you can watch habits change."}
   ]
 };
-
-/* Wuju's NOTES: the deep version of each explanation (opened with the NOTES button while he explains a box).
-   Built like a good stats explainer: what it measures, where the number comes from, why it matters, the trap,
-   what to do. Keyed by tour step id (tour_steps.js) or by the explain entry's tag. Only numbers the hub really has. */
 window.WJ_NOTES = {
   // ---------- Game review ----------
   g07: [['What it measures', "Your team's chance to win at every minute of this game, as a line."],
