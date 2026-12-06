@@ -446,7 +446,7 @@
       for (const t of tabs) {
         if (!t.offsetParent) continue;
         const box = t.parentElement, br = box.getBoundingClientRect();
-        if (br.height < 64 || br.width < 150) { t.classList.add('wjOff'); continue; }
+        if (br.height < 64 || br.width < 150 || /^(BUTTON|A|INPUT|SELECT|LABEL)$/.test(box.tagName) || box.matches('[role=button]')) { t.classList.add('wjOff'); continue; }   // never sit on a button itself
         const ctl = [...box.querySelectorAll('button,a,input,select,textarea,[role=button],h1,h2,h3,h4,.card-h,.ch,.hd,.title,.sec-h')].filter(e => e !== t && !e.closest('.wjQ') && e.offsetParent);
         const rectOf = e => { if (/^(H[1-4])$/.test(e.tagName) || !/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) { const g = d.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); if (r.width) return r; } return e.getBoundingClientRect(); };
         const ctlR = ctl.map(rectOf);

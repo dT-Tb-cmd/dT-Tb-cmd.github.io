@@ -30,7 +30,7 @@ window.WJ_TOURS = {
     {"id": "hw10", "say": "Your goals track whether the habits stick. Last ten games past the target, it goes *green*. That's the loop: plan, play, review, practice, repeat.", "t": "#impBox", "tag": "GOALS", "block": "start"},
     {"id": "hw11", "say": "Run that loop and the rank card at the top moves. That's the whole hub. Now go get your *first drake*.", "move": "thumbs"}
   ] },
-  _order: ['how-to-win', 'profile', 'draft', 'build-lab', 'item-impact', 'matchup-lab', 'playbooks', 'jg-tracking', 'game-review', 'pathing-review', 'highlights', 'training', 'mechanics', 'invade-protocol', 'wall'],
+  _order: ['how-to-win', 'profile', 'draft', 'call-sheet', 'build-lab', 'item-impact', 'matchup-lab', 'playbooks', 'jg-tracking', 'game-review', 'pathing-review', 'highlights', 'training', 'mechanics', 'invade-protocol', 'wall'],
 
   profile: { title: 'Home', steps: [
     { id: 'h01', move: 'wave', say: "Yo. I'm Wuju. Forget the boring tour. I'm gonna show you how to actually *use* this thing." },
@@ -193,6 +193,9 @@ window.WJ_TOURS = {
     { id: 'i02', doc: 'route', t: 'text:Abort|up1', tag: 'ABORT', spray: 'NO HEROES', sprayAt: 1400,
       say: "Anything on here happens? You abort. No hero plays." } ] },
 
+  'call-sheet': { title: 'Call sheet', frame: true, steps: [
+    { id: 'cs01', doc: 'route', t: '.calls', tag: 'CALL SHEET', move: 'leanin',
+      say: "The call sheet. When your game loads, I read *their jungler's* last twenty games and write his clock down for you. Say each call a little before its time, ping it for the people without voice. Then after the game we check how many landed." } ] },
   wall: { title: 'Graffiti wall', frame: true, steps: [
     { id: 'w01', doc: 'route', t: '#tags', tag: 'THE WALL', after: 'thumbs',
       say: "And the wall. Every tag I spray on your last game ends up here. Orange is what you missed, green is what you nailed. Make it greener." } ] }

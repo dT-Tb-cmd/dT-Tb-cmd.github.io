@@ -27,6 +27,12 @@ window.WJ_EXPLAIN = {
     {"t": "head:Fix first", "tag": "FIX FIRST", "say": "Your single biggest leak, with your win rate when it happens and when it doesn't, so you see what it *costs* you. Fix this before anything else: one big leak beats ten small ones."},
     {"t": "head:Controls", "tag": "CONTROLS", "say": "Your binds and camera keys, so the advice fits your hands. Your ally camera keys are your *map checks*: a quick tap shows your laners, and that's how you spot ganks and fights before they happen."}
   ],
+  "call-sheet": [
+    {"doc": "route", "t": ".side", "tag": "HIS SIDE", "say": "Which side their jungler is on. It fills in by itself when your game loads. It matters because his habits are about *his* camps, so flipping sides turns his top-side start into bot side. If you loaded a player by hand, set it here."},
+    {"doc": "route", "t": ".map", "tag": "HIS MAP", "say": "Where *this player* was at that minute in his own recent games, one dot per game. Tap the minutes under it. A tight cluster is a habit you can ward and call. Red badges on lanes are how often a lane was his first visit with an enemy near."},
+    {"doc": "route", "t": ".calls", "tag": "THE CALLS", "say": "Your call sheet. Each card is a time, what to *say* on voice and what to *ping*. The bar is how many of his games back it up. Say the call before the time comes, not after. That's the early warning your team doesn't have."},
+    {"doc": "route", "t": ".you", "tag": "YOUR HABIT", "say": "Your own timing next to the elite Yi target. Calling his clock is half the job. Keeping *your* clock on time is the other half, so your backs line up with the plays you call."}
+  ],
   "draft": [
     {"t": "head:Your synergy", "tag": "TEAMS", "say": "Fill both teams like the loading screen. Draft decides what game you're in before minute one: who's strong early, who scales, who can fight you. Your synergy shows what your teammates bring, so you know *who to play around*."},
     {"t": "#out", "tag": "THE CALL", "say": "The call for this enemy team: build, runes and fight rules. It turns the draft into a *plan*, so you're not guessing in game. Read the top line before you load in, and stick to it until the game tells you otherwise."}
