@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- ============================================================================
+  Project:      digital me > Shadow LoL coach app > Yi Hub > Wuju's breakdown
+  File:         yi-hub\pages\wuju-show.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-06 by Shadow
+  What it does: Wuju's own booth. Pick a game; Wuju runs it like a commentary
+                show: the replay clip plays big, Wuju stands beside it and
+                reacts (points, thumbs up, confused, cries at deaths, freaks
+                out at kills), his lines pop up in a speech bubble in sync
+                with the clip. Moments play in game order and auto-advance.
+                Full screen takes Wuju with it (the whole stage goes full).
+  Data:         profiles.json (TJ's deaths with replay clips + angles),
+                highlights.json (hype clips), game-review.json (game facts,
+                Wuju's summary lines). Clip captions (.vtt) = Wuju's words.
+  Opened by:    hub nav "Wuju's breakdown", the 🎙 button on a death replay,
+                and Game review. Pick passed in sessionStorage 'wjShow'.
+============================================================================= -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wuju's breakdown</title>
+<style>
+:root{color-scheme:dark;--bg:#0A0F15;--sf:#131C25;--ln:#22303C;--ink:#DEE7EE;--dim:#8C9DAB;--gold:#D9A441;--go:#4FD394;--stop:#E8565B;--pink:#ff4fd8;--disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#2a0f33 0,transparent 60%),var(--bg);color:var(--ink);font:15px/1.4 "Barlow","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:16px clamp(10px,2vw,26px) 40px}
+h1{font:700 clamp(28px,3.4vw,44px)/1 var(--disp);margin:0;letter-spacing:.5px}
+h1 span{color:var(--pink);text-shadow:0 0 18px #ff4fd866}
+.sub{color:var(--dim);margin:6px 0 14px}
+.games{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.gc{flex:0 0 auto;display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.gc img{width:38px;height:38px;border-radius:8px}
+.gc b{display:block;font:700 17px var(--disp)}.gc small{color:var(--dim)}
+.gc.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 22px #ff4fd833}
+.gc .w{color:var(--go)}.gc .l{color:var(--stop)}
+.main{display:grid;grid-template-columns:1fr 330px;gap:16px;margin-top:14px;align-items:start}
+.stage{position:relative;background:#000;border:2px solid #ff4fd855;border-radius:14px;overflow:visible;padding-right:var(--booth,190px)}
+.stage:fullscreen,.stage:-webkit-full-screen{border:0;border-radius:0;display:flex;align-items:center;background:#000;width:100vw;height:100vh}
+.vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px 0 0 12px;overflow:hidden}
+.stage:fullscreen .vbox{height:100%;aspect-ratio:auto;border-radius:0}
+video#v{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.booth{position:absolute;right:0;top:0;bottom:0;width:var(--booth,190px);background:linear-gradient(180deg,#1a0b20,#0b0710);border-left:1px solid #ff4fd844;border-radius:0 12px 12px 0}
+.stage:fullscreen .booth{border-radius:0}
+.booth .desk{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#2b1630,#14091a);border-top:2px solid var(--pink)}
+.booth .desk i{position:absolute;left:50%;top:22%;transform:translateX(-50%);font:700 13px/1 var(--disp);letter-spacing:2px;color:var(--pink);font-style:normal;white-space:nowrap}
+.onair{position:absolute;top:10px;left:50%;transform:translateX(-50%);font:700 12px/1 var(--disp);letter-spacing:2px;padding:4px 8px;border-radius:5px;background:#3a0b12;color:#ff6b7a;border:1px solid #ff6b7a66;z-index:3}
+.onair.live{background:#e8263b;color:#fff;box-shadow:0 0 14px #e8263b}
+.bub{position:absolute;left:12px;right:calc(var(--booth,190px) + 12px);bottom:14px;z-index:6;background:#fff;color:#141018;border-radius:16px;padding:10px 14px;font:700 clamp(15px,1.5vw,20px)/1.25 "Barlow",system-ui,sans-serif;box-shadow:0 6px 22px #0009;opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none}
+.bub.on{opacity:1;transform:none}
+.bub::after{content:"";position:absolute;right:-12px;bottom:16px;border:8px solid transparent;border-left:12px solid #fff}
+.bub small{display:block;font:700 11px/1 var(--disp);letter-spacing:1.5px;color:#b0109a;margin-bottom:3px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0}
+.bar button,.ang button{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:999px;padding:7px 13px;font:700 13px inherit;cursor:pointer;white-space:nowrap}
+.bar button.on,.ang button.on{border-color:var(--gold);color:var(--gold)}
+.bar .fs{margin-left:auto;border-color:#ffd16688;color:#ffd166}
+.bar .pp{background:var(--pink);color:#160616;border-color:var(--pink)}
+.ang{display:flex;gap:6px;flex-wrap:wrap}
+.now{margin:4px 0 0}.now b{font:700 22px var(--disp)}.now p{margin:4px 0;color:var(--dim)}
+.rail{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px;max-height:78vh;overflow:auto}
+.rail h3{margin:2px 4px 8px;font:700 18px var(--disp);color:var(--gold)}
+.mo{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:9px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.mo:hover{background:#ffffff08}.mo.on{border-color:var(--pink);background:#ff4fd812}
+.mo .tm{font:700 20px/1 var(--disp);color:var(--gold);grid-row:span 2;min-width:52px}
+.mo b{font-weight:700}.mo small{color:var(--dim)}
+.mo .tg{font:700 11px var(--disp);letter-spacing:1px;padding:1px 6px;border-radius:4px;margin-right:6px}
+.tg.d{background:#3a1216;color:#ff8a93}.tg.h{background:#2c2510;color:#ffd166}.tg.s{background:#12261c;color:#7be0a6}
+.wrapup{margin-top:10px;background:#140a18;border:1px dashed var(--pink);border-radius:12px;padding:10px 12px}
+.wrapup b{color:var(--pink);font:700 15px var(--disp);letter-spacing:1px}
+.empty{color:var(--dim);padding:40px;text-align:center}
+@media (max-width:900px){.main{grid-template-columns:1fr}.rail{max-height:none}}
+@media (max-width:760px){.stage{--booth:0px;padding-right:0}.vbox{border-radius:12px}
+  .booth{width:96px;background:none;border:0;pointer-events:none}.booth .desk,.booth .onair{display:none}
+  .bub{right:100px;left:8px;bottom:8px;font-size:14px;padding:8px 10px}
+  .stage:fullscreen{--booth:150px;padding-right:150px}.stage:fullscreen .booth{width:150px;background:linear-gradient(180deg,#1a0b20,#0b0710)}.stage:fullscreen .booth .desk{display:block}.stage:fullscreen .bub{right:162px}}
+</style></head><body><div class="wrap">
+<h1>🎙 <span>Wuju's</span> breakdown</h1>
+<div class="sub">Pick a game. Wuju runs it moment by moment: your deaths, your highlights, and what he thinks about all of it.</div>
+<div class="games" id="games"></div>
+<div class="main" id="main"><div class="empty">Loading Wuju's notes…</div></div>
+</div>
+<script src="../assets/mascot/mascot.js?v=1206o" data-mode="show"></script>
+<script>
+const TJ='Remove Scoundrel#NA1',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const KIND={hunted:'Caught',facecheck:'Ran into them',fight:'Lost a fight',overstay:'Stayed too long'};
+let GAMES=[],G=null,MI=0,ANG=0,A=null,CUES=[],CI=-1,AUTO=true;
+
+// ---- build the show list: every game that has at least one clip -------------
+async function load(){
+  const J=u=>fetch(u).then(r=>r.json()).catch(()=>null);
+  const [PF,HL,GR]=await Promise.all([J('profiles.json'),J('highlights.json'),J('game-review.json')]);
+  const L=PF?(Array.isArray(PF.profiles)?PF.profiles:Object.values(PF.profiles)):[];const me=L.find(p=>p.id===TJ);
+  const by={};const add=(m,o)=>(by[m]=by[m]||[]).push(o);
+  (me&&me.rp&&me.rp.deaths||[]).forEach(d=>{const f=d[15];if(!f||typeof f!=='object'||!f.clip)return;const mm=f.clip.match(/(NA1_\d+)_(\d+)/);if(!mm)return;
+    const a=f.angles||{},V=[];if(a.narrated)V.push(['🎙 Wuju',a.narrated,a.cc]);V.push(['Overhead',f.clip]);if(a.sh)V.push(['Your shoulder',a.sh]);if(a.kv)V.push(["Killer's view",a.kv]);
+    add(mm[1],{t:+mm[2],kind:'d',title:`${KIND[d[7]]||'Death'} to ${d[3]}`,where:d[5],views:V,note:a.narrated?'':'Wuju hasn’t recorded this one yet. His notes show as text.'})});
+  (HL&&HL.plays||[]).forEach(p=>{const[mn,sc]=(p.at||'0:0').split(':').map(Number);add(p.match,{t:mn*60+sc,kind:'h',title:p.title,where:p.blurb,views:[['🎙 Wuju',p.clip,p.cc]],kill_at:p.kill_at||[]})});
+  const RV={};(GR&&GR.games||[]).forEach(g=>RV[g.id]=g);
+  GAMES=Object.entries(by).map(([m,list])=>{const r=RV[m]||{};list.sort((a,b)=>a.t-b.t);return{m,list,r}}).sort((a,b)=>(b.r.ts||0)-(a.r.ts||0));
+  if(!GAMES.length){$('#main').innerHTML='<div class="empty">No replay clips yet. Play a game and record the replay, and Wuju will break it down.</div>';return}
+  let pick=null;try{pick=JSON.parse(sessionStorage.getItem('wjShow')||'null');sessionStorage.removeItem('wjShow')}catch(e){}
+  const gi=Math.max(0,pick?GAMES.findIndex(g=>g.m===pick.g):0);
+  drawGames();choose(gi<0?0:gi,pick&&pick.t!=null?Math.max(0,GAMES[gi<0?0:gi].list.findIndex(x=>x.t===+pick.t)):0);
+}
+function drawGames(){$('#games').innerHTML=GAMES.map((g,i)=>{const r=g.r,ck=(r.champ||'Master Yi').replace(/[^A-Za-z]/g,'');
+  return `<button class="gc ${G===g?'on':''}" data-g="${i}"><img src="../assets/champ/${ck}.png" alt=""><span><b>${esc(r.champ||'Master Yi')} vs ${esc(r.opp||'?')}</b><small><span class="${r.win?'w':'l'}">${r.win==null?'':r.win?'WIN':'LOSS'}</span> ${esc(Array.isArray(r.kda)?r.kda.join('/'):(r.kda||''))} · ${esc(r.date||'')} · ${g.list.length} moment${g.list.length>1?'s':''}</small></span></button>`}).join('');
+  document.querySelectorAll('.gc').forEach(b=>b.onclick=()=>{choose(+b.dataset.g,0)})}
+
+// ---- the stage ----------------------------------------------------------
+function choose(gi,mi){G=GAMES[gi];drawGames();const r=G.r;
+  const wl=(r.wuju||[]).map(x=>x.say).filter(Boolean);
+  $('#main').innerHTML=`<div><div class="stage" id="stage"><div class="vbox"><video id="v" playsinline preload="metadata"></video></div>
+     <div class="booth" id="booth"><div class="onair" id="air">ON AIR</div><div class="desk"><i>WUJU · BREAKDOWN</i></div></div><div class="bub" id="bub"></div></div>
+   <div class="bar"><button class="pp" id="pp">▶ Play</button><button id="prev">⏮</button><button id="next">⏭</button><button data-r="1" class="on">1×</button><button data-r=".5">0.5×</button><button id="auto" class="on">Auto-next</button><button class="fs" id="fs">⛶ Full screen</button></div>
+   <div class="ang" id="ang"></div><div class="now" id="now"></div></div>
+   <div><div class="rail"><h3>The game, moment by moment</h3>${G.list.map((x,i)=>`<div class="mo" data-i="${i}"><div class="tm">${clock(x.t)}</div><div><span class="tg ${x.kind}">${x.kind==='d'?'DEATH':'HIGHLIGHT'}</span><b>${esc(x.title)}</b></div><div><small>${esc(x.where||'')}</small></div></div>`).join('')}</div>
+   ${wl.length?`<div class="wrapup"><b>WUJU'S WRAP-UP</b>${wl.slice(0,4).map(s=>`<p>${esc(s)}</p>`).join('')}</div>`:''}</div>`;
+  const v=$('#v');
+  $('#pp').onclick=()=>v.paused?v.play():v.pause();v.onplay=()=>{$('#pp').textContent='⏸ Pause';$('#air').classList.add('live')};v.onpause=()=>{$('#pp').textContent='▶ Play';$('#air').classList.remove('live')};
+  $('#prev').onclick=()=>moment(Math.max(0,MI-1),true);$('#next').onclick=()=>moment(Math.min(G.list.length-1,MI+1),true);
+  $('#auto').onclick=e=>{AUTO=!AUTO;e.target.classList.toggle('on',AUTO)};
+  document.querySelectorAll('.bar [data-r]').forEach(b=>b.onclick=()=>{v.playbackRate=+b.dataset.r;document.querySelectorAll('.bar [data-r]').forEach(x=>x.classList.toggle('on',x===b))});
+  document.querySelectorAll('.mo').forEach(m=>m.onclick=()=>moment(+m.dataset.i,true));
+  $('#fs').onclick=full;v.ondblclick=full;
+  v.ontimeupdate=tick;v.onended=ended;
+  addEventListener('resize',placeWuju);document.addEventListener('fullscreenchange',()=>setTimeout(placeWuju,150));
+  wuju();moment(mi||0,false);
+}
+function moment(i,play){MI=i;ANG=0;const x=G.list[i];document.querySelectorAll('.mo').forEach((m,k)=>m.classList.toggle('on',k===i));
+  const on=document.querySelector('.mo.on');on&&on.scrollIntoView({block:'nearest'});
+  $('#ang').innerHTML=x.views.length>1?x.views.map((w,k)=>`<button data-k="${k}" class="${k?'':'on'}">${w[0]}</button>`).join(''):'';
+  document.querySelectorAll('#ang button').forEach(b=>b.onclick=()=>{ANG=+b.dataset.k;document.querySelectorAll('#ang button').forEach(y=>y.classList.toggle('on',y===b));src(true)});
+  $('#now').innerHTML=`<b>${clock(x.t)} · ${esc(x.title)}</b><p>${esc(x.where||'')}</p>${x.note?`<p>${esc(x.note)}</p>`:''}`;
+  src(play);react(x.kind==='d'?'point':'pointup',true);}
+async function src(play){const x=G.list[MI],w=x.views[ANG],v=$('#v');v.src='../'+w[1];CUES=[];CI=-1;bubble('');v.muted=!(w[0]||'').includes('Wuju');
+  if(w[2]){try{CUES=parse(await (await fetch('../'+w[2])).text())}catch(e){}}
+  if(play)v.play().catch(()=>{});}
+function parse(t){const o=[],s=(h,mi,se,ms)=>+h*3600+ +mi*60+ +se+ +ms/1000;
+  t.replace(/\r/g,'').split(/\n\s*\n/).forEach(bl=>{const L=bl.trim().split('\n'),k=L.findIndex(l=>l.includes('-->'));if(k<0)return;
+    const m=L[k].match(/(\d+):(\d+):(\d+)\.(\d+)\s+-->\s+(\d+):(\d+):(\d+)\.(\d+)/);if(!m)return;
+    o.push({a:s(m[1],m[2],m[3],m[4]),b:s(m[5],m[6],m[7],m[8]),s:L.slice(k+1).join(' ').replace(/<[^>]+>/g,'').trim()})});return o}
+
+// ---- Wuju: stands in the booth, talks in the bubble, reacts ------------------
+function bubble(t){const b=$('#bub');if(!b)return;if(!t){b.classList.remove('on');return}b.innerHTML=`<small>WUJU</small>${esc(t)}`;b.classList.add('on')}
+function mood(t){if(/!/.test(t)&&/nice|good|kill|yes|clean|huge|let'?s go|quadra|triple|penta|ace/i.test(t))return'thumbs';
+  if(/\.\.\.|not walking|really|why|\?/i.test(t))return'confused';if(/die|dead|gone|oof|ouch|no+\b/i.test(t))return'deadpan';
+  if(/okay|ok,|see|so |now/i.test(t))return'ohisee';return'point'}
+let rbusy=0;
+async function react(name,loop){if(!A||!window.WUJU)return;const id=++rbusy;
+  if(loop||WUJU.M.clips[name].loop){A.show(name,{loop:true});placeWuju();return}
+  placeWuju(name);await A.play(name);if(id===rbusy){A.show('vibe',{loop:true});placeWuju()}}
+function tick(){const v=$('#v'),t=v.currentTime,x=G.list[MI];let k=-1;CUES.forEach((c,i)=>{if(t>=c.a&&t<=c.b+.6)k=i});
+  if(k!==CI){CI=k;if(k>=0){bubble(CUES[k].s);react(mood(CUES[k].s))}else bubble('')}
+  if(x.kill_at&&x.kill_at.some(ka=>t>=ka-.1&&t<ka+.2)&&A&&A.name!=='freakout')react('freakout');}
+async function ended(){const x=G.list[MI];bubble('');
+  if(x.kind==='d'){bubble(x.views[ANG][0].includes('Wuju')?'':'And that’s how that one ended. Next.');await react('cry')}else await react('dance');
+  if(AUTO&&MI<G.list.length-1)moment(MI+1,true);else{const r=G.r;bubble(r.win?'That’s the game. Win. Now go fix the deaths.':'That’s the game. We learn, we queue.');react(r.win?'thumbs':'deadpan')}}
+async function wuju(){if(!window.WUJU||!WUJU.M){return setTimeout(wuju,300)}if(A)A.kill();
+  const st=$('#stage');A=new WUJU.Actor(st,{k:.3,dismissable:false});A.el.style.zIndex=4;
+  await A.ready(['vibe','point','pointup','thumbs','confused','deadpan','ohisee','cry','dance','freakout']);A.show('vibe',{loop:true});placeWuju()}
+function placeWuju(name){if(!A)return;const st=$('#stage'),bo=$('#booth');if(!st)return;const bw=bo.offsetWidth;
+  if(bw<20){A.el.style.display='none';return}A.el.style.display='';
+  const sh=st.clientHeight,c=WUJU.M.clips[name||A.name||'vibe'];
+  // size him to the booth: standing Wuju about 62% of the stage height, never wider than the booth
+  const ph=bw<120;A.k=Math.min(sh*(ph?.5:.62)/614, bw*.95/Math.min(c.w,520));A.at(st.clientWidth-bw/2+(c.w>600?-bw*.25:0),sh*(ph?.98:.8));}
+function full(){const st=$('#stage');const r=st.requestFullscreen?st.requestFullscreen():st.webkitRequestFullscreen?st.webkitRequestFullscreen():null;
+  if(!r){const v=$('#v');v.webkitEnterFullscreen&&v.webkitEnterFullscreen();return}
+  Promise.resolve(r).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}
+load();
+</script></body></html>

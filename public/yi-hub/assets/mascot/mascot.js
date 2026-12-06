@@ -359,6 +359,7 @@
     if (!canAlpha) return;
     try { M = await (await fetch(BASE + 'mascot.json', { cache: 'no-store' })).json(); } catch (e) { return; }
     addCss(); window.WUJU = { Actor, sprayCircle, slap, signTag, confetti, M, off: v => store.set('yihub-wuju-off', !!v), killAll: () => { [...ALL].forEach(x => x.kill()); idleActor = null; corner = null; signA = null; runActor = null; } };
+    if (MODE === 'show') return;   // Wuju's breakdown booth drives the actor itself
     if (MODE === 'highlights') { const go = () => window.HL && document.querySelector('video[data-play]') ? highlights() : setTimeout(go, 400); go(); return; }
     try { PF = await (await fetch(BASE + '../../pages/profiles.json')).json(); } catch (e) { }
     const check = () => {
