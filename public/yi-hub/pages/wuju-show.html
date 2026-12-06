@@ -72,6 +72,10 @@ video#v{width:100%;height:100%;display:block;object-fit:contain;background:#000}
   .booth{width:96px;background:none;border:0;pointer-events:none}.booth .desk,.booth .onair{display:none}
   .bub{right:100px;left:8px;bottom:8px;font-size:14px;padding:8px 10px}
   .stage:fullscreen{--booth:150px;padding-right:150px}.stage:fullscreen .booth{width:150px;background:linear-gradient(180deg,#1a0b20,#0b0710)}.stage:fullscreen .booth .desk{display:block}.stage:fullscreen .bub{right:162px}}
+.dmap{margin-top:12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px}.dmap h3{margin:2px 4px 8px;font:700 18px var(--disp);color:var(--gold)}
+.dmap .mp{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#05080c}.dmap .mp img{width:100%;height:100%;opacity:.6;display:block}.dmap svg{position:absolute;inset:0;width:100%;height:100%}
+.dmap .dd{cursor:pointer}.dmap .dd.on circle:first-child{stroke:#fff;stroke-width:1.2}.dl{margin:8px 0 0;padding-left:0;list-style:none;font-size:13px}.dl li{padding:3px 0}.dl li b{display:inline-block;width:18px;color:var(--gold)}.dl small{color:var(--dim)}.dl i{color:#ff9bea;font-style:normal}
+.dim{color:var(--dim);font-size:12px;margin:6px 2px 0}
 </style></head><body><div class="wrap">
 <h1>🎙 <span>Wuju's</span> breakdown</h1>
 <div class="sub">Pick a game. Wuju runs it moment by moment: your deaths, your highlights, and what he thinks about all of it.</div>
@@ -96,15 +100,18 @@ async function load(){
     const a=f.angles||{},V=[];if(a.narrated)V.push(['🎙 Wuju',a.narrated,a.cc]);V.push(['Overhead',f.clip]);if(a.sh)V.push(['Your shoulder',a.sh]);if(a.kv)V.push(["Killer's view",a.kv]);
     add(mm[1],{t:+mm[2],kind:'d',title:`${KIND[d[7]]||'Death'} to ${d[3]}`,where:d[5],views:V,note:a.narrated?'':'Wuju hasn’t recorded this one yet. His notes show as text.'})});
   (HL&&HL.plays||[]).forEach(p=>{const[mn,sc]=(p.at||'0:0').split(':').map(Number);add(p.match,{t:mn*60+sc,kind:'h',title:p.title,where:p.blurb,views:[['🎙 Wuju',p.clip,p.cc]],kill_at:p.kill_at||[]})});
-  const RV={};(GR&&GR.games||[]).forEach(g=>RV[g.id]=g);
-  GAMES=Object.entries(by).map(([m,list])=>{const r=RV[m]||{};list.sort((a,b)=>a.t-b.t);return{m,list,r}}).sort((a,b)=>(b.r.ts||0)-(a.r.ts||0));
+  const RV={},TS={};(GR&&GR.games||[]).forEach(g=>{RV[g.id]=g;TS[g.ts]=g.id});
+  const DM={};(me&&me.rp&&me.rp.deaths||[]).forEach(d=>{const gm=(me.rp.games||[])[d[6]];const m=gm&&TS[gm.t];if(!m)return;const f=d[15]&&typeof d[15]==='object'?d[15]:{};const mm=(f.clip||'').match(/NA1_\d+_(\d+)/);
+    (DM[m]=DM[m]||[]).push({t:Math.round(d[0]*60),x:d[1],y:d[2],kind:d[7],killer:d[3],where:d[5],clipT:mm?+mm[1]:null})});
+  Object.keys(DM).forEach(m=>{if(!by[m])by[m]=[]});
+  GAMES=Object.entries(by).filter(([m])=>RV[m]).map(([m,list])=>{const r=RV[m];list.sort((a,b)=>a.t-b.t);return{m,list,r,deaths:(DM[m]||[]).sort((a,b)=>a.t-b.t)}}).sort((a,b)=>(b.list.length>0)-(a.list.length>0)||(b.r.ts||0)-(a.r.ts||0)).slice(0,20);
   if(!GAMES.length){$('#main').innerHTML='<div class="empty">No replay clips yet. Play a game and record the replay, and Wuju will break it down.</div>';return}
   let pick=null;try{pick=JSON.parse(sessionStorage.getItem('wjShow')||'null');sessionStorage.removeItem('wjShow')}catch(e){}
   const gi=Math.max(0,pick?GAMES.findIndex(g=>g.m===pick.g):0);
   drawGames();choose(gi<0?0:gi,pick&&pick.t!=null?Math.max(0,GAMES[gi<0?0:gi].list.findIndex(x=>x.t===+pick.t)):0);
 }
 function drawGames(){$('#games').innerHTML=GAMES.map((g,i)=>{const r=g.r,ck=(r.champ||'Master Yi').replace(/[^A-Za-z]/g,'');
-  return `<button class="gc ${G===g?'on':''}" data-g="${i}"><img src="../assets/champ/${ck}.png" alt=""><span><b>${esc(r.champ||'Master Yi')} vs ${esc(r.opp||'?')}</b><small><span class="${r.win?'w':'l'}">${r.win==null?'':r.win?'WIN':'LOSS'}</span> ${esc(Array.isArray(r.kda)?r.kda.join('/'):(r.kda||''))} · ${esc(r.date||'')} · ${g.list.length} moment${g.list.length>1?'s':''}</small></span></button>`}).join('');
+  return `<button class="gc ${G===g?'on':''}" data-g="${i}"><img src="../assets/champ/${ck}.png" alt=""><span><b>${esc(r.champ||'Master Yi')} vs ${esc(r.opp||'?')}</b><small><span class="${r.win?'w':'l'}">${r.win==null?'':r.win?'WIN':'LOSS'}</span> ${esc(Array.isArray(r.kda)?r.kda.join('/'):(r.kda||''))} · ${esc(r.date||'')} · ${g.list.length?g.list.length+' moment'+(g.list.length>1?'s':''):'map only'}</small></span></button>`}).join('');
   document.querySelectorAll('.gc').forEach(b=>b.onclick=()=>{choose(+b.dataset.g,0)})}
 
 // ---- the stage ----------------------------------------------------------
@@ -115,6 +122,7 @@ function choose(gi,mi){G=GAMES[gi];drawGames();const r=G.r;
    <div class="bar"><button class="pp" id="pp">▶ Play</button><button id="prev">⏮</button><button id="next">⏭</button><button data-r="1" class="on">1×</button><button data-r=".5">0.5×</button><button id="auto" class="on">Auto-next</button><button class="fs" id="fs">⛶ Full screen</button></div>
    <div class="ang" id="ang"></div><div class="now" id="now"></div></div>
    <div><div class="rail"><h3>The game, moment by moment</h3>${G.list.map((x,i)=>`<div class="mo" data-i="${i}"><div class="tm">${clock(x.t)}</div><div><span class="tg ${x.kind}">${x.kind==='d'?'DEATH':'HIGHLIGHT'}</span><b>${esc(x.title)}</b></div><div><small>${esc(x.where||'')}</small></div></div>`).join('')}</div>
+   ${deathMap(G)}
    ${wl.length?`<div class="wrapup"><b>WUJU'S WRAP-UP</b>${wl.slice(0,4).map(s=>`<p>${esc(s)}</p>`).join('')}</div>`:''}</div>`;
   const v=$('#v');
   $('#pp').onclick=()=>v.paused?v.play():v.pause();v.onplay=()=>{$('#pp').textContent='⏸ Pause';$('#air').classList.add('live')};v.onpause=()=>{$('#pp').textContent='▶ Play';$('#air').classList.remove('live')};
@@ -125,9 +133,17 @@ function choose(gi,mi){G=GAMES[gi];drawGames();const r=G.r;
   $('#fs').onclick=full;v.ondblclick=full;
   v.ontimeupdate=tick;v.onended=ended;
   addEventListener('resize',placeWuju);document.addEventListener('fullscreenchange',()=>setTimeout(placeWuju,150));
-  wuju();moment(mi||0,false);
+  document.querySelectorAll('#dmap .dd').forEach(n=>n.onclick=()=>{const d=G.deaths[+n.dataset.i],k=d.clipT!=null?G.list.findIndex(x=>x.kind==='d'&&x.t===d.clipT):-1;
+    if(k>=0)moment(k,true);else{$('#now').innerHTML=`<b>${clock(d.t)} · ${esc(KIND[d.kind]||'Death')} to ${esc(d.killer)}</b><p>${esc(d.where)} · no replay clip for this one, so Wuju has the map only.</p>`;bubble(`${clock(d.t)}, ${d.where}. ${KIND[d.kind]||'Died'}. No tape on this one, but I saw it.`);react('deadpan')}
+    document.querySelectorAll('#dmap .dd').forEach(x=>x.classList.toggle('on',x===n))});
+  wuju();if(G.list.length)moment(mi||0,false);else{$('#now').innerHTML='<b>No replay recorded for this game.</b><p>Record the replay after a game and Wuju breaks it down here. The death map on the right still shows where it went wrong.</p>';$('#ang').innerHTML=''}
 }
-function moment(i,play){MI=i;ANG=0;const x=G.list[i];document.querySelectorAll('.mo').forEach((m,k)=>m.classList.toggle('on',k===i));
+const DCOL={hunted:'#ff6b6e',facecheck:'#ffb35c',fight:'#8ec5ff',overstay:'#c792ea'};
+function deathMap(G){const D=G.deaths||[];if(!D.length)return'<div class="dmap"><h3>Death map · this game</h3><p class="dim">No deaths before 15. Clean.</p></div>';
+  return `<div class="dmap" id="dmap"><h3>Death map · this game</h3><div class="mp"><img src="playbooks/map11.png" alt=""><svg viewBox="0 0 100 100">${D.map((d,i)=>`<g class="dd" data-i="${i}"><circle cx="${d.x*100}" cy="${d.y*100}" r="4.2" fill="${DCOL[d.kind]||'#ff6b6e'}" stroke="#000" stroke-width=".6"/><text x="${d.x*100}" y="${d.y*100+1.6}" text-anchor="middle" font-size="4.4" font-weight="700" fill="#111">${i+1}</text>${d.clipT!=null?`<circle cx="${d.x*100+3.6}" cy="${d.y*100-3.6}" r="1.6" fill="#ff4fd8"/>`:''}</g>`).join('')}</svg></div>
+   <ol class="dl">${D.map((d,i)=>`<li><b>${i+1}</b> ${clock(d.t)} · ${esc(KIND[d.kind]||'Death')} to ${esc(d.killer)} <small>${esc(d.where)}</small>${d.clipT!=null?' <i>▶ clip</i>':''}</li>`).join('')}</ol>
+   <p class="dim">Your deaths before 15 in this game only. Pink dot = has a replay clip, tap it to play. Your base is bottom-left.</p></div>`}
+function moment(i,play){if(!G.list.length)return;MI=i;ANG=0;const x=G.list[i];document.querySelectorAll('.mo').forEach((m,k)=>m.classList.toggle('on',k===i));
   const on=document.querySelector('.mo.on');on&&on.scrollIntoView({block:'nearest'});
   $('#ang').innerHTML=x.views.length>1?x.views.map((w,k)=>`<button data-k="${k}" class="${k?'':'on'}">${w[0]}</button>`).join(''):'';
   document.querySelectorAll('#ang button').forEach(b=>b.onclick=()=>{ANG=+b.dataset.k;document.querySelectorAll('#ang button').forEach(y=>y.classList.toggle('on',y===b));src(true)});
