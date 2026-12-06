@@ -85,6 +85,10 @@ h2.sec{font:700 22px/1 var(--display);text-transform:uppercase;margin:6px 0 10px
 .scKey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#8c9dab}.scKey i{font-style:normal;margin-right:4px}
 .wjlink{display:inline-block;margin-top:6px;color:#ff9bea;font-weight:600}
 .ld{margin-top:10px;padding:10px 12px;border-radius:10px;background:#151c26;display:grid;gap:3px;font-size:13px}.ld b{color:#f0d79a}.ld .bad{color:#ff8a8c}.ld .ok{color:#7be0a6}
+.il{margin-top:12px;border-top:1px solid #22303c;padding-top:10px}.il h4{margin:0 0 8px;font-size:13px;color:#c9d1dc;letter-spacing:.04em;text-transform:uppercase}
+.ir{padding:8px 0;border-bottom:1px dashed #22303c}.ir:last-of-type{border-bottom:0}.itm b{display:block}.itm small{color:#8c9dab}.itm .up{color:#4fd394}.itm .dn{color:#ff6b6e}
+.ih2,.ia{font-size:12.5px;margin-top:4px;color:#8c9dab;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.ih2 span,.ia span{background:#1a2230;border-radius:6px;padding:2px 7px;color:#c9d1dc}.ia{color:#ffb35c}.ia em{font-style:normal;color:#8c9dab;font-size:11.5px}
+.iw{margin:8px 0 0;font-size:13px;padding:8px 10px;background:#140a18;border:1px dashed #ff4fd8;border-radius:10px}
 </style></head><body><div class="wrap">
 <h1>Game <b>review</b></h1>
 <div class="sub" id="sub">Your last ranked jungle games, next to elite players of the same champion</div>
@@ -228,7 +232,11 @@ function show(i){cur=i;games();window.scrollTo(0,0);const g=G.games[i],B=g.bench
    <div class="n">From the death recap of the ${g.dmgsrc.n} kills you were part of (the last seconds of damage each victim took). Riot names your spells and autos, but items and runes come through unnamed, so they share one bar. Per-item damage isn't in Riot's data.</div></div>`:''}
   <div class="card" id="cBuild"><h3>Build</h3><div class="items">${leg.map(([n,t])=>`<div>${esc(n)}<small>${f1(t)}m</small></div>`).join('')||'<i>No finished items</i>'}</div>
    <div class="tags">${cp.tanky.length?`<span>Tanky: ${esc(cp.tanky.join(', '))}</span>`:''}${cp.ap.length?`<span>AP: ${esc(cp.ap.join(', '))}</span>`:''}${cp.healers.length?`<span>Healing: ${esc(cp.healers.join(', '))}</span>`:''}${cp.click_cc.length?`<span>Point-and-click CC: ${esc(cp.click_cc.join(', '))}</span>`:''}</div>
-   <div class="n">Draft-check build for this comp: <b>${esc(g.rec_build)}</b> (${esc(g.rec_why)}).${B?` Elite first item done at ${f1(B.item1)} min, second at ${f1(B.item2)}.`:''}</div></div>
+   <div class="n">Draft-check build for this comp: <b>${esc(g.rec_build)}</b> (${esc(g.rec_why)}).${B?` Elite first item done at ${f1(B.item1)} min, second at ${f1(B.item2)}.`:''}</div>
+   ${(g.itemlog||[]).length?`<div class="il"><h4>Each item, the moment it landed</h4>${g.itemlog.map(it=>`<div class="ir"><div class="itm"><b>${esc(it.item)}</b><small>${f1(it.t)} min${it.gap!=null?` · <span class="${it.gap>=0?'up':'dn'}">${it.gap>=0?'+':'−'}${Math.abs(it.gap).toLocaleString()} vs elite gold path</span>`:''}</small></div>
+     ${it.had.length?`<div class="ih2">They already had: ${it.had.map(x=>`<span title="${esc(x[3])}">${esc(x[0])} ${esc(x[1])}</span>`).join('')}</div>`:''}
+     ${it.answer.length?`<div class="ia">↳ Answered within minutes: ${it.answer.map(x=>`<span title="${esc(x[3])}">${esc(x[0])}: ${esc(x[1])} <em>${f1(x[2])}m · ${esc(x[3])}</em></span>`).join('')}</div>`:''}</div>`).join('')}
+    ${g.counter_say?`<p class="iw"><span class="wjq">WUJU</span> ${esc(g.counter_say)}</p>`:''}</div>`:''}</div>
   <div class="card" id="cEcon"><h3>Gold · CS · XP</h3><table><tr><th></th><th>You @10</th><th>Elite @10</th><th>You @15</th><th>Elite @15</th></tr>
    ${['gold','cs','xp'].map(s=>{const a=g.at['10']||{},b=g.at['15']||{};const c=(y,e)=>e==null||y==null?'':(y<e*.92?'neg':y>e*1.05?'pos':'');return `<tr><td>${s.toUpperCase()}</td><td class="${c(a[s],B&&B[s+'10'])}">${k(a[s])}</td><td>${k(B&&B[s+'10'])}</td><td class="${c(b[s],B&&B[s+'15'])}">${k(b[s])}</td><td>${k(B&&B[s+'15'])}</td></tr>`}).join('')}
    <tr><td>Level 6</td><td colspan="2" class="${B&&g.lvl6&&g.lvl6-B.lvl6>=.8?'neg':''}">${f1(g.lvl6)} min</td><td colspan="2">elite ${f1(B&&B.lvl6)} min</td></tr></table>${(()=>{const L=g.lead15;if(!L)return'';const pm=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString();
