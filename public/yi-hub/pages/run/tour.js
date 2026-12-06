@@ -410,7 +410,12 @@
     .wjQ.seen:hover{opacity:1}
     .wjQ.upd{border-color:#00e5ff;color:#7ff6ff;text-shadow:0 0 6px #00e5ff;box-shadow:0 0 12px #00e5ff88}
     .wjQ[data-tip]:hover:after{content:attr(data-tip);position:absolute;left:0;bottom:24px;white-space:nowrap;background:#07040ef2;border:1px solid #00e5ff;color:#d8fbff;font:700 11px Consolas,monospace;letter-spacing:.06em;padding:4px 8px;border-radius:4px;text-shadow:0 0 6px #00e5ff;box-shadow:0 0 10px #00e5ff55;pointer-events:none}
-    html.wjT .wjQ,html.wjT .wjGlow{display:none}`;
+    html.wjT .wjQ,html.wjT .wjGlow{display:none}
+    @media (max-width:760px),(max-height:500px) and (pointer:coarse){
+      .wjQ,.wjQ.in{top:6px;right:6px;bottom:auto;left:auto;padding:2px 6px 2px 5px;font-size:9px;letter-spacing:.12em}
+      .wjQ.wjBR{top:auto;bottom:6px}
+      .wjQ.wjOff{display:none!important}
+      .wjQ[data-tip]:hover:after{display:none}}`;
   function qHash(el) { const t = (el.innerText || '').replace(/\s+/g, ' ').slice(0, 4000); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h); }
   function seenMap() { try { return JSON.parse(localStorage.getItem('yihub-wj-seen') || '{}'); } catch (e) { return {}; } }
   function qState(b) { const m = seenMap(), k = b.dataset.key, h = qHash(b.__box), seen = m[k] === h, upd = !!m[k] && m[k] !== h;
@@ -418,6 +423,30 @@
     const g = b.__glow; if (g) { g.classList.toggle('seen', seen); g.classList.toggle('upd', upd); } }
   function qMark(b) { const m = seenMap(); m[b.dataset.key] = qHash(b.__box); try { localStorage.setItem('yihub-wj-seen', JSON.stringify(m)); } catch (e) { } qState(b); }
 
+  // phone: tabs live in the box's top-right corner; move one that covers a control to the bottom-right, hide it if that fails too,
+  // if it lands on another tab, or if its box is too small to hold it
+  const PHONEQ = matchMedia('(max-width:760px), (max-height:500px) and (pointer:coarse)');
+  function qDeclutter() {
+    if (!PHONEQ.matches) return;
+    const ds = [document]; document.querySelectorAll('iframe').forEach(f => { try { f.contentDocument && ds.push(f.contentDocument); } catch (e) { } });
+    ds.forEach(d => {
+      const tabs = [...d.querySelectorAll('.wjQ')]; tabs.forEach(t => t.classList.remove('wjOff', 'wjBR'));
+      const hit = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      const placed = [];
+      for (const t of tabs) {
+        if (!t.offsetParent) continue;
+        const box = t.parentElement, br = box.getBoundingClientRect();
+        if (br.height < 64 || br.width < 150) { t.classList.add('wjOff'); continue; }
+        const ctl = [...box.querySelectorAll('button,a,input,select,textarea,[role=button],h1,h2,h3,h4,.card-h,.ch,.hd,.title,.sec-h')].filter(e => e !== t && !e.closest('.wjQ') && e.offsetParent);
+        const rectOf = e => { if (/^(H[1-4])$/.test(e.tagName) || !/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) { const g = d.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); if (r.width) return r; } return e.getBoundingClientRect(); };
+        const ctlR = ctl.map(rectOf);
+        const clash = () => { const r = t.getBoundingClientRect(); return ctlR.some(e => hit(r, e)) || placed.some(p => hit(r, p)); };
+        if (clash()) { t.classList.add('wjBR'); if (clash()) { t.classList.remove('wjBR'); t.classList.add('wjOff'); continue; } }
+        placed.push(t.getBoundingClientRect());
+      }
+    });
+  }
+  if (PHONEQ.matches) { setInterval(qDeclutter, 2000); addEventListener('resize', () => setTimeout(qDeclutter, 300)); addEventListener('hashchange', () => setTimeout(qDeclutter, 1200)); }
   function qHide(h) { const ds = [document]; document.querySelectorAll('iframe').forEach(f => { try { f.contentDocument && ds.push(f.contentDocument); } catch (e) { } }); ds.forEach(d => d.querySelectorAll('.wjQ').forEach(b => b.style.display = h ? 'none' : '')); }
   function qStyle(d) { if (d.getElementById('wjQcss')) return; const s = d.createElement('style'); s.id = 'wjQcss'; s.textContent = QCSS; (d.head || d.documentElement).appendChild(s); }
   function sectionButtons() {
