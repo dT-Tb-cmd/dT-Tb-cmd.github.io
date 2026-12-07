@@ -3,266 +3,450 @@
   Project:      digital me > Shadow LoL coach app > Zyra Hub
   File:         zyra-hub/index.html
   Made by:      Shadow (Claude)
-  Last edited:  2026-12-07 by Shadow (v2: win condition, his stats, call sheet, game review, live game, phone)
-  What it does: The Zyra support hub. Tabs: You (win condition + his stats vs
-                Plat II and elite Zyras), Call sheet (enemy support + jungler,
-                live-game load when opened from the desktop icon), Game review
-                (each of his support games), Duo protocol, Zyra kit, Why Zyra,
-                Best Zyras. Numbers come from data.js (zyra_build.py).
+  Last edited:  2026-12-07 by Shadow (v3: Yi Hub layout in Zyra colours; his elo + elite one-trick baselines)
+  What it does: The Zyra support hub, built on the Yi Hub's shell (left rail,
+                profile hero, win-condition card, signature-stat cards) in
+                Zyra's colours. Views: profile, call sheet, duo protocol, Zyra
+                kit, why Zyra, elite one-tricks, game review, death map.
+                All numbers come from data.js (zyra_build.py).
 -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zyra Hub · WardTaxEvasion</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0f14"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Zyra Hub</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#08100b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f14;--card:#121a22;--line:#24303c;--txt:#e7edf3;--dim:#93a3b3;--g:#4FD394;--r:#E8565B;--y:#ffd166;--p:#c792ea;--zy:#7fd36b;--b:#5AA9E6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:18px 18px 8px;max-width:1100px;margin:auto}h1{margin:0;font-size:24px}h1 span{color:var(--zy)}.sub{color:var(--dim);font-size:13px;margin-top:2px}
-nav{display:flex;gap:6px;flex-wrap:wrap;max-width:1100px;margin:10px auto 0;padding:0 18px}nav button{background:#18222c;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer;font-size:14px}
-nav button.on{background:var(--zy);color:#0b0f14;border-color:var(--zy)}main{max-width:1100px;margin:auto;padding:14px 18px 40px}section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:17px}.card h2 small{color:var(--dim);font-weight:500;font-size:12px}
-.step{display:grid;grid-template-columns:30px 1fr;gap:10px;background:#ffffff08;border-radius:10px;padding:10px;margin:7px 0;border-left:4px solid var(--c)}
-.n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0b0f14;background:var(--c)}.hd{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--dim)}
-.step b.big{font-size:15px;display:block;margin:2px 0}.step ul{margin:4px 0 0 18px;padding:0}.step li{margin:2px 0}.why{font-size:12px;color:var(--dim);margin-top:4px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-size:12px;font-weight:700}
-.g{color:var(--g)}.r{color:var(--r)}.y{color:var(--y)}.dim{color:var(--dim)}.tag{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;margin-left:4px;vertical-align:middle}
-.t-files{background:#1d3b2a;color:#9be8bd}.t-test{background:#3d3214;color:#ffd166}.big2{font-size:28px;font-weight:900}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.stat{background:#ffffff08;border-radius:10px;padding:10px}.stat .l{font-size:12px;color:var(--dim)}
-.wc{display:grid;grid-template-columns:1fr auto 1fr auto 200px;gap:10px;align-items:stretch}.wc .op{display:grid;place-items:center;font-size:22px;color:var(--dim);font-weight:900}
-.rule{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px}.rule .num{font-size:34px;font-weight:900;color:var(--zy);line-height:1;margin-top:6px}.rule .num small{font-size:13px;color:var(--dim);font-weight:600}
-.rule .bad{color:var(--r);font-size:13px;margin-top:3px}.both{background:linear-gradient(160deg,#1c2b16,#121a22);border:1px solid var(--zy);border-radius:12px;padding:12px;text-align:center}
-.both .num{font-size:44px;font-weight:900;color:var(--zy);line-height:1}
-@media (max-width:760px){.wc{grid-template-columns:1fr}.wc .op{display:none}}
-.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.sg{background:#ffffff08;border-radius:10px;padding:10px 12px}
-.sg .t{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--dim)}.sg .v{font-size:26px;font-weight:900}.sg .cmp{font-size:12px;color:var(--dim)}
-.track{position:relative;height:18px;margin:10px 4px 2px}.track:before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:#ffffff22}
-.dot{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%)}.dot.me{width:16px;height:16px;top:1px;background:var(--zy);box-shadow:0 0 0 3px #7fd36b33}
-.dot.pl{background:#93a3b3}.dot.el{background:var(--y)}.ends{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
-.badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;margin:3px 0}.b-good{background:#1d3b2a;color:#9be8bd}.b-bad{background:#3b1d20;color:#f3a2a5}.b-mid{background:#2a2f36;color:#c9d3dc}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--dim);margin:4px 0 8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.pick{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.pick label{font-size:12px;color:var(--dim);display:block}.pick input{background:#0e151c;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:200px}
-.btn{background:var(--zy);color:#0b0f14;border:0;border-radius:8px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:14px}.btn.ghost{background:#18222c;color:var(--txt);border:1px solid var(--line)}
-.msg{font-size:13px;margin-top:8px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
-.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.gi{background:#ffffff08;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;cursor:pointer}
-.gi.on{outline:2px solid var(--zy)}.gi .t1{font-weight:800}.gi .t2{font-size:12px;color:var(--dim)}.chk{font-weight:800}.chk.ok{color:var(--g)}.chk.no{color:var(--r)}
-.rv{display:grid;grid-template-columns:1fr 230px;gap:12px}@media (max-width:760px){.rv{grid-template-columns:1fr}}
-.note{background:#ffffff08;border-left:3px solid var(--c);border-radius:8px;padding:8px 10px;margin:6px 0}
-.pending{border:1px dashed var(--y);color:var(--y);border-radius:10px;padding:12px}
-@media (max-width:640px){table{font-size:13px}th,td{padding:6px 5px}.step{grid-template-columns:26px 1fr}.pick input{width:100%}}
+/* VOICE (Yi Hub shell, Zyra colours): a support's war room — terse calls, numbers that decide games, everything one click away.
+   IDEA: the League client itself — a dark hextech frame, gold trim, the tool you open between games.
+   PICTURE: thorn-vine green with a rose-magenta bloom.
+   COLOUR and TYPE: deep forest, vine green, bloom magenta for you, one teal for "do this", red for danger. Barlow Condensed + IBM Plex Sans.
+   LAYOUT: left rail of every tool (top strip on phones); native views or the old page in a full-height frame. */
+:root{color-scheme:dark;--bg:#08100b;--bg2:#0e1811;--card:#13211a;--line:#234030;--ink:#e6efe2;--mute:#93a79a;--gold:#6fbf5a;--gold2:#b8f29a;--teal:#2fc4b2;--red:#ff5b5b;--orange:#ff9b3d;--blue:#5aa9ff}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f1ea;--bg2:#ebe6db;--card:#fffdf8;--line:#d9cfbd;--ink:#16202c;--mute:#5d6878;--gold:#3d7a2e;--gold2:#2f6322;--teal:#0f8578;--red:#c43030;--orange:#b8620e;--blue:#1f6fc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+a{color:var(--gold2)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font:600 12px Inter,system-ui,sans-serif;color:#aab4c3}.dm-leg b{color:#e8edf5;font-weight:800}.dm-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.otk-h{width:100%;font:600 12px Inter,system-ui,sans-serif;color:#aab4c3;margin-bottom:2px}
+.gb{margin:10px 0 4px}.gbt{position:relative;height:10px;border-radius:6px;background:#1a2a20}.gbf{position:absolute;top:0;bottom:0;border-radius:6px;opacity:.55}
+.gbb{position:absolute;top:-4px;width:3px;height:18px;margin-left:-1.5px;background:#8d97a6;border-radius:2px}.gbn{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #0e1811}
+.gbg{position:absolute;top:-17px;margin-left:-4px;color:#b8f29a;font-size:17px;line-height:1}.gbl{display:flex;justify-content:space-between;font-size:11px;color:#6b7686;margin-top:4px}
+.gbs{font-size:13px;margin-top:4px;color:#c9d1dc}.gbk{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#8d97a6;margin-top:4px}.gbk i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;font-style:normal;vertical-align:-1px}.gbk .k1{background:#8d97a6;border-radius:2px;width:3px}.gbk .k2{background:#fff}.gbk .k3{width:auto;height:auto;color:#b8f29a}
+.ig .ih{padding-right:84px}
+#wwTiles{margin-top:34px}#wwTiles>.wjQ{top:-32px!important;bottom:auto!important;right:0!important;left:auto!important}
+.lw{margin:16px 0 6px;padding:16px 18px;border:1px solid rgba(240,215,154,.25);border-radius:16px;background:#0e1811}.lw h3{margin:0 0 10px;font-size:18px}.lw h3 small,.lw h4 small{display:block;font-weight:400;font-size:12.5px;color:#8d97a6}
+.lwc{display:grid;grid-template-columns:1fr 1fr;gap:18px}.lw h4{margin:0 0 8px;font-size:14px;color:#c9d1dc}.lwr{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:13px}.lwr small{display:block;color:#6b7686;font-size:11px}
+.lwt{position:relative;height:10px;background:#1a2a20;border-radius:5px}.lwt::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#8d97a6}.lwt i{position:absolute;top:0;bottom:0;border-radius:5px}.lwr b{text-align:right;font-variant-numeric:tabular-nums}
+.lwe{text-align:right;font-weight:700;color:#b8f29a;margin-top:4px}.lwp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.lwp>div{background:#13211a;border-radius:12px;padding:10px 12px}.lwp>div>b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif;color:#b8f29a}.lwp span b{color:#fff}.lwp span{font-size:12.5px;color:#c9d1dc}
+.lwn{margin:12px 0 0;font-size:13px;color:#c9d1dc}.wjq{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;background:#ff4fd8;color:#160616;padding:2px 6px;border-radius:4px;margin-right:4px}
+@media(max-width:760px){.lwc,.lwp{grid-template-columns:1fr}.lwr{grid-template-columns:118px 1fr 56px}}
+.fct{display:grid;gap:2px;font-size:13.5px}.fct>div{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:8px;padding:6px 8px;border-radius:8px;background:#13211a}.fct .fh{background:none;color:#8d97a6;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}.fct b{text-align:right;font-variant-numeric:tabular-nums}.fct .fh b{font-weight:600}
+.fcn{font-size:12px;color:#8d97a6;margin:6px 0 12px}.fc h4{margin:6px 0 8px;font-size:14px;color:#c9d1dc}.fr{display:grid;grid-template-columns:210px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:13px}.fr small{display:block;color:#6b7686;font-size:11px}
+.ftk{position:relative;height:12px;background:#1a2a20;border-radius:6px;overflow:hidden}.ftk i{position:absolute;top:0;bottom:0;left:0}.fr b{text-align:right}.fr em{font-style:normal;color:#3ed492;font-size:12px}.fr.all b{color:#b8f29a}
+@media(max-width:760px){.fr{grid-template-columns:1fr 70px}.fr .ftk{grid-column:1/-1;grid-row:2}.fct>div{grid-template-columns:1.2fr repeat(3,.8fr)}}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);height:100vh}
+.rail{background:var(--bg2);border-right:1px solid var(--line);overflow-y:auto;padding:18px 14px 30px}
+.brand{display:flex;gap:10px;align-items:center;margin:0 4px 18px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold)}
+.brand b{font:800 21px/1.05 "Barlow Condensed";color:var(--gold2);display:block;white-space:nowrap}.brand small i{font-style:normal;color:#cfdccb}
+.brand{border-radius:12px;padding:6px;transition:background .15s}.brand:hover,.brand.on{background:#ffffff0a}.brand.on img{box-shadow:0 0 0 3px #6fbf5a44}
+.brand small{color:var(--mute);font-size:12px}
+.grp{font:700 14px "Barlow Condensed";color:var(--gold);margin:16px 8px 4px}
+.rail a.nv{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:40px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.rail a.nv:hover{background:var(--card)}
+.rail a.nv[aria-current=page]{background:var(--card);box-shadow:inset 3px 0 0 var(--gold);color:var(--gold2)}
+.rail a.nv em{font-style:normal;color:var(--mute);font-size:12px;margin-left:auto}
+.main{overflow-y:auto;position:relative}
+.frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1118;display:none}
+.view{display:none}.view.on{display:block}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:66ch}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .rail{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px;align-items:center}
+ .brand{margin:0 8px 0 2px;flex:none}.brand small{display:none}.brand img{width:32px;height:32px}
+ .grp{display:none}.rail a.nv{flex:none;white-space:nowrap}.rail a.nv em{display:none}
+}
+.pf-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:22px 24px;border:1px solid var(--line);border-radius:18px;
+ background:linear-gradient(90deg,#08100bf2 0%,#08100bcc 45%,#08100b66 100%),radial-gradient(90% 160% at 100% 0%,#f04fc033,#0000 60%),radial-gradient(70% 140% at 70% 100%,#6fbf5a33,#0000 60%),#0e1811}
+.pf-hero img{width:112px;height:112px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 6px #08100baa,0 0 30px #6fbf5a55}
+.pf-hero h1{font-size:clamp(34px,4.4vw,54px);margin:0;color:var(--ink)}.pf-hero h1 i{font-style:normal;font-size:.5em;color:var(--mute);margin-left:6px}
+.pf-sub{color:#cfdccb;margin-top:6px}.pf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pf-chips span{border:1px solid #6fbf5a55;background:#08100baa;border-radius:999px;padding:4px 12px;font-size:13.5px}.pf-chips b{color:var(--gold2)}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.pf-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pf-stat .big{font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--gold2)}.pf-stat .big small{font-size:16px;color:var(--mute);font-weight:600}
+.pf-stat .lb{font-weight:600;margin-top:6px}.pf-stat .nt{font-size:13px;color:var(--mute);margin-top:3px}
+.pf-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.pf-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pf-card h3{margin:0 0 10px;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.vsrow{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.vsrow .tr{height:8px;background:#ffffff10;border-radius:9px;position:relative}.vsrow .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#2a7f76,#5fd6c8)}
+.vsrow .tr i.lo{background:linear-gradient(90deg,#c0464a,#ff8a8c)}.vsrow .tr u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold2);left:66.6%}
+.vsrow .n{text-align:right;color:var(--mute);font-size:13px}.vsrow .n b{color:var(--ink)}
+.pf-list{margin:0;padding-left:18px}.pf-list li{margin:6px 0}
+.kbd{display:inline-block;min-width:24px;text-align:center;border:1px solid #6fbf5a66;border-bottom-width:2px;border-radius:6px;padding:1px 6px;font:700 13px "Barlow Condensed",sans-serif;color:var(--gold2);background:#08100b}
+.pf-foot{font-size:13px;color:var(--mute);margin-top:14px}
+.pf-h3{margin:26px 0 8px;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sg-key{display:flex;gap:18px;font-size:13px;color:var(--mute);margin:4px 0 10px}.sg-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.k-me{background:#5fd6c8;box-shadow:0 0 8px #2fc4b2}.k-pl{background:#93a79a}.k-ot{background:#b8f29a}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sg{background:linear-gradient(180deg,#13211a,#0e1811);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;position:relative;overflow:hidden}
+.sg::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tone,#93a79a)}
+.sg .t{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.sg h4{margin:0;font:700 15px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cfdccb}
+.sg .tag{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px;color:#08100b;background:var(--tone,#93a79a);white-space:nowrap}
+.sg .v{font:800 40px/1 "Barlow Condensed",sans-serif;color:var(--ink);margin:10px 0 2px}.sg .cmp{font-size:13px;color:var(--mute)}.sg .cmp b{color:#cfdccb;font-weight:600}.sg .v small{font-size:15px;color:var(--mute);font-weight:600;margin-left:4px}
+.sg .trk{position:relative;height:30px;margin:10px 4px 4px}
+.sg .trk::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:9px;background:linear-gradient(90deg,#ffffff10,#ffffff22)}
+.sg .mk{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid #08100b}
+.sg .mk.pl{background:#93a79a}.sg .mk.ot{background:#b8f29a}.sg .mk.me{width:18px;height:18px;margin-left:-9px;top:6px;background:#5fd6c8;box-shadow:0 0 0 3px #2fc4b244,0 0 12px #2fc4b2;z-index:2}
+.sg .ends{display:flex;justify-content:space-between;font-size:11.5px;color:#7d8899}
+.sg .nt{font-size:13px;color:var(--mute);margin-top:6px}
+.ch{margin-top:26px;background:linear-gradient(180deg,#13211a,#0d1711);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.ch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.ch-head h3{margin:0;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.ch-head span{color:var(--mute);font-size:13.5px}
+.ch-pick{display:flex;flex-wrap:wrap;gap:10px 14px;margin:14px 0 6px;align-items:flex-end}
+.ch-pick .grp{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7d8899;width:100%;margin-top:4px}
+.cb{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:4px;border-radius:12px;width:76px}
+.cb img,.cb .all{width:56px;height:56px;border-radius:50%;border:2px solid #ffffff22;object-fit:cover;transition:transform .15s,border-color .15s,box-shadow .15s;background:#08100b}
+.cb .all{display:grid;place-items:center;font:800 15px "Barlow Condensed",sans-serif;color:var(--gold2)}
+.cb.sm{width:62px}.cb.sm img{width:42px;height:42px}
+.cb span{font-size:12.5px;line-height:1.1;text-align:center}.cb em{font-style:normal;font:700 10px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:2px 6px;background:var(--st,#2a3442);color:#08100b}
+.cb:hover img,.cb:hover .all{transform:translateY(-2px);border-color:#6fbf5a88}
+.cb[aria-selected=true] img,.cb[aria-selected=true] .all{border-color:var(--gold2);box-shadow:0 0 0 3px #6fbf5a44,0 0 16px #6fbf5a66}
+.cb.nog img{filter:grayscale(.7) brightness(.8)}
+.ch-body{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:18px}
+.ch-id{display:flex;gap:14px;align-items:center}.ch-id img{width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);object-fit:cover}
+.ch-id h4{margin:0;font:800 28px/1 "Barlow Condensed",sans-serif}.ch-id .st{display:inline-block;margin-top:6px;font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:var(--st);color:#08100b}
+.ch-rec{margin-top:12px;display:flex;gap:18px}.ch-rec b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--gold2)}.ch-rec span{font-size:12.5px;color:var(--mute)}
+.ch-note{margin-top:10px;font-size:14px;color:#cfdccb}
+.ch-body{grid-template-columns:minmax(200px,.75fr) minmax(300px,1.2fr) minmax(240px,1fr);align-items:center}
+.ch-rad{text-align:center}.rad{width:100%;max-width:460px;display:block;margin:0 auto}
+.rad .rg{fill:none;stroke:#2a3442}.rad .rg.pro{stroke:#6fbf5a;stroke-dasharray:5 4;opacity:.8}.rad .ax{stroke:#2a3442}.rad .lb{fill:#aab4c3;font:600 11.5px "IBM Plex Sans",sans-serif}
+.rad .me{fill:#2fc4b2;fill-opacity:.22;stroke:#5fd6c8;stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 0 6px #2fc4b266)}
+.rad .otp polygon{fill:var(--oc);fill-opacity:.07;stroke:var(--oc);stroke-opacity:.5;stroke-width:1.4;stroke-linejoin:round}.rad .otp circle{fill:var(--oc);fill-opacity:.55}
+.otk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}.otb{display:inline-flex;align-items:center;gap:6px;border:1px solid #ffffff18;background:#08100b;color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+.otb i{width:10px;height:10px;border-radius:50%;background:var(--oc);opacity:.8}.otb small{color:var(--mute)}.otb[aria-pressed=false]{opacity:.4}.otb[aria-pressed=false] i{background:transparent;border:1px solid var(--oc)}
+.rad .ot{stroke:#b8f29a;stroke-opacity:.6;stroke-width:1.8;stroke-linecap:round}.rad .otd{fill:#b8f29a;fill-opacity:.75}
+.rk i.ot{background:#b8f29a1f;border:2px solid #b8f29a99}
+.ch-nums .nr.w3{grid-template-columns:minmax(0,1fr) 56px 76px 70px}.ch-nums .nr i{font-style:normal;text-align:right;color:#e8c98a}.ch-nums .nr.hd i{color:#b89a5e}
+.rad .dt{fill:#5fd6c8;stroke:#08100b;stroke-width:1.5}.rad .dt.lo{fill:#ff8a8c}
+.rk{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute)}.rk i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border-radius:3px}
+.rk i.me{background:#2fc4b255;border:2px solid #5fd6c8}.rk i.pro{border:2px dashed #6fbf5a}.rk2{font-size:12px;color:#7d8899;margin-top:4px}.rk2 b{color:#ffb35c}
+.ch-nums .nr{display:grid;grid-template-columns:minmax(0,1fr) 62px 86px;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff0d;font-size:13.5px;align-items:baseline}
+.ch-nums .nr b{text-align:right}.ch-nums .nr b.up{color:#5fe0cf}.ch-nums .nr b.dn{color:#ff8a8c}.ch-nums .nr em{font-style:normal;text-align:right;color:var(--mute)}
+.ch-nums .nr.hd{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7d8899}.ch-nums .nr.hd b{color:#7d8899;font-weight:700}
+@media(max-width:1200px){.ch-body{grid-template-columns:1fr 1fr}.ch-body>div:first-child{grid-column:1/-1}}
+@media(max-width:700px){.ch-body{grid-template-columns:1fr}}
+.ch-bars .hd{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.ch-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.ch-card dl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px 10px;margin:8px 0}.ch-card dt{font:700 14px "Barlow Condensed";color:var(--gold)}.ch-card dd{margin:0}.ch-card .m{color:var(--mute);font-size:12.5px}
+.ch-role{margin:0;color:#cfdccb}.ch-into{color:var(--mute);font-size:13.5px}.ch-into b{color:var(--ink)}.ch-yi a{color:var(--gold2)}
+.ch-card h5{margin:0 0 6px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.ch-card ol{margin:0;padding-left:20px}.ch-card li{margin:5px 0}
+.ch-date{grid-column:1/-1;margin:0;font-size:12px;color:#7d8899}
+@media(max-width:900px){.ch-card{grid-template-columns:1fr}}
+.ch-empty{color:var(--mute);font-size:14px;align-self:center}
+@media(max-width:900px){.ch-body{grid-template-columns:1fr}}
+.ww{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ww>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}
+.ww b{grid-row:span 2;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--gold2)}.ww span{font-weight:600;font-size:14px}.ww em{font-style:normal;font-size:12.5px;color:#ff8a8c}
+@media(max-width:900px){.ww{grid-template-columns:1fr 1fr}}.pf-foot a{color:var(--gold2)}
+/* Win condition: two rules + payoff */
+.wc{margin-top:16px;position:relative;border-radius:18px;padding:18px 22px 20px;border:1px solid #6fbf5a55;overflow:hidden;
+ background:radial-gradient(120% 140% at 100% 50%,#3a143066,#0000 55%),linear-gradient(180deg,#13221a,#0d1711)}
+.wc::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,#6fbf5a00,#b8f29a,#6fbf5a00)}
+.wc-more{margin-top:12px}.wc-more summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:14px}
+.rl2{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid #ffffff0d;font-size:14px}.rl2 b{font:800 20px/1 "Barlow Condensed";color:var(--gold)}
+.rt{margin-top:12px}.rt summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;list-style:none}.rt summary::-webkit-details-marker{display:none}.rt summary h3{margin:0}.rt summary span{color:var(--mute);font-size:13.5px}.rt summary::after{content:"＋";margin-left:auto;color:var(--gold)}.rt[open] summary::after{content:"－"}
+.rt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}.rt-cols h4,.rt h4{margin:10px 0 4px;font:700 15px "Barlow Condensed";color:var(--gold2)}.rt h4 small{color:var(--mute);font-weight:400}
+.rt-tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 18px;font-size:14px}.rt-tm div{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff0d;padding:5px 0}.rt-tm b{color:var(--gold2)}
+@media(max-width:900px){.rt-cols{grid-template-columns:1fr}}
+.wc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}
+.wc-k{font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.wc-sub{color:var(--mute);font-size:14px}
+.wc-row{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,.8fr);align-items:stretch}
+.wc-part{position:relative;background:#08100baa;border:1px solid #ffffff12;border-radius:14px;padding:16px 16px 14px 76px;min-height:150px}
+.wc-ic{position:absolute;left:16px;top:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid #6fbf5a66;background:radial-gradient(circle at 35% 30%,#3a1430,#08100b)}
+.wc-ic svg{width:26px;height:26px}.wc-ic.drake{color:#ff9cd8}.wc-ic.skull{color:#cfdccb}
+.wc-n{position:absolute;left:52px;top:50px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#08100b;font:800 11px/18px "Barlow Condensed",sans-serif;text-align:center}
+.wc-part h4{margin:0;font:700 19px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--ink)}
+.wc-big{font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--gold2);margin-top:8px}.wc-big small{font-size:14px;font-weight:600;color:var(--mute);margin-left:4px}
+.wc-vs{font-size:13px;color:#ff8a8c;margin-top:2px}
+.wc-cue{margin:10px 0 0;font-size:13.5px;color:#bccab9;line-height:1.45}
+.wc-op{display:grid;place-items:center;font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.wc-pay{border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ background:radial-gradient(circle at 50% 35%,#4a143888,#08100bcc 70%);border:1px solid #b8f29a88;box-shadow:0 0 30px #6fbf5a33,inset 0 0 30px #6fbf5a22}
+.wc-huge{font:800 64px/1 "Barlow Condensed",sans-serif;color:var(--gold2);text-shadow:0 0 22px #6fbf5a88;margin-top:6px}
+.wc-pct{font-weight:600;color:var(--ink);margin-top:2px}.wc-pay .wc-cue{color:var(--mute)}
+@media(max-width:1000px){.wc-row{grid-template-columns:1fr}.wc-op{height:36px}}
+.pf-rule{margin-top:14px;padding:16px 22px;border-radius:14px;border:1px solid #6fbf5a66;background:linear-gradient(90deg,#2a1424,#13211a 70%);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.pf-rule .k{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pf-rule>b{font:800 clamp(22px,2.6vw,30px)/1.1 "Barlow Condensed",sans-serif;color:var(--gold2)}
+.pf-rule .s{flex-basis:100%;color:#cfdccb;font-size:14.5px}.pf-rule .s b{color:var(--ink)}
+@media(max-width:900px){.pf-cols{grid-template-columns:1fr}.pf-hero{grid-template-columns:1fr;text-align:center}.pf-hero img{margin:0 auto}.pf-chips{justify-content:center}.vsrow{grid-template-columns:110px minmax(0,1fr) 96px}}
+.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:760px){.sg-grid{grid-template-columns:1fr}}
+.dmap,.ppick{margin:22px 0;padding:18px 20px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:#0e1811}
+.dm-g{display:grid;grid-template-columns:minmax(0,520px) minmax(260px,1fr);gap:20px;align-items:start}@media(max-width:1000px){.dm-g{grid-template-columns:1fr}}
+.dm-m{width:100%;aspect-ratio:1;border-radius:14px;background:#08100b;display:block}
+.dm-big{font:700 20px/1.3 Inter,sans-serif;color:#e6efe2;margin:0}.dm-tip{color:#b8f29a;font-size:14px;margin:6px 0 14px}
+.dm-z div{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;color:#c9d1dc;margin:4px 0}.dm-z i{height:8px;border-radius:5px;background:#ff6b6e}.dm-z b{text-align:right}
+.dm-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px}.dm-k div{background:#08100b;border-radius:10px;padding:8px 10px}.dm-k small{display:block;font-size:10.5px;color:#8d97a6}.dm-k b{font:800 20px "Barlow Condensed",sans-serif;color:#e6efe2}
+.dm-kl{font-size:13px;color:#aab3bf;margin:6px 0}.dm-l{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#8d97a6}.dm-l i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.dm-l i.o{background:transparent;border:1.6px solid #fff}
+.dm-kk i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:2px}.dm-kk button{padding-left:10px}.dm-col{margin-left:auto;display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#8d97a6}
+:root{--rose:#f04fc0}
+h1.pg{font-size:clamp(34px,4.4vw,54px);color:var(--gold2)}
+.up{color:#5fe0cf}.dn{color:#ff8a8c}.mu{color:var(--mute)}
+.k-me,.sg .mk.me{background:var(--rose)!important;box-shadow:0 0 0 3px #f04fc044,0 0 12px #f04fc0!important}.sg-key .k-me{box-shadow:0 0 8px #f04fc0!important}
+.k-p2,.sg .mk.p2{background:#5aa9ff}.sg .mk.p2{width:10px;height:10px;margin-left:-5px;top:10px;opacity:.85}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #ffffff0d;vertical-align:top}
+th{font:700 12px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td img.ci,.ci{width:26px;height:26px;border-radius:50%;vertical-align:-7px;margin-right:6px;border:1px solid #ffffff22}
+.tg{font:700 10px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;border-radius:999px;padding:2px 7px;margin-left:4px;color:#08100b}.tg.f{background:#5fd6c8}.tg.t{background:#ffd166}
+.stp{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:14px;padding:14px 16px;margin-top:12px}
+.stp .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 18px "Barlow Condensed";color:#08100b;background:var(--c)}
+.stp small{font:700 12px "Barlow Condensed";letter-spacing:.14em;color:var(--mute)}.stp h4{margin:2px 0 4px;font:700 20px/1.15 "Barlow Condensed";color:var(--ink)}.stp ul{margin:4px 0 0;padding-left:18px}.stp li{margin:3px 0;font-size:14.5px}
+.pick{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.pick label{display:block;font:700 12px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pick input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:220px}
+.btn{background:var(--gold);color:#08100b;border:0;border-radius:8px;padding:10px 16px;font:700 16px "Barlow Condensed";letter-spacing:.04em;cursor:pointer}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.msg{font-size:13.5px;margin-top:8px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kp>div{background:#08100baa;border:1px solid #ffffff12;border-radius:12px;padding:10px 12px}
+.kp small{display:block;font-size:12.5px;color:var(--mute)}.kp b{font:800 32px/1.1 "Barlow Condensed";color:var(--gold2)}.kp b.dn{color:#ff8a8c}.kp b.up{color:#5fe0cf}
+.note{background:#08100baa;border-left:3px solid var(--c,var(--gold));border-radius:8px;padding:9px 12px;margin:8px 0;font-size:14.5px}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.gi{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink)}
+.gi img{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff22}.gi.on{border-color:var(--gold2);box-shadow:0 0 0 3px #6fbf5a44}
+.gi b{font:700 17px/1.1 "Barlow Condensed"}.gi small{display:block;font-size:12px;color:var(--mute)}.gi .ok{color:#5fe0cf;font-weight:600}.gi .no{color:#ff8a8c;font-weight:600}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}@media(max-width:860px){.rv{grid-template-columns:1fr}.pick input{width:100%}}
+.pf-card h3.rvh{font:800 28px/1.1 "Barlow Condensed";margin:0 0 10px;text-transform:none;letter-spacing:0;color:var(--ink)}.pf-card h3.rvh small{font:400 13.5px "IBM Plex Sans";color:var(--mute);margin-left:8px}
+.pend{border:1px dashed #ffd16688;color:#ffd166;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:10px}
+.dmap{border-color:var(--line)!important}.dm-z div{grid-template-columns:120px minmax(0,1fr) 44px}
 </style></head><body>
-<header><h1>🌿 Zyra Hub · <span>WardTaxEvasion#IRS</span></h1><div class="sub" id="sub">Support Zyra, built to pair with a Master Yi jungler. Version 2, 2026-12-07. Built by Shadow.</div></header>
-<nav id="nav"><button data-s="you" class="on">🎯 You</button><button data-s="call">📋 Call sheet</button><button data-s="review">🔎 Game review</button><button data-s="proto">🧭 Protocol</button><button data-s="kit">🌱 Zyra kit</button><button data-s="why">📊 Why Zyra</button><button data-s="bench">🏆 Best Zyras</button></nav>
-<main>
+<div class="app">
+<nav class="rail" id="rail" aria-label="Hub">
+ <a class="brand" href="#profile" title="Your profile"><img src="assets/champ/Zyra.png" alt=""><span><b>WardTaxEvasion</b><small><i>#IRS</i> · Zyra Hub</small></span></a>
+ <div class="grp">Before the game</div>
+ <a class="nv" href="#call-sheet">Call sheet <em>live</em></a>
+ <a class="nv" href="#protocol">Duo protocol</a>
+ <div class="grp">Know your champion</div>
+ <a class="nv" href="#kit">Zyra kit <em>16.23</em></a>
+ <a class="nv" href="#why">Why Zyra</a>
+ <div class="grp">Compare</div>
+ <a class="nv" href="#one-tricks">Elite one-tricks <em id="nvOt"></em></a>
+ <div class="grp">Your games</div>
+ <a class="nv" href="#game-review">Game review <em id="nvGr"></em></a>
+ <a class="nv" href="#deaths">Death map</a>
+ <div class="grp" id="lnkGrp" hidden>Duo</div>
+ <a class="nv" id="lnkYi" href="http://localhost:8811/" target="_blank" rel="noopener" hidden>Yi Hub ↗</a>
+</nav>
+<main class="main" id="main">
 
-<section id="you" class="on">
- <div class="card"><h2>🎯 Your win condition <small id="wcsub"></small></h2><div class="wc" id="wc"></div>
-  <details class="why" style="margin-top:8px"><summary>The other habits we checked</summary><div id="wcmore"></div></details></div>
- <div class="card"><h2>📈 Your signature stats <small id="sigsub"></small></h2>
-  <div class="legend"><span><i style="background:var(--zy)"></i>You</span><span><i style="background:#93a3b3"></i>Plat II Zyras</span><span><i style="background:var(--y)"></i>Elite Zyras</span></div>
-  <div class="sig" id="sig"></div><p class="why" id="signote"></p></div>
- <div class="card"><h2>👤 WardTaxEvasion#IRS</h2><div class="grid" id="prof"></div></div>
-</section>
-
-<section id="call">
- <div class="card"><h2>📋 Call sheet <small>who you're laning against and when their jungler comes bot</small></h2>
-  <div class="pick"><div><label>Enemy support</label><input id="esup" list="dl-sup" placeholder="e.g. Leona"></div>
-   <div><label>Enemy jungler</label><input id="ejg" list="dl-jg" placeholder="e.g. Kayn"></div>
-   <button class="btn" id="liveBtn" style="display:none">⚡ Load my live game</button><button class="btn ghost" id="clrBtn">Clear</button></div>
-  <datalist id="dl-sup"></datalist><datalist id="dl-jg"></datalist><div class="msg" id="liveMsg"></div></div>
- <div class="cols"><div class="card" id="cLane"></div><div class="card" id="cJg"></div></div>
- <div class="card" id="cJobs"></div>
-</section>
-
-<section id="review">
- <div class="card"><h2>🔎 Game review <small id="rvsub"></small></h2><div class="glist" id="glist"></div></div>
- <div class="card" id="rvbox"></div>
-</section>
-
-<section id="proto">
- <div class="card"><h2>🧭 The duo protocol <small>Zyra + Yi, top to bottom, every game</small></h2>
-  <div class="step" style="--c:#7fd36b"><div class="n">1</div><div><div class="hd">LANE · WIN IT WITH DAMAGE</div><b class="big">Poke with Q + plants. Save E for a kill or to peel.</b>
-   <ul><li>When a <b>mage support</b> wins lane, Yi wins <b class="g">69%</b>. Even when she <b>loses</b> lane, Yi still wins <b class="g">59%</b>. The damage keeps counting</li>
-   <li>Keep seeds in your lane bushes. An enemy who steps on one gets revealed for <b>2 s</b></li></ul></div></div>
-  <div class="step" style="--c:#ffd166"><div class="n">2</div><div><div class="hd">2:00 · SEED HIS PIVOT SPOT FOR YI</div><b class="big">Drop a W seed where Yi's call sheet says the enemy jungler goes next.</b>
-   <ul><li>A W seed lasts <b>60 s</b>. Placed at about 2:00, it watches until 3:00, the whole window when he picks his next move</li>
-   <li>When he steps on it or walks past it, <b>ping Yi</b>. That tells Yi which "After your steal" row to play</li>
-   <li>It's a free ward: you hold 2 charges, and a takedown gives one back</li></ul></div></div>
-  <div class="step" style="--c:#E8565B"><div class="n">3</div><div><div class="hd">FIGHTS · LOCK THEM FOR YI</div><b class="big">E when Yi is in range, not before. R after he commits.</b>
-   <ul><li>The E root (1–2 s) and the R knock-up (1 s) are free hits for Yi's Q and resets</li>
-   <li>With an <b>engage</b> support who wins lane, Yi wins <b class="g">82%</b>. Your E and R are that engage</li>
-   <li>After E hits, plants seem to focus the rooted target for 4 s <span class="tag t-test">TEST</span></li></ul></div></div>
-  <div class="step" style="--c:#5AA9E6"><div class="n">4</div><div><div class="hd">OBJECTIVES · FIRST DRAGON</div><b class="big">Be there first. Plants hold the pit.</b>
-   <ul><li>First dragon is in <b>both</b> win conditions, yours and Yi's</li><li>Grow plants on the pit wall, so the plants hit while you stay safe</li><li>Your passive tends to drop seeds against epic monster pit walls <span class="tag t-test">TEST</span></li></ul></div></div>
-  <div class="step" style="--c:#c792ea"><div class="n">5</div><div><div class="hd">AHEAD AT 15 · END IT WITH YI</div><b class="big">Max 4 deaths all game · mid outer → mid inner · be at 2+ towers.</b>
-   <ul><li>Yi games with 0 deaths from 15 to 25 when ahead: <b class="g">100%</b> wins, over by about 23 min</li>
-   <li>Then the loop: <b>seed their jungle entrances</b> while Yi farms their camps → take the next objective → back to mid for the next tower</li></ul>
-   <div class="why">Same steps 5–6 as Yi's call sheet, so you two run one plan.</div></div></div>
-  <div class="step" style="--c:#93a3b3"><div class="n">!</div><div><div class="hd">DON'T</div><b class="big">Zyra is fragile. Don't stand where an assassin can reach you.</b>
-   <ul><li>Lose your seeds by moving the fight and you lose your plants. Fight where your seeds are</li></ul></div></div>
+<section class="view band" id="v-profile"><div class="wrap">
+ <div class="pf-hero"><img src="assets/champ/Zyra.png" alt="">
+  <div><h1>WardTaxEvasion<i>#IRS</i></h1>
+   <div class="pf-sub">North America · Support main · <b>Zyra</b></div>
+   <div class="pf-chips" id="pfChips"></div></div></div>
+ <section class="wc" aria-label="Your win condition">
+  <div class="wc-head"><span class="wc-k">Your win condition</span><span class="wc-sub" id="wcSub"></span></div>
+  <div class="wc-row">
+   <div class="wc-part"><span class="wc-ic skull"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4C9.4 4 5 8.6 5 14.2c0 3.5 1.7 6.3 4.3 8V26a2 2 0 0 0 2 2h9.4a2 2 0 0 0 2-2v-3.8c2.6-1.7 4.3-4.5 4.3-8C27 8.6 22.6 4 16 4zm-4.6 15a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zm9.2 0a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zM14.5 22l1.5-2.6 1.5 2.6z" fill="currentColor"/></svg></span><span class="wc-n">1</span>
+    <h4>Four deaths or fewer</h4><div class="wc-big" id="wcK1"></div><div class="wc-vs" id="wcK2"></div>
+    <p class="wc-cue">Zyra has no escape. Stay behind your plants and behind Yi. After your third death: only fights your team starts.</p></div>
+   <div class="wc-op" aria-hidden="true">+</div>
+   <div class="wc-part"><span class="wc-ic drake"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c2 3 6 4 10 3-1 4-3 6-6 7 2 1 4 3 4 6-3-1-5-1-7 1l-1 7-1-7c-2-2-4-2-7-1 0-3 2-5 4-6-3-1-5-3-6-7 4 1 8 0 10-3z" fill="currentColor"/></svg></span><span class="wc-n">2</span>
+    <h4>Take the first drake</h4><div class="wc-big" id="wcD1"></div><div class="wc-vs" id="wcD2"></div>
+    <p class="wc-cue">The same rule as your Yi's card. Ward the pit a minute early, plants on the pit wall, arrive with him.</p></div>
+   <div class="wc-op eq" aria-hidden="true">=</div>
+   <div class="wc-pay"><span class="wc-k">Both</span><div class="wc-huge" id="wcB1"></div><div class="wc-pct" id="wcB2"></div><p class="wc-cue" id="wcB3"></p></div>
+  </div>
+  <details class="wc-more"><summary>The other habits we checked</summary><div id="wcMore"></div></details>
+ </section>
+ <h2 style="margin-top:26px">Your signature stats</h2>
+ <p class="lead" id="sgLead"></p>
+ <div class="sg-key" id="sgKey"></div>
+ <div class="sg-grid" id="sgGrid"></div>
+ <h3 class="pf-h3">What wins games for Zyra-type supports</h3>
+ <div class="ww" id="wwTiles"></div>
+ <div class="pf-cols">
+  <div class="pf-card"><h3>Fix first</h3><ul class="pf-list" id="fixList"></ul></div>
+  <div class="pf-card"><h3>Zyra combos</h3><ul class="pf-list">
+   <li><b>Poke:</b> <span class="kbd">W</span> seed, then <span class="kbd">Q</span> on it (grows a Thorn Spitter)</li>
+   <li><b>Catch:</b> <span class="kbd">E</span> through a seed (root + Vine Lasher), then <span class="kbd">W</span> <span class="kbd">Q</span></li>
+   <li><b>Fight for Yi:</b> <span class="kbd">E</span> when he is in range, <span class="kbd">R</span> after he commits (1 s knock-up, bigger plants)</li>
+   <li><b>Free ward:</b> <span class="kbd">W</span> in a bush: 60 s, reveals whoever steps on it</li></ul></div>
  </div>
-</section>
+ <p class="pf-foot" id="pfFoot"></p>
+</div></section>
 
-<section id="kit">
- <div class="card"><h2>🌱 Zyra's kit <small>numbers from Riot's game files, patch 16.23</small></h2>
- <table><tr><th>Ability</th><th>Exact values</th><th>Why it matters</th></tr>
- <tr><td><b>Passive</b><br>Garden of Thorns</td><td>Drops seeds around her (base cycle 8 s, faster with level). Plants last <b>8 s</b> and hit for 12 + 4 per level + 20% AP <span class="tag t-files">FILES</span></td><td>Free seeds to grow. Fight near them</td></tr>
- <tr><td><b>Q</b> Deadly Spines</td><td>800 range · 60/100/140/180/220 · cooldown 7.5→5 s <span class="tag t-files">FILES</span></td><td>Your poke. On a seed it grows a long-range Thorn Spitter</td></tr>
- <tr><td><b>W</b> Rampant Growth</td><td>850 range · <b>2 charges</b> · recharge 17.5 s at rank 1 → 8.5 s at max rank · lasts <b>60 s</b> · reveals anyone who steps on it for <b>2 s</b> · a takedown refunds a whole charge, a minion kill 35% <span class="tag t-files">FILES</span></td><td><b>A free trap ward.</b> The duo's pivot-spot tool</td></tr>
- <tr><td><b>E</b> Grasping Roots</td><td>1,100–1,150 range · root 1.0/1.25/1.5/1.75/2.0 s · cooldown 11 s · on a seed it grows a Vine Lasher (30% slow, stacks to 60%) <span class="tag t-files">FILES</span></td><td>The lockdown Yi needs</td></tr>
- <tr><td><b>R</b> Stranglethorns</td><td>700 range · 500 radius · 200/300/400 · <b>1 s knock-up</b> · plants inside it get +50% health and much more damage <span class="tag t-files">FILES</span></td><td>The team-fight opener for Yi</td></tr>
- <tr><td><b>Seeds</b></td><td>Vision bubble of about 400 · at most 8 at once (W seeds kept first) · enemies can stomp passive seeds after 1 s <span class="tag t-test">TEST</span></td><td>Mini wards in bushes</td></tr>
- </table></div>
- <div class="card"><h2>🧪 Practice Tool checks still to do</h2>
- <ol><li>How far does a seed see? How long does the 2 s reveal really last?</li><li>Do plants follow the target hit by E?</li><li>Can the enemy see seeds in bushes and river?</li><li>How much damage do plants do to dragon, grubs and towers?</li><li>Does she keep dropping seeds while hiding in a bush?</li></ol>
- <div class="why">Shadow records the screen (red border) · F8 marks each result · F10 stops.</div></div>
-</section>
+<section class="view band" id="v-call-sheet"><div class="wrap">
+ <h1 class="pg">Call sheet</h1><p class="lead">Who you're laning against, and when their jungler comes bot.</p>
+ <div class="pf-card" style="margin-top:14px"><div class="pick"><div><label for="esup">Enemy support</label><input id="esup" list="dl-sup" placeholder="e.g. Leona"></div>
+   <div><label for="ejg">Enemy jungler</label><input id="ejg" list="dl-jg" placeholder="e.g. Kayn"></div>
+   <button class="btn" id="liveBtn" hidden>Load my live game</button><button class="btn ghost" id="clrBtn">Clear</button></div>
+  <datalist id="dl-sup"></datalist><datalist id="dl-jg"></datalist><div class="msg" id="liveMsg"></div></div>
+ <div class="pf-cols" style="grid-template-columns:1fr 1fr"><div class="pf-card" id="cLane"></div><div class="pf-card" id="cJg"></div></div>
+ <div class="pf-card" id="cJobs" style="margin-top:12px"></div>
+</div></section>
 
-<section id="why">
- <div class="card"><h2>📊 Why Zyra <small>439 Master Yi jungle games, every player, ranked solo</small></h2>
- <table><tr><th>Support type</th><th>Yi wins</th><th>Safe floor</th><th>Support ahead at 15</th><th>Support not ahead</th><th>Games</th></tr>
- <tr><td><b class="g">Mage</b> (Zyra, Brand, Zilean…)</td><td><b>63%</b></td><td><b>53%</b></td><td>69%</td><td><b class="g">59%</b></td><td>60</td></tr>
- <tr><td>Engage (Leona, Rakan…)</td><td>59%</td><td>51%</td><td><b class="g">82%</b></td><td class="r">48%</td><td>100</td></tr>
- <tr><td>Enchanter (Nami, Lulu…)</td><td>53%</td><td>46%</td><td>71%</td><td class="r">44%</td><td>152</td></tr>
- <tr><td>Catcher (Thresh, Pyke…)</td><td class="r">47%</td><td>37%</td><td>47%</td><td>47%</td><td>68</td></tr></table>
- <p class="why">Zyra on her own: Yi won <b>8 of 9</b> games with her (89%), the best of any mage support. 9 games is a small sample. The type result (60 games) is the solid part.</p></div>
-</section>
+<section class="view band" id="v-game-review"><div class="wrap">
+ <h1 class="pg">Game review</h1><p class="lead" id="rvsub"></p>
+ <div class="glist" id="glist"></div>
+ <div class="pf-card" id="rvbox" style="margin-top:14px"></div>
+</div></section>
 
-<section id="bench">
- <div class="card"><h2>🏆 Best Zyras <small>what top NA support Zyras do, vs Plat II Zyras</small></h2>
- <table><tr><th>By 15:00 and per game</th><th>Elite Zyras<br><small class="why">Master+ NA mains · 21 games</small></th><th>Plat II Zyras<br><small class="why">29 games</small></th><th>What it means for you</th></tr>
- <tr><td>Gold lead vs enemy support at 10</td><td><b>+235</b></td><td>+209</td><td>Win the lane with poke, a few hundred gold up by 10</td></tr>
- <tr><td>Gold lead at 15</td><td><b>+365</b></td><td>+366</td><td>Same at 15: the lane lead is the norm, not the edge</td></tr>
- <tr><td>Deaths before 15</td><td><b>2</b></td><td>3</td><td>Elite Zyras die one time less early</td></tr>
- <tr><td>First big item</td><td><b>13.4 min</b></td><td>13.3 min</td><td>Same timing</td></tr>
- <tr><td>First roam (left bot lane)</td><td><b>6.5 min</b> · 57% roam by 7:00</td><td>6.5 min · 48% by 7:00</td><td>Leave lane around 6–7 min, e.g. to help Yi at scuttle or mid</td></tr>
- <tr><td>Vision score / min</td><td><b>2.74</b></td><td>2.49</td><td>Higher vision is the clearest elite difference</td></tr>
- <tr><td>Wards placed / min</td><td><b>1.06</b></td><td>0.94</td><td>About one ward a minute</td></tr>
- <tr><td>Kill participation</td><td><b>53%</b></td><td>49%</td><td>Be in more of the fights</td></tr>
- <tr><td>Damage / min</td><td><b>755</b></td><td>726</td><td></td></tr>
- <tr><td>Win rate</td><td>48%</td><td>59%</td><td>Small samples: win rate here says little</td></tr></table>
- <p class="why">Elite = top NA Zyra support mains (pulled overnight 2026-12-07): only 21 recent games, because top Zyra players have played her little lately. Read it as direction, not law. Roam time comes from per-minute positions (coarse).</p>
- <h2 style="margin-top:14px">Videos to watch</h2>
- <ul><li><b>Melyn</b>: Zyra one-trick, peaked Challenger, on YouTube and Twitch. Search "Melyn Zyra"</li><li><b>Coach Myga</b>: Challenger, about 65% on Zyra support. Search "Coach Myga Zyra"</li><li><b>Skill Capped</b>: Zyra guides written by Challenger players</li></ul></div>
-</section>
-</main>
+<section class="view band" id="v-deaths"><div class="wrap">
+ <h1 class="pg">Death map</h1><p class="lead" id="dmLead"></p>
+ <section class="dmap"><div class="dm-g"><div id="dmMap"></div><div id="dmSide"></div></div></section>
+</div></section>
+
+<section class="view band" id="v-one-tricks"><div class="wrap">
+ <h1 class="pg">Elite one-tricks</h1><p class="lead" id="otLead"></p>
+ <div class="pf-card" style="margin-top:14px"><h3>You against your elo and the best</h3><div class="tw"><table id="otCmp"></table></div><p class="pf-foot" id="otNote"></p></div>
+ <div class="pf-card" style="margin-top:12px"><h3>The one-tricks</h3><div class="tw"><table id="otList"></table></div>
+  <p class="pf-foot">Top NA ladder players with 150k+ Zyra mastery who played her support in ranked recently. Medians of their own Zyra games. To watch: search "Melyn Zyra" and "Coach Myga Zyra" on YouTube.</p></div>
+</div></section>
+
+<section class="view band" id="v-protocol"><div class="wrap">
+ <h1 class="pg">Duo protocol</h1><p class="lead">Zyra + Yi, top to bottom, every game.</p>
+ <div class="stp" style="--c:var(--gold2)"><b class="n">1</b><div><small>LANE · WIN IT WITH DAMAGE</small><h4>Poke with Q + plants. Save E for a kill or to peel.</h4>
+  <ul><li>When a <b>mage support</b> wins lane, Yi wins <b class="up">69%</b>. Even when she <b>loses</b> lane, Yi still wins <b class="up">59%</b></li><li>Keep seeds in your lane bushes. An enemy who steps on one is revealed for <b>2 s</b></li></ul></div></div>
+ <div class="stp" style="--c:#ffd166"><b class="n">2</b><div><small>2:00 · SEED HIS PIVOT SPOT FOR YI</small><h4>Drop a W seed where Yi's call sheet says the enemy jungler goes next.</h4>
+  <ul><li>A W seed lasts <b>60 s</b>. Placed at about 2:00, it watches until 3:00, the window when he picks his next move</li><li>When he steps on it or walks past it, <b>ping Yi</b></li><li>It's a free ward: 2 charges, and a takedown gives one back</li></ul></div></div>
+ <div class="stp" style="--c:var(--red)"><b class="n">3</b><div><small>FIGHTS · LOCK THEM FOR YI</small><h4>E when Yi is in range, not before. R after he commits.</h4>
+  <ul><li>The E root (1–2 s) and the R knock-up (1 s) are free hits for Yi's Q and resets</li><li>With an <b>engage</b> support who wins lane, Yi wins <b class="up">82%</b>. Your E and R are that engage</li><li>After E hits, plants seem to focus the rooted target for 4 s <span class="tg t">TEST</span></li></ul></div></div>
+ <div class="stp" style="--c:var(--blue)"><b class="n">4</b><div><small>OBJECTIVES · FIRST DRAKE</small><h4>Be there first. Plants hold the pit.</h4>
+  <ul><li>First drake is in <b>both</b> win conditions, yours and Yi's</li><li>Grow plants on the pit wall, so the plants hit while you stay safe</li><li>Your passive tends to drop seeds against epic monster pit walls <span class="tg t">TEST</span></li></ul></div></div>
+ <div class="stp" style="--c:var(--rose)"><b class="n">5</b><div><small>AHEAD AT 15 · END IT WITH YI</small><h4>Max 4 deaths all game · mid outer → mid inner · be at 2+ towers.</h4>
+  <ul><li>Yi games with 0 deaths from 15 to 25 when ahead: <b class="up">100%</b> wins, over by about 23 min</li><li>Then the loop: <b>seed their jungle entrances</b> while Yi farms their camps → next objective → back to mid for the next tower</li></ul></div></div>
+ <div class="stp" style="--c:var(--mute)"><b class="n">!</b><div><small>DON'T</small><h4>Zyra is fragile. Don't stand where an assassin can reach you.</h4>
+  <ul><li>Move the fight away from your seeds and you lose your plants. Fight where your seeds are</li></ul></div></div>
+</div></section>
+
+<section class="view band" id="v-kit"><div class="wrap">
+ <h1 class="pg">Zyra kit</h1><p class="lead">Numbers from Riot's game files, patch 16.23.</p>
+ <div class="pf-card" style="margin-top:14px"><div class="tw"><table><tr><th>Ability</th><th>Exact values</th><th>Why it matters</th></tr>
+ <tr><td><b>Passive</b><br>Garden of Thorns</td><td>Drops seeds around her (base cycle 8 s, faster with level). Plants last <b>8 s</b> and hit for 12 + 4 per level + 20% AP <span class="tg f">FILES</span></td><td>Free seeds to grow. Fight near them</td></tr>
+ <tr><td><b>Q</b> Deadly Spines</td><td>800 range · 60/100/140/180/220 · cooldown 7.5→5 s <span class="tg f">FILES</span></td><td>Your poke. On a seed it grows a long-range Thorn Spitter</td></tr>
+ <tr><td><b>W</b> Rampant Growth</td><td>850 range · <b>2 charges</b> · recharge 17.5 s at rank 1 → 8.5 s at max rank · lasts <b>60 s</b> · reveals anyone who steps on it for <b>2 s</b> · a takedown refunds a whole charge, a minion kill 35% <span class="tg f">FILES</span></td><td><b>A free trap ward.</b> The duo's pivot-spot tool</td></tr>
+ <tr><td><b>E</b> Grasping Roots</td><td>1,100–1,150 range · root 1.0/1.25/1.5/1.75/2.0 s · cooldown 11 s · on a seed it grows a Vine Lasher (30% slow, stacks to 60%) <span class="tg f">FILES</span></td><td>The lockdown Yi needs</td></tr>
+ <tr><td><b>R</b> Stranglethorns</td><td>700 range · 500 radius · 200/300/400 · <b>1 s knock-up</b> · plants inside it get +50% health and much more damage <span class="tg f">FILES</span></td><td>The team-fight opener for Yi</td></tr>
+ <tr><td><b>Seeds</b></td><td>Vision bubble of about 400 · at most 8 at once (W seeds kept first) · enemies can stomp passive seeds after 1 s <span class="tg t">TEST</span></td><td>Mini wards in bushes</td></tr></table></div></div>
+ <div class="pf-card" style="margin-top:12px"><h3>Practice Tool checks still to do</h3><ol class="pf-list"><li>How far does a seed see? How long does the 2 s reveal really last?</li><li>Do plants follow the target hit by E?</li><li>Can the enemy see seeds in bushes and river?</li><li>How much damage do plants do to dragon, grubs and towers?</li><li>Does she keep dropping seeds while hiding in a bush?</li></ol></div>
+</div></section>
+
+<section class="view band" id="v-why"><div class="wrap">
+ <h1 class="pg">Why Zyra</h1><p class="lead">439 Master Yi jungle games, every player, ranked solo: how Yi does with each kind of support.</p>
+ <div class="pf-card" style="margin-top:14px"><div class="tw"><table><tr><th>Support type</th><th>Yi wins</th><th>Safe floor</th><th>Support ahead at 15</th><th>Support not ahead</th><th>Games</th></tr>
+ <tr><td><b class="up">Mage</b> (Zyra, Brand, Zilean…)</td><td><b>63%</b></td><td><b>53%</b></td><td>69%</td><td><b class="up">59%</b></td><td>60</td></tr>
+ <tr><td>Engage (Leona, Rakan…)</td><td>59%</td><td>51%</td><td><b class="up">82%</b></td><td class="dn">48%</td><td>100</td></tr>
+ <tr><td>Enchanter (Nami, Lulu…)</td><td>53%</td><td>46%</td><td>71%</td><td class="dn">44%</td><td>152</td></tr>
+ <tr><td>Catcher (Thresh, Pyke…)</td><td class="dn">47%</td><td>37%</td><td>47%</td><td>47%</td><td>68</td></tr></table></div>
+ <p class="pf-foot">Zyra on her own: Yi won <b>8 of 9</b> games with her, the best of any mage support. 9 games is a small sample. The type result (60 games) is the solid part.</p></div>
+</div></section>
+</main></div>
 <script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id), Z=window.ZD;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const sgn=v=>v==null?'–':(v>0?'+':'')+Math.round(v), mm=v=>{if(v==null)return'–';const m=Math.floor(v),s=Math.round((v-m)*60);return m+':'+String(s).padStart(2,'0')};
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.s).classList.add('on');try{localStorage.setItem('zh-tab',b.dataset.s)}catch(e){}});
-try{const t=localStorage.getItem('zh-tab');if(t)document.querySelector(`#nav button[data-s="${t}"]`)?.click()}catch(e){}
-if(!Z){document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="pending">Data file missing (data.js). Run zyra_build.py.</div>')}
-else{
-$('sub').textContent+=' Data '+Z.built+'.';
-/* ---------- YOU: win condition ---------- */
-const W=Z.wincon;
-$('wcsub').textContent=`what wins games for mage supports · ${W.n} ranked solo games (${W.zyra_n} on Zyra), Plat II to Challenger`;
-const rule=(n,r,ic,txt)=>`<div class="rule"><div class="hd">${ic} RULE ${n}</div><b>${esc(r.rule)}</b><div class="num">${r.met_win}%<small> wins when you do it</small></div><div class="bad">${r.not_win}% when you don't (${r.not_n} games)</div><div class="why">${txt}</div></div>`;
-$('wc').innerHTML=rule('1',W.deaths,'💀','Your biggest lever. Zyra has no escape: stay behind plants and Yi.')+'<div class="op">+</div>'+rule('2',W.dragon,'🐉','Same rule as Yi\'s card. Be at the pit with him, plants on the wall.')+'<div class="op">=</div>'+
- `<div class="both"><div class="hd">BOTH</div><div class="num">${W.both.win}%</div><b>wins</b><div class="why">${W.both.n} games did both</div></div>`;
-$('wcmore').innerHTML=`<table><tr><th>Habit</th><th>Win % when done</th><th>When not</th><th>Games done</th></tr>${['lane','d15','vision'].map(k=>`<tr><td>${esc(W[k].rule)}</td><td class="g">${W[k].met_win}%</td><td class="r">${W[k].not_win}%</td><td>${W[k].met_n}</td></tr>`).join('')}</table><p>Base win rate in this sample: ${W.base}%. These go with winning; they don't prove one causes the other. The death and dragon rules are the ones you control.</p>`;
-/* ---------- YOU: signature stats ---------- */
-const M=Z.me, S=M.sig_zyra||M.sig, E=Z.bench.elite, P=Z.bench.plat;
-const DEF=[['vision_pm','VISION SCORE / MIN',1,v=>v==null?'–':(+v).toFixed(2)],['wards_pm','WARDS PLACED / MIN',1,v=>v==null?'–':(+v).toFixed(2)],['control','CONTROL WARDS / GAME',1,v=>v==null?'–':Math.round(v)],
- ['d15','DEATHS BEFORE 15:00',-1,v=>v==null?'–':Math.round(v)],['lead15','GOLD VS ENEMY SUPPORT AT 15',1,sgn],['kp','KILL PARTICIPATION',1,v=>v==null?'–':Math.round(v)+'%'],
- ['first_roam','FIRST ROAM (MINUTE)',-1,v=>v==null?'–':(+v).toFixed(1)],['first_item','FIRST BIG ITEM (MINUTE)',-1,v=>v==null?'–':(+v).toFixed(1)],['dmg_pm','DAMAGE / MIN',1,v=>v==null?'–':Math.round(v)]];
+const sgn=v=>v==null?'–':(v>0?'+':'')+Math.round(v), mm=v=>{if(v==null)return'–';let m=Math.floor(v),s=Math.round((v-m)*60);if(s===60){m++;s=0}return m+':'+String(s).padStart(2,'0')};
+const KEYS={"Wukong":"MonkeyKing","Nunu & Willump":"Nunu","Renata Glasc":"Renata","LeBlanc":"Leblanc","Cho'Gath":"Chogath","Kha'Zix":"Khazix","Bel'Veth":"Belveth","Kai'Sa":"Kaisa","Vel'Koz":"Velkoz"};
+const ico=(n,c='ci')=>n?`<img class="${c}" src="assets/champ/${(KEYS[n]||n).replace(/[^A-Za-z]/g,'')}.png" alt="" onerror="this.remove()">`:'';
+/* ---- views (same hash routing as the Yi Hub) ---- */
+const VIEWS=[...document.querySelectorAll('.view')].map(v=>v.id.slice(2));
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='profile';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+ document.querySelectorAll('.rail a.nv').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelector('.brand').classList.toggle('on',h==='profile');$('main').scrollTop=0}
+addEventListener('hashchange',route);route();
+if(!Z){$('v-profile').querySelector('.wrap').insertAdjacentHTML('afterbegin','<div class="pend">Data file missing (data.js). Run zyra_build.py.</div>')}else{
+const W=Z.wincon,M=Z.me,B=Z.bench,E=B.elite,P2=B.plat,G=Z.games,OT=Z.onetricks||[];
+const eloOK=B.elo&&B.elo.n>=10, L=eloOK?B.elo:P2, LN=eloOK?(B.elo_name||'Bronze'):'Plat II';   /* L = "his elo" baseline */
+const S=(M.sig_zyra&&M.sig_zyra.n>=3)?M.sig_zyra:M.sig, onZyra=S===M.sig_zyra&&!!S;
+const f2=v=>v==null?'–':(+v).toFixed(2),f1=v=>v==null?'–':(+v).toFixed(1),f0=v=>v==null?'–':Math.round(v),fp=v=>v==null?'–':Math.round(v)+'%',fk=v=>v==null?'–':Math.round(v).toLocaleString();
+$('nvOt').textContent=OT.length||'';$('nvGr').textContent=G.length||'';
+if(!Z.public&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){$('lnkGrp').hidden=false;$('lnkYi').hidden=false}
+/* ---- profile ---- */
+$('pfChips').innerHTML=`<span>Solo rank <b>${esc(M.rank)}${M.lp!=null?' · '+M.lp+' LP':''}</b> (${M.rank_date})</span><span>Season <b>${M.rank_wl[0]}–${M.rank_wl[1]} (${(100*M.rank_wl[0]/Math.max(1,M.rank_wl[0]+M.rank_wl[1])).toFixed(1)}%)</b></span><span>Support games <b>${M.support_n}</b> · on Zyra <b>${M.zyra_n}</b></span>`;
+$('wcSub').textContent=`Do both and you win ${W.both.win}% of the time. From ${W.n} ranked games with a Zyra-type support (${W.zyra_n} on Zyra), Bronze to Challenger.`;
+$('wcK1').innerHTML=`${W.deaths.met_win}%<small> with 0–4 deaths</small>`;$('wcK2').textContent=`${W.deaths.not_win}% at 5+ deaths (${W.deaths.not_n} games)`;
+$('wcD1').innerHTML=`${W.dragon.met_win}%<small> when your team takes it</small>`;$('wcD2').textContent=`${W.dragon.not_win}% when they do`;
+$('wcB1').textContent=W.both.win+'%';$('wcB2').textContent='win rate';$('wcB3').textContent=`${W.both.n} games did both.`+(S?` You hit rule 1 in ${S.deaths_le4}% of your support games.`:'');
+$('wcMore').innerHTML=['lane','d15','vision'].map(k=>`<div class="rl2"><b>${W[k].met_win}%</b><span>${esc(W[k].rule)} <span class="mu">· ${W[k].not_win}% when not (${W[k].met_n} games did it)</span></span></div>`).join('')+`<p class="pf-foot">Base win rate in this sample: ${W.base}%. These go with winning; they don't prove cause. Deaths and the drake are the two you control.</p>`;
+const DEF=[['d','Deaths / game',1,f0,'The win-condition number. 4 or fewer.'],['vision_pm','Vision score / min',0,f2,'Wards placed, wards cleared, seeds that spot people.'],['wards_pm','Wards placed / min',0,f2,'Real wards only (seeds not counted). Aim for one a minute.'],['control','Control wards / game',0,f0,'One every time you go back to base.'],
+ ['d15','Deaths before 15:00',1,f0,'Early deaths give the enemy bot lane the game.'],['lead15','Gold vs enemy support at 15',0,sgn,'Poke wins lane: Q + plants.'],['kp','Kill participation',0,fp,'Be at the fights: your E and R start them.'],['dmg_pm','Damage / min',0,f0,'Zyra is a damage support. Plants do most of it.']];
 if(S){
- $('sigsub').textContent=M.sig_zyra?`your ${M.sig_zyra.n} Zyra games vs ${P.n} Plat II and ${E.n} elite Zyra games`:`your ${S.n} support games (other champions so far) vs ${P.n} Plat II and ${E.n} elite Zyra games`;
- $('sig').innerHTML=DEF.map(([k,t,dir,f])=>{const me=S[k],pl=P[k],el=E[k];const vs=[me,pl,el].filter(v=>v!=null);if(!vs.length)return'';
-  let lo=Math.min(...vs),hi=Math.max(...vs);const pad=(hi-lo||Math.abs(hi)||1)*.25;lo-=pad;hi+=pad;const x=v=>(v-lo)/(hi-lo)*100;
-  let lab='b-mid',txt='Near Plat II';if(me!=null&&el!=null&&pl!=null){const good=dir>0?me>=el:me<=el,bad=dir>0?me<pl:me>pl;if(good){lab='b-good';txt='Elite level'}else if(bad){lab='b-bad';txt='Below Plat II'}else{txt='Between Plat II and elite'}}
-  const lft=dir>0?'worse':'better', rgt=dir>0?'better':'worse';
-  return `<div class="sg"><div class="t">${t}</div><span class="badge ${lab}">${txt}</span><div class="v">${f(me)}</div><div class="cmp">Plat II <b>${f(pl)}</b> · elite <b>${f(el)}</b></div>
-  <div class="track">${pl!=null?`<i class="dot pl" style="left:${x(pl)}%"></i>`:''}${el!=null?`<i class="dot el" style="left:${x(el)}%"></i>`:''}${me!=null?`<i class="dot me" style="left:${x(me)}%"></i>`:''}</div><div class="ends"><span>${lft}</span><span>${rgt}</span></div></div>`}).join('');
- $('signote').textContent=M.sig_zyra?'':`Zyra games so far: ${M.zyra_n}. Until there are Zyra games, these come from your ${S.n} support games on other champions, so read them as habits (vision, wards, deaths), not Zyra skill. They switch to Zyra-only once Zyra games exist.`;
-}else{$('sig').innerHTML='<div class="pending">No support games yet. Play a few Zyra games and Shadow fills this in.</div>'}
-$('prof').innerHTML=`<div class="stat"><div class="l">Ranked solo (${M.rank_date})</div><div class="big2">${esc(M.rank)}</div><div class="l">${M.rank_wl[0]} wins, ${M.rank_wl[1]} losses</div></div>
- <div class="stat"><div class="l">Games pulled</div><div class="big2">${M.games}</div><div class="l">${M.roles.map(r=>r[0].replace('UTILITY','support').toLowerCase()+' '+r[1]).join(' · ')}</div></div>
- <div class="stat"><div class="l">Support games</div><div class="big2">${M.support_n}</div><div class="l">Zyra: <b class="${M.zyra_n?'g':'y'}">${M.zyra_n}</b></div></div>
- <div class="stat"><div class="l">Support games with 4 or fewer deaths</div><div class="big2">${S?S.deaths_le4+'%':'–'}</div><div class="l">first dragon taken: ${S?S.first_dragon+'%':'–'}</div></div>
- ${M.with_tj!=null?`<div class="stat"><div class="l">Support games with your Yi</div><div class="big2">${M.with_tj}</div><div class="l">Desktop only</div></div>`:''}`;
-
-/* ---------- CALL SHEET ---------- */
-const C=Z.call, CLS={engage:'Engage',enchanter:'Enchanter',catcher:'Catcher',mage:'Mage',other:'Other'};
-const PLAN={engage:'They win if they land the engage. Stand out of their jump range, keep a seed between you and them, and E them the moment they go in: your root stops the follow-up.',
- enchanter:'They out-sustain long trades. Win it early: short Q + plant pokes, then step back. Get your levels 2 and 3 first.',
- catcher:'Stand behind your minions so the hook has no line. A missed hook is your free trade window: Q + E right away.',
- mage:'A poke war. Plants on seeds out-trade them: fight on your seeds, never on theirs.',other:'Play your poke, stay out of range of their key spell, fight on your seeds.'};
-const CM=(()=>{const m={};const L={enchanter:'Nami Lulu Janna Soraka Sona Yuumi Karma Milio Seraphine Renata Taric',engage:'Leona Nautilus Rell Alistar Rakan Braum Poppy Maokai Sion Galio',catcher:'Thresh Blitzcrank Pyke Bard Senna Morgana',mage:"Zyra Brand Xerath Lux Vel'Koz Swain Neeko Hwei Ashe Zilean Heimerdinger Annie Elise Mel"};
- for(const k in L)L[k].split(' ').forEach(n=>m[n]=k);m['Tahm Kench']='engage';for(const n in C.supports)m[n]=m[n]||C.supports[n].cls;return m})();
-const SUPN=Object.keys(CM).sort(), JGS=Object.keys(C.junglers).sort();
-$('dl-sup').innerHTML=SUPN.map(n=>`<option value="${esc(n)}">`).join('');
-$('dl-jg').innerHTML=JGS.map(n=>`<option value="${esc(n)}">`).join('');
-const norm=v=>(v||'').toLowerCase().replace(/[^a-z]/g,'');
-const find=(v,list)=>{v=norm(v);if(v.length<2)return null;return list.find(n=>norm(n)===v)||list.find(n=>norm(n).startsWith(v))};
-function call(){
- const s=find($('esup').value,SUPN), j=find($('ejg').value,JGS);
- if(!s){$('cLane').innerHTML=`<h2>🌱 Lane <small>pick the enemy support</small></h2><table><tr><th>Their support type</th><th>Mage supports win</th><th>Gold at 15</th><th>Deaths before 15</th><th>Games</th></tr>${Object.entries(C.classes).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${CLS[k]||k}</td><td>${v.win}%</td><td>${sgn(v.lead15)}</td><td>${v.d15}</td><td>${v.n}</td></tr>`).join('')}</table><p class="why">From ${C.n_mage} ranked mage-support games.</p>`}
- else{const cl=CM[s]||'other', r=C.supports[s], k=C.classes[cl];
-  $('cLane').innerHTML=`<h2>🌱 Lane vs ${esc(s)} <small>${CLS[cl]} support</small></h2>${r?`<div class="grid"><div class="stat"><div class="l">Mage supports win</div><div class="big2 ${r.win>=52?'g':r.win<45?'r':''}">${r.win}%</div><div class="l">${r.n} games vs ${esc(s)}</div></div><div class="stat"><div class="l">Gold vs them at 15</div><div class="big2">${sgn(r.lead15)}</div></div><div class="stat"><div class="l">Deaths before 15</div><div class="big2">${r.d15}</div></div></div>`:
-  `<p class="dim">Fewer than 5 games vs ${esc(s)}, so this uses all ${CLS[cl].toLowerCase()} supports: mage supports win <b>${k?k.win:'–'}%</b>, gold at 15 <b>${k?sgn(k.lead15):'–'}</b> (${k?k.n:0} games).</p>`}
-  <div class="note" style="--c:var(--zy)"><b>Plan:</b> ${PLAN[cl]}</div>`}
- if(!j){const top=JGS.map(n=>[n,C.junglers[n]]).filter(x=>x[1].n>=15).sort((a,b)=>b[1].gank_pct-a[1].gank_pct).slice(0,8);
-  $('cJg').innerHTML=`<h2>🌲 Their jungler <small>pick one</small></h2><p class="dim">Junglers who get a bot-lane kill before 8:00 most often:</p><table><tr><th>Jungler</th><th>Bot kill before 8:00</th><th>Usually at</th><th>Games</th></tr>${top.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.gank_pct}%</td><td>${mm(v.gank_min)}</td><td>${v.n}</td></tr>`).join('')}</table>`}
- else{const v=C.junglers[j], seed=Math.max(1.5,(v.gank_min||5)-0.5);
-  $('cJg').innerHTML=`<h2>🌲 ${esc(j)} <small>their jungler</small></h2><div class="grid"><div class="stat"><div class="l">Gets a bot kill before 8:00</div><div class="big2 ${v.gank_pct>=50?'r':''}">${v.gank_pct}%</div><div class="l">of ${v.n} games</div></div><div class="stat"><div class="l">First bot kill usually at</div><div class="big2">${mm(v.gank_min)}</div></div></div>
-  <div class="note" style="--c:var(--y)"><b>Seed by ${mm(seed)}:</b> W seed in your river bush and tri-bush before ${mm(v.gank_min)}. If he shows there, back off and ping Yi: Yi is free on the other side of the map.</div>`}
- const sig=M.sig_zyra||M.sig;
- $('cJobs').innerHTML=`<h2>✅ Your 3 jobs this game</h2><div class="step" style="--c:#E8565B"><div class="n">1</div><div><b class="big">4 deaths or fewer</b><div class="why">${W.deaths.met_win}% wins vs ${W.deaths.not_win}%. You hit it in ${sig?sig.deaths_le4:'–'}% of your support games.</div></div></div>
- <div class="step" style="--c:#5AA9E6"><div class="n">2</div><div><b class="big">First dragon with Yi</b><div class="why">${W.dragon.met_win}% wins vs ${W.dragon.not_win}%. Ward the pit 1 minute before it spawns.</div></div></div>
- <div class="step" style="--c:#ffd166"><div class="n">3</div><div><b class="big">A ward every minute + a control ward every back</b><div class="why">Elite Zyras: ${E.wards_pm} wards/min and ${Math.round(E.control)} control wards a game.${sig?` You: ${sig.wards_pm} and ${Math.round(sig.control)}.`:''}</div></div></div>`;
- try{localStorage.setItem('zh-call',JSON.stringify([$('esup').value,$('ejg').value]))}catch(e){}
-}
-['esup','ejg'].forEach(i=>$(i).addEventListener('input',call));
-$('clrBtn').onclick=()=>{$('esup').value=$('ejg').value='';$('liveMsg').textContent='';call()};
-try{const v=JSON.parse(localStorage.getItem('zh-call')||'[]');$('esup').value=v[0]||'';$('ejg').value=v[1]||''}catch(e){}
-call();
-if(/^https?:$/.test(location.protocol)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
- $('liveBtn').style.display='';
- $('liveBtn').onclick=()=>{$('liveMsg').textContent='Asking Riot…';fetch('/api/live?id='+encodeURIComponent('WardTaxEvasion#IRS')).then(r=>r.json()).then(g=>{
-  if(!g.ok){$('liveMsg').innerHTML=`<span class="y">${esc(g.msg)}</span>`;return}
-  const en=g.enemies||[], s=en.find(p=>p.role==='UTILITY'), j=en.find(p=>p.role==='JUNGLE');
-  if(s)$('esup').value=s.name; if(j)$('ejg').value=j.name; call();
-  $('liveMsg').innerHTML=`<span class="g">Live game loaded (${g.side} side).</span> Enemy: ${en.map(p=>esc(p.name)+' ('+(p.role==='UTILITY'?'sup':p.role.slice(0,3).toLowerCase())+')').join(' · ')}`}).catch(()=>{$('liveMsg').innerHTML='<span class="r">Could not reach the hub server.</span>'})};
-}
-
-/* ---------- GAME REVIEW ---------- */
-const G=Z.games;
-$('rvsub').textContent=G.length?`your ${G.length} support games, newest first · compared with elite Zyras`:'';
-function top(a){const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>`${x[0]} (${x[1]})`).join(' and ')}
-function mapSvg(g){const s=v=>v/14820*200;const dots=g.deaths_at.filter(d=>d[1]!=null).map(d=>`<circle cx="${s(d[1])}" cy="${200-s(d[2])}" r="5" fill="#E8565B" stroke="#0b0f14"/><text x="${s(d[1])>150?s(d[1])-7:s(d[1])+7}" text-anchor="${s(d[1])>150?'end':'start'}" y="${200-s(d[2])+4}" font-size="9" fill="#e7edf3">${mm(d[0])}</text>`).join('');
- return `<svg viewBox="0 0 200 200" width="100%" style="max-width:230px;background:#0e1a12;border-radius:10px"><path d="M0 0 L200 200" stroke="#3b6f9a55" stroke-width="16"/><path d="M8 192 L8 8 L192 8" stroke="#ffffff26" stroke-width="7" fill="none"/><path d="M8 192 L192 192 L192 8" stroke="#ffffff26" stroke-width="7" fill="none"/><path d="M14 186 L186 14" stroke="#ffffff26" stroke-width="7"/><rect x="0" y="170" width="30" height="30" fill="#5AA9E644"/><rect x="170" y="0" width="30" height="30" fill="#E8565B44"/>${dots}</svg><div class="why">Blue base bottom-left. Red dots: where you died.</div>`}
-function review(i){
- document.querySelectorAll('.gi').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));const g=G[i];
- const row=(t,v,e,dir,f)=>{const good=v==null||e==null?null:(dir>0?v>=e:v<=e);return `<tr><td>${t}</td><td><b class="${good==null?'':good?'g':'r'}">${f(v)}</b></td><td>${f(e)}</td></tr>`};
- const f2=v=>v==null?'–':(+v).toFixed(2), f0=v=>v==null?'–':Math.round(v), fm=v=>v==null?'–':(+v).toFixed(1);
- const N=[];
- if(g.d>4)N.push(['var(--r)',`<b>${g.d} deaths.</b> Mage supports with 4 or fewer win ${W.deaths.met_win}%, with more ${W.deaths.not_win}%.${g.deaths_at.length?' Most were in '+top(g.deaths_at.map(d=>d[3]))+'.':''}`]);
- if(g.d15>E.d15)N.push(['var(--r)',`<b>${g.d15} deaths before 15:00</b> (elite Zyras: ${E.d15}). Early deaths leave Yi's bot side open.`]);
- if(g.first_dragon!==1)N.push(['var(--b)',`<b>Enemy took first dragon.</b> Teams that take it win ${W.dragon.met_win}%. Ward the pit a minute before it spawns and go with Yi.`]);
- if((g.vision_pm||0)<E.vision_pm*0.75)N.push(['var(--y)',`<b>Vision ${f2(g.vision_pm)}/min</b> (elite ${E.vision_pm}). Place a ward every minute and drop W seeds in river bushes.`]);
- if(!g.control)N.push(['var(--y)',`<b>No control ward.</b> Elite Zyras buy about ${Math.round(E.control)} a game: one every back.`]);
- if(g.lead15!=null&&g.lead15<0)N.push(['var(--r)',`<b>${sgn(g.lead15)} gold vs ${esc(g.vs)} at 15.</b> Lost lane: mage supports ahead at 15 win ${W.lane.met_win}%.`]);
- const GD=[];if(g.check.deaths)GD.push('4 deaths or fewer');if(g.check.dragon)GD.push('first dragon');if((g.kp||0)>=E.kp)GD.push(`kill participation ${g.kp}%`);if(g.lead15!=null&&g.lead15>=E.lead15)GD.push(`${sgn(g.lead15)} gold at 15`);
- $('rvbox').innerHTML=`<h2>${g.win?'<span class="g">Win</span>':'<span class="r">Loss</span>'} · ${esc(g.champ)} vs ${esc(g.vs||'?')} <small>${g.date} · ${esc(g.queue)} · ${g.mins} min · ${g.k}/${g.d}/${g.a}${g.with_tj?' · with your Yi':''}</small></h2>
- <div class="rv"><div>
-  <div class="grid" style="margin-bottom:8px"><div class="stat"><div class="l">💀 4 deaths or fewer</div><div class="big2 ${g.check.deaths?'g':'r'}">${g.check.deaths?'✓ Yes':'✗ '+g.d}</div></div><div class="stat"><div class="l">🐉 First dragon</div><div class="big2 ${g.check.dragon?'g':'r'}">${g.check.dragon?'✓ Yes':'✗ No'}</div></div></div>
-  ${GD.length?`<div class="note" style="--c:var(--g)"><b>Good:</b> ${GD.join(' · ')}</div>`:''}
-  ${N.slice(0,4).map(n=>`<div class="note" style="--c:${n[0]}">${n[1]}</div>`).join('')}
-  <table style="margin-top:8px"><tr><th>Stat</th><th>You</th><th>Elite Zyra</th></tr>
-  ${row('Vision score / min',g.vision_pm,E.vision_pm,1,f2)}${row('Wards placed / min',g.wards_pm,E.wards_pm,1,f2)}${row('Wards before 15:00',g.w15,E.w15,1,f0)}${row('Control wards',g.control,E.control,1,f0)}
-  ${row('Deaths before 15:00',g.d15,E.d15,-1,f0)}${row('Gold vs enemy support at 10',g.lead10,E.lead10,1,sgn)}${row('Gold vs enemy support at 15',g.lead15,E.lead15,1,sgn)}
-  ${row('Kill participation %',g.kp,E.kp,1,f0)}${row('First roam (minute)',g.first_roam,E.first_roam,-1,fm)}${row('First big item (minute)',g.first_item,E.first_item,-1,fm)}${row('Damage / min',g.dmg_pm,E.dmg_pm,1,f0)}</table>
-  <p class="why">Items: ${g.items.map(esc).join(', ')||'–'}. First roam and death places come from per-minute positions and kill events (coarse).</p>
- </div><div>${mapSvg(g)}<div class="why" style="margin-top:6px">${g.deaths_at.map(d=>mm(d[0])+' '+d[3]).join('<br>')||'No deaths'}</div></div></div>`;
-}
-if(!G.length){$('glist').innerHTML='<div class="pending">No support games yet.</div>'}
-else{
- $('glist').innerHTML=G.map((g,i)=>`<div class="gi" data-i="${i}" style="--c:${g.win?'var(--g)':'var(--r)'}"><div class="t1">${g.win?'Win':'Loss'} · ${esc(g.champ)}</div><div class="t2">${g.date} · ${esc(g.queue)} · ${g.mins} min</div>
-  <div class="t2">${g.k}/${g.d}/${g.a} · <span class="chk ${g.check.deaths?'ok':'no'}">${g.check.deaths?'✓':'✗'} deaths</span> · <span class="chk ${g.check.dragon?'ok':'no'}">${g.check.dragon?'✓':'✗'} dragon</span>${g.with_tj?' · with your Yi':''}</div></div>`).join('');
- document.querySelectorAll('.gi').forEach(el=>el.onclick=()=>review(+el.dataset.i));
- review(0);
-}
+ $('sgLead').textContent=(onZyra?`You against other Zyra supports on the same numbers: your ${S.n} Zyra games`:`You against Zyra supports on the same numbers: your ${S.n} support games so far (other champions, ${M.zyra_n} on Zyra)`)+` vs ${L.n} ${LN} Zyra games`+(eloOK?` (your elo), ${P2.n} Plat II games`:'')+` and ${E.n} games from the ${OT.length} top Zyra one-tricks (Master to Challenger, 150k+ mastery).`;
+ $('sgKey').innerHTML=`<span><i class="k-me"></i>You</span><span><i class="k-pl"></i>${LN} Zyras${eloOK?' (your elo)':''}</span>${eloOK?'<span><i class="k-p2"></i>Plat II Zyras</span>':''}<span><i class="k-ot"></i>Top one-tricks</span>`;
+ $('sgGrid').innerHTML=DEF.map(([k,n,low,f,note])=>{const me=S[k],pl=L[k],ot=E[k],p2=eloOK?P2[k]:null;if(me==null||ot==null)return'';
+  const vals=[me,ot].concat(pl==null?[]:[pl],p2==null?[]:[p2]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.25||1,a=lo-pad,b=hi+pad,x=v=>low?((b-v)/(b-a))*100:((v-a)/(b-a))*100;
+  const better=(p,q,tol=0)=>low?p<=q+Math.abs(q)*tol:p>=q-Math.abs(q)*tol,tier=better(me,ot,.03)?['One-trick level','#b8f29a']:pl==null?['Below one-tricks','#93a79a']:better(me,pl)?['Above '+LN,'#5fd6c8']:['Below '+LN,'#ff8a8c'];
+  return `<div class="sg" style="--tone:${tier[1]}"><div class="t"><h4>${n}</h4><span class="tag">${tier[0]}</span></div><div class="v">${f(me)}</div><div class="cmp">${pl==null?'':`${LN} <b>${f(pl)}</b> · `}${p2==null?'':`Plat II <b>${f(p2)}</b> · `}one-tricks <b>${f(ot)}</b></div>
+  <div class="trk">${pl==null?'':`<i class="mk pl" style="left:${x(pl)}%" title="${LN} Zyras: ${f(pl)}"></i>`}${p2==null?'':`<i class="mk p2" style="left:${x(p2)}%" title="Plat II Zyras: ${f(p2)}"></i>`}<i class="mk ot" style="left:${x(ot)}%" title="Top one-tricks: ${f(ot)}"></i><i class="mk me" style="left:${x(me)}%" title="You: ${f(me)}"></i></div>
+  <div class="ends"><span>worse</span><span>better</span></div><div class="nt">${note}</div></div>`}).join('');
+ if(!eloOK)$('sgGrid').insertAdjacentHTML('afterend',`<div class="pend">Bronze Zyra games are still downloading (${B.elo?B.elo.n:0} so far). Until there are 10, the "your elo" marker shows Plat II Zyras. This page updates itself.</div>`);
+ else if(!onZyra)$('sgGrid').insertAdjacentHTML('afterend',`<div class="pend">These are your habits from ${S.n} support games on other champions. They switch to Zyra-only after 3 Zyra games.</div>`);
+}else $('sgGrid').innerHTML='<div class="pend">No support games yet. Play Zyra and this fills in.</div>';
+$('wwTiles').innerHTML=[[W.deaths.met_win,'4 deaths or fewer',W.deaths.not_win+'% at 5+'],[W.dragon.met_win,'first drake',W.dragon.not_win+'% when they take it'],[W.lane.met_win,'ahead of their support at 15',W.lane.not_win+'% when behind'],[W.vision.met_win,'vision 2.5+ a minute',W.vision.not_win+'% below that']].map(t=>`<div><b>${t[0]}%</b><span>${t[1]}</span><em>${t[2]}</em></div>`).join('');
+const fix=[];if(S){
+ if(S.deaths_le4<50)fix.push(`<b>Deaths:</b> you finish with 4 or fewer in ${S.deaths_le4}% of your support games (median ${f0(S.d)} deaths). ${LN} Zyras: ${L.deaths_le4}%, one-tricks: ${E.deaths_le4}%.`);
+ if(S.vision_pm<L.vision_pm)fix.push(`<b>Vision:</b> ${f2(S.vision_pm)} a minute against ${f2(L.vision_pm)} for ${LN} Zyras and ${f2(E.vision_pm)} for one-tricks. A ward a minute, a W seed in every river bush.`);
+ if((S.control||0)<(L.control||0))fix.push(`<b>Control wards:</b> ${f0(S.control)} a game against ${f0(L.control)} (${LN}) and ${f0(E.control)} (one-tricks). Buy one every back.`);
+ if(S.kp<L.kp)fix.push(`<b>Be at the fights:</b> kill participation ${fp(S.kp)} against ${fp(L.kp)} (${LN}) and ${fp(E.kp)} (one-tricks).`);
+ if(!M.zyra_n)fix.push(`<b>Play Zyra:</b> 0 Zyra games so far. The first 10 are for learning the kit; judge results after that.`);}
+$('fixList').innerHTML=fix.map(x=>`<li>${x}</li>`).join('')||'<li>Nothing below your elo right now.</li>';
+$('pfFoot').textContent=`Data built ${Z.built}. Your games: ${M.games} pulled (${M.roles.map(r=>r[0].replace('UTILITY','support').toLowerCase()+' '+r[1]).join(', ')}). Baselines: ${B.elo?B.elo.n:0} Bronze, ${P2.n} Plat II and ${E.n} elite one-trick Zyra support games, ranked solo, 15 min or longer. Medians. Small samples are direction, not law.`;
+/* ---- call sheet ---- */
+const C=Z.call,CLS={engage:'Engage',enchanter:'Enchanter',catcher:'Catcher',mage:'Mage',other:'Other'};
+const PLAN={engage:'They win if they land the engage. Stand out of their jump range, keep a seed between you and them, and E them the moment they go in: your root stops the follow-up.',enchanter:'They out-sustain long trades. Win it early: short Q + plant pokes, then step back. Get levels 2 and 3 first.',catcher:'Stand behind your minions so the hook has no line. A missed hook is your free trade: Q + E right away.',mage:'A poke war. Plants on seeds out-trade them: fight on your seeds, never on theirs.',other:'Play your poke, stay out of range of their key spell, fight on your seeds.'};
+const CM=(()=>{const m={},Lc={enchanter:'Nami Lulu Janna Soraka Sona Yuumi Karma Milio Seraphine Renata Taric',engage:'Leona Nautilus Rell Alistar Rakan Braum Poppy Maokai Sion Galio',catcher:'Thresh Blitzcrank Pyke Bard Senna Morgana',mage:"Zyra Brand Xerath Lux Vel'Koz Swain Neeko Hwei Ashe Zilean Heimerdinger Annie Elise Mel"};for(const k in Lc)Lc[k].split(' ').forEach(n=>m[n]=k);m['Tahm Kench']='engage';for(const n in C.supports)m[n]=m[n]||C.supports[n].cls;return m})();
+const SUPN=Object.keys(CM).sort(),JGS=Object.keys(C.junglers).sort(),norm=v=>(v||'').toLowerCase().replace(/[^a-z]/g,''),find=(v,l)=>{v=norm(v);if(v.length<2)return null;return l.find(n=>norm(n)===v)||l.find(n=>norm(n).startsWith(v))};
+$('dl-sup').innerHTML=SUPN.map(n=>`<option value="${esc(n)}">`).join('');$('dl-jg').innerHTML=JGS.map(n=>`<option value="${esc(n)}">`).join('');
+function call(){const s=find($('esup').value,SUPN),j=find($('ejg').value,JGS);
+ if(!s)$('cLane').innerHTML=`<h3>Lane · pick the enemy support</h3><div class="tw"><table><tr><th>Their support type</th><th class="num">Mage supports win</th><th class="num">Gold at 15</th><th class="num">Deaths before 15</th><th class="num">Games</th></tr>${Object.entries(C.classes).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${CLS[k]||k}</td><td class="num">${v.win}%</td><td class="num">${sgn(v.lead15)}</td><td class="num">${v.d15}</td><td class="num">${v.n}</td></tr>`).join('')}</table></div>`;
+ else{const cl=CM[s]||'other',r=C.supports[s],k=C.classes[cl];$('cLane').innerHTML=`<h3>Lane vs ${esc(s)} · ${CLS[cl]} support</h3>${r?`<div class="kp"><div><small>${ico(s)}Mage supports win</small><b class="${r.win>=52?'up':r.win<45?'dn':''}">${r.win}%</b><small>${r.n} games</small></div><div><small>Gold vs them at 15</small><b>${sgn(r.lead15)}</b></div><div><small>Deaths before 15</small><b>${r.d15}</b></div></div>`:`<p class="mu">Fewer than 5 games vs ${esc(s)}, so this uses all ${CLS[cl].toLowerCase()} supports: mage supports win <b>${k?k.win:'–'}%</b>, gold at 15 <b>${k?sgn(k.lead15):'–'}</b> (${k?k.n:0} games).</p>`}<div class="note"><b>Plan:</b> ${PLAN[cl]}</div>`}
+ if(!j){const top=JGS.map(n=>[n,C.junglers[n]]).filter(x=>x[1].n>=15).sort((a,b)=>b[1].gank_pct-a[1].gank_pct).slice(0,8);$('cJg').innerHTML=`<h3>Their jungler · pick one</h3><div class="tw"><table><tr><th>Most bot kills before 8:00</th><th class="num">How often</th><th class="num">Usually at</th><th class="num">Games</th></tr>${top.map(([n,v])=>`<tr><td>${ico(n)}${esc(n)}</td><td class="num">${v.gank_pct}%</td><td class="num">${mm(v.gank_min)}</td><td class="num">${v.n}</td></tr>`).join('')}</table></div>`}
+ else{const v=C.junglers[j],seed=Math.max(1.5,(v.gank_min||5)-0.5);$('cJg').innerHTML=`<h3>${esc(j)} · their jungler</h3><div class="kp"><div><small>${ico(j)}Bot kill before 8:00</small><b class="${v.gank_pct>=50?'dn':''}">${v.gank_pct}%</b><small>of ${v.n} games</small></div><div><small>First one usually at</small><b>${mm(v.gank_min)}</b></div></div><div class="note" style="--c:#ffd166"><b>Seed by ${mm(seed)}:</b> W seed in your river bush and tri-bush before ${mm(v.gank_min)}. If he shows, back off and ping Yi: Yi is free on the other side of the map.</div>`}
+ $('cJobs').innerHTML=`<h3>Your 3 jobs this game</h3><div class="note" style="--c:var(--red)"><b>1 · 4 deaths or fewer.</b> ${W.deaths.met_win}% wins vs ${W.deaths.not_win}%.${S?` You hit it in ${S.deaths_le4}% of your support games.`:''}</div><div class="note" style="--c:var(--blue)"><b>2 · First drake with Yi.</b> ${W.dragon.met_win}% wins vs ${W.dragon.not_win}%. Ward the pit 1 minute before it spawns.</div><div class="note" style="--c:#ffd166"><b>3 · A ward every minute, a control ward every back.</b> One-tricks: ${f2(E.wards_pm)} wards a minute and ${f0(E.control)} control wards a game.${S?` You: ${f2(S.wards_pm)} and ${f0(S.control)}.`:''}</div>`;
+ try{localStorage.setItem('zh-call',JSON.stringify([$('esup').value,$('ejg').value]))}catch(e){}}
+['esup','ejg'].forEach(i=>$(i).addEventListener('input',call));$('clrBtn').onclick=()=>{$('esup').value=$('ejg').value='';$('liveMsg').textContent='';call()};
+try{const v=JSON.parse(localStorage.getItem('zh-call')||'[]');$('esup').value=v[0]||'';$('ejg').value=v[1]||''}catch(e){}call();
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){$('liveBtn').hidden=false;$('liveBtn').onclick=()=>{$('liveMsg').textContent='Asking Riot…';fetch('/api/live?id='+encodeURIComponent('WardTaxEvasion#IRS')).then(r=>r.json()).then(g=>{if(!g.ok){$('liveMsg').innerHTML=`<span style="color:#ffd166">${esc(g.msg)}</span>`;return}
+ const en=g.enemies||[],s=en.find(p=>p.role==='UTILITY'),j=en.find(p=>p.role==='JUNGLE');if(s)$('esup').value=s.name;if(j)$('ejg').value=j.name;call();$('liveMsg').innerHTML=`<span class="up">Live game loaded (${g.side} side).</span> Enemy: ${en.map(p=>esc(p.name)+' ('+(p.role==='UTILITY'?'sup':p.role.slice(0,3).toLowerCase())+')').join(' · ')}`}).catch(()=>{$('liveMsg').innerHTML='<span class="dn">Could not reach the hub server.</span>'})}}
+/* ---- maps ---- */
+function mapSvg(ds,big){const s=v=>v/14820*200;return `<svg class="dm-m" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0c1a10"/><path d="M0 0 L200 200" stroke="#2f6d8a66" stroke-width="16"/><path d="M8 192 L8 8 L192 8 M8 192 L192 192 L192 8" stroke="#ffffff22" stroke-width="7" fill="none"/><path d="M14 186 L186 14" stroke="#ffffff22" stroke-width="7"/><rect x="0" y="170" width="30" height="30" fill="#5aa9ff44"/><rect x="170" y="0" width="30" height="30" fill="#ff5b5b44"/>${ds.filter(d=>d[1]!=null).map(d=>`<circle cx="${s(d[1])}" cy="${200-s(d[2])}" r="${big?3.2:4.5}" fill="${d[0]<15?'#ffd166':'#ff5b5b'}" stroke="#08100b" stroke-width=".8"><title>${mm(d[0])} ${d[3]}</title></circle>`+(big?'':`<text x="${s(d[1])>150?s(d[1])-7:s(d[1])+7}" text-anchor="${s(d[1])>150?'end':'start'}" y="${200-s(d[2])+3}" font-size="8" fill="#e6efe2">${mm(d[0])}</text>`)).join('')}</svg>`}
+const top=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((x,y)=>y[1]-x[1])};
+/* ---- death map ---- */
+{const all=G.flatMap(g=>g.deaths_at),z=top(all.map(d=>d[3])),mx=z.length?z[0][1]:1,early=all.filter(d=>d[0]<15).length;
+ $('dmLead').textContent=`Every death from your ${G.length} support games: ${all.length} deaths. Yellow = before 15:00, red = after. Blue base is bottom-left.`;
+ $('dmMap').innerHTML=all.length?mapSvg(all,true):'<div class="pend">No deaths recorded yet.</div>';
+ $('dmSide').innerHTML=all.length?`<p class="dm-big">${z[0][0][0].toUpperCase()+z[0][0].slice(1)} is where you die most: ${z[0][1]} of ${all.length}.</p><p class="dm-tip">${early} deaths came before 15:00, ${all.length-early} after. Late deaths in their jungle and river are face-checks: send a W seed in first.</p><div class="dm-z">${z.map(([n,c])=>`<div><span>${n}</span><i style="width:${c/mx*100}%"></i><b>${c}</b></div>`).join('')}</div><div class="dm-k"><div><small>Deaths / game</small><b>${(all.length/Math.max(1,G.length)).toFixed(1)}</b></div><div><small>Before 15</small><b>${early}</b></div><div><small>After 15</small><b>${all.length-early}</b></div><div><small>Games</small><b>${G.length}</b></div></div>`:''}
+/* ---- game review ---- */
+$('rvsub').textContent=G.length?`Your ${G.length} support games, newest first, against ${LN} Zyras and the one-tricks.`:'No support games yet.';
+function review(i){document.querySelectorAll('.gi').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));const g=G[i];
+ const row=(t,k,low,f)=>{const v=g[k],e=E[k],l=L[k],good=v==null||l==null?null:(low?v<=l:v>=l),gr=v!=null&&e!=null&&(low?v<=e:v>=e);return `<tr><td>${t}</td><td class="num"><b class="${good==null?'':gr?'up':good?'':'dn'}">${f(v)}</b></td><td class="num">${f(l)}</td><td class="num">${f(e)}</td></tr>`};
+ const N=[];if(g.d>4)N.push(['var(--red)',`<b>${g.d} deaths.</b> 4 or fewer wins ${W.deaths.met_win}%, more wins ${W.deaths.not_win}%.${g.deaths_at.length?' Most were in '+top(g.deaths_at.map(d=>d[3])).slice(0,2).map(x=>x[0]+' ('+x[1]+')').join(' and ')+'.':''}`]);
+ if(g.first_dragon!==1)N.push(['var(--blue)',`<b>Enemy took the first drake.</b> Teams that take it win ${W.dragon.met_win}%.`]);
+ if((g.vision_pm||0)<L.vision_pm)N.push(['#ffd166',`<b>Vision ${f2(g.vision_pm)} a minute</b> (${LN} ${f2(L.vision_pm)}, one-tricks ${f2(E.vision_pm)}).`]);
+ if(!g.control)N.push(['#ffd166',`<b>No control ward.</b> One-tricks buy about ${f0(E.control)} a game.`]);
+ if(g.lead15!=null&&g.lead15<0)N.push(['var(--red)',`<b>${sgn(g.lead15)} gold vs ${esc(g.vs)} at 15.</b> Supports ahead at 15 win ${W.lane.met_win}%.`]);
+ const GD=[];if(g.check.deaths)GD.push('4 deaths or fewer');if(g.check.dragon)GD.push('first drake');if((g.kp||0)>=E.kp)GD.push('kill participation '+g.kp+'%');if(g.lead15!=null&&g.lead15>=E.lead15)GD.push(sgn(g.lead15)+' gold at 15');
+ $('rvbox').innerHTML=`<h3 class="rvh">${ico(g.champ)}<span class="${g.win?'up':'dn'}">${g.win?'Win':'Loss'}</span> · ${esc(g.champ)} vs ${esc(g.vs||'?')}<small>${g.date} · ${esc(g.queue)} · ${g.mins} min · ${g.k}/${g.d}/${g.a}${g.with_tj?' · with your Yi':''}</small></h3>
+ <div class="rv"><div><div class="kp"><div><small>Rule 1 · 4 deaths or fewer</small><b class="${g.check.deaths?'up':'dn'}">${g.check.deaths?'Yes':'No · '+g.d}</b></div><div><small>Rule 2 · first drake</small><b class="${g.check.dragon?'up':'dn'}">${g.check.dragon?'Yes':'No'}</b></div></div>
+ ${GD.length?`<div class="note" style="--c:#5fe0cf"><b>Good:</b> ${GD.join(' · ')}</div>`:''}${N.slice(0,4).map(n=>`<div class="note" style="--c:${n[0]}">${n[1]}</div>`).join('')}
+ <div class="tw"><table style="margin-top:8px"><tr><th>Stat</th><th class="num">You</th><th class="num">${LN} Zyras</th><th class="num">One-tricks</th></tr>${row('Vision score / min','vision_pm',0,f2)}${row('Wards placed / min','wards_pm',0,f2)}${row('Wards before 15:00','w15',0,f0)}${row('Control wards','control',0,f0)}${row('Deaths','d',1,f0)}${row('Deaths before 15:00','d15',1,f0)}${row('Gold vs their support at 10','lead10',0,sgn)}${row('Gold vs their support at 15','lead15',0,sgn)}${row('Kill participation %','kp',0,f0)}${row('First big item (minute)','first_item',1,f1)}${row('Damage / min','dmg_pm',0,f0)}</table></div>
+ <p class="pf-foot">Items: ${g.items.map(esc).join(', ')||'–'}. Teal = one-trick level, red = below ${LN}.</p></div>
+ <div>${mapSvg(g.deaths_at)}<p class="pf-foot">${g.deaths_at.map(d=>mm(d[0])+' '+d[3]).join('<br>')||'No deaths'}</p></div></div>`}
+if(G.length){$('glist').innerHTML=G.map((g,i)=>`<button class="gi" data-i="${i}" style="--c:${g.win?'#5fe0cf':'#ff8a8c'}">${ico(g.champ,'')||'<span></span>'}<span><b>${g.win?'Win':'Loss'} · ${esc(g.champ)}</b><small>${g.date} · ${esc(g.queue)} · ${g.k}/${g.d}/${g.a}</small><small><span class="${g.check.deaths?'ok':'no'}">${g.check.deaths?'✓':'✗'} deaths</span> · <span class="${g.check.dragon?'ok':'no'}">${g.check.dragon?'✓':'✗'} drake</span>${g.with_tj?' · with your Yi':''}</small></span></button>`).join('');
+ document.querySelectorAll('.gi').forEach(el=>el.onclick=()=>review(+el.dataset.i));review(0)}else $('rvbox').innerHTML='<div class="pend">Play a support game and it shows up here.</div>';
+/* ---- one-tricks ---- */
+$('otLead').textContent=`${OT.length} top NA Zyra support mains, ${E.n} of their ranked Zyra games. Your numbers next to your elo (${B.elo?B.elo.n:0} Bronze Zyra games), Plat II (${P2.n}) and them.`;
+const R=[['Win rate','win',0,fp],['Deaths / game','d',1,f0],['Games with 4 or fewer deaths','deaths_le4',0,fp],['Deaths before 15:00','d15',1,f0],['Team takes first drake','first_dragon',0,fp],['Vision score / min','vision_pm',0,f2],['Wards placed / min','wards_pm',0,f2],['Wards before 15:00','w15',0,f0],['Control wards / game','control',0,f0],['Gold vs their support at 10','lead10',0,sgn],['Gold vs their support at 15','lead15',0,sgn],['Kill participation','kp',0,fp],['First roam (minute)','first_roam',1,f1],['Roams by 7:00','roam_by_7',0,fp],['First big item (minute)','first_item',1,f1],['Damage / min','dmg_pm',0,f0]];
+const bel=B.elo&&B.elo.n?B.elo:null;
+$('otCmp').innerHTML=`<tr><th>Stat</th><th class="num">You${S?' ('+S.n+')':''}</th><th class="num">Bronze Zyras (${bel?bel.n:0})</th><th class="num">Plat II Zyras (${P2.n})</th><th class="num">One-tricks (${E.n})</th></tr>`+R.map(([t,k,low,f])=>{const me=S?S[k]:null,e=E[k],l=(bel||P2)[k],cls=me==null||e==null?'':(low?me<=e:me>=e)?'up':(l!=null&&(low?me>l:me<l))?'dn':'';return `<tr><td>${t}</td><td class="num"><b class="${cls}">${f(me)}</b></td><td class="num">${bel?f(bel[k]):'–'}</td><td class="num">${f(P2[k])}</td><td class="num">${f(e)}</td></tr>`}).join('');
+$('otNote').textContent=(onZyra?'Your column: your Zyra games.':`Your column: your ${S?S.n:0} support games on other champions until Zyra games exist.`)+(bel&&bel.n<10?` Bronze column has only ${bel.n} games so far; the download is still running.`:'')+' Teal = one-trick level, red = below your elo.';
+$('otList').innerHTML=`<tr><th>Player</th><th>Rank</th><th class="num">Zyra mastery</th><th class="num">Games</th><th class="num">Win</th><th class="num">Deaths</th><th class="num">Vision / min</th><th class="num">Kill part.</th><th class="num">Gold at 15</th><th class="num">Dmg / min</th></tr>`+OT.map(o=>`<tr><td><b>${esc(o.name)}</b></td><td>${esc(o.tier)} ${o.lp} LP</td><td class="num">${fk(o.points)}</td><td class="num">${o.n}</td><td class="num">${fp(o.win)}</td><td class="num">${f0(o.d)}</td><td class="num">${f2(o.vision_pm)}</td><td class="num">${fp(o.kp)}</td><td class="num">${sgn(o.lead15)}</td><td class="num">${f0(o.dmg_pm)}</td></tr>`).join('');
 }
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){let V0=null;setInterval(()=>fetch('/api/version').then(r=>r.json()).then(j=>{if(V0==null)V0=j.v;else if(j.v!==V0)location.reload()}).catch(()=>{}),5000)}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
