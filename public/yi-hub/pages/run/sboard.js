@@ -263,8 +263,11 @@
   }
   /* "How to do it" steps that a trainer can test become links that open it with the target loaded (Yi Hub only) */
   const TRAIN = ZY ? [] : [
-    [/full clear|clear route|smite the third camp|second clear/i, { kind: 'clear', hash: '#clear-trainer', name: 'Clear Trainer', target: 170, label: 'Full clear (pro does 2:44)' }],   /* trainer clock: the pro clears in 2:44-2:47, so 2:50 = within 6 s of him (3:15 is the in-game target) */
-    [/first clear|one clear route/i, { kind: 'card', hash: '#first-clear', name: 'First Clear card' }],
+    [/practi[sc]e your full clear|full clear until|tighten your first clear|smite the third camp|second clear/i, { kind: 'clear', hash: '#clear-trainer', name: 'Clear Trainer', target: 170, label: 'Full clear (pro does 2:44)' }],   /* trainer clock: the pro clears in 2:44-2:47, so 2:50 = within 6 s of him (3:15 is the in-game target) */
+    [/one clear route|first clear route/i, { kind: 'card', hash: '#first-clear', name: 'First Clear card' }],
+    [/lane pushed|pushed toward|lane that.s pushed/i, { kind: 'drill', k: 'ganks10', hash: '#pathing-review', name: 'Pathing review: your gank routes' }],
+    [/gank from the side|lane bush|not straight down/i, { kind: 'card', hash: '#pathing-review', name: 'Pathing review: how you walk into lanes' }],
+    [/their jungler (shows|is shown)|other side of the map|where their jungler/i, { kind: 'card', hash: '#jg-tracking', name: 'JG tracking: where their jungler usually is' }],
     [/q-?dodge|dodge|walk out of skillshots/i, { kind: 'card', hash: '#dodge-trainer', name: 'Dodge Trainer' }]];
   function trainFor(txt) { const m = TRAIN.find(t => t[0].test(txt)); return m ? m[1] : null; }
   function clearRuns(since) { let L = []; try { L = JSON.parse(localStorage.getItem('yiClearRuns') || '[]'); } catch (e) { } return L.filter(r => r.at >= since); }
@@ -278,6 +281,8 @@
     const T = trainFor(x); if (!T) return `<li>${esc(x)}</li>`;
     let prog = ''; if (T.kind === 'clear') { let D = null; try { D = JSON.parse(localStorage.getItem('hubDrill') || 'null'); } catch (e) { }
       if (D && D.kind === 'clear') { const R = clearRuns(D.since), g = R.filter(r => r.t <= D.target).length; prog = ` · <b>${Math.min(g, D.need)}/${D.need}</b> clean runs${g >= D.need ? ' ✓' : ''}`; } }
+    if (T.kind === 'drill') { const on = dGet().some(d => d.k === T.k), o2 = window.SB.stats.find(z => z.k === T.k);
+      return `<li>${esc(x)}<br><button class="sbTr" data-tr="${T.hash}">▸ ${esc(T.name)}</button> ${o2 ? `<button class="sbTr" data-adddr="${T.k}">${on ? '✓ vs AI drill: ' : '＋ vs AI drill: '}${esc(o2.label)}</button>` : ''}</li>`; }
     return `<li>${esc(x)}<br><button class="sbTr" data-tr="${T.hash}">▸ ${esc(T.name)}${T.target ? ` · target ${F.mn(T.target / 60)} loaded` : ''}</button><span class="sbTrP">${prog}</span></li>`;
   }
   function coachHTML(o) {
@@ -304,6 +309,7 @@
     const close = () => { p.remove(); removeEventListener('keydown', esc2); }; const esc2 = e => { if (e.key === 'Escape') close(); };
     p.querySelector('.x').onclick = close; addEventListener('keydown', esc2);
     p.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { const T = TRAIN.map(t => t[1]).find(t => t.hash === b.dataset.tr); if (T) { removeEventListener('keydown', esc2); openTrainer(T); } });
+    p.querySelectorAll('[data-adddr]').forEach(b => b.onclick = () => { const k = b.dataset.adddr; dGet().some(d => d.k === k) ? dDel(k) : dAdd(k); b.textContent = (dGet().some(d => d.k === k) ? '✓ vs AI drill: ' : '＋ vs AI drill: ') + ((window.SB.stats.find(z => z.k === k) || {}).label || k); });
     return true;
   }
   /* card titles -> board stats, so the stat cards' Wuju/Sprig bubbles can open the same coaching */
