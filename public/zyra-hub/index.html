@@ -476,6 +476,18 @@ $('wcK1').innerHTML=`${W.deaths.met_win}%<small> with 0–4 deaths</small>`;$('w
 $('wcD1').innerHTML=`${W.dragon.met_win}%<small> when your team takes it</small>`;$('wcD2').textContent=`${W.dragon.not_win}% when they do`;
 $('wcB1').textContent=W.both.win+'%';$('wcB2').textContent='win rate';$('wcB3').textContent=`${W.both.n} games did both.`+(S?` You hit rule 1 in ${S.deaths_le4}% of your support games.`:'');
 $('wcMore').innerHTML=['lane','d15','vision'].map(k=>`<div class="rl2"><b>${W[k].met_win}%</b><span>${esc(W[k].rule)} <span class="mu">· ${W[k].not_win}% when not (${W[k].met_n} games did it)</span></span></div>`).join('')+`<p class="pf-foot">Base win rate in this sample: ${W.base}%. These go with winning; they don't prove cause. Deaths and the drake are the two you control.</p>`;
+/* Rank estimate (TJ, Dec 7): "above Bronze" isn't precise. Measured groups are anchors on the ladder
+   (Bronze ~1.5, Plat II ~4.5, one-tricks ~7.5); a value between two anchors is placed between them and shown
+   as an estimate (≈ Gold). Past the one-tricks = one-trick level. Below the lowest anchor = below it. */
+const LAD=['Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'];
+function RANKEST(me,low,an,eloPos){const g=v=>low?-v:v,A=an.filter(a=>a.v!=null).map(a=>({p:a.p,n:a.n,g:g(a.v)})).sort((x,y)=>x.p-y.p),m=g(me),top=A[A.length-1];
+ for(let i=A.length-2;i>0;i--)if(A[i].g<A[i-1].g||A[i].g>A[A.length-1].g)A.splice(i,1);   // a middle group out of order (small sample): skip it
+ if(A.length<2||A[1].g<A[0].g)return null;
+ const tol=Math.abs(top.g)*.03;if(m>=top.g-tol)return{t:'One-trick level',k:'top',c:'#b8f29a'};
+ if(m<A[0].g)return{t:'Below '+A[0].n,k:'down',c:'#ff8a8c'};
+ for(let i=1;i<A.length;i++)if(m<A[i].g){const a=A[i-1],b=A[i],pos=a.p+(b.p-a.p)*((m-a.g)/((b.g-a.g)||1)),nm=LAD[Math.max(0,Math.min(9,Math.floor(pos)))];
+   const k=pos>=eloPos?'up':'down';return{t:'≈ '+nm+' level',k,c:k==='up'?'#5fd6c8':'#ff8a8c'};}
+ return null;}
 /* Goal line on every card (TJ, Dec 7): fixed targets where we have one, else the one-trick number */
 const GOALS={d:'4 or fewer deaths a game',wards_pm:'1 ward every minute',control:'1 control ward every time you back',d15:'2 or fewer deaths before 15:00'};
 function GOAL(k,ot,low,f){const g=GOALS[k]||(ot==null?'':`${f(ot)} or ${low?(/quest/.test(k)?'sooner':'fewer'):'more'} (one-trick level)`);return g?`<b class="goal">Goal: ${g}</b>`:'';}
@@ -488,7 +500,8 @@ if(S){
  $('sgGrid').innerHTML=DEF.map(([k,n,low,f,note])=>{const me=S[k],pl=L[k],ot=E[k],p2=eloOK?P2[k]:null;if(me==null||ot==null)return'';
   const vals=[me,ot].concat(pl==null?[]:[pl],p2==null?[]:[p2]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.25||1,a=lo-pad,b=hi+pad,x=v=>low?((b-v)/(b-a))*100:((v-a)/(b-a))*100;
   const better=(p,q,tol=0)=>low?p<=q+Math.abs(q)*tol:p>=q-Math.abs(q)*tol,tier=better(me,ot,.03)?['One-trick level','#b8f29a']:pl==null?['Below one-tricks','#93a79a']:better(me,pl)?['Above '+LN,'#5fd6c8']:['Below '+LN,'#ff8a8c'];
-  return `<div class="sg" style="--tone:${tier[1]}"><div class="t"><h4>${n}</h4><span class="tag">${tier[0]}</span></div><div class="v">${f(me)}</div><div class="cmp">${pl==null?'':`${LN} <b>${f(pl)}</b> · `}${p2==null?'':`Plat II <b>${f(p2)}</b> · `}one-tricks <b>${f(ot)}</b></div>
+  const RE=RANKEST(me,low,[{p:1.5,n:LN,v:pl},{p:4.5,n:'Plat II',v:p2},{p:7.5,n:'one-tricks',v:ot}],1.5);const gk=RE?RE.k:/^One/.test(tier[0])?'top':/^Above/.test(tier[0])?'up':'down';if(RE){tier[0]=RE.t;tier[1]=RE.c;}
+  return `<div class="sg" data-g="${gk}" style="--tone:${tier[1]}"><div class="t"><h4>${n}</h4><span class="tag">${tier[0]}</span></div><div class="v">${f(me)}</div><div class="cmp">${pl==null?'':`${LN} <b>${f(pl)}</b> · `}${p2==null?'':`Plat II <b>${f(p2)}</b> · `}one-tricks <b>${f(ot)}</b></div>
   <div class="trk">${pl==null?'':`<i class="mk pl" style="left:${x(pl)}%" title="${LN} Zyras: ${f(pl)}"></i>`}${p2==null?'':`<i class="mk p2" style="left:${x(p2)}%" title="Plat II Zyras: ${f(p2)}"></i>`}<i class="mk ot" style="left:${x(ot)}%" title="Top one-tricks: ${f(ot)}"></i><i class="mk me" style="left:${x(me)}%" title="You: ${f(me)}"></i></div>
   <div class="ends"><span>worse</span><span>better</span></div><div class="nt">${GOAL(k,ot,low,f)}${note}</div></div>`}).join('');
  if(!eloOK)$('sgGrid').insertAdjacentHTML('afterend',`<div class="pend">Bronze Zyra games are still downloading (${B.elo?B.elo.n:0} so far). Until there are 10, the "your elo" marker shows Plat II Zyras. This page updates itself.</div>`);
@@ -917,4 +930,4 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
   el.innerHTML=`<div class="pfs-k">Profile</div><div class="pfs-list">${L.map(p=>`<button class="pfs${p.id===CUR?' on':''}" data-id="${esc(p.id)}" title="${esc(p.id)}"><img src="assets/champ/${ckey(p.main)}.png" alt=""><span>${esc(p.name)}<small>#${esc(p.tag)}</small></span></button>`).join('')}<button class="pfs add" id="pfsAdd" title="Add an account">＋</button></div><div class="pfs-help" id="pfsHelp" hidden>Send Shadow the account's Riot ID (like <b>Name#TAG</b>). Shadow pulls its last 100 ranked games and adds it here.</div>`;}
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',apply);else apply();
 })();
-</script><script src="sprig.js?v=1207d"></script><script src="grade.js?v=1207b"></script><script src="tools.js?v=1207a"></script><script src="ztools.js?v=1207a"></script></body></html>
+</script><script src="sprig.js?v=1207d"></script><script src="grade.js?v=1207c"></script><script src="tools.js?v=1207a"></script><script src="ztools.js?v=1207a"></script></body></html>
