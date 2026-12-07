@@ -457,4 +457,4 @@ $('otList').innerHTML=`<tr><th>Player</th><th>Rank</th><th class="num">Zyra mast
 }
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){let V0=null;setInterval(()=>fetch('/api/version').then(r=>r.json()).then(j=>{if(V0==null)V0=j.v;else if(j.v!==V0)location.reload()}).catch(()=>{}),5000)}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+</script><script src="sprig.js?v=1207a"></script></body></html>
