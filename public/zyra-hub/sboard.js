@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v5: 'Why your lead at 15' restyled like the cards; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v6: DO THIS on the lead = your single biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -159,6 +159,7 @@
   #leadWhy .lwHero .tg{display:inline-block;margin-bottom:4px;padding:3px 10px;border-radius:999px;background:var(--lc);color:#07090c;font:800 11.5px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
   #leadWhy .lwHero .gl{font:700 13.5px system-ui,sans-serif;color:var(--lc)}#leadWhy .lwHero .sub{font-size:12.5px;color:#9aa6b6;margin-top:2px}
   #leadWhy .lwHero .do{grid-column:1/-1;padding:7px 11px;border-radius:8px;background:color-mix(in srgb,var(--lc) 14%,transparent);border-left:3px solid var(--lc);color:#fff;font-weight:700;font-size:14px}
+  #leadWhy .lwHero .do small{display:block;margin-top:4px;font:500 12.5px/1.45 system-ui,sans-serif;color:#c9d1dc}
   #leadWhy .lwHero .do span{display:block;font:800 10px Consolas,monospace;letter-spacing:.16em;color:var(--lc);margin-bottom:2px}
   #leadWhy .lwHero .co{border:1.5px solid ${C2};background:none;color:${C2};border-radius:6px;padding:5px 12px;font:800 11px Consolas,monospace;letter-spacing:.12em;cursor:pointer;white-space:nowrap}#leadWhy .lwHero .co:hover{background:${C2};color:#0a0a0a}
   #leadWhy.lwUp h3{font-size:15px!important;color:#c9d1dc}
@@ -242,8 +243,9 @@
     else if (c.win_hit == null && c.n_hit < 3) lead = `You've hit the goal in only <b>${c.n_hit} of ${c.n}</b> games, too few to compare wins yet.`;
     const wl = c.in_wins != null && c.in_losses != null ? `<p>Your number in wins: <b>${fm(o, c.in_wins)}</b> · in losses: <b>${fm(o, c.in_losses)}</b>.</p>` : '';
     const steps = STEPS[o.k] || (TXT[o.k] ? [TXT[o.k][1]] : []);
+    const lv = o.k === 'gd15' ? leverText() : null;
     return `<h6>${WHO.toUpperCase()}'S COACHING · ${esc(o.label)}</h6>
-      ${TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : ''}
+      ${lv ? `<div class="sbDo"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div><p>${esc(lv.why)}</p>` : TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : ''}
       <p><b>Goal:</b> ${goalTxt} (${c.goal === o.groups.ot ? 'one-trick level' : 'your win condition'}). You're at <b>${fm(o, o.me)}</b> and hit it in <b>${c.n_hit} of ${c.n}</b> games.</p>
       ${lead ? `<p>${lead}</p>` : ''}${wl}
       ${steps.length ? `<h6 style="margin-top:10px">HOW TO GET BETTER</h6><ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
@@ -262,6 +264,36 @@
     'kill participation': 'kp', 'damage / min': 'dpm', 'gold at 15': 'g15', 'jungle cs at 10': 'jcs10', 'jungle cs at 8': 'jcs8', 'cs at 15': 'cs15', 'level 4': 'lvl4', 'first back': 'back' };
   function keyFor(title) { const t = String(title || '').toLowerCase().trim(); const k = ALIAS[t] || (window.SB && (window.SB.stats.find(o => o.label.toLowerCase() === t) || {}).k);
     return k && window.SB.stats.find(o => o.k === k && o.coach) ? k : null; }
+  /* the single biggest lever by 15:00, from stat_board.py's lever (gold lost to each leak vs the one-tricks) */
+  function leverText() {
+    const L = window.SB && window.SB.lever; if (!L) return null; const g = L.gold, n = v => Math.round(v).toLocaleString(), ot = ZY ? 'one-trick Zyras' : 'one-trick Yis';
+    const rest = Object.entries(g).filter(([k]) => k !== L.pick).map(([k, v]) => `${({ deaths: 'deaths', farm: ZY ? 'income' : 'farm', fights: 'fights' })[k]} ${n(v)}`).join(', ');
+    let act = '', why = '';
+    if (L.pick === 'fights') {
+      act = ZY ? 'Be in more early fights: land E on whoever your ADC is trading with.' : 'Gank more after your first clear: hit the lane that\'s pushed toward their tower.';
+      why = `${ot} take part in ${L.ka_ot} kills by 15, you take part in ${L.ka_me} (${L.k_me} vs ${L.k_ot} kills). That's about ${n(g.fights)} gold a game.` +
+        (L.d_me <= L.d_ot ? ` You already die less than them (${L.d_me} vs ${L.d_ot}) and farm close to their pace, so turn that tempo into kills.` : '');
+    } else if (L.pick === 'farm') {
+      if (ZY && L.quest && L.quest[0] && L.quest[1]) { act = 'Finish your support item quest sooner: poke with Q and plants on every trade.';
+        why = `You finish it at ${F.mn(L.quest[0])}, ${ot} at ${F.mn(L.quest[1])}. Their income by 15 is about ${n(g.farm)} gold higher than yours.`; }
+      else if (L.curve) { const c = L.curve, g8 = c.jcs8[1] - c.jcs8[0], g15 = c.cs15[1] - c.cs15[0];
+        act = g15 > g8 + 2 ? 'Fix your pathing between 10 and 15: after every gank or objective, walk to the next camp that\'s up.' : 'Tighten your first clear: full clear by 3:15, no detours.';
+        why = `You're ${g8 <= 1 ? 'even' : g8 + ' CS behind'} at 8 (${c.jcs8[0]} vs ${c.jcs8[1]}) but ${g15} behind by 15 (${c.cs15[0]} vs ${c.cs15[1]}). That's about ${n(g.farm)} gold a game.`; }
+      else { act = 'Farm more between fights.'; why = `About ${n(g.farm)} gold a game behind ${ot} in farm by 15.`; }
+    } else {
+      const W = L.where || {}, top = L.wtop, k = W[top] || 0, txt = {
+        'their jungle': 'You\'re getting caught in their jungle: ward the entrance before you invade, or skip it without lane priority.',
+        'river': 'You\'re dying in the river: ward it before you walk through, and path along your own side.',
+        'bot lane': ZY ? 'You\'re dying in bot lane: when their jungler isn\'t on the map, stand behind your ADC and ward the tribush.' : 'You\'re dying in bot lane: only gank bot when their jungler is shown elsewhere.',
+        'top lane': ZY ? 'You\'re dying top side: don\'t roam there without vision.' : 'You\'re dying top side: check where their jungler is before ganking top.',
+        'mid lane': 'You\'re dying around mid: cross it only when mid is pushed.',
+        'your jungle': 'You\'re getting invaded: ward your buff entrances and back off when they show three.' };
+      act = txt[top] || 'Cut your early deaths.';
+      why = `${k} of your ${L.deaths} early deaths were in ${top}${L.solo ? `, ${L.solo} with nobody near you` : ''}${L.by_jg ? `, ${L.by_jg} with their jungler involved` : ''}. You die ${L.d_me} times before 15, ${ot} ${L.d_ot}: about ${n(g.deaths)} gold a game.`;
+    }
+    why = why.charAt(0).toUpperCase() + why.slice(1);
+    return { act, why: why + (rest ? ` Other leaks: ${rest} gold.` : '') + ` From your last ${L.games} games.` };
+  }
   function upgradeLead() {
     const el = document.getElementById('leadWhy'); if (!el || el.hidden || !el.querySelector('.lwc') || el.querySelector('.lwHero')) return;
     const h3 = el.querySelector('h3'), m = /is\s*([+−-]?[\d,]+)/.exec(h3 ? h3.firstChild.textContent : ''); if (!m) return;
@@ -275,7 +307,7 @@
       <div><span class="tg">${esc(tag)}</span><div class="gl">${goal != null ? `Goal: ${F.pm(goal)} or more vs ${OPP} at 15 (one-trick level)` : `Gold vs ${OPP} at 15`}</div>
         <div class="sub">${c ? `You hit it in ${c.n_hit} of ${c.n} games${c.win_hit != null && c.win_miss != null ? ` · won ${c.win_hit}% when you did, ${c.win_miss}% when you didn't` : ''}.` : ''}</div></div>
       ${c ? '<button class="co">COACHING ▸</button>' : '<span></span>'}
-      <div class="do"><span>DO THIS</span>${esc((TXT.gd15 || [])[1] || 'Don\'t die before 15.')} Your deaths are the red bars on the right: cut those and the lead grows by itself.</div>`;
+      ${(() => { const lv = leverText(); return lv ? `<div class="do"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}<small>${esc(lv.why)}</small></div>` : `<div class="do"><span>DO THIS</span>${esc((TXT.gd15 || [])[1] || '')}</div>`; })()}`;
     el.insertBefore(hero, h3); const cb = hero.querySelector('.co'); if (cb) cb.onclick = () => coach('gd15');
     el.querySelectorAll('.lwe').forEach(e => { e.style.color = /[−-]/.test(e.textContent) ? RED2 : C; });
     el.querySelectorAll('.lwp>div').forEach(d => { const b = d.querySelector('b'); if (!b) return; const t = b.textContent.trim(), pc = /%$/.test(t), v = parseFloat(t.replace(/[−]/, '-').replace(/[+,%]/g, ''));
