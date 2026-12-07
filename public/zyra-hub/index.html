@@ -224,6 +224,8 @@ td img.ci,.ci{width:26px;height:26px;border-radius:50%;vertical-align:-7px;margi
 .pf-card h3.rvh{font:800 28px/1.1 "Barlow Condensed";margin:0 0 10px;text-transform:none;letter-spacing:0;color:var(--ink)}.pf-card h3.rvh small{font:400 13.5px "IBM Plex Sans";color:var(--mute);margin-left:8px}
 .pend{border:1px dashed #ffd16688;color:#ffd166;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:10px}
 .dmap{border-color:var(--line)!important}.dm-z div{grid-template-columns:120px minmax(0,1fr) 44px}
+.pf-cols.cs2{grid-template-columns:1fr 1fr}@media(max-width:900px){.pf-cols.cs2{grid-template-columns:1fr}}
+#otCmp{min-width:600px}#otList{min-width:760px}.tw{-webkit-overflow-scrolling:touch}
 </style></head><body>
 <div class="app">
 <nav class="rail" id="rail" aria-label="Hub">
@@ -287,7 +289,7 @@ td img.ci,.ci{width:26px;height:26px;border-radius:50%;vertical-align:-7px;margi
    <div><label for="ejg">Enemy jungler</label><input id="ejg" list="dl-jg" placeholder="e.g. Kayn"></div>
    <button class="btn" id="liveBtn" hidden>Load my live game</button><button class="btn ghost" id="clrBtn">Clear</button></div>
   <datalist id="dl-sup"></datalist><datalist id="dl-jg"></datalist><div class="msg" id="liveMsg"></div></div>
- <div class="pf-cols" style="grid-template-columns:1fr 1fr"><div class="pf-card" id="cLane"></div><div class="pf-card" id="cJg"></div></div>
+ <div class="pf-cols cs2"><div class="pf-card" id="cLane"></div><div class="pf-card" id="cJg"></div></div>
  <div class="pf-card" id="cJobs" style="margin-top:12px"></div>
 </div></section>
 
