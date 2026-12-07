@@ -2,7 +2,8 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\run\tour.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-05 by Shadow (v3: '▶ Wuju' explain button on every box, lines in explain.js)
+   Last edited:  2026-12-07 by Shadow (WUJU ▸ buttons: simple text box with Wuju in the corner, like Sprig)
+   Prev edited:  2026-12-05 by Shadow (v3: '▶ Wuju' explain button on every box, lines in explain.js)
    What it does: PRESENTER TOURS. Wuju stands big on the right side of the
                  screen (about 60% of its height) and teaches how to USE each page:
                    - the page slides over to make room for him, the camera scrolls
@@ -478,12 +479,54 @@
         const lab = (own && own.length < 40 ? own : (S.tag || 'explain')).toLowerCase(); b.dataset.tip = 'Wuju explains: ' + lab; b.setAttribute('aria-label', 'Wuju explains: ' + lab); b.__box = el;
         b.dataset.key = C.key + '|' + lab + '|' + (S.t.startsWith('all:') ? [...D.d.querySelectorAll(S.t.slice(4))].indexOf(el) : 0);
         const step = Object.assign({}, S, { el, t: S.t.startsWith('all:') ? S.t.slice(4) : S.t, tag: lab.toUpperCase(), ntag: S.tag });
-        b.onclick = async ev => { ev.preventDefault(); ev.stopPropagation(); await play({ key: C.key, title: C.title, frame: C.frame, route: C.route, single: true, steps: [step] }); qMark(b); };
+        b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); simpleExplain(step, b); qMark(b); };   // 2026-12-07: simple text box, like Sprig
         const gl = D.d.createElement('div'); gl.className = 'wjGlow'; b.__glow = gl; el.appendChild(gl);
         b.onmouseenter = () => gl.classList.add('hot'); b.onmouseleave = () => gl.classList.remove('hot');
         el.appendChild(b); qState(b);
       }
     }
+  }
+
+  /* ---------- simple explain (TJ, Dec 7: "like Sprig, a simple text box makes more sense") ----------
+     Wuju walks into the bottom-right corner, points, and one text box beside him says what the box is
+     for. Tap Wuju, the x, or press Esc to close. Full tours and the Coaching Run are unchanged. */
+  const SXCSS = `.wjSx{position:fixed;z-index:2147483080;max-width:min(440px,calc(100vw - 24px));padding:13px 16px 11px;border-radius:14px;background:#0b0e13f4;border:1px solid #c8aa6e;
+      color:#e8e2d2;font:500 15.5px/1.5 Inter,system-ui,sans-serif;box-shadow:0 12px 34px #000c,0 0 18px #ff3df233;animation:wjSxIn .2s ease-out}
+    .wjSx .who{font:800 11px Consolas,monospace;letter-spacing:.18em;color:#ff7af6;text-shadow:0 0 6px #ff3df2}.wjSx .tg{margin-left:8px;font:700 11px Consolas,monospace;letter-spacing:.12em;color:#7ff6ff}
+    .wjSx .x{position:absolute;top:8px;right:10px;border:0;background:none;color:#8d97a6;font:700 15px system-ui;cursor:pointer}
+    .wjSx .tx{margin-top:6px}.wjSx .tx b{color:#f0d79a}
+    .wjSx .ft{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:9px;font:600 12px Inter,system-ui,sans-serif;color:#8d97a6}
+    .wjSx .ft button{border:1px solid #ff3df2;background:none;color:#ff7af6;border-radius:5px;padding:2px 9px;font:700 11px Consolas,monospace;letter-spacing:.1em;cursor:pointer}
+    @keyframes wjSxIn{from{opacity:0;transform:translateY(6px)}}
+    html.wjSxOn #wjFullBtn,html.wjSxOn #wuTourBtn,html.wjSxOn #wuRunBtn,html.wjSxOn #yiSkin,html.wjSxOn #wjDock{display:none!important}`;
+  let SX = null;
+  function closeSimple() { if (!SX) return; const o = SX; SX = null; o.box.remove(); if (o.A) try { o.A.kill(); } catch (e) { } if (o.glow) o.glow.classList.remove('hot');
+    removeEventListener('keydown', o.key); closeNotes(); document.documentElement.classList.remove('wjSxOn'); }
+  async function simpleExplain(S, b) {
+    if (T) return; closeSimple(); qStyle(document);
+    if (!document.getElementById('wjSxCss')) { const st = document.createElement('style'); st.id = 'wjSxCss'; st.textContent = SXCSS; document.head.appendChild(st); }
+    const phone = PHONEQ.matches && !matchMedia('(orientation:landscape) and (max-height:500px)').matches;
+    try { S.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
+    const glow = b.__glow; if (glow) glow.classList.add('hot');
+    const n = notesFor(S), tag = String(S.tag || '').replace(/</g, '&lt;');
+    const box = document.createElement('div'); box.className = 'wjSx';
+    box.innerHTML = `<button class="x" title="Close (Esc)">✕</button><span class="who">WUJU</span><span class="tg">${tag}</span><div class="tx">${String(S.say || '').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<b>$1</b>')}</div>` +
+      `<div class="ft">${n ? '<button data-a="n">DEEP NOTES ▸</button>' : ''}<span>tap Wuju, ✕ or Esc to close</span></div>`;
+    const h = innerHeight * (phone ? .26 : .4);
+    Object.assign(box.style, phone ? { left: '12px', right: '12px', bottom: (h + 16) + 'px' } : { right: Math.round(h * .55 + 40) + 'px', bottom: Math.round(h * .35) + 'px' });
+    document.documentElement.appendChild(box); document.documentElement.classList.add('wjSxOn');
+    const key = e => { if (e.key === 'Escape') closeSimple(); };
+    SX = { box, glow, key, A: null }; addEventListener('keydown', key);
+    box.querySelector('.x').onclick = closeSimple;
+    const nb = box.querySelector('[data-a=n]'); if (nb) nb.onclick = () => openNotes(n, S);
+    const W = window.WUJU; if (!W || !W.Actor) return;
+    try {
+      W.killAll && W.killAll(); const me = SX, A = new W.Actor(document.documentElement, { fixed: true, k: h / 600, dismissable: false });
+      me.A = A; A.el.style.zIndex = 2147483050; A.el.style.cursor = 'pointer'; A.el.title = 'Close'; A.el.onclick = e => { e.stopPropagation(); closeSimple(); };
+      await A.ready([clipName('point'), 'walk']); if (SX !== me) return A.kill();
+      const x = innerWidth - h * .3, y = innerHeight - 6; A.at(innerWidth + 140, y); A.flip && A.flip(false);
+      await A.walkTo(x, 700); if (SX !== me || !A.alive) return; A.show(clipName('point'), { loop: true });
+    } catch (e) { }
   }
   setInterval(sectionButtons, 1500);
   window.WJ_TOUR_DEBUG = { reset: () => { CAM.s = 1; CAM.tx = 0; CAM.ty = 0; mainEl().style.transform = ''; }, find, docOf, frame, spot, chapters, route, routeFrame };
