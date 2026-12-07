@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\grade.js  and  duo\zyra-hub\grade.js (same file)
    Made by:      Shadow (Claude)
-   Last edited:  2026-12-07 by Shadow (v6: side ornaments on the stat grid; v5: ≈ rank cards in their rank's material - metal sheen for Iron-Platinum, cut gem + sparkle for Emerald and up)
+   Last edited:  2026-12-07 by Shadow (v7: ornament SVG exported for sboard.js arrows; v6: side ornaments; v5: ≈ rank cards in their rank's material - metal sheen for Iron-Platinum, cut gem + sparkle for Emerald and up)
    What it does: Makes the colour grades loud and rewarding (TJ: "a sense of
                  satisfaction ... like a dopamine hit"):
                  - every signature-stat card is graded from its tag:
@@ -73,14 +73,8 @@
   .sg.gRk .nt b.goal{color:var(--m2)!important}
   @media (prefers-reduced-motion:reduce){.sg.gRk::before,.sg.gRk .tag,.sg.gRk .v,.sg.gRk .tag::after{animation:none!important}}
 
-  /* side ornaments on the stat grid (TJ, Dec 7): hextech gold for Yi, vine + thorn for Zyra */
-  #sgGrid{position:relative}
-  #sgGrid::before,#sgGrid::after{content:"";position:absolute;top:50%;width:22px;height:54px;margin-top:-27px;pointer-events:none;z-index:2;
-    background:no-repeat center/contain url("data:image/svg+xml,${ORN}");filter:drop-shadow(0 0 6px ${C.top}aa);animation:ornPulse 3.2s ease-in-out infinite}
-  #sgGrid::before{left:-26px}
-  #sgGrid::after{right:-26px;transform:scaleX(-1)}
-  @keyframes ornPulse{50%{filter:drop-shadow(0 0 12px ${C.top})}}
-  @media (max-width:760px){#sgGrid::before,#sgGrid::after{display:none}}
+  /* side ornaments: drawn by sboard.js as the view arrows (GRADE.ORN) */
+
   .sg.g-pop{animation:grPop .9s ease-out}
   @keyframes grPop{0%{transform:scale(1)}25%{transform:scale(1.045)}60%{transform:scale(.99)}100%{transform:scale(1)}}
   #grBoard{margin:6px 0 14px;padding:14px 16px;border-radius:14px;border:2px solid var(--bc);background:linear-gradient(90deg,color-mix(in srgb,var(--bc) 12%,#0d1218),#0d1218 70%);
@@ -162,6 +156,6 @@
       e.style.cssText = `left:${x}px;top:${y}px;background:${cols[i % 4]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d + 140}px;--r:${Math.random() * 720 - 360}deg;--d:${900 + Math.random() * 700}ms`;
       document.body.appendChild(e); setTimeout(() => e.remove(), 1800); }
   }
-  window.GRADE = { run, burst };
+  window.GRADE = { run, burst, ORN };
   setInterval(run, 1200); addEventListener('hashchange', () => setTimeout(run, 400));
 })();
