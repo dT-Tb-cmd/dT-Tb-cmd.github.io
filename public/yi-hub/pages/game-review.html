@@ -3,7 +3,8 @@
   Project:      digital me > Shadow LoL coach app > Yi Hub
   File:         yi-hub\pages\game-review.html
   Made by:      Shadow (Claude), for TJ
-  Last edited:  2026-12-05 by Shadow (v3: win-chance line, 3 moments micro/macro/enemy view/next 28 s/root cause,
+  Last edited:  2026-12-07 by Shadow (+ Camera review button)
+  Prev edited:  2026-12-05 by Shadow (v3: win-chance line, 3 moments micro/macro/enemy view/next 28 s/root cause,
                 end-of-review marker, item impact (WPA), pro stats, pings, takeaways, 5-min timer)
   What it does: Game review for TJ's last ranked jungle games, each one next
                 to the elite players of the same champion: skill order (every
@@ -215,7 +216,7 @@ function show(i){cur=i;games();window.scrollTo(0,0);const g=G.games[i],B=g.bench
  $('body').innerHTML=`
  <div class="head" id="gHead"><div><h2>${esc(g.champ)}${g.opp?' <span class="m">vs</span> '+esc(g.opp):''} · <span class="${g.win?'w':'l'}">${g.win?'Win':'Loss'}</span></h2>
   <div class="m">${esc(g.date)} · ${g.kda.join(' / ')} · ${Math.round(g.min)} min · patch ${esc(g.patch)}${g.smite_note?' · smited '+esc(g.smite_note):''}</div></div>
-  <div style="display:flex;gap:8px;align-items:center"><button class="tmr" id="tmr" title="Coaches rule: stop each review at 5 minutes">⏱ 5-min review</button><button class="wj" id="wjGo">▶ Wuju: run down this game</button><button class="wj" style="border-color:#ff4fd8;color:#ff9bea" onclick="try{sessionStorage.setItem('wjShow',JSON.stringify({g:'${g.id}'}))}catch(e){};(window.top||window).location.hash='wuju-show'">🎙 Wuju's breakdown</button></div></div>
+  <div style="display:flex;gap:8px;align-items:center"><button class="tmr" id="tmr" title="Coaches rule: stop each review at 5 minutes">⏱ 5-min review</button><button class="wj" id="wjGo">▶ Wuju: run down this game</button><button class="wj" style="border-color:#ff4fd8;color:#ff9bea" onclick="try{sessionStorage.setItem('wjShow',JSON.stringify({g:'${g.id}'}))}catch(e){};(window.top||window).location.hash='wuju-show'">🎙 Wuju's breakdown</button><button class="wj" style="border-color:#4fb4ff;color:#9fd3ff" onclick="(window.top||window).location.hash='camera'">📷 Camera review</button></div></div>
  ${extra(g)}
  <div class="grid">
   <div class="card find" id="gFind"><h3>Wuju's findings</h3>${g.findings.length?`<ol>${g.findings.map(f=>`<li class="sz${f[0]}"><b>${esc(f[1])}</b>${esc(f[2])}</li>`).join('')}</ol>`:'<p>Nothing big to fix in this one by the numbers.</p>'}

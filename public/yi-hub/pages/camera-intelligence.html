@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\camera-intelligence.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-07 by Shadow (v1)
+  What it does: Camera review. Shows, from pages/camera-data/summary.json
+                (camera_intelligence\export.py):
+                  - readiness: what data exists vs what grading needs
+                  - extraction quality: tests + hand-checked accuracy
+                  - grades vs Faker / elite junglers / elite Yi, or
+                    "insufficient data" with exactly what's missing
+                  - TJ's latest recordings: camera timeline (on you / looking
+                    away / dead / unknown), where he looked on the minimap,
+                    and the top coaching points (GENERIC until references exist)
+                No mock scores: anything without enough data says so.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera review · Yi Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080c;--panel:#0f1117;--panel2:#141722;--line:#272b38;--ink:#ece6ea;--dim:#9a93a0;--faint:#625d6a;
+ --you:#4fb4ff;--foe:#ff5d6e;--hit:#3ed492;--gold:#f0d79a;--warn:#ffb35c;
+ --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+h1{font:700 clamp(30px,5vw,44px)/1 var(--display);margin:0;text-transform:uppercase;letter-spacing:.02em}h1 b{color:var(--you)}
+h2{font:700 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px}
+.sub{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:6px 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:600 12px var(--body)}
+.chip.ok{border-color:var(--hit);color:var(--hit)}.chip.no{border-color:var(--warn);color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.st{background:var(--panel2);border-radius:10px;padding:12px}.st .l{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.st .v{font:700 28px var(--display)}.bar{height:8px;border-radius:4px;background:#ffffff12;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--you)}
+.dim{color:var(--dim)}.small{font-size:12px}.mono{font-family:var(--mono)}
+.ref{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ref:first-of-type{border-top:0}
+.ref b{font:700 18px var(--display);text-transform:uppercase}.ins{color:var(--warn);font-weight:600}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cat{font:500 11px var(--mono);padding:3px 8px;border-radius:6px;background:#ffffff0c;color:var(--dim)}.cat.ok{color:var(--hit)}
+.vids{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.vids button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 12px var(--body);cursor:pointer}
+.vids button.on{border-color:var(--you);color:var(--you)}
+.tl{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}.tl span{display:block;height:100%}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.two{display:grid;grid-template-columns:260px 1fr;gap:16px}@media(max-width:720px){.two{grid-template-columns:1fr}.ref{grid-template-columns:1fr}}
+canvas{width:100%;max-width:260px;aspect-ratio:1;border-radius:10px;background:#0b0e14;border:1px solid var(--line)}
+.fb{border-left:4px solid var(--warn);background:var(--panel2);border-radius:8px;padding:10px 12px;margin:8px 0}.fb.good{border-color:var(--hit)}
+.fb .t{font:600 12px var(--mono);color:var(--dim)}.fb b{display:block;margin:2px 0}.gen{font:700 10px var(--mono);color:var(--warn);border:1px solid var(--warn);border-radius:5px;padding:0 5px;margin-left:6px}
+ol{margin:6px 0 0 18px;padding:0}li{margin:3px 0}
+button:focus-visible{outline:2px solid var(--you);outline-offset:2px}
+</style></head><body><div class="wrap">
+<h1>Camera <b>review</b></h1><div class="sub">Where your camera goes · vs Faker, elite junglers, elite Yi</div>
+<div id="app"><div class="card dim">Loading camera data…</div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NAMES={faker:'Faker',elite_jg:'Elite junglers',elite_yi:'Elite Yi',tj:'Your full games'};
+const COL={s:'#4fb4ff',f:'#2a5f8a',o:'#f0d79a',d:'#3a3d48',u:'#15171e'};
+let D=null,SEL=0;
+fetch('camera-data/summary.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;render()}).catch(()=>{$('#app').innerHTML=`<div class="card"><h2>No camera data yet</h2><p class="dim">Run <span class="mono">camera_review.ps1</span> on the PC after a game. Steps below.</p></div>`+howto()});
+function render(){
+ const R=D.readiness,h=R.have,t=R.targets,G=D.grades,anyGrade=G&&Object.values(G.by_reference).some(r=>r.overall);
+ const refsOk=['faker','elite_jg','elite_yi'].every(k=>h[k]>=t[k]), tjOk=h.tj>=t.tj;
+ let html=`<div class="chips"><span class="chip ok">✔ Pipeline built &amp; tested</span><span class="chip ${refsOk?'ok':'no'}">${refsOk?'✔':'…'} Reference data ${refsOk?'ready':'missing'}</span><span class="chip ${tjOk?'ok':'no'}">${tjOk?'✔':'…'} Your full games ${tjOk?'ready':'missing'}</span><span class="chip ${anyGrade?'ok':'no'}">${anyGrade?'✔ Graded':'… Not graded yet'}</span></div>`;
+ html+=`<div class="card"><h2>What grading needs</h2><div class="grid">${Object.keys(t).map(k=>`<div class="st"><div class="l">${NAMES[k]}</div><div class="v">${h[k]} <span class="dim small">/ ${t[k]} full games</span></div><div class="bar"><i style="width:${Math.min(100,100*h[k]/t[k])}%"></i></div></div>`).join('')}
+  <div class="st"><div class="l">Reference sources</div><div class="v">${R.references.approved} <span class="dim small">approved · ${R.references.pending} waiting on you</span></div></div>
+  <div class="st"><div class="l">Your highlight clips</div><div class="v">${R.clips_diagnostic}</div><div class="dim small">diagnostic only: fights, not whole games</div></div></div></div>`;
+ const T=D.tests,V=D.validation;
+ html+=`<div class="card"><h2>How accurate is it</h2><div class="grid">
+  <div class="st"><div class="l">Automated tests</div><div class="v" style="color:${T&&T.ok?'var(--hit)':'var(--warn)'}">${T?esc(T.result):'not run'}</div><div class="dim small">${T?esc(T.when):''} · synthetic videos + real-frame fixtures</div></div>
+  ${V?`<div class="st"><div class="l">Hand-checked on your clips</div><div class="v">${V.precision!=null?Math.round(V.precision*100)+'%':'–'} <span class="dim small">precision</span> · ${V.recall!=null?Math.round(V.recall*100)+'%':'–'} <span class="dim small">recall</span></div><div class="dim small">${esc(V.basis)}${V.precision_ci90?` · 90% range ${Math.round(V.precision_ci90[0]*100)}–${Math.round(V.precision_ci90[1]*100)}%`:''}</div>${(V.precision==null||V.precision<.95||V.recall==null||V.recall<.9)?'<div class="ins small" style="margin-top:4px">Below the release target: extraction is not validated, so grades stay off.</div>':''}</div>`:`<div class="st"><div class="l">Hand-checked</div><div class="v ins">unvalidated</div></div>`}
+  <div class="st"><div class="l">Release target</div><div class="v small">95% precision · 90% recall</div><div class="dim small">on held-out full games before grades count</div></div></div></div>`;
+ html+=`<div class="card"><h2>Grades</h2>${['faker','elite_jg','elite_yi'].map(k=>{const r=G&&G.by_reference[k];if(!r)return'';const cats=Object.entries(r.categories);
+   const need=[...new Set(cats.flatMap(([,c])=>c.needs||[]))];
+   return `<div class="ref"><div><b>${NAMES[k]}</b><div class="dim small">${r.supported_weight_pct}% of weight supported</div></div><div>${r.overall?`<div class="v">${r.overall.score} · ${r.overall.tier}</div>`:`<div class="ins">Insufficient data</div><div class="dim small">Needs: ${need.map(esc).join(' · ')}</div>`}
+   <div class="cats">${cats.map(([n,c])=>`<span class="cat ${c.status==='ok'?'ok':''}">${esc(n.replace('_',' '))}: ${c.status==='ok'?c.score:'–'}</span>`).join('')}</div></div></div>`}).join('')}
+   <p class="dim small">${G?esc(G.note):''} Weights are provisional (v1), not measured from Faker.</p></div>`;
+ const vs=D.videos||[];
+ html+=`<div class="card"><h2>Your recordings <span class="dim small">(${vs.length?'diagnostic':'none yet'})</span></h2>${vs.length?`<div class="vids" role="tablist">${vs.map((v,i)=>`<button role="tab" aria-selected="${i===SEL}" class="${i===SEL?'on':''}" data-i="${i}">${esc(v.label)}${v.full_game?' · full game':''}</button>`).join('')}</div><div id="vid"></div>`:'<p class="dim">Record a full game and drop it in the intake folder (steps below).</p>'}</div>`;
+ html+=howto(); $('#app').innerHTML=html;
+ document.querySelectorAll('.vids button').forEach(b=>b.onclick=()=>{SEL=+b.dataset.i;render()});
+ if(vs.length)vid(vs[SEL]);
+}
+function vid(v){
+ const tl=v.timeline,n=tl.length||1,segs=[];let cur=null;
+ tl.forEach(p=>{if(cur&&cur.k===p[3])cur.n++;else{cur={k:p[3],n:1};segs.push(cur)}});
+ const pct=k=>Math.round(100*tl.filter(p=>p[3]===k).length/n);
+ const fb=v.feedback||{top:[],good:[]};
+ $('#vid').innerHTML=`<div class="tl" aria-label="camera timeline">${segs.map(s=>`<span style="width:${100*s.n/n}%;background:${COL[s.k]}"></span>`).join('')}</div>
+  <div class="lg"><span><i style="background:${COL.s}"></i>on you ${pct('s')}%</span><span><i style="background:${COL.f}"></i>on you, bar hidden ${pct('f')}%</span><span><i style="background:${COL.o}"></i>looking away ${pct('o')}%</span><span><i style="background:${COL.d}"></i>dead ${pct('d')}%</span><span><i style="background:${COL.u}"></i>unknown ${pct('u')}%</span><span>${v.minutes} min · ${v.synced?'clock synced':'clock not synced'}${v.match?' · matched to your game':''}</span></div>
+  <div class="two" style="margin-top:12px"><div><canvas id="mm" width="260" height="260" aria-label="minimap of looks"></canvas><div class="dim small">Dots: where you looked (size = how long). Line: camera path.</div></div>
+  <div><div class="dim small">${v.excursions.length} look${v.excursions.length===1?'':'s'} away · context: ${Object.entries(v.context).map(([k,c])=>`${k} ${c}s`).join(' · ')}</div>
+  ${(fb.top||[]).map(f=>`<div class="fb"><div class="t">${f.game_t?'game '+f.game_t+' · ':''}video ${f.video_t}s · ${esc(f.protocol)}${f.generic?'<span class="gen">GENERIC</span>':''}</div><b>${esc(f.observed)}</b><div>${esc(f.action)}</div><div class="dim small">${esc(f.context)} · confidence ${f.confidence} · ${esc(f.benchmark)}</div></div>`).join('')||'<p class="dim">No coaching points in this one.</p>'}
+  ${(fb.good||[]).map(f=>`<div class="fb good"><div class="t">video ${f.video_t}s</div><b>${esc(f.observed)}</b><div>${esc(f.action)}</div></div>`).join('')}
+  <p class="dim small">${esc(fb.note||'')}</p></div></div>`;
+ const c=$('#mm').getContext('2d'),S=260;c.fillStyle='#0b0e14';c.fillRect(0,0,S,S);
+ c.strokeStyle='#1f2a3a';c.lineWidth=14;c.beginPath();c.moveTo(20,S-20);c.lineTo(S-20,20);c.stroke();     // mid lane
+ c.beginPath();c.moveTo(14,S-20);c.lineTo(14,14);c.lineTo(S-20,14);c.stroke();c.beginPath();c.moveTo(20,S-14);c.lineTo(S-14,S-14);c.lineTo(S-14,20);c.stroke();
+ c.strokeStyle='#4fb4ff55';c.lineWidth=1.5;c.beginPath();let f=1;tl.forEach(p=>{if(p[1]==null){f=1;return}const x=p[1]*S,y=(1-p[2])*S;f?c.moveTo(x,y):c.lineTo(x,y);f=0});c.stroke();
+ v.excursions.forEach(e=>{c.fillStyle='#f0d79acc';c.beginPath();c.arc(e.to[0]*S,(1-e.to[1])*S,3+Math.min(9,e.dur*3),0,7);c.fill()});
+}
+function howto(){return `<div class="card"><h2>Hand in a game</h2><ol><li>Press <b>Ctrl+Shift+E</b> before the game loads; again after the end screen. Whole game, normal HUD.</li><li>Move the file to <span class="mono">camera_intelligence\\intake\\tj\\</span></li><li>After playing (League closed): run <span class="mono">camera_review.ps1</span>. It refuses to run while League or a recording is going.</li></ol><p class="dim small">Reference games (Faker / elite junglers / elite Yi) only from sources you approve in <span class="mono">references\\inventory.json</span>. They stay on the PC.</p></div>`}
+</script></body></html>
