@@ -84,6 +84,7 @@ button,input,select{font:inherit;color:inherit}
  <a class="nv" href="#matchup-lab">Jungle Matchup Lab</a>
  <a class="nv" href="#playbooks">Jungler playbooks <em>80</em></a>
  <a class="nv" href="#jg-tracking">JG tracking <em>80</em></a>
+ <a class="nv" href="#vision-clock">Vision clock <em>new</em></a>
  <div class="grp">Practice</div>
  <a class="nv" href="#training">Training suite</a>
  <a class="nv" href="#mechanics">Hidden mechanics lab</a>
@@ -95,6 +96,8 @@ button,input,select{font:inherit;color:inherit}
  <a class="nv" href="#game-review">Game review</a>
  <a class="nv" href="#pathing-review">Pathing review</a>
  <a class="nv" href="#wall">Graffiti wall</a>
+ <a class="nv" id="zyLink" href="http://localhost:8812/" target="_blank" rel="noopener" hidden>Zyra Hub ↗</a>
+ <script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.getElementById("zyLink").hidden=false</script>
 </nav>
 
 <main class="main" id="main">
@@ -890,7 +893,7 @@ CDD.addEventListener('mousedown',e=>{e.preventDefault();const o=e.target.closest
 slots();aslots();verdict();
 
 // routing
-const EMB={'call-sheet':'pages/scout.html','camera':'pages/camera-intelligence.html','wuju-show':'pages/wuju-show.html','highlights':'pages/highlights.html','game-review':'pages/game-review.html','item-impact':'pages/item-impact.html','pathing-review':'pages/pathing-review.html','wall':'pages/wall.html','matchup-lab':'pages/training-suite/matchup.html','playbooks':'pages/playbooks/index.html','jg-tracking':'pages/jg-tracking.html','invade-protocol':'pages/invade-protocol.html','training':'pages/training-suite/index.html','clear-trainer':'pages/training-suite/clear.html','first-clear':'pages/training-suite/firstclear.html','dodge-trainer':'pages/training-suite/dodge.html','build-lab':'pages/items/index.html','items':'pages/items/index.html','mechanics':'pages/hidden-mechanics.html','delta2':'pages/delta2-draft-read.html'};
+const EMB={'call-sheet':'pages/scout.html','vision-clock':'pages/vision-clock.html?v=yi','camera':'pages/camera-intelligence.html','wuju-show':'pages/wuju-show.html','highlights':'pages/highlights.html','game-review':'pages/game-review.html','item-impact':'pages/item-impact.html','pathing-review':'pages/pathing-review.html','wall':'pages/wall.html','matchup-lab':'pages/training-suite/matchup.html','playbooks':'pages/playbooks/index.html','jg-tracking':'pages/jg-tracking.html','invade-protocol':'pages/invade-protocol.html','training':'pages/training-suite/index.html','clear-trainer':'pages/training-suite/clear.html','first-clear':'pages/training-suite/firstclear.html','dodge-trainer':'pages/training-suite/dodge.html','build-lab':'pages/items/index.html','items':'pages/items/index.html','mechanics':'pages/hidden-mechanics.html','delta2':'pages/delta2-draft-read.html'};
 const fr=document.getElementById('frame'),main=document.getElementById('main');
 /* Signature stats: TJ (30 Yi games to Nov 12) vs Plat II Yis (170 games) vs top Yi one-tricks (197 games, 14 players). From farm_check.json (Nov 12). lower=true means smaller is better. */
 {window.SGBASE=[
