@@ -144,16 +144,31 @@ function invBox(I){if(!I||!I.yes||!I.no)return I&&I.all?`<p class="bs">Invade ch
  let worse=0;const R=rows.map(([ic,n,a,b,low,f,th])=>{const d=low?b-a:a-b,w=d>th,bt=d<-th;if(w)worse++;
    return `<div class="ivr ${w?'good':bt?'bad':'same'}"><span>${ic} ${n}</span><b>${f(a)}</b><b>${f(b)}</b><em>${w?'▼ worse for him':bt?'▲ better for him':'no change'}</em></div>`}).join('');
  const small=Y.n<4;
- return `<div class="inv"><h3>Does an early invade break him? <small>his jungle entered by the other jungler 2:00–7:00</small></h3>
-  <div class="ivr hd"><span></span><b>Not invaded <small>${N.n} games</small></b><b>Invaded <small>${Y.n} games${I.when?' · ~'+I.when+':00':''}</small></b><em></em></div>${R}
-  <p class="ivv ${worse>=2&&!small?'good':''}">${small?'⚠ Only '+Y.n+' invaded game'+(Y.n>1?'s':'')+': a hint, not a habit. ':''}${worse>=2?'He plays <b>worse</b> after getting invaded. With your lanes winning, take a camp of his early or ward his jungle and show him you were there.':worse===1?'Invades shake him a little, not much.':'Getting invaded doesn\'t hurt him. Don\'t waste your early time on it.'}</p></div>`}
+ const cp=I.how==='camp',CN={blue:'blue buff',red:'red buff',gromp:'gromp',wolves:'wolves',raptors:'raptors',krugs:'krugs'};
+ return `<div class="inv"><h3>Does an early invade break him? <small>${cp?'games where the other jungler <b>took one of his camps</b> 2:00–8:00':'games where the other jungler walked into his jungle 2:00–7:00'}</small></h3>
+  <div class="ivr hd"><span></span><b>${cp?'Camps safe':'Not invaded'} <small>${N.n} games</small></b><b>${cp?'Camp taken':'Invaded'} <small>${Y.n} games${I.when?' · ~'+Math.round(I.when)+':00':''}</small></b><em></em></div>${R}
+  ${cp&&I.camps&&I.camps.length?`<p class="bs">Camps taken from him most: ${I.camps.map(([c,n])=>`<b>${esc(CN[c]||c)}</b> ×${n}`).join(' · ')}. How it's read: Riot logs no single camp kills, so a camp counts as taken when the other jungler's camp count jumps in a minute while he stands at one of his camps.</p>`:''}
+  <p class="ivv ${worse>=2&&!small?'good':''}">${small?'⚠ Only '+Y.n+(cp?' game'+(Y.n>1?'s':'')+' with a camp taken':' invaded game'+(Y.n>1?'s':''))+': a hint, not a habit. ':''}${worse>=2?'He plays <b>worse</b> after getting invaded. With your lanes winning, take a camp of his early or ward his jungle and show him you were there.':worse===1?'Invades shake him a little, not much.':'Getting invaded doesn\'t hurt him. Don\'t waste your early time on it.'}</p></div>`}
 function card(c){const pc=c.conf!=null?`<div class="bar"><i><b style="width:${c.conf}%"></b></i>${c.n} of ${c.of} games</div>`:`<div class="bar">median of ${c.of} games</div>`;
   return `<div class="call ${c.kind}"><div class="t">${mmss(c.t)}</div><div class="hd">${esc(words(c.head))}</div>${pc}
    <div class="say">“${esc(words(c.say))}”</div>${c.ping&&c.ping!=='none'?`<div class="ping">${esc(words(c.ping))}</div>`:''}</div>`}
 
 // ---- map layers (Shadow, 2026-12-06): turn any on/off, they stack. All his data is in "rot" frame (his base bottom-left) and flipped by xy().
-const LAYERS=[['dots','● Where he is','#5AA9E6'],['paths','〰 His paths 1–5 min','#c792ea'],['pivot','➜ First pivot','#ff8a8f'],['wards','◆ Ward spots','#D9A441'],['lanes','⚔ First gank lanes','#E8565B'],['champ','🔥 All players of his champ','#ff7a3d']];
-let LON={dots:true,paths:false,pivot:true,wards:true,lanes:true,champ:false};try{Object.assign(LON,JSON.parse(localStorage.getItem('wj-layers')||'{}'))}catch(e){}
+const LAYERS=[['dots','● Where he is','#5AA9E6'],['paths','〰 His paths 1–5 min','#c792ea'],['pivot','➜ First pivot','#ff8a8f'],['wards','◆ Ward spots','#D9A441'],['route','🚶 Path to the ward','#ffe08a'],['lanes','⚔ First gank lanes','#E8565B'],['champ','🔥 All players of his champ','#ff7a3d']];
+let LON={dots:true,paths:false,pivot:true,wards:true,route:true,lanes:true,champ:false};try{Object.assign(LON,JSON.parse(localStorage.getItem('wj-layers')||'{}'))}catch(e){}
+// walkable ground (playbooks/nav.json, 50-unit cells) for the ward route; A* that keeps away from where he stands at 2:00
+let NAV=null;fetch('playbooks/nav.json').then(r=>r.json()).then(n=>{const F=2,W=Math.floor(n.nx/F),H=Math.floor(n.nz/F),ok=new Uint8Array(W*H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++)ok[j*W+i]=n.rows[j*F+1]&&n.rows[j*F+1][i*F+1]==='1'?1:0;NAV={W,H,ok,cell:n.cell*F,minx:n.minx,miny:n.miny};if(window.SCOUT)render()}).catch(()=>{});
+const RC={};
+function wroute(a,b,avoid){const k=a+'|'+b+'|'+avoid;if(RC[k])return RC[k];if(!NAV)return null;const{W,H,ok,cell,minx,miny}=NAV;
+  const cl=p=>{let i=Math.round((p[0]-minx)/cell),j=Math.round((p[1]-miny)/cell);if(ok[j*W+i])return[i,j];for(let r=1;r<12;r++)for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){const ii=i+di,jj=j+dj;if(ii>=0&&jj>=0&&ii<W&&jj<H&&ok[jj*W+ii])return[ii,jj]}return[i,j]};
+  const[si,sj]=cl(a),[ti,tj]=cl(b),N=W*H,g=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),done=new Uint8Array(N),open=[[0,sj*W+si]];g[sj*W+si]=0;
+  const pen=(i,j)=>{if(!avoid)return 0;const x=minx+i*cell,y=miny+j*cell,d=Math.hypot(x-avoid[0],y-avoid[1]);return d<1300?(1300-d)/cell*3:0};
+  while(open.length){let bi=0;for(let q=1;q<open.length;q++)if(open[q][0]<open[bi][0])bi=q;const[,c]=open.splice(bi,1)[0];if(done[c])continue;done[c]=1;if(c===tj*W+ti)break;
+    const ci=c%W,cj=(c/W)|0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=ci+di,nj=cj+dj;if(ni<0||nj<0||ni>=W||nj>=H)continue;const n=nj*W+ni;if(!ok[n]||done[n])continue;
+      const ng=g[c]+(di&&dj?1.414:1)+pen(ni,nj);if(ng<g[n]){g[n]=ng;from[n]=c;open.push([ng+Math.hypot(ti-ni,tj-nj),n])}}}
+  const out=[];let c=tj*W+ti;if(from[c]<0&&c!==sj*W+si)return null;let guard=0;while(c>=0&&guard++<5000){out.push([minx+(c%W)*cell,miny+((c/W)|0)*cell]);c=from[c]}out.reverse();
+  return RC[k]={pts:out.filter((p,i)=>i%2===0||i===out.length-1),len:out.length*cell}}
 let PIV=null;fetch('playbooks/pivots.json').then(r=>r.json()).then(j=>{PIV=j;if(window.SCOUT)render()}).catch(()=>{});
 function heat(D,lanes){const L=[],N2=14870,tot=D.summary.n||1,K=D.champ_key||(D.champ||'').replace(/[^A-Za-z]/g,'');
   // 1. all players of his champion (playbook heat, drawn with the enemy jungle top-right -> flip into his frame)
@@ -168,9 +183,16 @@ function heat(D,lanes){const L=[],N2=14870,tot=D.summary.n||1,K=D.champ_key||(D.
     pv.dests.slice(0,3).forEach((d,i)=>{const[x,y]=xy(d[2]),pc=Math.round(100*d[1]/pv.n);g+=`<line x1="${ox}" y1="${oy}" x2="${x}" y2="${y}" stroke="#ff8a8f" stroke-width="${i?0.6:1.2}" stroke-dasharray="${i?'1.5 1':''}" marker-end="url(#ah)"/><g><rect x="${x-9}" y="${y+2}" width="18" height="5" rx="1.5" fill="#1a0f14" stroke="#ff8a8f" stroke-width=".3"/><text x="${x}" y="${y+5.6}" text-anchor="middle" font-size="3" font-weight="700" fill="#ffc2c6">${words(d[0]).toUpperCase()} ${pc}%</text></g>`});L.push(g)}
   // 5. ward spots that would have seen him
   if(LON.wards&&pv&&pv.wards)L.push(pv.wards.map((w,i)=>{const[x,y]=xy([w.x,w.y]);return`<circle cx="${x}" cy="${y}" r="${900/N2*100}" fill="#D9A441" fill-opacity=".08" stroke="#D9A441" stroke-dasharray="1 .8" stroke-width=".35"/><path d="M${x} ${y-2.6}L${x+2.2} ${y}L${x} ${y+2.6}L${x-2.2} ${y}Z" fill="#D9A441" stroke="#000" stroke-width=".3"/><text x="${x}" y="${y-4}" text-anchor="middle" font-size="3" font-weight="700" fill="#ffe08a" stroke="#000" stroke-width=".5" paint-order="stroke">ward ${i+1}: ${w.n}/${w.of} · by ${mmss(w.t)}</text>`}).join(''));
+  // 5b. how to get there: walkable route from mid and from your nearest camp, bending away from his 2:00 spot
+  if(LON.route&&pv&&pv.wards&&pv.wards[0]&&NAV){const w=pv.wards[0],T=[w.x,w.y],CMP=[[3800,7950],[2100,8400],[3750,6500],[6950,5400],[7750,4050],[8300,2700]].map(c=>[N2-c[0],N2-c[1]]);
+    const yc=CMP.reduce((b,c)=>Math.hypot(c[0]-T[0],c[1]-T[1])<Math.hypot(b[0]-T[0],b[1]-T[1])?c:b);
+    let g=`<circle cx="${xy(pv.at)[0]}" cy="${xy(pv.at)[1]}" r="${1300/N2*100}" fill="#E8565B" fill-opacity=".14" stroke="#E8565B" stroke-width=".3" stroke-dasharray="1 1"/>`;
+    [[yc,'from your camp','#ffe08a'],[[7435,7435],'from mid','#9fd3ff']].forEach(([a,lab,col],i)=>{const R=wroute(a,T,pv.at);if(!R)return;const q=R.pts.map(xy),secs=Math.round(R.len/345);
+      g+=`<polyline points="${q.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="${i?'1.6 1':'2.4 1'}" stroke-linejoin="round" marker-end="url(#ah2)"/><circle cx="${q[0][0]}" cy="${q[0][1]}" r="1.4" fill="${col}"/><text x="${q[0][0]}" y="${q[0][1]-2.2}" text-anchor="middle" font-size="2.8" font-weight="700" fill="${col}" stroke="#000" stroke-width=".5" paint-order="stroke">${lab} · ~${secs}s walk</text>`});
+    L.push(g)}
   // 6. first lane visits
   if(LON.lanes){const at={B:[1800,12900],R:[12900,1800],M:[7435,7435]};let g='';for(const l in at){if(!lanes[l])continue;const[x,y]=xy(at[l]),p=Math.round(100*lanes[l]/tot);g+=`<g><circle cx="${x}" cy="${y}" r="6.5" fill="#E8565B" fill-opacity="${.25+p/180}"/><text x="${x}" y="${y+1.6}" text-anchor="middle" font-size="4.6" font-weight="700" fill="#fff">${p}%</text></g>`}L.push(g)}
-  $('#hm').innerHTML=`<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff8a8f"/></marker></defs>`+L.join('');
-  const lg=[];if(LON.dots)lg.push(`● dots = where he was at ${MIN}:00, one per game`);if(LON.paths)lg.push('〰 lines = his route each game (straight between minute marks)');if(LON.pivot&&pv)lg.push(`➜ from his 2:00 spot: where he went next (${pv.n} games)`);if(LON.wards&&pv&&pv.wards)lg.push('◆ ward spot + its sight: how many games it would have seen him, and by when');if(LON.lanes)lg.push('⚔ % = lane he visited first');if(LON.champ)lg.push(PIV&&PIV[K]?`🔥 every ${esc(D.champ)} player in our data (${PIV[K].games} games)`:'🔥 no champion data for this pick');
+  $('#hm').innerHTML=`<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff8a8f"/></marker><marker id="ah2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffe08a"/></marker></defs>`+L.join('');
+  const lg=[];if(LON.dots)lg.push(`● dots = where he was at ${MIN}:00, one per game`);if(LON.paths)lg.push('〰 lines = his route each game (straight between minute marks)');if(LON.pivot&&pv)lg.push(`➜ from his 2:00 spot: where he went next (${pv.n} games)`);if(LON.wards&&pv&&pv.wards)lg.push('◆ ward spot + its sight: how many games it would have seen him, and by when');if(LON.route&&pv&&pv.wards)lg.push('🚶 path to ward 1 on walkable ground, from your nearest camp (yellow) or mid (blue), bending around the red circle = where he stands at 2:00 and can see you. Walk time at 345 move speed.');if(LON.lanes)lg.push('⚔ % = lane he visited first');if(LON.champ)lg.push(PIV&&PIV[K]?`🔥 every ${esc(D.champ)} player in our data (${PIV[K].games} games)`:'🔥 no champion data for this pick');
   $('#lgd').innerHTML=lg.join('<br>')}
 </script></body></html>
