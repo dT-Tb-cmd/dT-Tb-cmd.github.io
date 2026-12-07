@@ -66,6 +66,8 @@ footer{color:var(--faint);font-size:12px;margin-top:18px}
 .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}.lg .you{color:var(--go)}.lg .him{color:#ff8a8f}
 .wl{margin:8px 0 0;padding-left:18px;font-size:14px}.wl .you{color:var(--go)}.wl .him{color:#ff8a8f}.tip{margin:8px 0 0;font-size:14px}
 @media (max-width:760px){.vh,.vr{grid-template-columns:64px 1fr 64px;row-gap:4px}.vh span:first-child,.vh span:last-child{display:none}.vl{grid-column:1/-1}.vt{display:none}.vh .ax{font-size:10px}.vv.h{text-align:right}}
+.lay{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.lay button{background:#0e151c;color:var(--dim);border:1px solid var(--ln);border-radius:999px;padding:5px 10px;font:600 12.5px inherit;cursor:pointer}.lay button.on{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,#0e151c)}
+.call.ward{border-left-color:var(--gold)}.call.pivot{border-left-color:#ff8a8f}
 </style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
 <script>
 // ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
@@ -92,9 +94,10 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
    <div class="side">He is on <button class="b ${SIDE===100?'on':''}" data-s="100">Blue</button><button class="r ${SIDE===200?'on':''}" data-s="200">Red</button></div></header>
    ${D.note?`<div class="note">⚠ ${esc(D.note)}</div>`:''}
    <div class="grid"><div>
+     <div class="lay" id="lay">${LAYERS.map(([k,t,c])=>`<button data-l="${k}" class="${LON[k]?'on':''}" style="--c:${c}">${t}</button>`).join('')}</div>
      <div class="map"><img src="playbooks/map11.png" alt=""><svg viewBox="0 0 100 100" id="hm"></svg></div>
      <div class="mins">${[1,2,3,4,5,6,8,10].map(m=>`<button data-m="${m}" class="${m===MIN?'on':''}">${m}:00</button>`).join('')}</div>
-     <div class="legend">Each dot = where he was at ${MIN}:00 in one game. Numbers on lanes = his first lane visit (with an enemy near).</div>
+     <div class="legend" id="lgd"></div>
    </div><div>
      <div class="calls">${D.calls.length?D.calls.map(card).join(''):'<div class="empty">No strong habits found. Play your own plan.</div>'}</div>
      ${edgeBox(D.edge)}
@@ -103,6 +106,7 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
    <footer>Wuju's rule: say the hour before it strikes. Voice for teammates who opted in, the ping for everyone. Read before the game, not during a fight.</footer>`;
   document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{SIDE=+b.dataset.s;render()});
   document.querySelectorAll('.mins button').forEach(b=>b.onclick=()=>{MIN=+b.dataset.m;render()});
+  document.querySelectorAll('#lay button').forEach(b=>b.onclick=()=>{LON[b.dataset.l]=!LON[b.dataset.l];try{localStorage.setItem('wj-layers',JSON.stringify(LON))}catch(e){};render()});
   heat(D,lanes)}
 
 // ---- matchup edge (Shadow, 2026-12-06, v2 visual): one tug-of-war bar per stat.
@@ -131,10 +135,26 @@ function card(c){const pc=c.conf!=null?`<div class="bar"><i><b style="width:${c.
   return `<div class="call ${c.kind}"><div class="t">${mmss(c.t)}</div><div class="hd">${esc(words(c.head))}</div>${pc}
    <div class="say">“${esc(words(c.say))}”</div>${c.ping&&c.ping!=='none'?`<div class="ping">${esc(words(c.ping))}</div>`:''}</div>`}
 
-function heat(D,lanes){const P=(D.heat[String(MIN)]||[]),col=MIN<=2?'#D9A441':MIN<=4?'#5AA9E6':'#E8565B';
-  let h=P.map(p=>{const[x,y]=xy(p);return`<circle cx="${x}" cy="${y}" r="2.1" fill="${col}" fill-opacity=".55" stroke="#000" stroke-width=".25"/>`}).join('');
-  const at={B:[1800,12900],R:[12900,1800],M:[7435,7435]},tot=D.summary.n||1;
-  for(const l in at){if(!lanes[l])continue;const[x,y]=xy(at[l]),p=Math.round(100*lanes[l]/tot);
-    h+=`<g><circle cx="${x}" cy="${y}" r="6.5" fill="#E8565B" fill-opacity="${.25+p/180}"/><text x="${x}" y="${y+1.6}" text-anchor="middle" font-size="4.6" font-weight="700" fill="#fff">${p}%</text></g>`}
-  $('#hm').innerHTML=h}
+// ---- map layers (Shadow, 2026-12-06): turn any on/off, they stack. All his data is in "rot" frame (his base bottom-left) and flipped by xy().
+const LAYERS=[['dots','● Where he is','#5AA9E6'],['paths','〰 His paths 1–5 min','#c792ea'],['pivot','➜ First pivot','#ff8a8f'],['wards','◆ Ward spots','#D9A441'],['lanes','⚔ First gank lanes','#E8565B'],['champ','🔥 All players of his champ','#ff7a3d']];
+let LON={dots:true,paths:false,pivot:true,wards:true,lanes:true,champ:false};try{Object.assign(LON,JSON.parse(localStorage.getItem('wj-layers')||'{}'))}catch(e){}
+let PIV=null;fetch('playbooks/pivots.json').then(r=>r.json()).then(j=>{PIV=j;if(window.SCOUT)render()}).catch(()=>{});
+function heat(D,lanes){const L=[],N2=14870,tot=D.summary.n||1,K=D.champ_key||(D.champ||'').replace(/[^A-Za-z]/g,'');
+  // 1. all players of his champion (playbook heat, drawn with the enemy jungle top-right -> flip into his frame)
+  if(LON.champ&&PIV&&PIV[K]){const H=PIV[K].heat||[],mx=Math.max(...H.map(h=>h[2]),1);
+    L.push(H.map(h=>{const[x,y]=xy([N2-h[0],N2-h[1]]);return`<rect x="${x-1}" y="${y-1}" width="2" height="2" fill="#ff7a3d" fill-opacity="${.12+.6*h[2]/mx}"/>`}).join(''))}
+  // 2. his paths, one faint line per game
+  if(LON.paths)L.push((D.paths||[]).map(pg=>{const q=pg.slice(0,5).filter(Boolean).map(xy);return q.length>1?`<polyline points="${q.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#c792ea" stroke-opacity=".45" stroke-width=".7" stroke-linejoin="round"/>`:''}).join(''));
+  // 3. where he is at the chosen minute
+  if(LON.dots){const P=(D.heat[String(MIN)]||[]),col=MIN<=2?'#D9A441':MIN<=4?'#5AA9E6':'#E8565B';L.push(P.map(p=>{const[x,y]=xy(p);return`<circle cx="${x}" cy="${y}" r="2.1" fill="${col}" fill-opacity=".6" stroke="#000" stroke-width=".25"/>`}).join(''))}
+  // 4. first pivot: his 2:00 spot and where he went next
+  const pv=D.pivot;if(LON.pivot&&pv){const[ox,oy]=xy(pv.at);let g=`<circle cx="${ox}" cy="${oy}" r="3.4" fill="#ff8a8f" fill-opacity=".35" stroke="#ff8a8f" stroke-width=".6"/><text x="${ox}" y="${oy-4.5}" text-anchor="middle" font-size="3.2" font-weight="700" fill="#ff8a8f" stroke="#000" stroke-width=".5" paint-order="stroke">2:00</text>`;
+    pv.dests.slice(0,3).forEach((d,i)=>{const[x,y]=xy(d[2]),pc=Math.round(100*d[1]/pv.n);g+=`<line x1="${ox}" y1="${oy}" x2="${x}" y2="${y}" stroke="#ff8a8f" stroke-width="${i?0.6:1.2}" stroke-dasharray="${i?'1.5 1':''}" marker-end="url(#ah)"/><g><rect x="${x-9}" y="${y+2}" width="18" height="5" rx="1.5" fill="#1a0f14" stroke="#ff8a8f" stroke-width=".3"/><text x="${x}" y="${y+5.6}" text-anchor="middle" font-size="3" font-weight="700" fill="#ffc2c6">${words(d[0]).toUpperCase()} ${pc}%</text></g>`});L.push(g)}
+  // 5. ward spots that would have seen him
+  if(LON.wards&&pv&&pv.wards)L.push(pv.wards.map((w,i)=>{const[x,y]=xy([w.x,w.y]);return`<circle cx="${x}" cy="${y}" r="${900/N2*100}" fill="#D9A441" fill-opacity=".08" stroke="#D9A441" stroke-dasharray="1 .8" stroke-width=".35"/><path d="M${x} ${y-2.6}L${x+2.2} ${y}L${x} ${y+2.6}L${x-2.2} ${y}Z" fill="#D9A441" stroke="#000" stroke-width=".3"/><text x="${x}" y="${y-4}" text-anchor="middle" font-size="3" font-weight="700" fill="#ffe08a" stroke="#000" stroke-width=".5" paint-order="stroke">ward ${i+1}: ${w.n}/${w.of} · by ${mmss(w.t)}</text>`}).join(''));
+  // 6. first lane visits
+  if(LON.lanes){const at={B:[1800,12900],R:[12900,1800],M:[7435,7435]};let g='';for(const l in at){if(!lanes[l])continue;const[x,y]=xy(at[l]),p=Math.round(100*lanes[l]/tot);g+=`<g><circle cx="${x}" cy="${y}" r="6.5" fill="#E8565B" fill-opacity="${.25+p/180}"/><text x="${x}" y="${y+1.6}" text-anchor="middle" font-size="4.6" font-weight="700" fill="#fff">${p}%</text></g>`}L.push(g)}
+  $('#hm').innerHTML=`<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff8a8f"/></marker></defs>`+L.join('');
+  const lg=[];if(LON.dots)lg.push(`● dots = where he was at ${MIN}:00, one per game`);if(LON.paths)lg.push('〰 lines = his route each game (straight between minute marks)');if(LON.pivot&&pv)lg.push(`➜ from his 2:00 spot: where he went next (${pv.n} games)`);if(LON.wards&&pv&&pv.wards)lg.push('◆ ward spot + its sight: how many games it would have seen him, and by when');if(LON.lanes)lg.push('⚔ % = lane he visited first');if(LON.champ)lg.push(PIV&&PIV[K]?`🔥 every ${esc(D.champ)} player in our data (${PIV[K].games} games)`:'🔥 no champion data for this pick');
+  $('#lgd').innerHTML=lg.join('<br>')}
 </script></body></html>
