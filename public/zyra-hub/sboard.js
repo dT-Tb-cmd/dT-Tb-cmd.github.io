@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v8: practice -> ranked -> locked-in track on the lever; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v9: vs AI drills from the drill log; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -183,6 +183,18 @@
   .tk p{margin:6px 0 0;font:500 12.5px/1.45 system-ui,sans-serif;color:#c9d1dc}.tk p b{color:#fff}.tk p.sm{color:#9aa6b6;font-size:12px}
   .tk .tkDr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tk .tkDr a{padding:4px 11px;border-radius:999px;border:1.5px solid ${C};color:${C};text-decoration:none;font:800 11.5px system-ui,sans-serif}.tk .tkDr a:hover{background:${C};color:#07090c}
   .tk .tkSoon{padding:4px 11px;border-radius:999px;border:1.5px dashed #5d6876;color:#9aa6b6;font:700 11.5px system-ui,sans-serif}
+  #sbDrills{margin:0 0 12px;padding:10px 12px;border:1px solid #ffffff14;border-radius:12px;background:#0b1016}
+  #sbDrills .drH{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font:500 12px/1.4 system-ui,sans-serif;color:#9aa6b6}#sbDrills .drH b{font:800 12px Consolas,monospace;letter-spacing:.14em;color:${C2}}#sbDrills .drH span b{font:inherit;color:#fff}
+  #sbDrills .drL{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  #sbDrills .drC{flex:1 1 200px;max-width:280px;padding:8px 10px;border-radius:10px;border:1.5px solid ${C2}77;background:#10141c}#sbDrills .drC.pass{border-color:#3ed492;box-shadow:0 0 12px #3ed49255}
+  #sbDrills .drC.sug{border-style:dashed}#sbDrills .drT{display:flex;justify-content:space-between;font:800 12px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e8efe9}
+  #sbDrills .drT button{border:0;background:none;color:#8d97a6;cursor:pointer}#sbDrills .drG{font:500 11.5px system-ui,sans-serif;color:#9aa6b6;margin:3px 0}#sbDrills .drG b{color:#fff}
+  #sbDrills .drB{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:5px 0}#sbDrills .drB i{height:11px;border-radius:3px;background:#1b2330;border:1px solid #2a3442}
+  #sbDrills .drB i.h{background:#3ed492;border-color:#3ed492}#sbDrills .drB i.m{background:color-mix(in srgb,${RED} 25%,#1b2330);border-color:${RED}}
+  #sbDrills .drS{font:700 11.5px system-ui,sans-serif;color:#c9d1dc}#sbDrills .drC.pass .drS{color:#3ed492}#sbDrills .drE{font:500 12.5px system-ui,sans-serif;color:#9aa6b6;padding:6px 0}
+  #sbDrills button[data-add],.tk .tkAdd{margin-top:6px;border:1.5px solid ${C2};background:none;color:${C2};border-radius:999px;padding:4px 11px;font:800 11.5px system-ui,sans-serif;cursor:pointer}
+  #sbDrills .drF{margin-top:6px;font:500 11px system-ui,sans-serif;color:#6b7686}
+  #sbPop .sbDr{margin:10px 0 0 6px;border:1.5px solid #3ed492;background:none;color:#3ed492;border-radius:6px;padding:4px 12px;font:800 11px Consolas,monospace;letter-spacing:.1em;cursor:pointer}#sbPop .sbDr.on{background:#3ed492;color:#07090c}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
   @media (max-width:760px){.sbArr{display:none}.sbG{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}`;
   const stE = document.createElement('style'); stE.textContent = css; document.head.appendChild(stE);
@@ -239,12 +251,13 @@
       <p><b style="color:${C}">${IMP[o.tier][0]}</b> ${IMP[o.tier][1]} (on its own it calls ${Math.round(o.auc * 100)}% of game pairs right; 50% is a coin flip). ${o.low ? 'Lower is better.' : 'Higher is better.'}</p>
       ${o.progress ? `<p>Last 10 games: ${fm(o, o.progress.now)} · before: ${fm(o, o.progress.before)}</p>` : ''}
       ${TXT[o.k] ? `<div class="sbEx"><span>${WHO.toUpperCase()} EXPLAINS</span>${esc(TXT[o.k][0])}</div>` : ''}
-      ${o.coach ? '<button class="sbCo">COACHING ▸</button>' : ''}`;
+      ${o.coach ? '<button class="sbCo">COACHING ▸</button>' : ''}${canDrill(o.k) ? (dGet().some(d => d.k === o.k) ? '<button class="sbDr on">✓ IN YOUR DRILLS</button>' : '<button class="sbDr">＋ PRACTISE VS AI</button>') : '<p style="font-size:11.5px">Can\'t be drilled vs bots: train it in normals.</p>'}`;
     document.body.appendChild(p);
     const r = btn.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
     p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px'; p.style.top = (r.bottom + h + 8 < innerHeight ? r.bottom + 6 : Math.max(8, r.top - h - 6)) + 'px';
     const close = () => { p.remove(); removeEventListener('mousedown', out, true); };
     const out = e => { if (!p.contains(e.target) && e.target !== btn) close(); };
+    const db = p.querySelector('.sbDr'); if (db) db.onclick = () => { dGet().some(d => d.k === o.k) ? dDel(o.k) : dAdd(o.k); close(); };
     p.querySelector('.x').onclick = close; const cb = p.querySelector('.sbCo'); if (cb) cb.onclick = () => { close(); coach(o.k); }; setTimeout(() => addEventListener('mousedown', out, true), 0);
   }
   function coachHTML(o) {
@@ -319,18 +332,50 @@
     const L = window.SB && window.SB.lever, T = L && L.track; if (!T) return '';
     const seg = (G, need, on) => { const a = G.slice(-10); return `<div class="tkBar${on ? '' : ' dim'}">${Array.from({ length: 10 }, (_, i) => { const g = a[i]; return `<i class="${g ? (g.hit ? 'h' : 'm') : ''}${i === need - 1 ? ' need' : ''}" title="${g ? esc(g.date) + ': ' + (g.v == null ? '–' : g.v) + ' ' + esc(T.unit) + (g.hit ? ' ✓' : ' ✗') : 'not played yet'}"></i>`; }).join('')}</div>`; };
     const st = T.status, stepC = k => st === k ? 'on' : (k === 'practice' && st !== 'practice') || (k === 'ranked' && st === 'locked') ? 'done' : '';
-    const drill = ZY ? '<span class="tkSoon">Poke drill: coming next</span>'
-      : L.pick === 'farm' ? '<a href="#clear-trainer">Clear Trainer ▸</a><a href="#first-clear">First Clear card ▸</a>'
-      : L.pick === 'fights' ? '<span class="tkSoon">Gank-or-farm drill: coming next</span>' : '<a href="#dodge-trainer">Dodge Trainer ▸</a>';
+    const lk = LEVER_DRILL(), dd = lk && dGet().find(d => d.k === lk), ds = dd && dState(dd);
+    const drill = (lk ? (dd ? `<span class="tkSoon">vs AI drill: ${ds ? ds.hits : 0}/4 hits${ds && ds.passed ? ' ✓' : ''}</span>` : `<button class="tkAdd" data-add="${lk}">＋ Add the vs AI drill for this</button>`) : `<span class="tkSoon">${L.pick === 'fights' ? 'Kills can\'t be practised against bots, and your gank timing is already at one-trick level: the gap is turning ganks into kills, so this one goes straight to normals.' : 'This one trains in normals.'}</span>`)
+      + (!ZY && L.pick === 'farm' ? '<a href="#clear-trainer">Clear Trainer ▸</a><a href="#first-clear">First Clear card ▸</a>' : '');
     const ck = T.check, pays = ck.win_hit != null && ck.win_miss != null ? (ck.win_hit > ck.win_miss + 3 ? `In your last ${ck.n} ranked games you won <b>${ck.win_hit}%</b> when you hit it, <b>${ck.win_miss}%</b> when you didn't: this lever pays off.` : `In your last ${ck.n} ranked games hitting it hasn't won you more (${ck.win_hit}% vs ${ck.win_miss}%): if that holds, the next lever takes over.`) : '';
     const msg = st === 'practice' ? `Play <b>draft normals</b> until 7 of your last 10 hit it (<b>${T.practice_hits} / 7</b> so far, ${T.practice.length} played). Win or lose doesn't count, only the target.`
       : st === 'ranked' ? `Practice passed. Now in <b>ranked</b>: keep hitting it in 6 of 10 (<b>${T.ranked_hits} / 6</b>, ${T.ranked.length} played). Under 6 sends it back to normals.`
       : `<b>Locked in.</b> ${T.ranked_hits} of your last 10 ranked games hit it. The next biggest lever is up next.`;
-    return `<div class="tk"><div class="tkSteps"><span class="${stepC('practice')}">1 · Practice (normals)</span><b>→</b><span class="${stepC('ranked')}">2 · Ranked</span><b>→</b><span class="${stepC('locked')}">3 · Locked in</span></div>
+    return `<div class="tk"><div class="tkSteps">${lk ? `<span class="${ds && ds.passed ? 'done' : st === 'practice' ? 'on' : 'done'}">0 · Drill (vs AI)</span><b>→</b>` : ''}<span class="${stepC('practice')}">1 · Practice (normals)</span><b>→</b><span class="${stepC('ranked')}">2 · Ranked</span><b>→</b><span class="${stepC('locked')}">3 · Locked in</span></div>
       <div class="tkT">Target each game: <b>${esc(T.target)}</b></div>
       <div class="tkRow"><small>Normals</small>${seg(T.practice, 7, st === 'practice')}<small>${T.practice_hits}/7</small></div>
       <div class="tkRow"><small>Ranked</small>${seg(T.ranked, 6, st !== 'practice')}<small>${T.ranked_hits}/6</small></div>
       <p>${msg}</p>${pays ? `<p class="sm">${pays}</p>` : ''}<div class="tkDr">${drill}</div></div>`;
+  }
+  /* ---------- vs AI drills (TJ, Dec 7): pick up to 3 squares; Co-op vs AI games score them automatically ---------- */
+  const DKEY = 'drills-' + (ZY ? 'zy' : 'yi');
+  function dGet() { try { return JSON.parse(localStorage.getItem(DKEY) || '[]'); } catch (e) { return []; } }
+  function dSet(a) { try { localStorage.setItem(DKEY, JSON.stringify(a)); } catch (e) { } drills(); const p = document.getElementById('sbPop'); if (p) p.remove(); }
+  function canDrill(k) { return !!(window.SB && (window.SB.drillable || []).includes(k)); }
+  function dAdd(k) { const a = dGet(); if (a.some(d => d.k === k)) return; if (a.length >= 3) { alert('You already have 3 drills. Remove one first: more than that and none of them stick.'); return; } a.push({ k, since: Date.now() }); dSet(a); }
+  function dDel(k) { dSet(dGet().filter(d => d.k !== k)); }
+  function dState(d) {
+    const o = window.SB.stats.find(x => x.k === d.k); if (!o) return null;
+    const goal = o.groups.ot, ok = v => v != null && (o.low ? v <= goal : v >= goal);
+    const G = ((window.DR || {}).games || []).filter(g => g.ts >= d.since - 864e5 && g.m && d.k in g.m && (!g.role || g.role === (ZY ? 'UTILITY' : 'JUNGLE'))).slice(-5);
+    const hits = G.filter(g => ok(g.m[d.k])).length;
+    return { o, goal, G, hits, ok, passed: G.length >= 5 && hits >= 4 };
+  }
+  const LEVER_DRILL = () => { const L = window.SB && window.SB.lever; if (!L) return null; if (L.pick === 'farm') return ZY ? 'quest' : (/pathing/.test((leverText() || {}).act || '') ? 'cs15' : 'jcs8'); return null; };
+  function drills() {
+    let el = document.getElementById('sbDrills'); const w = document.getElementById('sbWrap'); if (!w) return;
+    if (!el) { el = document.createElement('div'); el.id = 'sbDrills'; w.insertBefore(el, document.getElementById('sbNav').nextSibling); }
+    const A = dGet(), lk = LEVER_DRILL(), sug = lk && !A.some(d => d.k === lk) ? lk : null;
+    const nAI = ((window.DR || {}).games || []).filter(g => !g.role || g.role === (ZY ? 'UTILITY' : 'JUNGLE')).length;
+    el.innerHTML = `<div class="drH"><b>VS AI DRILLS</b><span>Pick up to 3 from the full board (click a square → Practise vs AI). Play <b>Co-op vs AI</b>: each game scores them automatically when the data refreshes. Pass = target hit in 4 of 5 games. Bot games stay in the drill log only, never in your stats.</span></div>
+      <div class="drL">${A.length ? A.map(d => { const S = dState(d); if (!S) return ''; const o = S.o;
+        return `<div class="drC${S.passed ? ' pass' : ''}"><div class="drT">${esc(o.label)} <button data-del="${o.k}" title="Remove">✕</button></div>
+          <div class="drG">Target: <b>${fm(o, S.goal)} or ${o.low ? (o.fmt === 'mn' ? 'sooner' : 'fewer') : 'more'}</b> (one-trick level)</div>
+          <div class="drB">${Array.from({ length: 5 }, (_, i) => { const g = S.G[i]; return `<i class="${g ? (S.ok(g.m[o.k]) ? 'h' : 'm') : ''}" title="${g ? esc(g.date + ' · ' + (g.champ || '') + ': ' + fm(o, g.m[o.k])) : 'next vs AI game'}"></i>`; }).join('')}</div>
+          <div class="drS">${S.passed ? '✓ Passed: now take it to draft normals' : `${S.hits} / 4 hits · ${S.G.length} of 5 games played`}</div></div>`; }).join('')
+        : `<div class="drE">No drills yet.${sug ? '' : ' Open the full board (◂) and click a square to add one.'}</div>`}
+        ${sug ? (() => { const o = window.SB.stats.find(x => x.k === sug); return o ? `<div class="drC sug"><div class="drT">Suggested: ${esc(o.label)}</div><div class="drG">It drills your biggest lever.</div><button data-add="${o.k}">＋ Add this drill</button></div>` : ''; })() : ''}</div>
+      <div class="drF">${nAI} vs AI game${nAI === 1 ? '' : 's'} as ${ZY ? 'support' : 'jungler'} in your drill log${window.DR && window.DR.built ? ' · updated ' + esc(window.DR.built) : ''}.</div>`;
+    el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => dDel(b.dataset.del));
+    el.querySelectorAll('[data-add]').forEach(b => b.onclick = () => dAdd(b.dataset.add));
   }
   function upgradeLead() {
     const el = document.getElementById('leadWhy'); if (!el || el.hidden || !el.querySelector('.lwc') || el.querySelector('.lwHero')) return;
@@ -347,11 +392,12 @@
       ${c ? '<button class="co">COACHING ▸</button>' : '<span></span>'}
       ${(() => { const lv = leverText(); return lv ? `<div class="do"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div>${trackHTML()}` : `<div class="do"><span>DO THIS</span>${esc((TXT.gd15 || [])[1] || '')}</div>`; })()}`;
     el.insertBefore(hero, h3); const cb = hero.querySelector('.co'); if (cb) cb.onclick = () => coach('gd15');
+    hero.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { dAdd(b.dataset.add); hero.remove(); el.classList.remove('lwUp'); upgradeLead(); });
     el.querySelectorAll('.lwe').forEach(e => { e.style.color = /[−-]/.test(e.textContent) ? RED2 : C; });
     el.querySelectorAll('.lwp>div').forEach(d => { const b = d.querySelector('b'); if (!b) return; const t = b.textContent.trim(), pc = /%$/.test(t), v = parseFloat(t.replace(/[−]/, '-').replace(/[+,%]/g, ''));
       d.style.setProperty('--tc', isNaN(v) ? '#2a3442' : pc ? (v >= 50 ? '#3ed492' : RED2) : (v > 0 ? '#3ed492' : RED2)); });
   }
-  setInterval(upgradeLead, 900);
+  setInterval(upgradeLead, 900); setInterval(() => { if (document.getElementById('sbWrap') && !document.getElementById('sbDrills')) drills(); }, 1000);
   function show(v) {
     VIEW = ((v + 1) % 3 + 3) % 3 - 1;   // loops: progress ▸ wraps to full board, full board ◂ wraps to progress
     const g = document.getElementById('sgGrid'), b = document.getElementById('sbBoard'), pr = document.getElementById('sbProg');
