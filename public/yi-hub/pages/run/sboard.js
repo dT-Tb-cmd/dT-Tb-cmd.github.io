@@ -64,6 +64,10 @@
     objm: ['Damage to objectives (drakes, grubs, towers) per minute, a strong win signal.', 'Hit an objective whenever the map is safe.'],
     towm: ['Damage to towers per minute.', 'Towers win games. After a kill, hit the tower instead of backing.'],
     fb: ['How often you were part of first blood.', 'Nice when it happens, but don\'t force it.'],
+    jcs8: ['Jungle camps farmed by 8:00.', 'Full clear, then go straight into your second clear: no wandering after the first gank.'],
+    cs15: ['Minions and monsters by 15:00.', 'Take every camp on its timer and clear side waves your lanes leave.'],
+    lvl4: ['When you hit level 4.', 'Finish your full clear by 3:15 so level 4 comes right after.'],
+    back: ['When you first go back to the shop.', 'Back after your clear on a full-component amount, not with a half-empty pocket.'],
     jcs10: ['Jungle camps farmed by 10:00.', 'A full clear by 3:15 then no idle time.'],
     invade: ['Camps you took from their jungle.', 'Take their camps when you know he is on the other side.'],
     scut: ['Scuttle crabs you took.', 'First scuttle is a 2v2 fight: go when your lanes have push.'],
@@ -81,6 +85,10 @@
     g15: ['No idle time: always farming, fighting or walking to an objective.', 'Back with a purpose: buy a full component.', 'Don\'t die before 15.'],
     gpm: [ZY ? 'Finish the support quest early with Q poke.' : 'Clear camps on cooldown.', 'Take towers after you win a fight instead of backing.', 'Stay alive: dead players earn nothing.'],
     cspm: ['Take every camp on its respawn timer.', 'Clear the wave on your way when a lane is empty.', 'Don\'t wait in bushes doing nothing.'],
+    jcs8: ['Practise your full clear until it\'s under 3:15.', 'Reset camps on their timers: they respawn 2:15 after you take them.', 'Gank only when a lane is set up; otherwise farm.'],
+    cs15: ['Take every camp on its respawn timer.', 'Clear a side wave when a lane is empty.', 'Don\'t die: deaths cost the most farm.'],
+    lvl4: ['Learn one clear route and repeat it until it\'s automatic.', 'Smite the third camp of your clear to save time.'],
+    back: ['Back after clearing your camps, not mid-route.', 'Walk back to the camps that will be up when you return.'],
     jcs10: ['Practise your full clear until it\'s under 3:15.', 'Take the scuttle on the side your lanes push.', 'Never leave a camp up when you pass it.'],
     dpm: [ZY ? 'Seed under every fight: plants do most of your damage.' : 'Stay in fights longer by not diving first.', ZY ? 'Use R where the enemy team is grouped, not on one person.' : 'Hit the closest target, don\'t chase the backline.'],
     kda: ['This follows the others: fix deaths first and it climbs on its own.'],
@@ -212,6 +220,7 @@
     const c = o.coach, S = window.SB, goalTxt = `${fm(o, c.goal)} or ${o.low ? (o.fmt === 'mn' ? 'sooner' : 'fewer') : 'more'}`;
     let lead = '';
     if (c.win_hit != null && c.win_miss != null) lead = `In your games that hit the goal you won <b>${c.win_hit}%</b>. When you missed it: <b>${c.win_miss}%</b>.`;
+    if (c.win_hit != null && c.win_miss != null && c.win_hit <= c.win_miss + 3) lead += ` <b style="color:${C}">In your games this hasn't been what decides wins, so put it behind your ●●● stats.</b>`;
     else if (c.win_hit == null && c.n_hit < 3) lead = `You've hit the goal in only <b>${c.n_hit} of ${c.n}</b> games, too few to compare wins yet.`;
     const wl = c.in_wins != null && c.in_losses != null ? `<p>Your number in wins: <b>${fm(o, c.in_wins)}</b> · in losses: <b>${fm(o, c.in_losses)}</b>.</p>` : '';
     const steps = STEPS[o.k] || (TXT[o.k] ? [TXT[o.k][1]] : []);
@@ -232,7 +241,7 @@
   /* card titles -> board stats, so the stat cards' Wuju/Sprig bubbles can open the same coaching */
   const ALIAS = { 'deaths / game': 'deaths', 'deaths before 15:00': 'd15', 'deaths before 15': 'd15', 'gold vs enemy support at 15': 'gd15', 'gold lead at 15': 'gd15', 'xp vs enemy support at 15': 'xd15',
     'support item done': 'quest', 'time spent dead': 'deadp', 'vision score / min': 'vspm', 'wards placed / min': 'wpm', 'wards cleared / min': 'wkm', 'control wards / game': 'cw',
-    'kill participation': 'kp', 'damage / min': 'dpm', 'gold at 15': 'g15', 'jungle cs at 10': 'jcs10' };
+    'kill participation': 'kp', 'damage / min': 'dpm', 'gold at 15': 'g15', 'jungle cs at 10': 'jcs10', 'jungle cs at 8': 'jcs8', 'cs at 15': 'cs15', 'level 4': 'lvl4', 'first back': 'back' };
   function keyFor(title) { const t = String(title || '').toLowerCase().trim(); const k = ALIAS[t] || (window.SB && (window.SB.stats.find(o => o.label.toLowerCase() === t) || {}).k);
     return k && window.SB.stats.find(o => o.k === k && o.coach) ? k : null; }
   function show(v) {
