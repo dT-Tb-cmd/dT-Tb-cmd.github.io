@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\grade.js  and  duo\zyra-hub\grade.js (same file)
    Made by:      Shadow (Claude)
-   Last edited:  2026-12-07 by Shadow (v3: goal line styling; grade from data-g so ≈ rank tags work)
+   Last edited:  2026-12-07 by Shadow (v4: ≈ rank cards take that rank's colour via data-rc; goal line; grade from data-g)
    What it does: Makes the colour grades loud and rewarding (TJ: "a sense of
                  satisfaction ... like a dopamine hit"):
                  - every signature-stat card is graded from its tag:
@@ -81,7 +81,7 @@
     const owner = (document.querySelector('#pfName,.pf-hero h1') || {}).textContent || '';
     cards.forEach(c => {
       const tg = c.querySelector('.tag'), h = (c.querySelector('h4') || {}).textContent || '', lv = LV[c.dataset.g] ? c.dataset.g : level(tg && tg.textContent); cnt[lv]++;
-      if (!c.classList.contains('g-' + lv)) { c.classList.remove('g-top', 'g-up', 'g-mid', 'g-down'); c.classList.add('gr', 'g-' + lv); c.style.setProperty('--gc', LV[lv][0]); c.style.setProperty('--gi', LV[lv][1]); }
+      if (!c.classList.contains('g-' + lv) || (c.dataset.rc && c.style.getPropertyValue('--gc') !== c.dataset.rc)) { c.classList.remove('g-top', 'g-up', 'g-mid', 'g-down'); c.classList.add('gr', 'g-' + lv); c.style.setProperty('--gc', c.dataset.rc || LV[lv][0]); c.style.setProperty('--gi', LV[lv][1]); }
       const k = owner + '|' + h, was = M[k];
       if (was != null && LV[lv][2] > was) gains.push([c, lv, h]);
       M[k] = LV[lv][2];

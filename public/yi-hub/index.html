@@ -975,10 +975,10 @@ addEventListener('hashchange',go);go();
  const dt=d=>{if(!d)return'';const[y,m,dd]=d.split('-').map(Number);return['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+dd};
  /* Rank estimate (TJ, Dec 7): Plat II (~4.5 on the ladder) and one-tricks (~7.5) are measured; a value between them is
     placed between them and shown as an estimate (≈ Diamond). Past the one-tricks = one-trick level. */
- const LADY=['Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'];
+ const LADY=['Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'],LADYC=['#9a9a9a','#cd8a5a','#c3ced6','#f1c45a','#4fd1c5','#2ecc71','#6fa8ff','#c77dff','#ff8c42','#ffe08a'];
  function RANKY(me,low,pl,ot){const g=v=>low?-v:v,m=g(me),o=g(ot),tol=Math.abs(o)*.03;if(m>=o-tol)return{t:'One-trick level',k:'top',c:'#f0d79a'};
   if(pl==null)return{t:'Below one-tricks',k:'mid',c:'#9aa6b6'};const p=g(pl);if(p>o)return null;if(m<p)return{t:'Below Plat II',k:'down',c:'#ff8a8c'};
-  const pos=4.5+3*((m-p)/((o-p)||1));return{t:'≈ '+LADY[Math.min(9,Math.floor(pos))]+' level',k:'up',c:'#5fd6c8'};}
+  const pos=4.5+3*((m-p)/((o-p)||1)),ix=Math.min(9,Math.floor(pos));return{t:'≈ '+LADY[ix]+' level',k:'up',c:LADYC[ix],rc:1};}
  /* Goal line on every card (TJ, Dec 7): the one-trick number as the target */
  function GOALY(n,ot,low,f){if(ot==null)return'';const t=/level|back/i.test(n);return `<b class="goal">Goal: ${f(ot)} or ${low?(t?'faster':'fewer'):'more'} (one-trick level)</b>`;}
  function sg(P){{const k0=document.querySelector('.sg-key');if(k0)k0.innerHTML='<span><i class="k-me"></i>You</span><span><i class="k-pl"></i>Plat II Yis</span><span><i class="k-ot"></i>Top one-tricks</span>';}const S=P.signature_yi||{},yi=P.main==='Master Yi',mv={jcs8:0,jcs10:1,cs15:2,gold15:3,lvl4:4,back:5,lead15:6,d15:7};
@@ -989,7 +989,7 @@ addEventListener('hashchange',go);go();
    const vals=[me,ot].concat(pl==null?[]:[pl]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.25||1,a=lo-pad,b=hi+pad,x=v=>low?((b-v)/(b-a))*100:((v-a)/(b-a))*100;
    const better=(p,q,tol=0)=>low?p<=q*(1+tol):p>=q*(1-tol),tier=better(me,ot,.03)?['One-trick level','#f0d79a']:pl==null?['Below one-tricks','#9aa6b6']:better(me,pl)?['Above Plat II','#5fd6c8']:['Below Plat II','#ff8a8c'];
    const RY=RANKY(me,low,pl,ot);if(RY){tier[0]=RY.t;tier[1]=RY.c;}
-   return `<div class="sg"${RY?` data-g="${RY.k}"`:''} style="--tone:${tier[1]}"><div class="t"><h4>${n}</h4><span class="tag">${tier[0]}</span></div><div class="v">${f(me)}</div><div class="cmp">${pl==null?'':`Plat II <b>${f(pl)}</b> · `}one-tricks <b>${f(ot)}</b></div>
+   return `<div class="sg"${RY?` data-g="${RY.k}"`:''}${RY&&RY.rc?` data-rc="${RY.c}"`:''} style="--tone:${tier[1]}"><div class="t"><h4>${n}</h4><span class="tag">${tier[0]}</span></div><div class="v">${f(me)}</div><div class="cmp">${pl==null?'':`Plat II <b>${f(pl)}</b> · `}one-tricks <b>${f(ot)}</b></div>
    <div class="trk">${pl==null?'':`<i class="mk pl" style="left:${x(pl)}%" title="Plat II Yis: ${f(pl)}"></i>`}<i class="mk ot" style="left:${x(ot)}%" title="Top one-tricks: ${f(ot)}"></i><i class="mk me" style="left:${x(me)}%" title="${esc(P.name)}: ${f(me)}"></i></div>
    <div class="ends"><span>worse</span><span>better</span></div><div class="nt">${GOALY(n,ot,low,f)}${note}</div></div>`}).join('');}
  // ---- forecast (Shadow, 2026-12-06): pages/forecast.json from forecast.py. Your numbers vs your elo vs elite, and your win rate with mistakes fixed.
@@ -1414,7 +1414,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="pages/run/tour_caps.js?v=1205k"></script>
 <script src="pages/run/tour.js?v=1207v"></script>
 <script src="pages/run/world.js?v=1206f"></script>
-<script src="pages/run/grade.js?v=1207c"></script>
+<script src="pages/run/grade.js?v=1207d"></script>
 <script src="pages/run/deathfeed.js?v=1205g"></script>
 </body>
 </html>
