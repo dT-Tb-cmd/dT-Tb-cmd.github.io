@@ -54,8 +54,8 @@
   #gdBox.open #gdTab i{transform:rotate(180deg)}
   #gdPanel{width:0;overflow:hidden;transition:width .3s ease;border:1px solid #ffffff14;border-left:0;border-radius:0 14px 14px 0;
     background:radial-gradient(120% 60% at 0% 0%,${ZY ? '#14261a' : '#2a2414'},#0c121c 70%);box-shadow:8px 0 28px #000a}
-  #gdBox.open #gdPanel{width:290px}
-  #gdIn{width:290px;box-sizing:border-box;padding:14px 16px 16px;overflow-y:auto;max-height:calc(100vh - 140px)}
+  #gdBox.open #gdPanel{width:var(--gdw,290px)}
+  #gdIn{width:var(--gdw,290px);box-sizing:border-box;padding:14px 16px 16px;overflow-y:auto;max-height:calc(100vh - 140px)}
   #gdIn h4{margin:0 0 10px;font:800 19px/1.1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:${C}}
   #gdIn h5{margin:10px 0 3px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${C2}}
   #gdIn p{margin:0;font:500 13.5px/1.45 system-ui,sans-serif;color:#d6dde3}
@@ -81,6 +81,7 @@
     const main = document.querySelector('main') || document.body, r = main.getBoundingClientRect(), wrap = document.querySelector('.view.on .wrap, main .wrap'), wr = wrap ? wrap.getBoundingClientRect() : null;
     const gutter = wr ? wr.left - r.left : 0;
     box.style.left = r.left + 'px';
+    box.style.setProperty('--gdw', Math.max(230, Math.min(300, gutter - 44)) + 'px');
     const g = current(); box.classList.toggle('off', gutter < 40 || !g);
     if (!g) return; const key = g[0]; if (key === last) return; last = key;
     nm.textContent = g[0];
