@@ -24,8 +24,8 @@
     ? { top: '#b8f29a', top2: '#f04fc0', up: '#5fd6c8', mid: '#93a79a', down: '#ff6b70' }
     : { top: '#ffd76a', top2: '#ff3df2', up: '#3fe0c8', mid: '#9aa6b6', down: '#ff5b62' };
   const ORN = encodeURIComponent(HUB === 'zy'
-    ? `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 54'><path d='M21 2 L3 27 L21 52' fill='#0c140f' stroke='${C.top}' stroke-width='2.2' stroke-linejoin='round'/><path d='M17 12 Q9 20 8 27 Q9 34 17 42' fill='none' stroke='#6fbf5a' stroke-width='1.4'/><path d='M15 21 L9 27 L15 33 Z' fill='${C.top2}'/><path d='M12 16 l-3 -2 M12 38 l-3 2' stroke='${C.top}' stroke-width='1.4' stroke-linecap='round'/></svg>`
-    : `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 54'><path d='M21 2 L3 27 L21 52' fill='#0c121c' stroke='${C.top}' stroke-width='2.2' stroke-linejoin='miter'/><path d='M17 11 L7 27 L17 43' fill='none' stroke='#c8aa6e' stroke-width='1'/><path d='M16 20 L10 27 L16 34 Z' fill='${C.top}'/><circle cx='18.5' cy='27' r='1.6' fill='#fff6d8'/></svg>`);
+    ? `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 54'><path d='M20.5 3 L3 27 L20.5 51 Z' fill='#0c140f' stroke='${C.top}' stroke-width='2' stroke-linejoin='round'/><path d='M17.5 13 L8 27 L17.5 41' fill='none' stroke='#6fbf5a' stroke-width='1'/><path d='M17 21 L11.5 27 L17 33 Z' fill='${C.top2}'/></svg>`
+    : `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 54'><path d='M20.5 3 L3 27 L20.5 51 Z' fill='#0c121c' stroke='${C.top}' stroke-width='2' stroke-linejoin='miter'/><path d='M17.5 13 L8 27 L17.5 41' fill='none' stroke='#c8aa6e' stroke-width='1'/><path d='M17 21 L11.5 27 L17 33 Z' fill='${C.top}'/></svg>`);
   const css = `
   .sg.gr{border:2px solid var(--gc)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 30%,transparent),0 6px 22px color-mix(in srgb,var(--gc) 22%,transparent)!important;transition:box-shadow .3s,border-color .3s}
   .sg.gr::after{width:5px!important;background:var(--gc)!important}
