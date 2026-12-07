@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -245,15 +245,13 @@
   function keyFor(title) { const t = String(title || '').toLowerCase().trim(); const k = ALIAS[t] || (window.SB && (window.SB.stats.find(o => o.label.toLowerCase() === t) || {}).k);
     return k && window.SB.stats.find(o => o.k === k && o.coach) ? k : null; }
   function show(v) {
-    VIEW = Math.max(-1, Math.min(1, v));
+    VIEW = ((v + 1) % 3 + 3) % 3 - 1;   // loops: progress ▸ wraps to full board, full board ◂ wraps to progress
     const g = document.getElementById('sgGrid'), b = document.getElementById('sbBoard'), pr = document.getElementById('sbProg');
     g.classList.toggle('sbOff', VIEW !== 0); b.classList.toggle('on', VIEW === -1); pr.classList.toggle('on', VIEW === 1);
     if (VIEW === -1) board(); if (VIEW === 1) progress();
     document.querySelectorAll('#sbNav button').forEach(x => x.classList.toggle('on', +x.dataset.v === VIEW));
-    document.querySelector('.sbArr.l').disabled = VIEW === -1; document.querySelector('.sbArr.r').disabled = VIEW === 1;
-    const lab = ['Full board', 'Cards', 'Progress'];
-    document.querySelector('.sbArr.l').title = VIEW === -1 ? '' : (VIEW === 0 ? 'Full board: every stat' : 'Back to the cards');
-    document.querySelector('.sbArr.r').title = VIEW === 1 ? '' : (VIEW === 0 ? 'Progress: last 10 games vs before' : 'Back to the cards');
+    const lab = { '-1': 'Full board', '0': 'Cards', '1': 'Progress' }, nx = d => lab[String(((VIEW + d + 1) % 3 + 3) % 3 - 1)];
+    document.querySelector('.sbArr.l').title = '◂ ' + nx(-1); document.querySelector('.sbArr.r').title = nx(1) + ' ▸';
     const p = document.getElementById('sbPop'); if (p) p.remove();
   }
   function init() {
