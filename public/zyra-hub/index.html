@@ -302,12 +302,15 @@ html.zyE #zySkin{display:none}
 <nav class="rail" id="rail" aria-label="Hub">
  <a class="brand" href="#profile" title="Your profile"><img src="assets/champ/Zyra.png" alt=""><span><b>WardTaxEvasion</b><small><i>#IRS</i> · Zyra Hub</small></span></a>
  <div class="grp">Before the game</div>
+ <a class="nv" href="#draft">Draft check <em>new</em></a>
  <a class="nv" href="#call-sheet">Call sheet <em>live</em></a>
  <a class="nv" href="#protocol">Duo protocol</a>
  <a class="nv" href="#vision">Vision clock <em>new</em></a>
  <div class="grp">Know your champion</div>
  <a class="nv" href="#kit">Zyra kit <em>16.23</em></a>
  <a class="nv" href="#why">Why Zyra</a>
+ <a class="nv" href="#build-lab">Build Lab <em>16.23</em></a>
+ <a class="nv" href="#item-impact">Item impact <em>WPA</em></a>
  <div class="grp">Compare</div>
  <a class="nv" href="#one-tricks">Elite one-tricks <em id="nvOt"></em></a>
  <div class="grp">Your games</div>
@@ -373,6 +376,9 @@ html.zyE #zySkin{display:none}
  <p class="pf-foot" id="pfFoot"></p>
 </div></section>
 
+<section class="view band" id="v-draft"><div class="wrap zt" id="ztDraft"></div></section>
+<section class="view band" id="v-build-lab"><div class="wrap zt" id="ztBuild"></div></section>
+<section class="view band" id="v-item-impact"><div class="wrap zt" id="ztItems"></div></section>
 <section class="view band" id="v-call-sheet"><div class="wrap">
  <h1 class="pg">Call sheet</h1><p class="lead">Who you're laning against, and when their jungler comes bot.</p>
  <div class="pf-card" style="margin-top:14px"><div class="pick"><div><label for="esup">Enemy support</label><input id="esup" list="dl-sup" placeholder="e.g. Leona"></div>
@@ -908,4 +914,4 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
   el.innerHTML=`<div class="pfs-k">Profile</div><div class="pfs-list">${L.map(p=>`<button class="pfs${p.id===CUR?' on':''}" data-id="${esc(p.id)}" title="${esc(p.id)}"><img src="assets/champ/${ckey(p.main)}.png" alt=""><span>${esc(p.name)}<small>#${esc(p.tag)}</small></span></button>`).join('')}<button class="pfs add" id="pfsAdd" title="Add an account">＋</button></div><div class="pfs-help" id="pfsHelp" hidden>Send Shadow the account's Riot ID (like <b>Name#TAG</b>). Shadow pulls its last 100 ranked games and adds it here.</div>`;}
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',apply);else apply();
 })();
-</script><script src="sprig.js?v=1207c"></script><script src="grade.js?v=1207a"></script></body></html>
+</script><script src="sprig.js?v=1207d"></script><script src="grade.js?v=1207a"></script><script src="tools.js?v=1207a"></script><script src="ztools.js?v=1207a"></script></body></html>
