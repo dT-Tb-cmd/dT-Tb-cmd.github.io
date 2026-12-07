@@ -100,6 +100,7 @@
   .zyTab.seen{opacity:.45;box-shadow:none;border-color:#6b4d7a;color:#a58cb5}.zyTab.seen:hover{opacity:1}
   .zyTab.upd{opacity:1;border-color:#00e5ff;color:#7ff6ff;text-shadow:0 0 6px #00e5ff;box-shadow:0 0 12px #00e5ff88}
   .ww>*{position:relative;padding-bottom:34px!important}.ww>*>.zyTab{top:auto;bottom:8px}
+  .sp-bub .spDo{margin:0 0 7px;padding:6px 9px;border-radius:7px;background:#b8f29a1c;border-left:3px solid #b8f29a;color:#fff;font-weight:700}.sp-bub .spDo span{display:block;font:800 10px Consolas,monospace;letter-spacing:.16em;color:#b8f29a;margin-bottom:2px}
   .sp-bub .nb{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:#93a79a}
   .sp-bub .nb button{border:1px solid #f04fc0;background:none;color:#ff8ad8;border-radius:5px;padding:2px 9px;font:700 11px Consolas,monospace;letter-spacing:.1em;cursor:pointer}
   .zyNotes{position:fixed;left:24px;top:70px;width:min(560px,42vw);max-height:calc(100vh - 140px);overflow:auto;z-index:2147483090;padding:16px 20px 14px;border-radius:14px;
@@ -369,8 +370,11 @@
     host.scrollIntoView({ block: 'center', behavior: 'smooth' }); host.classList.add('zyGlow'); document.documentElement.classList.add('zyE');
     EA.at(innerWidth + 100, innerHeight - 8); await EA.walkTo(innerWidth - h * .36, innerHeight - 8, 900);
     if (!EA || !EA.alive) return; EA.pose('point'); await EA.hop();
-    const bub = EA.say(html + `<div class="nb">${NOTES[nk] ? '<button data-n="1">DEEP NOTES ▸</button>' : ''}<span>tap Sprig or press Esc to close</span></div>`, 0, small() ? null : 'left');
+    const SBo = window.SBOARD, ck = nk === 'sig' && SBo && SBo.keyFor ? SBo.keyFor(title) : null, doit = ck && SBo.doFor ? SBo.doFor(ck) : '';   // 2026-12-07: action first + COACHING
+    if (doit) html = `<div class="spDo"><span>DO THIS</span>${doit.replace(/</g, '&lt;')}</div>` + html;
+    const bub = EA.say(html + `<div class="nb">${NOTES[nk] ? '<button data-n="1">DEEP NOTES ▸</button>' : ''}${ck ? '<button data-c="1">COACHING ▸</button>' : ''}<span>tap Sprig or press Esc to close</span></div>`, 0, small() ? null : 'left');
     const nbt = bub && bub.querySelector('[data-n]'); if (nbt) nbt.onclick = e => { e.stopPropagation(); openNotes(nk, title); };
+    const cbt = bub && bub.querySelector('[data-c]'); if (cbt) cbt.onclick = e => { e.stopPropagation(); if (EA) { EA.kill(); EA = null; } closeNotes(); host.classList.remove('zyGlow'); document.documentElement.classList.remove('zyE'); SBo.coach(ck); };
     const done = () => { if (EA) { EA.kill(); EA = null; } closeNotes(); host.classList.remove('zyGlow'); document.documentElement.classList.remove('zyE'); removeEventListener('keydown', esc); };
     const esc = e => { if (e.key === 'Escape') { if (NP) closeNotes(); else done(); } };
     EA.el.onclick = done; addEventListener('keydown', esc);
