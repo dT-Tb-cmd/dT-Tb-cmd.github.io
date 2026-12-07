@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v9: vs AI drills from the drill log; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v10: How-to-do-it steps open the trainer with the target loaded; v9: vs AI drills; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -195,6 +195,7 @@
   #sbDrills button[data-add],.tk .tkAdd{margin-top:6px;border:1.5px solid ${C2};background:none;color:${C2};border-radius:999px;padding:4px 11px;font:800 11.5px system-ui,sans-serif;cursor:pointer}
   #sbDrills .drF{margin-top:6px;font:500 11px system-ui,sans-serif;color:#6b7686}
   #sbPop .sbDr{margin:10px 0 0 6px;border:1.5px solid #3ed492;background:none;color:#3ed492;border-radius:6px;padding:4px 12px;font:800 11px Consolas,monospace;letter-spacing:.1em;cursor:pointer}#sbPop .sbDr.on{background:#3ed492;color:#07090c}
+  #sbCoach .sbTr{margin:5px 0 2px;border:1.5px solid #3ed492;background:#3ed4921a;color:#3ed492;border-radius:999px;padding:4px 12px;font:800 11.5px system-ui,sans-serif;cursor:pointer}#sbCoach .sbTr:hover{background:#3ed492;color:#07110a}#sbCoach .sbTrP{font-size:12px;color:#c9d1dc}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
   @media (max-width:760px){.sbArr{display:none}.sbG{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}`;
   const stE = document.createElement('style'); stE.textContent = css; document.head.appendChild(stE);
@@ -260,6 +261,25 @@
     const db = p.querySelector('.sbDr'); if (db) db.onclick = () => { dGet().some(d => d.k === o.k) ? dDel(o.k) : dAdd(o.k); close(); };
     p.querySelector('.x').onclick = close; const cb = p.querySelector('.sbCo'); if (cb) cb.onclick = () => { close(); coach(o.k); }; setTimeout(() => addEventListener('mousedown', out, true), 0);
   }
+  /* "How to do it" steps that a trainer can test become links that open it with the target loaded (Yi Hub only) */
+  const TRAIN = ZY ? [] : [
+    [/full clear|clear route|smite the third camp|second clear/i, { kind: 'clear', hash: '#clear-trainer', name: 'Clear Trainer', target: 170, label: 'Full clear (pro does 2:44)' }],   /* trainer clock: the pro clears in 2:44-2:47, so 2:50 = within 6 s of him (3:15 is the in-game target) */
+    [/first clear|one clear route/i, { kind: 'card', hash: '#first-clear', name: 'First Clear card' }],
+    [/q-?dodge|dodge|walk out of skillshots/i, { kind: 'card', hash: '#dodge-trainer', name: 'Dodge Trainer' }]];
+  function trainFor(txt) { const m = TRAIN.find(t => t[0].test(txt)); return m ? m[1] : null; }
+  function clearRuns(since) { let L = []; try { L = JSON.parse(localStorage.getItem('yiClearRuns') || '[]'); } catch (e) { } return L.filter(r => r.at >= since); }
+  function openTrainer(T) {
+    if (T.kind === 'clear') { let D = null; try { D = JSON.parse(localStorage.getItem('hubDrill') || 'null'); } catch (e) { }
+      if (!D || D.kind !== 'clear' || D.target !== T.target) D = { kind: 'clear', target: T.target, label: T.label, need: 5, since: Date.now() };
+      try { localStorage.setItem('hubDrill', JSON.stringify(D)); } catch (e) { } }
+    const c = document.getElementById('sbCoach'); if (c) c.remove(); location.hash = T.hash;
+  }
+  function stepHTML(x) {
+    const T = trainFor(x); if (!T) return `<li>${esc(x)}</li>`;
+    let prog = ''; if (T.kind === 'clear') { let D = null; try { D = JSON.parse(localStorage.getItem('hubDrill') || 'null'); } catch (e) { }
+      if (D && D.kind === 'clear') { const R = clearRuns(D.since), g = R.filter(r => r.t <= D.target).length; prog = ` · <b>${Math.min(g, D.need)}/${D.need}</b> clean runs${g >= D.need ? ' ✓' : ''}`; } }
+    return `<li>${esc(x)}<br><button class="sbTr" data-tr="${T.hash}">▸ ${esc(T.name)}${T.target ? ` · target ${F.mn(T.target / 60)} loaded` : ''}</button><span class="sbTrP">${prog}</span></li>`;
+  }
   function coachHTML(o) {
     const c = o.coach, S = window.SB, goalTxt = `${fm(o, c.goal)} or ${o.low ? (o.fmt === 'mn' ? 'sooner' : 'fewer') : 'more'}`;
     let lead = '';
@@ -274,7 +294,7 @@
       ${lv ? `<div class="sbDo"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div>${trackHTML()}<h6 style="margin-top:10px">WHY THIS ONE</h6><p>${esc(lv.why)}</p>` : TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : ''}
       <p><b>Goal:</b> ${goalTxt} (${c.goal === o.groups.ot ? 'one-trick level' : 'your win condition'}). You're at <b>${fm(o, o.me)}</b> and hit it in <b>${c.n_hit} of ${c.n}</b> games.</p>
       ${lead ? `<p>${lead}</p>` : ''}${wl}
-      ${steps.length ? `<h6 style="margin-top:10px">HOW TO DO IT</h6><ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+      ${steps.length ? `<h6 style="margin-top:10px">HOW TO DO IT</h6><ol>${steps.map(stepHTML).join('')}</ol>` : ''}
       <p class="sm">${IMP[o.tier][0]} ${IMP[o.tier][1]}. From your last ${c.n} games${S.games < 15 ? ', a small sample, so read it as a first look' : ''}.</p>`;
   }
   function coach(k) {
@@ -282,7 +302,9 @@
     let p = document.getElementById('sbCoach'); if (p) p.remove();
     p = document.createElement('div'); p.id = 'sbCoach'; p.innerHTML = '<button class="x">✕</button>' + coachHTML(o); document.body.appendChild(p);
     const close = () => { p.remove(); removeEventListener('keydown', esc2); }; const esc2 = e => { if (e.key === 'Escape') close(); };
-    p.querySelector('.x').onclick = close; addEventListener('keydown', esc2); return true;
+    p.querySelector('.x').onclick = close; addEventListener('keydown', esc2);
+    p.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { const T = TRAIN.map(t => t[1]).find(t => t.hash === b.dataset.tr); if (T) { removeEventListener('keydown', esc2); openTrainer(T); } });
+    return true;
   }
   /* card titles -> board stats, so the stat cards' Wuju/Sprig bubbles can open the same coaching */
   const ALIAS = { 'deaths / game': 'deaths', 'deaths before 15:00': 'd15', 'deaths before 15': 'd15', 'gold vs enemy support at 15': 'gd15', 'gold lead at 15': 'gd15', 'xp vs enemy support at 15': 'xd15',
