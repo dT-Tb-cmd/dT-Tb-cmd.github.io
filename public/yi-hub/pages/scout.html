@@ -125,7 +125,7 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
   document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{SIDE=+b.dataset.s;render()});
   document.querySelectorAll('.mins button').forEach(b=>b.onclick=()=>{MIN=+b.dataset.m;render()});
   document.querySelectorAll('#lay button').forEach(b=>b.onclick=()=>{LON[b.dataset.l]=!LON[b.dataset.l];try{localStorage.setItem('wj-layers',JSON.stringify(LON))}catch(e){};render()});
-  document.querySelectorAll('.ps').forEach(r=>r.onclick=()=>{const a=r.dataset.act;if(a==='edge'){const e=document.querySelector('.edge .wh')||document.querySelector('.edge');e&&e.scrollIntoView({behavior:'smooth',block:'center'});return}
+  document.querySelectorAll('.ps').forEach(r=>r.onclick=()=>{const a=r.dataset.act;if(a==='none')return;if(a==='edge'){const e=document.querySelector('.edge .wh')||document.querySelector('.edge');e&&e.scrollIntoView({behavior:'smooth',block:'center'});return}
     SEL=null;Object.keys(LON).forEach(k=>LON[k]=false);a.split(',').forEach(k=>LON[k]=true);try{localStorage.setItem('wj-layers',JSON.stringify(LON))}catch(e){};render();
     if(a==='steal'){const b=[...document.querySelectorAll('.edge')].find(x=>x.textContent.includes('AFTER YOUR STEAL'));b&&b.scrollIntoView({behavior:'smooth',block:'start'})}else if(innerWidth<900)$('.map').scrollIntoView({behavior:'smooth',block:'center'})});
   document.querySelectorAll('.srow').forEach(r=>r.onclick=()=>{const i=+r.dataset.i;SEL=SEL===i?null:i;if(SEL!=null){LON.steal=true;if(innerWidth<900)setTimeout(()=>$('.map').scrollIntoView({behavior:'smooth',block:'center'}),50)}render()});
@@ -258,6 +258,12 @@ function protoBox(D){const E=D.edge||{},H=E.him||{},A=E.avg||{},P=plans(D),IV=E.
   ${step(2,'#E8565B','FIGHT ONLY IN YOUR WINDOWS',`<ul>${w2.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="pw">Outside these, don't start the fight. Take what's free.</div>`,'edge')}
   ${step(3,'#4FD394','NO INFO? CLEAR YOUR CAMPS',`<b>${w3}</b><div class="pw">If you don't know where he is, farm. It's never the losing move.</div>`,'clear')}
   ${step(4,'#ffd166','KNOW WHERE HE IS? REACT',`<b>Steal only if:</b> his camp is in vision, he's on the far side, and you can get out clean.<div class="pw">Then watch where he goes (ward, pings, missing camps) and tap that row in <b>After your steal</b>: he's far → gank · he's ganking → scuttle · he's coming → farm the other side.</div>`,'steal')}
+  ${step(5,'#5AA9E6','AHEAD AT 15? CONVERT IT <small>(the fastest wins)</small>',`<b>Max 1 death until 25:00 · be at 2+ towers · MID outer → MID inner</b>
+   <ul><li><b>0 deaths</b> 15–25 when ahead: Yis won 100%, ended at 23 min. 2+ deaths: 62%, 30 min</li>
+   <li><b>2+ towers</b> you help take by 25: your wins come ~25 min instead of ~31</li>
+   <li><b>Mid outer first</b> (77% when ahead), <b>then mid inner</b> (fastest finish, ~23 min). Top outer first is the worst (42% overall)</li>
+   <li>After every kill or objective: hit a tower, don't chase more kills</li></ul>
+   <div class="pw">Mid towers blind both entrances to his jungle and split his team top vs bot. Behind at 15? Skip this: back to steps 2–3.</div>`,'none')}
   </div>`}
 
 // ---- map layers (Shadow, 2026-12-06): turn any on/off, they stack. All his data is in "rot" frame (his base bottom-left) and flipped by xy().
