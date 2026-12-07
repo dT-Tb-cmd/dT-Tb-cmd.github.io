@@ -78,10 +78,11 @@ footer{color:var(--faint);font-size:12px;margin-top:18px}
 .pr b.up,.pr em.up{color:var(--go)}.pr b.dn,.pr em.dn{color:#ffb35c}.pr em{font-style:normal;font:700 12px var(--disp)}
 .pv{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#4FD39414;font-size:14px}.pv.go{background:#ffb35c1c}
 @media (max-width:760px){.pr{grid-template-columns:1.1fr .9fr .9fr}.pr em{grid-column:1/-1}}
+.srow{transition:opacity .15s}.srow:hover{background:#ffffff0d}.srow.sel{outline:2px solid #ffd166;background:#ffd16614}.srow.dim{opacity:.45}
 </style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
 <script>
 // ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
-const N=14870;let SIDE=null,MIN=3,LAST='';
+const N=14870;let SEL=null,SIDE=null,MIN=3,LAST='';
 const $=s=>document.querySelector(s);
 const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -119,6 +120,7 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
   document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{SIDE=+b.dataset.s;render()});
   document.querySelectorAll('.mins button').forEach(b=>b.onclick=()=>{MIN=+b.dataset.m;render()});
   document.querySelectorAll('#lay button').forEach(b=>b.onclick=()=>{LON[b.dataset.l]=!LON[b.dataset.l];try{localStorage.setItem('wj-layers',JSON.stringify(LON))}catch(e){};render()});
+  document.querySelectorAll('.srow').forEach(r=>r.onclick=()=>{const i=+r.dataset.i;SEL=SEL===i?null:i;if(SEL!=null){LON.steal=true;if(innerWidth<900)setTimeout(()=>$('.map').scrollIntoView({behavior:'smooth',block:'center'}),50)}render()});
   heat(D,lanes)}
 
 // ---- matchup edge (Shadow, 2026-12-06, v2 visual): one tug-of-war bar per stat.
@@ -186,18 +188,38 @@ function stealPlan(){if(!ST||!AS)return null;const T=ST.tree,G={};
     g.best=R.slice().sort((a,b)=>sc(b)-sc(a))[0];g.worst=R.slice().sort((a,b)=>a.win-b.win)[0];if(g.worst===g.best||(g.worst&&g.worst.win>=50))g.worst=null;return g}).filter(g=>g.best).sort((a,b)=>b.pct-a.pct)}
 function stealBox(){const P=stealPlan();if(!P)return'';const pm=v=>(v>0?'+':'')+v;
   return `<div class="edge"><div class="legend">🎯 AFTER YOUR STEAL · what he does next → your move</div>
-  <p class="bs">You smite his camp and get out clean. Watch where he goes in the next minute (ward, pings), then do the green move. From ${AS.n} clean steals, all junglers.</p>
-  ${P.map((g,i)=>`<div style="display:grid;grid-template-columns:22px 110px 1fr;gap:8px;align-items:center;margin:6px 0">
+  <p class="bs">You smite his camp and get out clean. Watch where he goes in the next minute (ward, pings), then do the green move. <b style="color:#ffd166">Tap what he did</b> and the map shows your route. From ${AS.n} clean steals, all junglers.</p>
+  ${P.map((g,i)=>`<div class="srow${SEL===i?' sel':SEL!=null?' dim':''}" data-i="${i}" style="display:grid;grid-template-columns:22px 110px 1fr;gap:8px;align-items:center;margin:4px 0;padding:3px 4px;border-radius:9px;cursor:pointer">
     <span style="width:20px;height:20px;border-radius:50%;background:#4FD394;color:#0b0f14;font-weight:900;display:grid;place-items:center;font-size:12px">${i+1}</span><div><b style="font-size:14px">${esc(SSAY[g.his]||g.his)}</b><div class="bar"><i><b style="width:${Math.min(100,g.pct*2.5)}%"></b></i>${g.pct}% of the time</div></div>
     <div><div style="background:#173d2b;border:1px solid #4FD394;border-radius:8px;padding:5px 8px;color:#b8f5d6"><b>✅ ${esc(MSAY[g.best.move]||g.best.move)}</b> · ${pm(g.best.gold3)} gold in 3 min · wins ${g.best.win}% <span style="opacity:.6">(${g.best.n})</span></div>
     ${g.worst?`<div style="background:#3d1719;border:1px solid #E8565B;border-radius:8px;padding:3px 8px;margin-top:3px;color:#ffb3b5;font-size:12px">❌ not: ${esc(MSAY[g.worst.move]||g.worst.move)} · wins ${g.worst.win}%</div>`:''}</div></div>`).join('')}
   <p class="bs">Rule of thumb: he's far → gank · he's ganking → take scuttle · he's coming for you → farm your other side · not sure → clear your camps. Yi ganks before 6 are weak: gank lanes with CC or a lead.</p></div>`}
 // where each move lands, worked out from the camp you stole (rot frame, his base bottom-left). Averages across camps blur together, so place by meaning.
-function SPOT(h,o){const[x,y]=o,M=14870,rv=(M-x-y)/2;return{'goes to his other side':[y,x],'goes to river':[x+rv*.85,y+rv*.85],'stays on that side':[x*.8,y*.8],
+function SPOT(h,o){const[x,y]=o,M=14870,rv=(M-x-y)/2;const A=[[7717,4067],[3233,7617]],me=x>y?0:1;return{'goes to his other side':A[1-me],'goes to river':[x+rv*.85,y+rv*.85],'stays on that side':[(x+A[me][0])/2,(y+A[me][1])/2],
   'ganks a lane':[6400,6400],'chases into your jungle':[M-y,M-x],'goes home':[1300,1150]}[h]||o}
+
+// ---- tapped branch (Shadow, 2026-12-06): his arrow in red, YOUR route in green on walkable ground, avoiding where he is.
+// All points in rot frame (his base bottom-left). Map is point-symmetric, so your camps = his camps flipped through the centre.
+const HC={blue:[3800,7900],gromp:[2100,8450],wolves:[3800,6500],raptors:[6950,5450],red:[7800,4050],krugs:[8400,2700]};
+function youRoute(p,o,i){const M=14870,h=SPOT(p.his,o),mv=p.best.move,dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),YC=Object.entries(HC).map(([k,v])=>[k,[M-v[0],M-v[1]]]);
+  let stops=[],what='';
+  if(mv==='clear your own camps'){let left=YC.slice().sort((a,b)=>dd(b[1],h)-dd(a[1],h)).slice(0,3),cur=o;while(left.length){left.sort((a,b)=>dd(a[1],cur)-dd(b[1],cur));const c=left.shift();stops.push([c[1],c[0]]);cur=c[1]}what='clear your camps away from him'}
+  else if(mv==='gank a lane'){const G=[[[3000,11300],LB()],[[11300,3000],LR()],[[7435,7435],'MID']].sort((a,b)=>dd(b[0],h)-dd(a[0],h))[0];stops=[[G[0],'gank '+G[1]]];what='gank '+G[1]}
+  else if(mv==='take river / scuttle'){const S=[[4400,9600],[10500,5200]].sort((a,b)=>(dd(a,h)<2500)-(dd(b,h)<2500)||dd(a,o)-dd(b,o))[0];stops=[[S,'scuttle']];what='take scuttle'}
+  else if(mv==='back'){stops=[[[13700,13700],'base']];what='back'}
+  else {stops=[[o,'his camp']];what=mv}
+  const[hx,hy]=xy(h),[ox,oy]=xy(o),d=Math.hypot(hx-ox,hy-oy)||1;
+  let g=`<line x1="${ox}" y1="${oy}" x2="${hx-(hx-ox)/d*2.8}" y2="${hy-(hy-oy)/d*2.8}" stroke="#E8565B" stroke-width="1.1" stroke-dasharray="1.4 .8" marker-end="url(#ah4)"/><circle cx="${hx}" cy="${hy}" r="${1300/M*100}" fill="#E8565B" fill-opacity=".1" stroke="#E8565B" stroke-width=".4"/><text x="${hx}" y="${hy+1}" text-anchor="middle" font-size="3" font-weight="900" fill="#ffb3b5" stroke="#000" stroke-width=".5" paint-order="stroke">HIM</text>`;
+  let cur=o,secs=0,pts=[];stops.forEach(([t,lab],k)=>{const r=wroute(cur,t,h);const q=r?r.pts:[cur,t];secs+=r?r.len/345:dd(cur,t)/345;pts=pts.concat(q.map(xy));cur=t});
+  if(pts.length>1){const e=pts[pts.length-1],f=pts[Math.max(0,pts.length-3)];g+=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#4FD394" stroke-width="1.5" stroke-linejoin="round" stroke-opacity=".95"/><line x1="${f[0]}" y1="${f[1]}" x2="${e[0]}" y2="${e[1]}" stroke="#4FD394" stroke-width="1.5" marker-end="url(#ah5)"/>`}
+  stops.forEach(([t,lab],k)=>{const[x,y]=xy(t);g+=`<circle cx="${x}" cy="${y}" r="2.4" fill="#4FD394" stroke="#0b0f14" stroke-width=".5"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="2.9" font-weight="900" fill="#0b0f14">${stops.length>1?k+1:'✓'}</text><text x="${x}" y="${y-3.4}" text-anchor="middle" font-size="2.6" font-weight="800" fill="#b8f5d6" stroke="#000" stroke-width=".5" paint-order="stroke">${esc(lab)}</text>`});
+  const msg=`HE: ${esc(SSAY[p.his]||p.his)} → YOU: ${esc(what)} · wins ${p.best.win}% · ~${Math.round(secs)}s`;
+  g+=`<rect x="2" y="91" width="96" height="7" rx="2" fill="#0b0f14" fill-opacity=".88" stroke="#4FD394" stroke-width=".5"/><text x="50" y="95.6" text-anchor="middle" font-size="${msg.length>58?2.7:3.1}" font-weight="800" fill="#b8f5d6">${msg}</text>`;
+  return g}
 function stealLayer(D,IV,PL){const P=stealPlan();if(!P)return'';const CXY=(IV&&IV.camp_xy)||{};
   let o=(PL&&PL.target&&CXY[PL.target])||null;if(!o&&IV&&IV.camp_wr){const t=Object.entries(IV.camp_wr).sort((a,b)=>b[1][0]-a[1][0])[0];if(t&&CXY[t[0]])o=CXY[t[0]]}
   if(!o)o=[6950,5450];const[ox,oy]=xy(o);let g=`<circle cx="${ox}" cy="${oy}" r="3.6" fill="#ffd166" fill-opacity=".3" stroke="#ffd166" stroke-width=".7"/><text x="${ox}" y="${oy-4.6}" text-anchor="middle" font-size="3" font-weight="800" fill="#ffd166" stroke="#000" stroke-width=".5" paint-order="stroke">🎯 you steal</text>`;
+  if(SEL!=null&&P[SEL])return g+youRoute(P[SEL],o,SEL);
   P.forEach((p,i)=>{const sp=[SPOT(p.his,o)];const[x,y]=xy(sp[0]),w=Math.min(1.6,.35+p.pct/22),d=Math.hypot(x-ox,y-oy)||1,ex=x-(x-ox)/d*2.8,ey=y-(y-oy)/d*2.8;
     g+=`<line x1="${ox}" y1="${oy}" x2="${ex}" y2="${ey}" stroke="#ffd166" stroke-width="${w}" stroke-opacity=".75" stroke-dasharray="${p.pct<10?'1 .7':''}" marker-end="url(#ah3)"/>`;
     g+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#4FD394" stroke="#0b0f14" stroke-width=".5"/><text x="${x}" y="${y+1.1}" text-anchor="middle" font-size="3.2" font-weight="900" fill="#0b0f14">${i+1}</text>`});
@@ -222,7 +244,8 @@ function wroute(a,b,avoid){const k=a+'|'+b+'|'+avoid;if(RC[k])return RC[k];if(!N
 let CP=null;fetch('scout/clear_plans.json').then(r=>r.json()).then(j=>{CP=j;if(window.SCOUT)render()}).catch(()=>{});
 let ST=null,AS=null;fetch('scout/steal_tree.json').then(r=>r.json()).then(j=>{ST=j;if(window.SCOUT)render()}).catch(()=>{});fetch('scout/after_steal.json').then(r=>r.json()).then(j=>{AS=j;if(window.SCOUT)render()}).catch(()=>{});
 let PIV=null;fetch('playbooks/pivots.json').then(r=>r.json()).then(j=>{PIV=j;if(window.SCOUT)render()}).catch(()=>{});
-function heat(D,lanes){const L=[],N2=14870,tot=D.summary.n||1,K=D.champ_key||(D.champ||'').replace(/[^A-Za-z]/g,'');
+function heat(D,lanes){const KEEP=LON;if(SEL!=null)LON={steal:true};try{heat2(D,lanes)}finally{LON=KEEP}}
+function heat2(D,lanes){const L=[],N2=14870,tot=D.summary.n||1,K=D.champ_key||(D.champ||'').replace(/[^A-Za-z]/g,'');
   // 1. all players of his champion (playbook heat, drawn with the enemy jungle top-right -> flip into his frame)
   if(LON.champ&&PIV&&PIV[K]){const H=PIV[K].heat||[],mx=Math.max(...H.map(h=>h[2]),1);
     L.push(H.map(h=>{const[x,y]=xy([N2-h[0],N2-h[1]]);return`<rect x="${x-1}" y="${y-1}" width="2" height="2" fill="#ff7a3d" fill-opacity="${.12+.6*h[2]/mx}"/>`}).join(''))}
@@ -265,7 +288,7 @@ function heat(D,lanes){const L=[],N2=14870,tot=D.summary.n||1,K=D.champ_key||(D.
   if(LON.steal)L.push(stealLayer(D,IV,PL));
   // 6. first lane visits
   if(LON.lanes){const at={B:[1800,12900],R:[12900,1800],M:[7435,7435]};let g='';for(const l in at){if(!lanes[l])continue;const[x,y]=xy(at[l]),p=Math.round(100*lanes[l]/tot);g+=`<g><circle cx="${x}" cy="${y}" r="6.5" fill="#E8565B" fill-opacity="${.25+p/180}"/><text x="${x}" y="${y+1.6}" text-anchor="middle" font-size="4.6" font-weight="700" fill="#fff">${p}%</text></g>`}L.push(g)}
-  $('#hm').innerHTML=`<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff8a8f"/></marker><marker id="ah2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffe08a"/></marker><marker id="ah3" viewBox="0 0 6 6" refX="5" refY="3" markerUnits="userSpaceOnUse" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd166"/></marker></defs>`+L.join('');
-  const lg=[];if(LON.dots)lg.push(`● dots = where he was at ${MIN}:00, one per game`);if(LON.paths)lg.push('〰 lines = his route each game (straight between minute marks)');if(LON.pivot&&pv)lg.push(`➜ from his 2:00 spot: where he went next (${pv.n} games)`);if(LON.wards&&pv&&pv.wards)lg.push('◆ gold = best ward for your MID laner · green = best ward on YOUR clear (placed as you pass your 2:00/3:00 spot), with how many of his games it would have seen him');if((LON.r_me||LON.r_mid||LON.r_top||LON.r_sup)&&pv)lg.push('🚶 each path on walkable ground to its ward (laners → gold ◆, you → green ◆), bending around the red circle = where he stands at 2:00 and can see you. Time = walk at 345 move speed, from mid lane / the middle of each side lane.');if(LON.clear&&PL)lg.push('🟢 your best clear: 1, 2, 3 = where elite Yis usually are at 1:00, 2:00, 3:00 (then back or scuttle). Solid green = Plan A, dashed orange = Plan B with the invade.');if(LON.lanes)lg.push('⚔ % = lane he visited first');if(LON.invade&&IV)lg.push('🗡 his camps that got taken (×times) and how many of those games he still won. Green = he usually lost: invading him works. Banner = invaded vs not.');if(LON.steal&&ST)lg.push('🎯 arrows = where he usually is 1 min after you steal his camp (thicker = more often). The green number matches the After-your-steal card: that row is your move.');if(LON.champ)lg.push(PIV&&PIV[K]?`🔥 every ${esc(D.champ)} player in our data (${PIV[K].games} games)`:'🔥 no champion data for this pick');
+  $('#hm').innerHTML=`<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff8a8f"/></marker><marker id="ah2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffe08a"/></marker><marker id="ah3" viewBox="0 0 6 6" refX="5" refY="3" markerUnits="userSpaceOnUse" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd166"/></marker><marker id="ah4" viewBox="0 0 6 6" refX="5" refY="3" markerUnits="userSpaceOnUse" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#E8565B"/></marker><marker id="ah5" viewBox="0 0 6 6" refX="5" refY="3" markerUnits="userSpaceOnUse" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#4FD394"/></marker></defs>`+L.join('');
+  const lg=[];if(LON.dots)lg.push(`● dots = where he was at ${MIN}:00, one per game`);if(LON.paths)lg.push('〰 lines = his route each game (straight between minute marks)');if(LON.pivot&&pv)lg.push(`➜ from his 2:00 spot: where he went next (${pv.n} games)`);if(LON.wards&&pv&&pv.wards)lg.push('◆ gold = best ward for your MID laner · green = best ward on YOUR clear (placed as you pass your 2:00/3:00 spot), with how many of his games it would have seen him');if((LON.r_me||LON.r_mid||LON.r_top||LON.r_sup)&&pv)lg.push('🚶 each path on walkable ground to its ward (laners → gold ◆, you → green ◆), bending around the red circle = where he stands at 2:00 and can see you. Time = walk at 345 move speed, from mid lane / the middle of each side lane.');if(LON.clear&&PL)lg.push('🟢 your best clear: 1, 2, 3 = where elite Yis usually are at 1:00, 2:00, 3:00 (then back or scuttle). Solid green = Plan A, dashed orange = Plan B with the invade.');if(LON.lanes)lg.push('⚔ % = lane he visited first');if(LON.invade&&IV)lg.push('🗡 his camps that got taken (×times) and how many of those games he still won. Green = he usually lost: invading him works. Banner = invaded vs not.');if(LON.steal&&ST&&SEL!=null)lg.push('🎯 red = where he went, red circle = stay out of his sight. Green = your route on walkable ground, numbers = order. Tap the row again to see every option.');else if(LON.steal&&ST)lg.push('🎯 arrows = where he usually is 1 min after you steal his camp (thicker = more often). The green number matches the After-your-steal card: that row is your move.');if(LON.champ)lg.push(PIV&&PIV[K]?`🔥 every ${esc(D.champ)} player in our data (${PIV[K].games} games)`:'🔥 no champion data for this pick');
   $('#lgd').innerHTML=lg.join('<br>')}
 </script></body></html>
