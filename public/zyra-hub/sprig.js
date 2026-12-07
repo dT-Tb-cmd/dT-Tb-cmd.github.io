@@ -333,7 +333,7 @@
   function tabs() {
     const sig = document.querySelectorAll('#sgGrid .sg');
     sig.forEach(el => { const h = el.querySelector('h4'); addTab(el, () => { const nt = el.querySelector('.nt'), tg = el.querySelector('.tag');
-      return `<b>${h ? h.textContent : ''}.</b> ${nt ? nt.textContent : ''} ${tg ? 'Right now: <b>' + tg.textContent.toLowerCase() + '</b>.' : ''} Get the pink dot past the grey one first, then chase the green.`; }, 'sig', h ? h.textContent.toUpperCase() : 'STAT'); });
+      return `<b>${h ? h.textContent : ''}.</b> ${nt ? nt.textContent : ''} ${tg ? 'Right now: <b>' + tg.textContent.toLowerCase() + '</b>.' : ''} Get the pink dot past the grey one first, then chase the green. The tag is the rank that number plays at, and the card is made of it: bronze to platinum shine like metal, emerald and diamond are cut gems. Climb a rank and the card changes material. Green glow is one-trick level, red is below your elo.`; }, 'sig', h ? h.textContent.toUpperCase() : 'STAT'); });
     document.querySelectorAll('#wwTiles > *').forEach((el, i) => { if (!el.offsetParent) return; const b = el.querySelector('b,strong'), s = el.querySelector('span,small'), lab = (el.innerText || '').replace(/SPRIG ▸|UPDATED ▸/g, '').trim().split('\n');
       addTab(el, () => `<b>${lab[0] || ''} ${lab[1] || ''}.</b> That is the win rate for Zyra-type supports when this happens. ${lab.slice(2).join(' ')}: the gap between the two numbers is how much this habit is worth.`, 'ww', 'WHAT WINS ' + (i + 1)); });
     document.querySelectorAll('.wc-part').forEach((el, i) => { if (!el.offsetParent) return; const h = el.querySelector('h4');
