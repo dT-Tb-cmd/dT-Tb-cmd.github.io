@@ -73,6 +73,11 @@ footer{color:var(--faint);font-size:12px;margin-top:18px}
 .ivr em{font-style:normal;font:700 12px var(--disp);letter-spacing:.5px}.ivr.good em,.ivr.good b:nth-of-type(2){color:var(--go)}.ivr.bad em,.ivr.bad b:nth-of-type(2){color:#ff8a8f}.ivr.same em{color:var(--dim)}
 .ivv{margin:8px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:#0e151c}.ivv.good{background:#4FD39418;color:#c9f5df}
 @media (max-width:760px){.ivr{grid-template-columns:1.2fr .8fr .8fr}.ivr em{grid-column:1/-1}}
+.plans{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}.plans h2{margin:0;font:700 24px var(--disp)}.plans h2 small{display:block;font:400 12px "Barlow",sans-serif;color:var(--dim)}
+.pr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);font-size:14px}.pr b{font:700 18px var(--disp);text-align:center}.pr .pa{color:var(--go)}.pr.hd{border-top:0}.pr.hd b{font:700 12px var(--disp);color:var(--dim)}.pr.hd .pa{color:var(--go)}.pr.hd b small{display:block;font:400 11px "Barlow",sans-serif}
+.pr b.up,.pr em.up{color:var(--go)}.pr b.dn,.pr em.dn{color:#ffb35c}.pr em{font-style:normal;font:700 12px var(--disp)}
+.pv{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#4FD39414;font-size:14px}.pv.go{background:#ffb35c1c}
+@media (max-width:760px){.pr{grid-template-columns:1.1fr .9fr .9fr}.pr em{grid-column:1/-1}}
 </style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
 <script>
 // ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
@@ -105,6 +110,7 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
      <div class="legend" id="lgd"></div>
    </div><div>
      <div class="calls">${D.calls.length?D.calls.map(card).join(''):'<div class="empty">No strong habits found. Play your own plan.</div>'}</div>
+     ${planBox(D)}
      ${edgeBox(D.edge)}
      <div class="you">${(D.you||[]).map(y=>`<div class="yc"><div class="legend">YOU · ${esc(y.head)}</div><div class="big">${esc(y.you)} → <span>${esc(y.target)}</span></div><div class="legend">${esc(y.say)}</div></div>`).join('')}</div>
    </div></div>
@@ -149,13 +155,27 @@ function invBox(I){if(!I||!I.yes||!I.no)return I&&I.all?`<p class="bs">Invade ch
   <div class="ivr hd"><span></span><b>${cp?'Camps safe':'Not invaded'} <small>${N.n} games</small></b><b>${cp?'Camp taken':'Invaded'} <small>${Y.n} games${I.when?' · ~'+Math.round(I.when)+':00':''}</small></b><em></em></div>${R}
   ${cp&&I.camps&&I.camps.length?`<p class="bs">Camps taken from him most: ${I.camps.map(([c,n])=>`<b>${esc(CN[c]||c)}</b> ×${n}`).join(' · ')}. How it's read: Riot logs no single camp kills, so a camp counts as taken when the other jungler's camp count jumps in a minute while he stands at one of his camps.</p>`:''}
   <p class="ivv ${worse>=2&&!small?'good':''}">${small?'⚠ Only '+Y.n+(cp?' game'+(Y.n>1?'s':'')+' with a camp taken':' invaded game'+(Y.n>1?'s':''))+': a hint, not a habit. ':''}${worse>=2?'He plays <b>worse</b> after getting invaded. With your lanes winning, take a camp of his early or ward his jungle and show him you were there.':worse===1?'Invades shake him a little, not much.':'Getting invaded doesn\'t hurt him. Don\'t waste your early time on it.'}</p></div>`}
+// ---- clear plans (scout/clear_plans.json from clear_plans.py: elite Yi games grouped by start side x invaded or not)
+function plans(D){if(!CP||!CP.groups)return null;const G=CP.groups,ok=k=>G[k]&&G[k].n>=15?G[k]:null;
+  const std=['R|std','B|std'].map(ok).filter(Boolean).sort((a,b)=>(b.gold8+b.xp8)-(a.gold8+a.xp8)),A=std[0]||null;
+  const IV=D.edge&&D.edge.invaded,cw=IV&&IV.camp_wr?Object.entries(IV.camp_wr).filter(([,v])=>v[0]>=3).sort((a,b)=>a[1][1]/a[1][0]-b[1][1]/b[1][0])[0]:null;
+  const target=cw?cw[0]:null,inv=['R|inv','B|inv'].map(ok).filter(Boolean).sort((a,b)=>((target&&b.camps[target]?b.camps[target][0]:0)-(target&&a.camps[target]?a.camps[target][0]:0))||((b.gold8+b.xp8)-(a.gold8+a.xp8))),B=inv[0]||null;
+  const Y=IV&&IV.yes,Nn=IV&&IV.no,go=!!(Y&&Nn&&((Y.n>=4&&Y.win<50&&Y.win<=Nn.win-8)||(cw&&cw[1][1]/cw[1][0]<=.34)));
+  return{A,B,target,when:B&&target&&B.camps[target]?Math.round(B.camps[target][1]):null,go}}
+function planBox(D){const P=plans(D);if(!P||!P.A)return'';const A=P.A,B=P.B,sd=s=>((300-SIDE)===100)===(s==='B')?'topside':'botside';   // YOUR side, not his
+  const row=(ic,n,a,b,low,f)=>{if(b==null)return`<div class="pr"><span>${ic} ${n}</span><b class="pa">${f(a)}</b><b>—</b><em></em></div>`;const d=low?a-b:b-a,bw=d>0;return`<div class="pr"><span>${ic} ${n}</span><b class="pa">${f(a)}</b><b class="${bw?'up':'dn'}">${f(b)}</b><em class="${bw?'up':'dn'}">${bw?'▲ B better':'▼ B worse'} ${f(Math.abs(d))}</em></div>`};
+  const k=v=>Math.round(v).toLocaleString();
+  return `<div class="plans"><h2>Your best clear <small>${esc(CP.who)}, ${CP.n} games: what each clear gave them by 8:00</small></h2>
+   <div class="pr hd"><span></span><b class="pa">PLAN A · ${sd(A.side)} start, no invade <small>${A.n} games</small></b><b>PLAN B · ${B?sd(B.side)+' start + invade':'—'} <small>${B?B.n+' games':''}</small></b><em></em></div>
+   ${row('💰','Gold at 8:00',A.gold8,B&&B.gold8,false,k)}${row('📈','XP at 8:00',A.xp8,B&&B.xp8,false,k)}${row('💀','Deaths before 8',A.d8,B&&B.d8,true,v=>(+v).toFixed(2))}${row('🏆','Win rate',A.win,B&&B.win,false,v=>Math.round(v)+'%')}
+   <p class="pv ${P.go?'go':''}">${P.go?`<b>This game: Plan B.</b> The invade layer says invading him pays${P.target?` (take his <b>${esc(P.target)}</b>, elite Yis took it around ${P.when}:00)`:''}. Only go when your nearest lanes have priority; B costs XP and adds deaths.`:`<b>This game: Plan A.</b> Invading him doesn't pay off, so take the clear that scales best: full clear, ${sd(A.side)} start, numbers on the map.`}</p></div>`}
 function card(c){const pc=c.conf!=null?`<div class="bar"><i><b style="width:${c.conf}%"></b></i>${c.n} of ${c.of} games</div>`:`<div class="bar">median of ${c.of} games</div>`;
   return `<div class="call ${c.kind}"><div class="t">${mmss(c.t)}</div><div class="hd">${esc(words(c.head))}</div>${pc}
    <div class="say">“${esc(words(c.say))}”</div>${c.ping&&c.ping!=='none'?`<div class="ping">${esc(words(c.ping))}</div>`:''}</div>`}
 
 // ---- map layers (Shadow, 2026-12-06): turn any on/off, they stack. All his data is in "rot" frame (his base bottom-left) and flipped by xy().
-const LAYERS=[['dots','● Where he is','#5AA9E6'],['paths','〰 His paths 1–5 min','#c792ea'],['pivot','➜ First pivot','#ff8a8f'],['wards','◆ Ward spots','#D9A441'],['r_me','🚶 Me → ward','#4FD394'],['r_mid','🚶 Mid → ward','#9fd3ff'],['r_top','🚶 Top → ward','#ffb35c'],['r_sup','🚶 Supp → ward','#c792ea'],['lanes','⚔ First gank lanes','#E8565B'],['invade','🗡 Invade him?','#4FD394'],['champ','🔥 All players of his champ','#ff7a3d']];
-let LON={dots:true,paths:false,pivot:true,wards:true,r_me:true,r_mid:true,r_top:false,r_sup:false,lanes:true,invade:true,champ:false};try{Object.assign(LON,JSON.parse(localStorage.getItem('wj-layers')||'{}'))}catch(e){}
+const LAYERS=[['dots','● Where he is','#5AA9E6'],['paths','〰 His paths 1–5 min','#c792ea'],['pivot','➜ First pivot','#ff8a8f'],['wards','◆ Ward spots','#D9A441'],['r_me','🚶 Me → ward','#4FD394'],['r_mid','🚶 Mid → ward','#9fd3ff'],['r_top','🚶 Top → ward','#ffb35c'],['r_sup','🚶 Supp → ward','#c792ea'],['clear','🟢 Your best clear','#4FD394'],['lanes','⚔ First gank lanes','#E8565B'],['invade','🗡 Invade him?','#4FD394'],['champ','🔥 All players of his champ','#ff7a3d']];
+let LON={dots:true,paths:false,pivot:true,wards:true,r_me:true,r_mid:true,r_top:false,r_sup:false,lanes:true,invade:true,clear:true,champ:false};try{Object.assign(LON,JSON.parse(localStorage.getItem('wj-layers')||'{}'))}catch(e){}
 // walkable ground (playbooks/nav.json, 50-unit cells) for the ward route; A* that keeps away from where he stands at 2:00
 let NAV=null;fetch('playbooks/nav.json').then(r=>r.json()).then(n=>{const F=2,W=Math.floor(n.nx/F),H=Math.floor(n.nz/F),ok=new Uint8Array(W*H);
   for(let j=0;j<H;j++)for(let i=0;i<W;i++)ok[j*W+i]=n.rows[j*F+1]&&n.rows[j*F+1][i*F+1]==='1'?1:0;NAV={W,H,ok,cell:n.cell*F,minx:n.minx,miny:n.miny};if(window.SCOUT)render()}).catch(()=>{});
@@ -169,6 +189,7 @@ function wroute(a,b,avoid){const k=a+'|'+b+'|'+avoid;if(RC[k])return RC[k];if(!N
       const ng=g[c]+(di&&dj?1.414:1)+pen(ni,nj);if(ng<g[n]){g[n]=ng;from[n]=c;open.push([ng+Math.hypot(ti-ni,tj-nj),n])}}}
   const out=[];let c=tj*W+ti;if(from[c]<0&&c!==sj*W+si)return null;let guard=0;while(c>=0&&guard++<5000){out.push([minx+(c%W)*cell,miny+((c/W)|0)*cell]);c=from[c]}out.reverse();
   return RC[k]={pts:out.filter((p,i)=>i%2===0||i===out.length-1),len:out.length*cell}}
+let CP=null;fetch('scout/clear_plans.json').then(r=>r.json()).then(j=>{CP=j;if(window.SCOUT)render()}).catch(()=>{});
 let PIV=null;fetch('playbooks/pivots.json').then(r=>r.json()).then(j=>{PIV=j;if(window.SCOUT)render()}).catch(()=>{});
 function heat(D,lanes){const L=[],N2=14870,tot=D.summary.n||1,K=D.champ_key||(D.champ||'').replace(/[^A-Za-z]/g,'');
   // 1. all players of his champion (playbook heat, drawn with the enemy jungle top-right -> flip into his frame)
@@ -204,9 +225,15 @@ function heat(D,lanes){const L=[],N2=14870,tot=D.summary.n||1,K=D.champ_key||(D.
     if(IV.camp_wr&&IV.camp_xy)Object.entries(IV.camp_wr).forEach(([c,[n,w]])=>{const xy0=IV.camp_xy[c];if(!xy0)return;const[x,y]=xy(xy0),wr=Math.round(100*w/n),cc=wr<50?'#4FD394':wr>55?'#E8565B':'#D9A441';
       g+=`<circle cx="${x}" cy="${y}" r="${2.4+n*.6}" fill="${cc}" fill-opacity=".25" stroke="${cc}" stroke-width=".6"/><text x="${x}" y="${y+.9}" text-anchor="middle" font-size="2.6" font-weight="800" fill="#fff" stroke="#000" stroke-width=".4" paint-order="stroke">×${n}</text><text x="${x}" y="${y+5.6+n*.6}" text-anchor="middle" font-size="2.6" font-weight="700" fill="${cc}" stroke="#000" stroke-width=".4" paint-order="stroke">he won ${w}/${n}</text>`});
     L.push(g)}
+  // 8. your best clear: Plan A = best normal clear by elite Yi scaling, Plan B = clear that takes the camp the invade layer points at
+  const PL=plans(D);if(LON.clear&&PL){const f=p=>xy([N2-p[0],N2-p[1]]);let g='';
+    [[PL.B,'#ffb35c','1.6 1'],[PL.A,'#4FD394','']].forEach(([pl,col,da])=>{if(!pl)return;const q=pl.path.slice(0,3).filter(Boolean).map(f);
+      g+=`<polyline points="${q.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="1.3" stroke-dasharray="${da}" stroke-linejoin="round" stroke-opacity=".9"/>`+q.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="${col}" stroke="#000" stroke-width=".3"/><text x="${p[0]}" y="${p[1]+1}" text-anchor="middle" font-size="2.6" font-weight="800" fill="#0b0f14">${i+1}</text>`).join('')});
+    if(PL.B&&PL.target){const c=(IV&&IV.camp_xy||{})[PL.target];if(c){const[x,y]=xy(c);g+=`<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="#ffb35c" stroke-width=".8" stroke-dasharray="1 .6"/><text x="${x}" y="${y-5.5}" text-anchor="middle" font-size="2.8" font-weight="800" fill="#ffb35c" stroke="#000" stroke-width=".5" paint-order="stroke">PLAN B: take his ${PL.target} ~${PL.when}:00</text>`}}
+    L.push(g)}
   // 6. first lane visits
   if(LON.lanes){const at={B:[1800,12900],R:[12900,1800],M:[7435,7435]};let g='';for(const l in at){if(!lanes[l])continue;const[x,y]=xy(at[l]),p=Math.round(100*lanes[l]/tot);g+=`<g><circle cx="${x}" cy="${y}" r="6.5" fill="#E8565B" fill-opacity="${.25+p/180}"/><text x="${x}" y="${y+1.6}" text-anchor="middle" font-size="4.6" font-weight="700" fill="#fff">${p}%</text></g>`}L.push(g)}
   $('#hm').innerHTML=`<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff8a8f"/></marker><marker id="ah2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffe08a"/></marker></defs>`+L.join('');
-  const lg=[];if(LON.dots)lg.push(`● dots = where he was at ${MIN}:00, one per game`);if(LON.paths)lg.push('〰 lines = his route each game (straight between minute marks)');if(LON.pivot&&pv)lg.push(`➜ from his 2:00 spot: where he went next (${pv.n} games)`);if(LON.wards&&pv&&pv.wards)lg.push('◆ gold = best ward for your MID laner · green = best ward on YOUR clear (placed as you pass your 2:00/3:00 spot), with how many of his games it would have seen him');if((LON.r_me||LON.r_mid||LON.r_top||LON.r_sup)&&pv)lg.push('🚶 each path on walkable ground to its ward (laners → gold ◆, you → green ◆), bending around the red circle = where he stands at 2:00 and can see you. Time = walk at 345 move speed, from mid lane / the middle of each side lane.');if(LON.lanes)lg.push('⚔ % = lane he visited first');if(LON.invade&&IV)lg.push('🗡 his camps that got taken (×times) and how many of those games he still won. Green = he usually lost: invading him works. Banner = invaded vs not.');if(LON.champ)lg.push(PIV&&PIV[K]?`🔥 every ${esc(D.champ)} player in our data (${PIV[K].games} games)`:'🔥 no champion data for this pick');
+  const lg=[];if(LON.dots)lg.push(`● dots = where he was at ${MIN}:00, one per game`);if(LON.paths)lg.push('〰 lines = his route each game (straight between minute marks)');if(LON.pivot&&pv)lg.push(`➜ from his 2:00 spot: where he went next (${pv.n} games)`);if(LON.wards&&pv&&pv.wards)lg.push('◆ gold = best ward for your MID laner · green = best ward on YOUR clear (placed as you pass your 2:00/3:00 spot), with how many of his games it would have seen him');if((LON.r_me||LON.r_mid||LON.r_top||LON.r_sup)&&pv)lg.push('🚶 each path on walkable ground to its ward (laners → gold ◆, you → green ◆), bending around the red circle = where he stands at 2:00 and can see you. Time = walk at 345 move speed, from mid lane / the middle of each side lane.');if(LON.clear&&PL)lg.push('🟢 your best clear: 1, 2, 3 = where elite Yis usually are at 1:00, 2:00, 3:00 (then back or scuttle). Solid green = Plan A, dashed orange = Plan B with the invade.');if(LON.lanes)lg.push('⚔ % = lane he visited first');if(LON.invade&&IV)lg.push('🗡 his camps that got taken (×times) and how many of those games he still won. Green = he usually lost: invading him works. Banner = invaded vs not.');if(LON.champ)lg.push(PIV&&PIV[K]?`🔥 every ${esc(D.champ)} player in our data (${PIV[K].games} games)`:'🔥 no champion data for this pick');
   $('#lgd').innerHTML=lg.join('<br>')}
 </script></body></html>
