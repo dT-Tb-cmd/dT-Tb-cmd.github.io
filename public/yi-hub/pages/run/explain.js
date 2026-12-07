@@ -2,7 +2,8 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\run\explain.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-06 by Shadow (v2: every line says what it is, how it leads to wins,
+   Last edited:  2026-12-07 by Shadow (v3: stat cards explain the rank tags and materials)
+   Prev edit:    2026-12-06 by Shadow (v2: every line says what it is, how it leads to wins,
                  how to read your number, and what to do)
    What it does: Wuju's plain-language explanation for every box in the hub.
                  tour.js puts a "▶ Wuju" button on each box; click it and Wuju
@@ -18,7 +19,7 @@ window.WJ_EXPLAIN = {
   "profile": [
     {"t": "head:Remove Scoundrel#NA1", "tag": "ACCOUNT", "say": "Your account card: rank, LP and season record. Everything else in this hub exists to move *this one number*. LP comes from wins, and wins come from the two rules right below. Check it between sessions, not between games, or you'll start playing scared."},
     {"t": "all:.wc-part", "tag": "WIN RULE", "say": "One of your two win rules. It's here because it's what your wins have in common: do it, and your odds jump. The first record is when you *do* it, the second when you don't. The line underneath is the habit that makes it happen, so that's what you practice."},
-    {"t": "all:.sg", "tag": "STAT", "say": "A signature stat: one habit, measured. Each of these feeds *gold, tempo or survival*, and those three decide fights. The big number is you; the bar puts you against Plat Two and one-tricks, further right is better. Fix the red tags first, they cost you the most."},
+    {"t": "all:.sg", "tag": "STAT", "say": "A signature stat: one habit, measured. Each of these feeds *gold, tempo or survival*, and those three decide fights. The big number is you; the bar puts you against Plat Two and one-tricks, further right is better. Fix the red tags first, they cost you the most. The tag says what rank that number plays at, and the card is made of it: bronze, silver, gold and platinum shine like metal, emerald and diamond are cut gems. When a stat climbs a rank the card changes material, so Emerald to Diamond looks like the upgrade it is. Gold glow means one-trick level, red means below your elo."},
     {"t": "all:.ig", "tag": "GOAL", "say": "A goal you're building. A habit only counts if it shows up game after game, so this tracks it. Baseline is your frozen twenty games, then your last ten, then the target. When the last ten pass the target it goes *green*, and that habit is locked in."},
     {"t": "#dmBox", "tag": "DEATH MAP", "say": "Every early death you've had, on the map. Deaths matter most for you: keep it to three or fewer and you win *eighty-two percent*. A cluster here is a habit, not bad luck. Find your biggest cluster: that's the spot to ward, or to stop walking into."},
     {"t": "#ppBox", "tag": "CHAMP POOL", "say": "Your jungle champs, scored on *your* results. It's for when Yi gets banned or countered, so you still play something you win on. Scores lean toward fifty percent so two lucky games can't fool you. Top score is your backup pick."},
