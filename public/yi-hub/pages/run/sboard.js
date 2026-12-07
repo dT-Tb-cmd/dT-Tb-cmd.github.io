@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v2: Wuju/Sprig explain each square in its popup; row tabs)
+   Last edited:  2026-12-07 by Shadow (v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -31,44 +31,72 @@
   /* one plain line per stat: what it is, then what to do (shown when you click a square) */
   const TXT = {
     kills: ['Champions you killed.', ZY ? 'Supports win by setting up kills, not taking them. Leave the last hit to your ADC.' : 'Kills snowball a jungler. Gank lanes that are pushed and low.'],
-    deaths: ['Times you died.', 'The cheapest win in the game: every death you skip is gold and time you keep.'],
+    deaths: ['Times you died. The cheapest win in the game: every death you skip is gold and time you keep.', 'Back at 1/3 HP, and never walk forward with 2+ enemies missing.'],
     assists: ['Kills you helped with.', ZY ? 'Land E or R in fights and you get these for free.' : 'Show up to fights your lanes start.'],
-    kda: ['(Kills + assists) ÷ deaths.', 'Mostly a result of the other stats. Fix deaths and it climbs by itself.'],
-    kp: ['Share of your team\'s kills you were part of.', 'On its own it barely changes who wins. Be at the big fights, skip the pointless ones.'],
+    kda: ['(Kills + assists) ÷ deaths. Mostly a result of the other stats.', 'Fix deaths and it climbs by itself.'],
+    kp: ['Share of your team\'s kills you were part of. On its own it barely changes who wins.', 'Be at the big fights, skip the pointless ones.'],
     dpm: ['Damage to champions per minute.', ZY ? 'Plants do most of it. Seed under every fight.' : 'Stay in fights longer by not dying first.'],
-    dshare: ['Your share of your team\'s champion damage.', 'Context only: it goes up when your team does less.'],
-    ccm: ['Seconds of crowd control you land per minute.', ZY ? 'Your E root starts fights. Land it on the carry, not the tank.' : 'Context only for Yi.'],
-    takenm: ['Damage you take per minute.', 'Lower is better here: taking less means you are positioned well.'],
+    dshare: ['Your share of your team\'s champion damage. It goes up when your team does less, so it\'s context only.', 'Don\'t chase it: chase damage per minute instead.'],
+    ccm: ['Seconds of crowd control you land per minute.', ZY ? 'Land E on the carry, not the tank.' : 'Context only for Yi: ignore it.'],
+    takenm: ['Damage you take per minute. Lower is better: taking less means you\'re positioned well.', 'Stand behind your front line and don\'t walk into fog.'],
     d15: ['Deaths before 15:00.', 'Early deaths hand the enemy lane and jungle the game. Two or fewer.'],
     solo: ['Deaths with no enemy needing help.', 'A solo death is a mistake you made alone: face-checks and bad trades.'],
-    deadp: ['Share of the game spent dead.', 'Among the strongest win signals. Stay alive, and dying late costs more than dying early.'],
+    deadp: ['Share of the game spent dead, one of the strongest win signals. Late deaths cost the most.', 'Stay alive after 20 minutes: never face-check late.'],
     life: ['Your longest time alive in one stretch.', 'Long lives mean you stayed useful. Back before you\'re low, not after.'],
     gpm: ['Gold earned per minute.', ZY ? 'Poke with Q to finish the support quest, then take objectives.' : 'Full clears, no idle time, take every free camp.'],
     cspm: ['Minions and monsters per minute.', ZY ? 'Supports shouldn\'t farm much. Leave the wave to your ADC.' : 'Never walk past a camp that is up.'],
-    cs10: ['CS at 10 minutes.', ZY ? 'Low is normal for a support.' : 'A clean full clear plus scuttle puts you on target.'],
+    cs10: [ZY ? 'CS at 10 minutes. Low is normal for a support.' : 'CS at 10 minutes.', ZY ? 'Leave the wave to your ADC.' : 'A clean full clear plus scuttle puts you on target.'],
     g10: ['Total gold at 10 minutes.', 'Early gold comes from clean farm and not dying.'],
-    g15: ['Total gold at 15 minutes.', 'Gold at 15 is the best single read of how the early game went.'],
-    gd15: [`Your gold minus ${OPP}'s at 15.`, 'Strong win signal: ahead at 15 wins most games. Don\'t give him free gold by dying.'],
+    g15: ['Total gold at 15 minutes, the best single read of how the early game went.', 'No idle time and no early deaths.'],
+    gd15: [`Your gold minus ${OPP}'s at 15. Being ahead at 15 wins most games.`, 'Don\'t give him free gold by dying.'],
     xd15: [`Your XP minus ${OPP}'s at 15.`, ZY ? 'Stay in lane for the XP. Roam only when the wave is pushed.' : 'Levels win early skirmishes. Farm while you path, don\'t wander.'],
-    lv15: ['Your level at 15 minutes.', 'Comes from XP: stay near minions and camps.'],
-    l6: ['When you hit level 6.', 'Earlier ult = earlier kill threat. Lower is better.'],
-    fitem: ['When you finish your first big item.', 'Earlier first item = earlier power spike. Lower is better.'],
-    vspm: ['Vision score per minute.', ZY ? 'Wards placed, wards cleared, seeds that spot people.' : 'Context for a jungler: helpful but not a win stat.'],
-    wpm: ['Wards placed per minute (Zyra seeds not counted).', 'Barely changes who wins on its own at this level. Ward with a reason, not for the number.'],
+    lv15: ['Your level at 15 minutes. It comes from XP.', 'Stay near minions and camps.'],
+    l6: ['When you hit level 6. Earlier ult = earlier kill threat.', 'Don\'t leave XP behind: stay on camps or in lane until 6.'],
+    fitem: ['When you finish your first big item. Earlier = earlier power spike.', 'Back with enough gold for a full component.'],
+    vspm: [ZY ? 'Vision score per minute: wards placed, wards cleared, seeds that spot people.' : 'Vision score per minute. Helpful for a jungler but not a win stat.', ZY ? 'A ward every minute and a control ward every back.' : 'Sweep before you gank; don\'t chase the number.'],
+    wpm: ['Wards placed per minute (Zyra seeds not counted). On its own it barely changes who wins at this level.', 'Ward where the next fight or objective is, not for the number.'],
     wkm: ['Enemy wards cleared per minute.', 'Clear their river and drake wards before an objective.'],
     cw: ['Control wards bought per game.', 'One on every back. Drop it at the next objective.'],
     w15: ['Wards placed before 15:00.', 'River and drake wards before 3:00 and 6:00 are the ones that matter.'],
     fdrake: ['How often your team takes the first drake.', 'Part of the win condition. Ward the pit a minute before it spawns.'],
     fgrubs: ['How often your team takes the first grubs.', 'Free tower damage early. Take them when bot or top is pushed.'],
-    drakes: ['Drakes your team takes per game.', 'Strong win signal. Rotate to every drake with priority.'],
-    objm: ['Damage to objectives (drakes, grubs, towers) per minute.', 'Strong win signal: hit objectives whenever the map is safe.'],
+    drakes: ['Drakes your team takes per game, a strong win signal.', 'Rotate to every drake when your lanes have priority.'],
+    objm: ['Damage to objectives (drakes, grubs, towers) per minute, a strong win signal.', 'Hit an objective whenever the map is safe.'],
     towm: ['Damage to towers per minute.', 'Towers win games. After a kill, hit the tower instead of backing.'],
     fb: ['How often you were part of first blood.', 'Nice when it happens, but don\'t force it.'],
     jcs10: ['Jungle camps farmed by 10:00.', 'A full clear by 3:15 then no idle time.'],
     invade: ['Camps you took from their jungle.', 'Take their camps when you know he is on the other side.'],
     scut: ['Scuttle crabs you took.', 'First scuttle is a 2v2 fight: go when your lanes have push.'],
-    hsm: ['Heals and shields on teammates per minute.', 'Context: Zyra doesn\'t heal, so this mostly reflects which champion you played.'],
+    hsm: ['Heals and shields on teammates per minute. Zyra doesn\'t heal, so it mostly reflects the champion.', 'Ignore it on Zyra.'],
     quest: ['When you finish the support item quest.', 'Earlier is better: poke and last-hit with Q.']
+  };
+  /* 2-3 concrete steps per stat for the Coaching panel (falls back to the one-line action) */
+  const STEPS = {
+    deaths: ['Before any fight, check the minimap: if 2+ enemies are missing, don\'t walk forward.', 'Back with 1/3 HP instead of staying for one more wave or camp.', ZY ? 'After you land E, step back behind your ADC instead of chasing.' : 'Don\'t chase past the river without vision.'],
+    d15: ['Ward the river bush on your side before 3:00.', ZY ? 'When their jungler is missing, stand behind your ADC, not in the bush.' : 'Don\'t invade without knowing where their jungler is.', 'If you die once early, play the next 3 minutes safe.'],
+    deadp: ['Deaths late in the game cost the most: after 20 minutes, never face-check.', 'Back early instead of dying with gold in your pocket.', 'Respawn timers grow every level: one late death can lose a baron.'],
+    solo: ['Never walk into fog alone. Send a seed or ward first.', 'If you are ahead, push only while the enemy is shown on the map.', 'Count enemy summoners before you trade.'],
+    gd15: ['Skip early deaths: each one hands him a bounty and you lose farm while dead.', ZY ? 'Poke with Q every time she walks up to finish the support quest.' : 'Full clear, then take the scuttle on the side your lanes push.', 'Back on a good timer (full wave crashed, camps cleared), not when you\'re desperate.'],
+    xd15: ['Stay near minions or camps: XP only comes when you\'re close.', ZY ? 'Roam only when the wave is pushed into their tower.' : 'Don\'t walk across the map with nothing to do.', 'Dying is the biggest XP loss of all.'],
+    g15: ['No idle time: always farming, fighting or walking to an objective.', 'Back with a purpose: buy a full component.', 'Don\'t die before 15.'],
+    gpm: [ZY ? 'Finish the support quest early with Q poke.' : 'Clear camps on cooldown.', 'Take towers after you win a fight instead of backing.', 'Stay alive: dead players earn nothing.'],
+    cspm: ['Take every camp on its respawn timer.', 'Clear the wave on your way when a lane is empty.', 'Don\'t wait in bushes doing nothing.'],
+    jcs10: ['Practise your full clear until it\'s under 3:15.', 'Take the scuttle on the side your lanes push.', 'Never leave a camp up when you pass it.'],
+    dpm: [ZY ? 'Seed under every fight: plants do most of your damage.' : 'Stay in fights longer by not diving first.', ZY ? 'Use R where the enemy team is grouped, not on one person.' : 'Hit the closest target, don\'t chase the backline.'],
+    kda: ['This follows the others: fix deaths first and it climbs on its own.'],
+    assists: [ZY ? 'Land E on whoever your ADC is hitting.' : 'Show up to fights your lanes start.', 'Group for drakes and towers.'],
+    vspm: ['A ward every minute, a control ward every back.', 'Clear their river ward before every drake.', ZY ? 'Seeds in lane bushes count: use them.' : 'Sweep before you gank.'],
+    wpm: ['Place a ward each time your trinket is up.', 'Ward where the next objective is, not where you are.'],
+    wkm: ['Buy a control ward every back and put it at the next objective.', 'Sweep the drake bush 1 minute before drake.'],
+    cw: ['Buy one every back, even with spare gold of 75.', 'Put it in the river by drake or herald.'],
+    w15: ['Ward river at 2:45 and again at 5:30.', 'Ward their jungle entrance when your lane is pushed.'],
+    drakes: ['Rotate to every drake with lane priority.', 'Ward the pit a minute before it spawns.', 'Don\'t start a drake if their jungler is shown near you.'],
+    objm: ['After a won fight, hit an objective before backing.', 'Group with your team for drakes and towers.'],
+    towm: ['After a kill, hit the tower instead of recalling.', 'Push side waves into towers when the map is safe.'],
+    fdrake: ['Ward the drake pit at 4:00.', 'Push your lane before 5:00 so you can move first.'],
+    quest: ['Poke with Q and auto when she walks up: each hit counts toward the quest.', 'Don\'t miss last hits that your ADC can\'t take.'],
+    l6: ['Stay in lane or on camps for the XP until 6.', 'Don\'t die before 6.'],
+    fitem: ['Back with enough gold for a full component, not one small item.', 'Don\'t die with gold.']
   };
   const IMP = { strong: ['●●●', 'Strong: lines up with winning'], some: ['●●○', 'Some: a little to do with winning'], little: ['●○○', 'Little: barely changes who wins'] };
   const css = `
@@ -108,6 +136,12 @@
   #sbPop h6{margin:0 0 6px;font:800 15px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:${C}}
   #sbPop table{width:100%;border-collapse:collapse;margin:4px 0}#sbPop td{padding:2px 0}#sbPop td:last-child{text-align:right;font-weight:700;color:#fff}
   #sbPop .x{position:absolute;top:6px;right:9px;border:0;background:none;color:#8d97a6;font:700 14px system-ui;cursor:pointer}#sbPop p{margin:6px 0 0;color:#9aa6b6;font-size:12px}
+  #sbPop .sbDo,#sbCoach .sbDo{margin:2px 0 8px;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,${C} 14%,transparent);border-left:3px solid ${C};color:#fff;font-weight:700;font-size:13.5px}
+  #sbPop .sbDo span,#sbCoach .sbDo span{display:block;font:800 10px Consolas,monospace;letter-spacing:.16em;color:${C};margin-bottom:2px}
+  #sbPop .sbCo{margin-top:10px;border:1.5px solid ${C2};background:none;color:${C2};border-radius:6px;padding:4px 12px;font:800 11px Consolas,monospace;letter-spacing:.12em;cursor:pointer}#sbPop .sbCo:hover{background:${C2};color:#0a0a0a}
+  #sbCoach{position:fixed;z-index:2147483100;right:24px;top:90px;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow-y:auto;padding:16px 18px;border-radius:14px;background:#0b0f14f8;border:1.5px solid ${C2};box-shadow:0 14px 40px #000d,0 0 18px ${C2}44;font:500 13.5px/1.5 system-ui,sans-serif;color:#d6dde3}
+  #sbCoach h6{margin:0 0 8px;font:800 14px Consolas,monospace;letter-spacing:.12em;color:${C2}}#sbCoach b{color:#fff}#sbCoach p{margin:6px 0}#sbCoach ol{margin:4px 0 6px;padding-left:20px}#sbCoach li{margin:4px 0}
+  #sbCoach .sm{font-size:12px;color:#8d97a6}#sbCoach .x{position:absolute;top:8px;right:10px;border:0;background:none;color:#8d97a6;font:700 15px system-ui;cursor:pointer}
   #sbPop .sbEx{margin-top:9px;padding-top:8px;border-top:1px solid #ffffff14;font-size:12.5px;color:#d6dde3}#sbPop .sbEx span{display:block;font:800 10.5px Consolas,monospace;letter-spacing:.16em;color:${C2};margin-bottom:3px}#sbPop .sbEx b{color:#fff;font-weight:600}
   .sbRow > .wjGlow,.sbRow.zyGlow{box-shadow:none!important;outline:0!important}.sbRow > .wjGlow{display:none!important}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
@@ -160,18 +194,47 @@
     p = document.createElement('div'); p.id = 'sbPop';
     const gl = S.groups.map(g => `<tr><td>${esc(g.label)}</td><td>${fm(o, o.groups[g.k])}</td></tr>`).join('');
     const goal = o.groups.ot != null ? `${fm(o, o.groups.ot)} or ${o.low ? (o.fmt === 'mn' ? 'sooner' : 'fewer') : 'more'}` : '–';
-    p.innerHTML = `<button class="x">✕</button><h6>${esc(o.label)}</h6><table><tr><td><b>You</b> (${o.n} games)</td><td>${fm(o, o.me)}</td></tr>${gl}</table>
+    const act = TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : '';
+    p.innerHTML = `<button class="x">✕</button><h6>${esc(o.label)}</h6>${act}<table><tr><td><b>You</b> (${o.n} games)</td><td>${fm(o, o.me)}</td></tr>${gl}</table>
       <p><b style="color:${C}">Goal:</b> ${goal} (one-trick level) · ${o.rank ? esc(o.rank.t) : 'no rank'}</p>
       <p><b style="color:${C}">${IMP[o.tier][0]}</b> ${IMP[o.tier][1]} (on its own it calls ${Math.round(o.auc * 100)}% of game pairs right; 50% is a coin flip). ${o.low ? 'Lower is better.' : 'Higher is better.'}</p>
       ${o.progress ? `<p>Last 10 games: ${fm(o, o.progress.now)} · before: ${fm(o, o.progress.before)}</p>` : ''}
-      ${TXT[o.k] ? `<div class="sbEx"><span>${WHO.toUpperCase()} EXPLAINS</span>${esc(TXT[o.k][0])} <b>${esc(TXT[o.k][1])}</b></div>` : ''}`;
+      ${TXT[o.k] ? `<div class="sbEx"><span>${WHO.toUpperCase()} EXPLAINS</span>${esc(TXT[o.k][0])}</div>` : ''}
+      ${o.coach ? '<button class="sbCo">COACHING ▸</button>' : ''}`;
     document.body.appendChild(p);
     const r = btn.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
     p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px'; p.style.top = (r.bottom + h + 8 < innerHeight ? r.bottom + 6 : Math.max(8, r.top - h - 6)) + 'px';
     const close = () => { p.remove(); removeEventListener('mousedown', out, true); };
     const out = e => { if (!p.contains(e.target) && e.target !== btn) close(); };
-    p.querySelector('.x').onclick = close; setTimeout(() => addEventListener('mousedown', out, true), 0);
+    p.querySelector('.x').onclick = close; const cb = p.querySelector('.sbCo'); if (cb) cb.onclick = () => { close(); coach(o.k); }; setTimeout(() => addEventListener('mousedown', out, true), 0);
   }
+  function coachHTML(o) {
+    const c = o.coach, S = window.SB, goalTxt = `${fm(o, c.goal)} or ${o.low ? (o.fmt === 'mn' ? 'sooner' : 'fewer') : 'more'}`;
+    let lead = '';
+    if (c.win_hit != null && c.win_miss != null) lead = `In your games that hit the goal you won <b>${c.win_hit}%</b>. When you missed it: <b>${c.win_miss}%</b>.`;
+    else if (c.win_hit == null && c.n_hit < 3) lead = `You've hit the goal in only <b>${c.n_hit} of ${c.n}</b> games, too few to compare wins yet.`;
+    const wl = c.in_wins != null && c.in_losses != null ? `<p>Your number in wins: <b>${fm(o, c.in_wins)}</b> · in losses: <b>${fm(o, c.in_losses)}</b>.</p>` : '';
+    const steps = STEPS[o.k] || (TXT[o.k] ? [TXT[o.k][1]] : []);
+    return `<h6>${WHO.toUpperCase()}'S COACHING · ${esc(o.label)}</h6>
+      ${TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : ''}
+      <p><b>Goal:</b> ${goalTxt} (${c.goal === o.groups.ot ? 'one-trick level' : 'your win condition'}). You're at <b>${fm(o, o.me)}</b> and hit it in <b>${c.n_hit} of ${c.n}</b> games.</p>
+      ${lead ? `<p>${lead}</p>` : ''}${wl}
+      ${steps.length ? `<h6 style="margin-top:10px">HOW TO GET BETTER</h6><ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+      <p class="sm">${IMP[o.tier][0]} ${IMP[o.tier][1]}. From your last ${c.n} games${S.games < 15 ? ', a small sample, so read it as a first look' : ''}.</p>`;
+  }
+  function coach(k) {
+    const o = window.SB && window.SB.stats.find(x => x.k === k); if (!o || !o.coach) return false;
+    let p = document.getElementById('sbCoach'); if (p) p.remove();
+    p = document.createElement('div'); p.id = 'sbCoach'; p.innerHTML = '<button class="x">✕</button>' + coachHTML(o); document.body.appendChild(p);
+    const close = () => { p.remove(); removeEventListener('keydown', esc2); }; const esc2 = e => { if (e.key === 'Escape') close(); };
+    p.querySelector('.x').onclick = close; addEventListener('keydown', esc2); return true;
+  }
+  /* card titles -> board stats, so the stat cards' Wuju/Sprig bubbles can open the same coaching */
+  const ALIAS = { 'deaths / game': 'deaths', 'deaths before 15:00': 'd15', 'deaths before 15': 'd15', 'gold vs enemy support at 15': 'gd15', 'gold lead at 15': 'gd15', 'xp vs enemy support at 15': 'xd15',
+    'support item done': 'quest', 'time spent dead': 'deadp', 'vision score / min': 'vspm', 'wards placed / min': 'wpm', 'wards cleared / min': 'wkm', 'control wards / game': 'cw',
+    'kill participation': 'kp', 'damage / min': 'dpm', 'gold at 15': 'g15', 'jungle cs at 10': 'jcs10' };
+  function keyFor(title) { const t = String(title || '').toLowerCase().trim(); const k = ALIAS[t] || (window.SB && (window.SB.stats.find(o => o.label.toLowerCase() === t) || {}).k);
+    return k && window.SB.stats.find(o => o.k === k && o.coach) ? k : null; }
   function show(v) {
     VIEW = Math.max(-1, Math.min(1, v));
     const g = document.getElementById('sgGrid'), b = document.getElementById('sbBoard'), pr = document.getElementById('sbProg');
@@ -200,5 +263,6 @@
     show(0); return true;
   }
   const t = setInterval(() => { if (init()) clearInterval(t); }, 700);
-  window.SBOARD = { show };
+  const doFor = k => (TXT[k] || [])[1] || '';
+  window.SBOARD = { show, coach, keyFor, doFor };
 })();

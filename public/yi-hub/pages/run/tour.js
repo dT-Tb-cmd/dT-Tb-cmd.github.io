@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\run\tour.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (no grid-wide tab on the stat cards; tabs top-right like Sprig; simple text box)
+   Last edited:  2026-12-07 by Shadow (DO THIS line + COACHING button on stat cards; no grid-wide tab; tabs top-right like Sprig; simple text box)
    Prev edited:  2026-12-05 by Shadow (v3: '▶ Wuju' explain button on every box, lines in explain.js)
    What it does: PRESENTER TOURS. Wuju stands big on the right side of the
                  screen (about 60% of its height) and teaches how to USE each page:
@@ -498,6 +498,7 @@
     .wjSx .tx{margin-top:6px}.wjSx .tx b{color:#f0d79a}
     .wjSx .ft{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:9px;font:600 12px Inter,system-ui,sans-serif;color:#8d97a6}
     .wjSx .ft button{border:1px solid #ff3df2;background:none;color:#ff7af6;border-radius:5px;padding:2px 9px;font:700 11px Consolas,monospace;letter-spacing:.1em;cursor:pointer}
+    .wjSx .do{margin:7px 0 2px;padding:6px 9px;border-radius:7px;background:#f0d79a1c;border-left:3px solid #f0d79a;color:#fff;font-weight:700;font-size:14px}.wjSx .do span{display:block;font:800 10px Consolas,monospace;letter-spacing:.16em;color:#f0d79a;margin-bottom:2px}
     @keyframes wjSxIn{from{opacity:0;transform:translateY(6px)}}
     html.wjSxOn #wjFullBtn,html.wjSxOn #wuTourBtn,html.wjSxOn #wuRunBtn,html.wjSxOn #yiSkin,html.wjSxOn #wjDock{display:none!important}`;
   let SX = null;
@@ -510,9 +511,10 @@
     try { S.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
     const glow = b.__glow; if (glow) glow.classList.add('hot');
     const n = notesFor(S), tag = String(S.tag || '').replace(/</g, '&lt;');
+    const SBo = window.SBOARD, ck = SBo && SBo.keyFor ? SBo.keyFor(S.tag) : null, doit = ck && SBo.doFor ? SBo.doFor(ck) : '';   // 2026-12-07: action first + COACHING
     const box = document.createElement('div'); box.className = 'wjSx';
-    box.innerHTML = `<button class="x" title="Close (Esc)">✕</button><span class="who">WUJU</span><span class="tg">${tag}</span><div class="tx">${String(S.say || '').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<b>$1</b>')}</div>` +
-      `<div class="ft">${n ? '<button data-a="n">DEEP NOTES ▸</button>' : ''}<span>tap Wuju, ✕ or Esc to close</span></div>`;
+    box.innerHTML = `<button class="x" title="Close (Esc)">✕</button><span class="who">WUJU</span><span class="tg">${tag}</span>${doit ? `<div class="do"><span>DO THIS</span>${String(doit).replace(/</g, '&lt;')}</div>` : ''}<div class="tx">${String(S.say || '').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<b>$1</b>')}</div>` +
+      `<div class="ft">${n ? '<button data-a="n">DEEP NOTES ▸</button>' : ''}${ck ? '<button data-a="c">COACHING ▸</button>' : ''}<span>tap Wuju, ✕ or Esc to close</span></div>`;
     const h = innerHeight * (phone ? .26 : .4);
     Object.assign(box.style, phone ? { left: '12px', right: '12px', bottom: (h + 16) + 'px' } : { right: Math.round(h * .55 + 40) + 'px', bottom: Math.round(h * .35) + 'px' });
     document.documentElement.appendChild(box); document.documentElement.classList.add('wjSxOn');
@@ -520,6 +522,7 @@
     SX = { box, glow, key, A: null }; addEventListener('keydown', key);
     box.querySelector('.x').onclick = closeSimple;
     const nb = box.querySelector('[data-a=n]'); if (nb) nb.onclick = () => openNotes(n, S);
+    const cb = box.querySelector('[data-a=c]'); if (cb) cb.onclick = () => { closeSimple(); SBo.coach(ck); };
     const W = window.WUJU; if (!W || !W.Actor) return;
     try {
       W.killAll && W.killAll(); const me = SX, A = new W.Actor(document.documentElement, { fixed: true, k: h / 600, dismissable: false });
