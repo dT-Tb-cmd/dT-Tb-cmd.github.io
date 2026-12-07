@@ -1013,7 +1013,7 @@ addEventListener('hashchange',go);go();
    <div class="lwc"><div><h4>Where the lead comes from</h4>${row('Farm & camps',L.farm,'#5fd6c8','all gold that isn\'t kills')}${row('Kill gold',L.kills,'#f0d79a','bounties you collected minus his')}${row('Assist gold',L.assists,'#9aa6b6','estimate')}<div class="lwe">= ${pm(L.lead)} lead</div></div>
    <div><h4>What your deaths cost <small>you average ${L.deaths} before 15</small></h4>${row('Bounty handed to them',-L.given,'#ff8a8c','gold the enemy got for killing you')}${row('Farm lost while dead',-L.lost,'#ff8a8c','respawn + walk back, estimate')}<div class="lwe">≈ ${pm(-(L.given+L.lost))} swing per game</div></div></div>
    <div class="lwp"><div><b>${pm(L.clean)}</b><span>lead in games with <b>0 deaths</b> before 15 (${L.clean_n} games)</span></div><div><b>${pm(L.dirty)}</b><span>lead with <b>2+ deaths</b> (${L.dirty_n} games)</span></div><div><b>${L.win_ahead}%</b><span>you win when <b>ahead</b> at 15 · ${L.win_behind}% when behind</span></div></div>
-   <p class="lwn"><span class="wjq">WUJU</span> So yes: the deaths are where the lead leaks. Clean games give you about ${pm(L.clean-L.dirty)} more lead than games with two deaths. Kill gold comes from Riot's kill log. Assist gold and farm lost are estimates.</p>`;}
+   <p class="lwn"><span class="wjq">WUJU</span> When you do die early it costs a lot: clean games give you about ${pm(L.clean-L.dirty)} more lead than games with two deaths. But you already die less than the one-tricks, so your biggest lever is the one at the top of this box. Kill gold comes from Riot's kill log. Assist gold and farm lost are estimates.</p>`;}
  const FM={n0:v=>v.toFixed(0),n1:v=>v.toFixed(1),n2:v=>v.toFixed(2),k1:v=>(v/1000).toFixed(1)+'k',pm:v=>(v>0?'+':'')+Math.round(v),pc:v=>Math.round(v*100)+'%'};
  const RL={TOP:'top laners',JUNGLE:'junglers',MIDDLE:'mid laners',BOTTOM:'bot laners',UTILITY:'supports'};
  function rsg(P){const R=P.rp,rl=RL[R.set]||'players',plN=R.bench.pl,hiN=R.bench.hi,plL=`Plat II ${plN[1]||rl}`,hiL=`Master+ ${hiN[1]||rl}`;
@@ -1416,8 +1416,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="pages/run/world.js?v=1206f"></script>
 <script src="pages/run/grade.js?v=1207k"></script>
 <script src="pages/run/guide.js?v=1207c"></script>
-<script src="pages/board.js?v=1207d"></script>
-<script src="pages/run/sboard.js?v=1207l"></script>
+<script src="pages/board.js?v=1207e"></script>
+<script src="pages/run/sboard.js?v=1207n"></script>
 <script src="pages/run/deathfeed.js?v=1205g"></script>
 </body>
 </html>
