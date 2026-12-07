@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\run\explain.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v3: RANKS line on the scoreboard explains the rank tags and materials)
+   Last edited:  2026-12-07 by Shadow (v4: full board rows + progress rows; v3: RANKS line on the scoreboard)
    Prev edit:    2026-12-06 by Shadow (v2: every line says what it is, how it leads to wins,
                  how to read your number, and what to do)
    What it does: Wuju's plain-language explanation for every box in the hub.
@@ -19,6 +19,12 @@ window.WJ_EXPLAIN = {
   "profile": [
     {"t": "head:Remove Scoundrel#NA1", "tag": "ACCOUNT", "say": "Your account card: rank, LP and season record. Everything else in this hub exists to move *this one number*. LP comes from wins, and wins come from the two rules right below. Check it between sessions, not between games, or you'll start playing scared."},
     {"t": "all:.wc-part", "tag": "WIN RULE", "say": "One of your two win rules. It's here because it's what your wins have in common: do it, and your odds jump. The first record is when you *do* it, the second when you don't. The line underneath is the habit that makes it happen, so that's what you practice."},
+    {"t": "#sbBoard .sbRow[data-g=\"Fighting\"]", "tag": "FIGHTING", "say": "Fighting: kills, assists, damage. For junglers *KDA and damage per minute* line up with winning; kill participation barely does. Click any square for what it means."},
+    {"t": "#sbBoard .sbRow[data-g=\"Survival\"]", "tag": "SURVIVAL", "say": "Survival: staying alive. *Deaths and time spent dead* are among the strongest win signals for a jungler: every death is a camp cycle and an objective you give away."},
+    {"t": "#sbBoard .sbRow[data-g=\"Economy\"]", "tag": "ECONOMY", "say": "Economy: farm and gold. *Gold per minute* and *gold and XP over their jungler at 15* are strong: a jungler ahead at 15 wins most games."},
+    {"t": "#sbBoard .sbRow[data-g=\"Vision\"]", "tag": "VISION", "say": "Vision: wards. For a jungler these *barely change who wins* on their own. Useful, but never chase them over farm and objectives."},
+    {"t": "#sbBoard .sbRow[data-g=\"Objectives\"]", "tag": "OBJECTIVES", "say": "Objectives: drakes, towers, objective damage. The *strongest row of all*: junglers who hit objectives win games."},
+    {"t": "all:#sbProg .sbRow", "tag": "PROGRESS", "say": "This row in your last 10 games against the games before them. *Green ▲ got better*, red ▼ got worse, grey • stayed flat. The line at the bottom shows a rank change, like Platinum → Diamond."},
     {"t": "#grBoard", "tag": "RANKS", "say": "Your scoreboard. Each card's tag says what rank that number plays at, and the card is made of it: *bronze, silver, gold and platinum shine like metal*, *emerald and diamond are cut gems*. When a stat climbs a rank the card changes material, so Emerald to Diamond looks like the upgrade it is. Gold glow is one-trick level, red is below your elo. The star count up top is how many are already at one-trick level: fill the board."},
     {"t": "all:.sg", "tag": "STAT", "say": "A signature stat: one habit, measured. Each of these feeds *gold, tempo or survival*, and those three decide fights. The big number is you; the bar puts you against Plat Two and one-tricks, further right is better. Fix the red tags first, they cost you the most."},
     {"t": "all:.ig", "tag": "GOAL", "say": "A goal you're building. A habit only counts if it shows up game after game, so this tracks it. Baseline is your frozen twenty games, then your last ten, then the target. When the last ten pass the target it goes *green*, and that habit is locked in."},
