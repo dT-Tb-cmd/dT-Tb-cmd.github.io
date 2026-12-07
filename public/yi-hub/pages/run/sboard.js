@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v6: DO THIS on the lead = your single biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -242,13 +242,14 @@
     if (c.win_hit != null && c.win_miss != null && c.win_hit <= c.win_miss + 3) lead += ` <b style="color:${C}">In your games this hasn't been what decides wins, so put it behind your ●●● stats.</b>`;
     else if (c.win_hit == null && c.n_hit < 3) lead = `You've hit the goal in only <b>${c.n_hit} of ${c.n}</b> games, too few to compare wins yet.`;
     const wl = c.in_wins != null && c.in_losses != null ? `<p>Your number in wins: <b>${fm(o, c.in_wins)}</b> · in losses: <b>${fm(o, c.in_losses)}</b>.</p>` : '';
-    const steps = STEPS[o.k] || (TXT[o.k] ? [TXT[o.k][1]] : []);
+    const lv0 = o.k === 'gd15' ? leverText() : null;
+    const steps = lv0 ? lv0.steps : STEPS[o.k] || (TXT[o.k] ? [TXT[o.k][1]] : []);
     const lv = o.k === 'gd15' ? leverText() : null;
     return `<h6>${WHO.toUpperCase()}'S COACHING · ${esc(o.label)}</h6>
-      ${lv ? `<div class="sbDo"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div><p>${esc(lv.why)}</p>` : TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : ''}
+      ${lv ? `<div class="sbDo"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div><h6 style="margin-top:10px">WHY THIS ONE</h6><p>${esc(lv.why)}</p>` : TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : ''}
       <p><b>Goal:</b> ${goalTxt} (${c.goal === o.groups.ot ? 'one-trick level' : 'your win condition'}). You're at <b>${fm(o, o.me)}</b> and hit it in <b>${c.n_hit} of ${c.n}</b> games.</p>
       ${lead ? `<p>${lead}</p>` : ''}${wl}
-      ${steps.length ? `<h6 style="margin-top:10px">HOW TO GET BETTER</h6><ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+      ${steps.length ? `<h6 style="margin-top:10px">HOW TO DO IT</h6><ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
       <p class="sm">${IMP[o.tier][0]} ${IMP[o.tier][1]}. From your last ${c.n} games${S.games < 15 ? ', a small sample, so read it as a first look' : ''}.</p>`;
   }
   function coach(k) {
@@ -292,7 +293,14 @@
       why = `${k} of your ${L.deaths} early deaths were in ${top}${L.solo ? `, ${L.solo} with nobody near you` : ''}${L.by_jg ? `, ${L.by_jg} with their jungler involved` : ''}. You die ${L.d_me} times before 15, ${ot} ${L.d_ot}: about ${n(g.deaths)} gold a game.`;
     }
     why = why.charAt(0).toUpperCase() + why.slice(1);
-    return { act, why: why + (rest ? ` Other leaks: ${rest} gold.` : '') + ` From your last ${L.games} games.` };
+    let steps = [];
+    if (L.pick === 'fights') steps = ZY ? ['Land E on whoever your ADC is trading with.', 'Step forward with your ADC the moment their support uses a cooldown.', 'Ping your jungler when bot is pushed and they\'re low.']
+      : ['After your first full clear, look for a lane pushed toward their tower whose laner has summoners up.', 'Gank from the side (lane bush or river), not straight down the lane.', 'When their jungler shows on the other side of the map, that\'s your window: go.'];
+    else if (L.pick === 'farm') steps = ZY && L.quest ? ['Q them every time they walk up to last-hit.', 'Put seeds where they stand to farm: plant hits count too.', 'Don\'t back with the quest at 90%: finish it first.']
+      : /pathing/.test(act) ? ['After every gank or objective, walk to the next camp that\'s up.', 'Camps respawn 2:15 after you take them: be there on the spawn.', 'Take a side wave when a lane is empty instead of walking past it.']
+      : ['Practise one full clear route until it\'s under 3:15.', 'Smite the third camp to save time.', 'Don\'t stop to gank a lane that isn\'t set up.'];
+    else steps = [act, 'Before walking into fog, check where their jungler was last seen.', 'After an early death, play the next 3 minutes safe.'];
+    return { act, steps, why: why + (rest ? ` Other leaks: ${rest} gold.` : '') + ` From your last ${L.games} games.` };
   }
   function upgradeLead() {
     const el = document.getElementById('leadWhy'); if (!el || el.hidden || !el.querySelector('.lwc') || el.querySelector('.lwHero')) return;
@@ -307,7 +315,7 @@
       <div><span class="tg">${esc(tag)}</span><div class="gl">${goal != null ? `Goal: ${F.pm(goal)} or more vs ${OPP} at 15 (one-trick level)` : `Gold vs ${OPP} at 15`}</div>
         <div class="sub">${c ? `You hit it in ${c.n_hit} of ${c.n} games${c.win_hit != null && c.win_miss != null ? ` · won ${c.win_hit}% when you did, ${c.win_miss}% when you didn't` : ''}.` : ''}</div></div>
       ${c ? '<button class="co">COACHING ▸</button>' : '<span></span>'}
-      ${(() => { const lv = leverText(); return lv ? `<div class="do"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}<small>${esc(lv.why)}</small></div>` : `<div class="do"><span>DO THIS</span>${esc((TXT.gd15 || [])[1] || '')}</div>`; })()}`;
+      ${(() => { const lv = leverText(); return lv ? `<div class="do"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div>` : `<div class="do"><span>DO THIS</span>${esc((TXT.gd15 || [])[1] || '')}</div>`; })()}`;
     el.insertBefore(hero, h3); const cb = hero.querySelector('.co'); if (cb) cb.onclick = () => coach('gd15');
     el.querySelectorAll('.lwe').forEach(e => { e.style.color = /[−-]/.test(e.textContent) ? RED2 : C; });
     el.querySelectorAll('.lwp>div').forEach(d => { const b = d.querySelector('b'); if (!b) return; const t = b.textContent.trim(), pc = /%$/.test(t), v = parseFloat(t.replace(/[−]/, '-').replace(/[+,%]/g, ''));
