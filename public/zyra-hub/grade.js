@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\grade.js  and  duo\zyra-hub\grade.js (same file)
    Made by:      Shadow (Claude)
-   Last edited:  2026-12-07 by Shadow (v4: ≈ rank cards take that rank's colour via data-rc; goal line; grade from data-g)
+   Last edited:  2026-12-07 by Shadow (v5: ≈ rank cards in their rank's material - metal sheen for Iron-Platinum, cut gem + sparkle for Emerald and up)
    What it does: Makes the colour grades loud and rewarding (TJ: "a sense of
                  satisfaction ... like a dopamine hit"):
                  - every signature-stat card is graded from its tag:
@@ -39,6 +39,36 @@
   .sg.g-top .v::after{content:" ★";font-size:.6em;vertical-align:.35em;color:var(--gc)}
   .sg .nt b.goal{display:block;color:#f2f6f3;font-weight:800;margin-bottom:3px;font-size:1.05em}
   .sg.gr .nt b.goal{color:var(--gc)}
+
+  /* rank materials (TJ, Dec 7): metals shine, gems are cut and sparkle */
+  .sg.gRk{--m1:#555;--m2:#ddd;--m3:#888}
+  .sg.gRk.rk-iron{--m1:#3a3d40;--m2:#b9bec2;--m3:#6d7378}
+  .sg.gRk.rk-bronze{--m1:#5a3216;--m2:#f3b98a;--m3:#a8683a}
+  .sg.gRk.rk-silver{--m1:#5d6870;--m2:#ffffff;--m3:#aab6bf}
+  .sg.gRk.rk-gold{--m1:#7a5212;--m2:#fff1b0;--m3:#d9a63a}
+  .sg.gRk.rk-platinum{--m1:#14615b;--m2:#c9fff8;--m3:#3fd0c2}
+  .sg.gRk.rk-emerald{--m1:#023d1f;--m2:#7dffb8;--m3:#12c76a}
+  .sg.gRk.rk-diamond{--m1:#123a9e;--m2:#d9ecff;--m3:#4f93ff}
+  .sg.gRk.rk-master{--m1:#3a1260;--m2:#f0d2ff;--m3:#a659e0}
+  .sg.gRk.rk-grandmaster{--m1:#6a1b0a;--m2:#ffd2b8;--m3:#ff6a3d}
+  .sg.gRk.rk-challenger{--m1:#5b4a14;--m2:#fffbe0;--m3:#8fd4ff}
+  .sg.gRk{position:relative;border-color:transparent!important}
+  .sg.gRk::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:1;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .sg.gRk.rkM::before{background:linear-gradient(115deg,var(--m1) 0%,var(--m3) 18%,var(--m2) 26%,var(--m3) 34%,var(--m1) 50%,var(--m3) 66%,var(--m2) 74%,var(--m3) 82%,var(--m1) 100%);background-size:250% 100%;animation:rkSheen 5s linear infinite}
+  .sg.gRk.rkG::before{padding:3px;background:conic-gradient(from 20deg,var(--m1),var(--m3),var(--m2),var(--m1),var(--m3),var(--m1),var(--m2),var(--m3),var(--m1),var(--m3),var(--m2),var(--m1));filter:saturate(1.2)}
+  @keyframes rkSheen{to{background-position:-250% 0}}
+  .sg.gRk .tag{color:#0a0a0a!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.35),0 0 12px color-mix(in srgb,var(--m3) 60%,transparent)!important}
+  .sg.gRk.rkM .tag{background:linear-gradient(115deg,var(--m3) 0%,var(--m2) 22%,var(--m3) 40%,var(--m1) 60%,var(--m3) 78%,var(--m2) 100%)!important;background-size:220% 100%!important;animation:rkSheen 3.5s linear infinite}
+  .sg.gRk.rkG .tag{background:linear-gradient(135deg,var(--m2) 0 14%,var(--m3) 14% 38%,var(--m1) 38% 52%,var(--m3) 52% 74%,var(--m2) 74% 82%,var(--m3) 82%)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.7)!important;position:relative}
+  .sg.gRk.rkG .tag::after{content:"✦";position:absolute;right:-6px;top:-8px;font-size:13px;color:#fff;text-shadow:0 0 6px #fff,0 0 12px var(--m3);animation:rkTw 2.4s ease-in-out infinite}
+  @keyframes rkTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:1;transform:scale(1.15) rotate(45deg)}60%{opacity:.2}}
+  .sg.gRk .v{background:linear-gradient(115deg,var(--m3) 0%,var(--m2) 30%,var(--m3) 50%,var(--m1) 75%,var(--m3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--m3) 50%,transparent))}
+  .sg.gRk.rkM .v{background-size:220% 100%;animation:rkSheen 5s linear infinite}
+  .sg.gRk.rkG{background:radial-gradient(120% 80% at 85% 0%,color-mix(in srgb,var(--m3) 16%,transparent),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--m1) 30%,#11161d),#0f141b)!important}
+  .sg.gRk.rkM{background:linear-gradient(180deg,color-mix(in srgb,var(--m1) 28%,#11161d),#0f141b)!important}
+  .sg.gRk .nt b.goal{color:var(--m2)!important}
+  @media (prefers-reduced-motion:reduce){.sg.gRk::before,.sg.gRk .tag,.sg.gRk .v,.sg.gRk .tag::after{animation:none!important}}
   .sg.g-pop{animation:grPop .9s ease-out}
   @keyframes grPop{0%{transform:scale(1)}25%{transform:scale(1.045)}60%{transform:scale(.99)}100%{transform:scale(1)}}
   #grBoard{margin:6px 0 14px;padding:14px 16px;border-radius:14px;border:2px solid var(--bc);background:linear-gradient(90deg,color-mix(in srgb,var(--bc) 12%,#0d1218),#0d1218 70%);
@@ -82,6 +112,9 @@
     cards.forEach(c => {
       const tg = c.querySelector('.tag'), h = (c.querySelector('h4') || {}).textContent || '', lv = LV[c.dataset.g] ? c.dataset.g : level(tg && tg.textContent); cnt[lv]++;
       if (!c.classList.contains('g-' + lv) || (c.dataset.rc && c.style.getPropertyValue('--gc') !== c.dataset.rc)) { c.classList.remove('g-top', 'g-up', 'g-mid', 'g-down'); c.classList.add('gr', 'g-' + lv); c.style.setProperty('--gc', c.dataset.rc || LV[lv][0]); c.style.setProperty('--gi', LV[lv][1]); }
+      const rm = /≈\s*(Iron|Bronze|Silver|Gold|Platinum|Emerald|Diamond|Master|Grandmaster|Challenger)/i.exec(tg ? tg.textContent : ''), rk = rm ? rm[1].toLowerCase() : '';
+      if (c.dataset.rk !== rk) { c.className = c.className.replace(/\b(gRk|rkM|rkG|rk-\w+)\b/g, '').trim(); c.dataset.rk = rk;
+        if (rk) c.classList.add('gRk', 'rk-' + rk, /emerald|diamond|master|grandmaster|challenger/.test(rk) ? 'rkG' : 'rkM'); }
       const k = owner + '|' + h, was = M[k];
       if (was != null && LV[lv][2] > was) gains.push([c, lv, h]);
       M[k] = LV[lv][2];
