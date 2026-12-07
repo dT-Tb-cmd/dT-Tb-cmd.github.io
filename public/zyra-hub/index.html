@@ -226,6 +226,7 @@ td img.ci,.ci{width:26px;height:26px;border-radius:50%;vertical-align:-7px;margi
 .dmap{border-color:var(--line)!important}.dm-z div{grid-template-columns:120px minmax(0,1fr) 44px}
 .pf-cols.cs2{grid-template-columns:1fr 1fr}@media(max-width:900px){.pf-cols.cs2{grid-template-columns:1fr}}
 #otCmp{min-width:600px}#otList{min-width:760px}.tw{-webkit-overflow-scrolling:touch}
+.vframe{display:block;width:100%;height:100vh;border:0;background:var(--bg)}@media(max-width:860px){.vframe{height:calc(100vh - 56px)}}
 </style></head><body>
 <div class="app">
 <nav class="rail" id="rail" aria-label="Hub">
@@ -233,6 +234,7 @@ td img.ci,.ci{width:26px;height:26px;border-radius:50%;vertical-align:-7px;margi
  <div class="grp">Before the game</div>
  <a class="nv" href="#call-sheet">Call sheet <em>live</em></a>
  <a class="nv" href="#protocol">Duo protocol</a>
+ <a class="nv" href="#vision">Vision clock <em>new</em></a>
  <div class="grp">Know your champion</div>
  <a class="nv" href="#kit">Zyra kit <em>16.23</em></a>
  <a class="nv" href="#why">Why Zyra</a>
@@ -311,6 +313,8 @@ td img.ci,.ci{width:26px;height:26px;border-radius:50%;vertical-align:-7px;margi
   <p class="pf-foot">Top NA ladder players with 150k+ Zyra mastery who played her support in ranked recently. Medians of their own Zyra games. To watch: search "Melyn Zyra" and "Coach Myga Zyra" on YouTube.</p></div>
 </div></section>
 
+<section class="view" id="v-vision"><iframe class="vframe" data-src="vision-clock.html?v=zyra" title="Vision clock"></iframe></section>
+
 <section class="view band" id="v-protocol"><div class="wrap">
  <h1 class="pg">Duo protocol</h1><p class="lead">Zyra + Yi, top to bottom, every game.</p>
  <div class="stp" style="--c:var(--gold2)"><b class="n">1</b><div><small>LANE · WIN IT WITH DAMAGE</small><h4>Poke with Q + plants. Save E for a kill or to peel.</h4>
@@ -362,6 +366,7 @@ function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='profile';
  document.querySelectorAll('.rail a.nv').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.querySelector('.brand').classList.toggle('on',h==='profile');$('main').scrollTop=0}
 addEventListener('hashchange',route);route();
+addEventListener('hashchange',lazyV);function lazyV(){if(location.hash==='#vision'){const f=document.querySelector('.vframe');if(!f.src)f.src=f.dataset.src}}lazyV();
 if(!Z){$('v-profile').querySelector('.wrap').insertAdjacentHTML('afterbegin','<div class="pend">Data file missing (data.js). Run zyra_build.py.</div>')}else{
 const W=Z.wincon,M=Z.me,B=Z.bench,E=B.elite,P2=B.plat,G=Z.games,OT=Z.onetricks||[];
 const eloOK=B.elo&&B.elo.n>=10, L=eloOK?B.elo:P2, LN=eloOK?(B.elo_name||'Bronze'):'Plat II';   /* L = "his elo" baseline */

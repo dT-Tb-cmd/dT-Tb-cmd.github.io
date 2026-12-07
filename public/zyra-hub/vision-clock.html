@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
+  File:         vision-clock.html  (yi-hub\pages\ and duo\zyra-hub\)
+  Made by:      Shadow (Claude)
+  Last edited:  2026-12-07 by Shadow
+  What it does: The duo vision clock. Minute slider: where the ENEMY jungler
+                really is at that minute (973 high-elo games), what her ward
+                is for at that minute (?v=zyra) or what Yi reads from it
+                (?v=yi), where he goes in the next minute, when good
+                supports place wards, and when to leave lane to ward.
+                Data: vision.js (vision_clock.py). Riot does not record where
+                wards are placed, so nothing here claims ward coordinates.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision clock</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f17;--card:#141e2c;--line:#24344a;--ink:#e8e2d2;--mute:#9aa6b6;--gold:#c8aa6e;--gold2:#f0d79a;--hot:255,91,91;--me:#5fd6c8}
+body.zy{--bg:#08100b;--card:#13211a;--line:#234030;--ink:#e6efe2;--mute:#93a79a;--gold:#6fbf5a;--gold2:#b8f29a;--me:#f04fc0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+h1{font:800 clamp(34px,4.4vw,54px)/1 "Barlow Condensed",sans-serif;color:var(--gold2);margin:0}
+h3{margin:0 0 10px;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lead{color:var(--mute);max-width:70ch}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.map{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:#0b140f}
+.sl{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.sl input{flex:1;accent-color:var(--gold2)}.sl b{font:800 34px/1 "Barlow Condensed";color:var(--gold2);min-width:70px}
+.bars div{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;margin:5px 0}.bars i{height:9px;border-radius:6px;background:rgb(var(--hot))}.bars b{text-align:right}
+.do{background:#00000033;border-left:3px solid var(--me);border-radius:8px;padding:10px 12px;margin-top:12px}.do b{color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.chips button{border:1px solid var(--line);background:#00000033;color:var(--ink);border-radius:999px;padding:5px 11px;font:600 13px "IBM Plex Sans";cursor:pointer}.chips button.on{border-color:var(--gold2);color:var(--gold2)}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px}
+.tl{width:100%;height:180px;display:block}.tl text{fill:var(--mute);font:11px "IBM Plex Sans"}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--mute)}.lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
+ul.r{margin:0;padding-left:18px}ul.r li{margin:6px 0}.good{color:#5fe0cf}.bad{color:#ff8a8c}
+</style></head><body>
+<div class="wrap">
+ <h1>Vision clock</h1>
+ <p class="lead" id="lead"></p>
+
+ <div class="card"><h3 id="h1t"></h3>
+  <div class="sl"><b id="mn">3:00</b><input id="sl" type="range" min="2" max="14" value="3" aria-label="Minute"></div>
+  <div class="two"><div id="map"></div><div><div class="bars" id="bars"></div><div class="do" id="do"></div></div></div>
+  <p class="note" id="mnote"></p></div>
+
+ <div class="card"><h3>Where he goes in the next minute</h3><p class="lead" id="nlead" style="margin-top:0"></p>
+  <div class="chips" id="from"></div><div class="bars" id="nbars"></div></div>
+
+ <div class="card"><h3>When good supports ward</h3><div class="lg"><span><i style="background:var(--gold2)"></i>Master+ and Plat II</span><span><i style="background:#ff8a8c"></i>Bronze</span></div>
+  <div id="tl"></div><p class="note" id="tnote"></p></div>
+
+ <div class="card"><h3>When to leave lane to ward, and be back</h3>
+  <ul class="r">
+   <li><b class="good">Best: right after your wave crashes into their tower.</b> Their bot lane has to farm under tower, so your ADC is safe while you walk to the river and back.</li>
+   <li><b class="good">Better: stack 2 waves, then crash.</b> A bigger wave takes them longer to clear, so the window is longer. Use it for a deep ward or a 2-man play with Yi.</li>
+   <li><b class="good">Free: on your way back from base.</b> Buy, then ward the river on the walk to lane.</li>
+   <li><b class="bad">Don't leave when the wave is pushing toward your tower.</b> Their bot lane can 2v1 your ADC.</li>
+   <li><b class="bad">Don't leave when their jungler was last seen bot side,</b> or when your ADC is low or has no Flash.</li>
+   <li><b>Be back before the next wave reaches the middle of the lane.</b> If you can't get back in time, it's the wrong moment.</li>
+  </ul>
+  <p class="note">These are general support rules, not from this data. Riot's records have no minion positions, so wave state can't be measured.</p></div>
+ <p class="note" id="foot"></p>
+</div>
+<script src="vision.js"></script>
+<script>
+const V=window.ZV,$=id=>document.getElementById(id),ZY=/v=zyra/.test(location.search);
+if(ZY)document.body.classList.add('zy');
+const mm=m=>m+':00';
+$('lead').textContent=ZY?'Your wards are meant to spot one thing: the enemy jungler. Riot doesn\'t record where wards go, so this shows where junglers really are at each minute in high-elo games. That is where your vision has to reach.'
+ :'Where the enemy jungler really is at each minute, from high-elo games. Her seeds and wards are aimed at these spots; a sighting tells you which side of the map is safe for you.';
+$('h1t').textContent=ZY?'Where her wards need to reach':'Where the enemy jungler is';
+/* minute advice: what the data shows + what to do (general guidance) */
+const ADV={2:['He\'s finishing his first clear in his own jungle.','W seed at the pivot spot (Duo protocol step 2). Its 60 s cover the minute he decides what to do next.','He hasn\'t shown yet. Her seed at the pivot spot tells you which "After your steal" row to play.'],
+ 3:['Many junglers are in the river now: scuttle and the first gank.','Seed or ward your bot river bush before 3:00. Ping Yi the moment he shows.','If she spots him bot river, you are free top side: take or contest the top scuttle.'],
+ 4:['Most are back in their own jungle (second clear or recall).','Quiet minute: trade hard in lane, but keep a seed in your river bush.','He\'s farming. Track which side: he usually crosses to the other half next minute.'],
+ 5:['Almost always in his own jungle.','After a crash, a deep ward at his bot-side jungle entrance shows his next path.','Deep vision on his side tells you where he will come out at 6:00.'],
+ 6:['The river fills again: scuttle respawn and gank timing.','Your river ward has to be up before 6:00. Re-seed the tri-bush.','Most likely minute for a fight at scuttle. Go only with her vision.'],
+ 7:['Back in his jungle before the next objective.','Ward the drake entrances 1 minute before it spawns.','Set up the drake: be bot side by spawn, the same rule as your win condition.'],
+ 8:['Split between his jungle and the river.','Keep drake vision fresh. Clear their ward with a control ward.','If he\'s seen top side now, the drake is yours.'],
+ 9:['A lot of river presence: objective fights.','Stay with Yi. Plants on the pit wall, not in the open.','Fight only where her vision is.']};
+function advice(m){const k=m>=10?9:m;return ADV[k]||ADV[9]}
+function heat(m){const H=V.heat[m],n=H.length,s=200/n;let r='';
+ H.forEach((row,j)=>row.forEach((v,i)=>{if(v>4)r+=`<rect x="${(i*s).toFixed(1)}" y="${(200-(j+1)*s).toFixed(1)}" width="${(s+.3).toFixed(1)}" height="${(s+.3).toFixed(1)}" style="fill:rgba(255,91,91,${(Math.pow(v/100,.7)*.9).toFixed(2)})"/>`}));
+ return `<svg class="map" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0b140f"/><path d="M0 0 L200 200" stroke="#2f6d8a55" stroke-width="16"/><path d="M8 192 L8 8 L192 8 M8 192 L192 192 L192 8" stroke="#ffffff1e" stroke-width="7" fill="none"/><path d="M14 186 L186 14" stroke="#ffffff1e" stroke-width="7"/>${r}<rect x="0" y="170" width="30" height="30" fill="#5aa9ff55"/><rect x="170" y="0" width="30" height="30" fill="#ff5b5b55"/><text x="4" y="196" font-size="8" fill="#cfe">YOU</text><text x="173" y="10" font-size="8" fill="#fcc">HIM</text></svg>`}
+function show(m){$('mn').textContent=mm(m);$('map').innerHTML=heat(m);const S=V.shares[m],mx=S[0][1];
+ $('bars').innerHTML=`<p style="margin:0 0 6px">At ${mm(m)} he is in:</p>`+S.slice(0,6).map(([k,v])=>`<div><span>${k}</span><i style="width:${v/mx*100}%"></i><b>${v}%</b></div>`).join('');
+ const a=advice(m);$('do').innerHTML=`<b>${a[0]}</b><br>${ZY?a[1]:a[2]}`;
+ try{localStorage.setItem('vc-m',m)}catch(e){}}
+$('sl').oninput=e=>show(+e.target.value);try{const m=+localStorage.getItem('vc-m');if(m>=2&&m<=14){$('sl').value=m}}catch(e){}show(+$('sl').value);
+$('mnote').textContent=`Red = where enemy junglers were at that exact minute (${V.junglers.toLocaleString()} junglers, ${V.games} games), seen from your side: your base bottom-left. Riot saves positions once a minute, so this is a snapshot, not a path.`;
+const ROWS=Object.keys(V.next).sort();let from='his bot jungle';
+$('nlead').textContent=`A jungler moves about ${Math.round(V.move.median/100)*100} map units in a minute, roughly 40% of the map. A sighting is only fresh for about 30 seconds; after a minute he could be almost anywhere. These odds say which way he usually turns.`;
+function nx(){$('from').innerHTML=ROWS.map(r=>`<button class="${r===from?'on':''}" data-r="${r}">${r}</button>`).join('');
+ document.querySelectorAll('#from button').forEach(b=>b.onclick=()=>{from=b.dataset.r;nx()});
+ const L=V.next[from],mx=L[0][1];$('nbars').innerHTML=`<p style="margin:0 0 6px">Seen in <b>${from}</b>: one minute later he is in</p>`+L.slice(0,6).map(([k,v])=>`<div><span>${k}</span><i style="width:${v/mx*100}%;background:var(--gold)"></i><b>${v}%</b></div>`).join('')}
+nx();
+(function(){const H=V.timing.high.wards.slice(0,16),B=V.timing.low.wards.slice(0,16),mx=Math.max(...H,...B)*1.15,W=600,Ht=170,x=i=>30+i*(W-40)/15,y=v=>Ht-20-(v/mx)*(Ht-30);
+ const line=(a,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${c}"/>`).join('');
+ let ax='';for(let i=0;i<16;i+=2)ax+=`<text x="${x(i)}" y="${Ht-4}" text-anchor="middle">${i}:00</text>`;for(const v of [0.5,1])ax+=`<line x1="30" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff14"/><text x="2" y="${y(v)+4}">${v}</text>`;
+ $('tl').innerHTML=`<svg class="tl" viewBox="0 0 ${W} ${Ht}">${ax}${line(B,'#ff8a8c')}${line(H,getComputedStyle(document.body).getPropertyValue('--gold2').trim())}</svg>`;
+ const s=(a,i,j)=>a.slice(i,j).reduce((p,q)=>p+q,0);
+ $('tnote').textContent=`Wards placed per minute by a support (seeds not counted). Up to 7:00 both groups ward about the same (${s(H,0,7).toFixed(1)} vs ${s(B,0,7).toFixed(1)} wards). From 7:00 to 15:00 high-elo supports place ${s(H,7,15).toFixed(1)} vs ${s(B,7,15).toFixed(1)}: the gap is mid-game vision around objectives, not lane. ${V.timing.high.n.toLocaleString()} high-elo and ${V.timing.low.n} Bronze support games.`})();
+$('foot').textContent=`Built ${V.built} by Shadow from ranked solo games 15 min or longer (Master+ lobbies and Plat II). Odds are from per-minute snapshots: direction, not exact.`;
+</script></body></html>
