@@ -7,7 +7,8 @@
                 (spizi Blue start, Reportyi1 Red start, patch 26.22) and every click, key and idle
                 spell second is logged and shown after the run.
   Made by:      Shadow
-  Last edited:  2026-11-11 by Shadow (real game walls + brush; patience; over-pulling; Q exit side; ruler; watch mode)
+  Last edited:  2026-12-07 by Shadow (hub drills: every finished run is logged; Wuju's drill banner when opened from the hub)
+  Prev edit:    2026-11-11 by Shadow (real game walls + brush; patience; over-pulling; Q exit side; ruler; watch mode)
   Numbers:      camp health is set so that the pro's exact button order finishes each camp at his
                 real time (from the replays). Yi stand-in: AD 70 +2/level, attack speed 0.77-0.80,
                 move speed 355, range 175, Q cooldown 20 s minus 1 s per auto, W resets the auto,
@@ -1221,6 +1222,8 @@ function finish(aborted) {
   const endT = S.camps[5].dead ? S.camps[5].doneAt : null;
   let bestTxt = "";
   try { if (!aborted && endT && !S.demoUsed) { const b = parseFloat(localStorage.getItem("yiBest" + route) || "999"); if (endT < b) localStorage.setItem("yiBest" + route, endT); bestTxt = `Best on this route: ${mmss(Math.min(b, endT))}`; } } catch (e) {}
+  try { if (!aborted && endT && !S.demoUsed) { const L = JSON.parse(localStorage.getItem('yiClearRuns') || '[]'); L.push({ t: endT, route, at: Date.now() }); localStorage.setItem('yiClearRuns', JSON.stringify(L.slice(-300))); } } catch (e) {}
+  if (window.hubDrillRun) window.hubDrillRun(aborted ? null : endT);
   const wasted = S.idle.Q + S.idle.W + S.idle.E;
   document.getElementById("resCard").innerHTML = `
     <h1>${aborted ? "Run stopped" : "Clear done"}</h1>
@@ -1279,6 +1282,32 @@ document.getElementById("drill").onclick = () => startDrill(+document.getElement
 showBest();
 // draw a still frame behind the menu
 newRun(); draw();
+</script>
+<!-- Hub drill banner (Shadow, 2026-12-07): shown when Wuju's coaching opened this trainer with a target. -->
+<script>
+(function () {
+  let D = null; try { D = JSON.parse(localStorage.getItem('hubDrill') || 'null'); } catch (e) {}
+  if (!D || D.kind !== 'clear') return;
+  const need = D.need || 5, mm = t => Math.floor(t / 60) + ':' + String(Math.round(t % 60)).padStart(2, '0');
+  const st = document.createElement('style'); st.textContent = `#hubDrill{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;padding:9px 16px;border-radius:12px;background:#0b0e13f2;border:2px solid #ff3df2;box-shadow:0 0 18px #ff3df255;font:600 14px 'IBM Plex Sans',system-ui,sans-serif;color:#e8ebf0}
+    #hubDrill b.w{font:800 12px Consolas,monospace;letter-spacing:.14em;color:#ff7af6}#hubDrill .seg{display:flex;gap:4px}#hubDrill .seg i{width:22px;height:12px;border-radius:3px;background:#1b2330;border:1px solid #2a303b}
+    #hubDrill .seg i.h{background:#45d18a;border-color:#45d18a;box-shadow:0 0 8px #45d18a88}#hubDrill .msg{color:#8a93a3;font-weight:500}#hubDrill.done{border-color:#45d18a}#hubDrill .x{border:0;background:none;color:#8a93a3;cursor:pointer;font-size:15px}
+    #hubToast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9999;padding:8px 18px;border-radius:999px;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:.05em;animation:hT 3s ease-out forwards}@keyframes hT{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}`;
+  document.head.appendChild(st);
+  const el = document.createElement('div'); el.id = 'hubDrill'; document.body.appendChild(el);
+  function runs() { let L = []; try { L = JSON.parse(localStorage.getItem('yiClearRuns') || '[]'); } catch (e) {} return L.filter(r => r.at >= (D.since || 0)); }
+  function draw() {
+    const R = runs(), good = R.filter(r => r.t <= D.target).length, done = good >= need;
+    el.className = done ? 'done' : '';
+    el.innerHTML = `<b class="w">WUJU'S DRILL</b><span>${D.label || 'Full clear'} under <b>${mm(D.target)}</b></span><span class="seg">${Array.from({ length: need }, (_, i) => `<i class="${i < good ? 'h' : ''}"></i>`).join('')}</span>
+      <span class="msg">${done ? '✓ Passed. Next: a Co-op vs AI game to prove it in a real match.' : `${good} / ${need} clean runs · ${R.length} tried`}</span><button class="x" title="Hide">✕</button>`;
+    el.querySelector('.x').onclick = () => el.remove();
+  }
+  window.hubDrillRun = t => { setTimeout(draw, 50); if (t == null) return; const ok = t <= D.target, d = Math.round(t - D.target);
+    const to = document.createElement('div'); to.id = 'hubToast'; to.style.cssText = ok ? 'background:#45d18a;color:#07110a' : 'background:#ff5d5d;color:#1a0707';
+    to.textContent = ok ? `✓ ${mm(t)}: under ${mm(D.target)}!` : `${mm(t)}: ${d} s over ${mm(D.target)}`; document.body.appendChild(to); setTimeout(() => to.remove(), 3200); };
+  draw();
+})();
 </script>
 </body>
 </html>
