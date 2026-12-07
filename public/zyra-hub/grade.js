@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\grade.js  and  duo\zyra-hub\grade.js (same file)
    Made by:      Shadow (Claude)
-   Last edited:  2026-12-07 by Shadow (v1)
+   Last edited:  2026-12-07 by Shadow (v2: goal line styling)
    What it does: Makes the colour grades loud and rewarding (TJ: "a sense of
                  satisfaction ... like a dopamine hit"):
                  - every signature-stat card is graded from its tag:
@@ -37,6 +37,8 @@
   @property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
   @keyframes grSpin{to{--ga:360deg}}
   .sg.g-top .v::after{content:" ★";font-size:.6em;vertical-align:.35em;color:var(--gc)}
+  .sg .nt b.goal{display:block;color:#f2f6f3;font-weight:800;margin-bottom:3px;font-size:1.05em}
+  .sg.gr .nt b.goal{color:var(--gc)}
   .sg.g-pop{animation:grPop .9s ease-out}
   @keyframes grPop{0%{transform:scale(1)}25%{transform:scale(1.045)}60%{transform:scale(.99)}100%{transform:scale(1)}}
   #grBoard{margin:6px 0 14px;padding:14px 16px;border-radius:14px;border:2px solid var(--bc);background:linear-gradient(90deg,color-mix(in srgb,var(--bc) 12%,#0d1218),#0d1218 70%);
