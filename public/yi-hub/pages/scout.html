@@ -68,6 +68,11 @@ footer{color:var(--faint);font-size:12px;margin-top:18px}
 @media (max-width:760px){.vh,.vr{grid-template-columns:64px 1fr 64px;row-gap:4px}.vh span:first-child,.vh span:last-child{display:none}.vl{grid-column:1/-1}.vt{display:none}.vh .ax{font-size:10px}.vv.h{text-align:right}}
 .lay{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.lay button{background:#0e151c;color:var(--dim);border:1px solid var(--ln);border-radius:999px;padding:5px 10px;font:600 12.5px inherit;cursor:pointer}.lay button.on{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,#0e151c)}
 .call.ward{border-left-color:var(--gold)}.call.pivot{border-left-color:#ff8a8f}
+.inv{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}.inv h3{margin:0 0 6px;font:700 20px var(--disp)}.inv h3 small{font:400 12px "Barlow",sans-serif;color:var(--dim);margin-left:6px}
+.ivr{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);font-size:14px}.ivr b{font:700 18px var(--disp);text-align:center}.ivr.hd{border-top:0;color:var(--dim)}.ivr.hd b{font:700 13px var(--disp)}.ivr.hd small{display:block;font:400 11px "Barlow",sans-serif}
+.ivr em{font-style:normal;font:700 12px var(--disp);letter-spacing:.5px}.ivr.good em,.ivr.good b:nth-of-type(2){color:var(--go)}.ivr.bad em,.ivr.bad b:nth-of-type(2){color:#ff8a8f}.ivr.same em{color:var(--dim)}
+.ivv{margin:8px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:#0e151c}.ivv.good{background:#4FD39418;color:#c9f5df}
+@media (max-width:760px){.ivr{grid-template-columns:1.2fr .8fr .8fr}.ivr em{grid-column:1/-1}}
 </style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
 <script>
 // ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
@@ -130,7 +135,18 @@ function edgeBox(E){if(!E)return'';const H=E.him,A=E.avg,M=E.me,pm=v=>(v>0?'+':'
   ${seg||win?`<h3 class="wh">When to fight</h3><div class="tl2">${seg}${win}${[0,5,10,15,20].map(t=>`<em style="left:${X(t)}%">${t}:00</em>`).join('')}</div>
    <div class="lg"><span class="you">■ you're stronger: all-in</span><span class="him">■ he's stronger: short trades only</span><span>⚡ level 6 first · 🗡️ item first</span></div>
    <ul class="wl">${(E.windows||[]).map(w=>`<li class="${w.who}">${esc(w.what)}</li>`).join('')}</ul>`:''}
+  ${invBox(E.invaded)}
   ${E.tip?`<p class="tip">🎯 ${esc(E.tip)}</p>`:''}</div>`}
+// ---- does an early invade break him? his games split by whether his jungle got invaded 2:00-7:00
+function invBox(I){if(!I||!I.yes||!I.no)return I&&I.all?`<p class="bs">Invade check: ${I.yes?'he was invaded in every game we have':'nobody invaded him in his last '+I.all.n+' games'}, so there's nothing to compare yet.</p>`:'';
+ const Y=I.yes,N=I.no,mm=v=>v==null?'—':Math.floor(v)+':'+String(Math.round(v%1*60)).padStart(2,'0'),pm=v=>v==null?'—':(v>0?'+':'')+Math.round(v);
+ const rows=[['🏆','Win rate',N.win,Y.win,false,v=>v+'%',8],['💰','Gold lead @15',N.gd15,Y.gd15,false,pm,250],['💀','Deaths before 10',N.d10,Y.d10,true,v=>(+v).toFixed(1),.4],['⚡','Level 6',N.l6,Y.l6,true,mm,.3]].filter(r=>r[2]!=null&&r[3]!=null);
+ let worse=0;const R=rows.map(([ic,n,a,b,low,f,th])=>{const d=low?b-a:a-b,w=d>th,bt=d<-th;if(w)worse++;
+   return `<div class="ivr ${w?'good':bt?'bad':'same'}"><span>${ic} ${n}</span><b>${f(a)}</b><b>${f(b)}</b><em>${w?'▼ worse for him':bt?'▲ better for him':'no change'}</em></div>`}).join('');
+ const small=Y.n<4;
+ return `<div class="inv"><h3>Does an early invade break him? <small>his jungle entered by the other jungler 2:00–7:00</small></h3>
+  <div class="ivr hd"><span></span><b>Not invaded <small>${N.n} games</small></b><b>Invaded <small>${Y.n} games${I.when?' · ~'+I.when+':00':''}</small></b><em></em></div>${R}
+  <p class="ivv ${worse>=2&&!small?'good':''}">${small?'⚠ Only '+Y.n+' invaded game'+(Y.n>1?'s':'')+': a hint, not a habit. ':''}${worse>=2?'He plays <b>worse</b> after getting invaded. With your lanes winning, take a camp of his early or ward his jungle and show him you were there.':worse===1?'Invades shake him a little, not much.':'Getting invaded doesn\'t hurt him. Don\'t waste your early time on it.'}</p></div>`}
 function card(c){const pc=c.conf!=null?`<div class="bar"><i><b style="width:${c.conf}%"></b></i>${c.n} of ${c.of} games</div>`:`<div class="bar">median of ${c.of} games</div>`;
   return `<div class="call ${c.kind}"><div class="t">${mmss(c.t)}</div><div class="hd">${esc(words(c.head))}</div>${pc}
    <div class="say">“${esc(words(c.say))}”</div>${c.ping&&c.ping!=='none'?`<div class="ping">${esc(words(c.ping))}</div>`:''}</div>`}
