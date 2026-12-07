@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\run\tour.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (WUJU ▸ tabs moved to the top-right corner, like Sprig; simple text box)
+   Last edited:  2026-12-07 by Shadow (no grid-wide tab on the stat cards; tabs top-right like Sprig; simple text box)
    Prev edited:  2026-12-05 by Shadow (v3: '▶ Wuju' explain button on every box, lines in explain.js)
    What it does: PRESENTER TOURS. Wuju stands big on the right side of the
                  screen (about 60% of its height) and teaches how to USE each page:
@@ -470,6 +470,7 @@
       for (const el of els) {
         const ex = el && el.querySelector(':scope > .wjQ'); if (ex) { qState(ex); continue; }
         if (!el || el === D.d.body || el.querySelector(':scope > .wj-pill, :scope > * > .wj-pill')) continue;
+        if (el.id === 'sgGrid') continue;   // 2026-12-07: each card and the scoreboard have their own tab; a grid-wide one drew a faint square
         const r = el.getBoundingClientRect(); if (r.width < 120 || r.height < 40 || r.height > 2600) continue;   // real boxes only
         qStyle(D.d);
         if (D.d.defaultView.getComputedStyle(el).position === 'static') el.style.position = 'relative';
