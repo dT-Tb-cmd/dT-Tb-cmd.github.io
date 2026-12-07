@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\grade.js  and  duo\zyra-hub\grade.js (same file)
    Made by:      Shadow (Claude)
-   Last edited:  2026-12-07 by Shadow (v5: ≈ rank cards in their rank's material - metal sheen for Iron-Platinum, cut gem + sparkle for Emerald and up)
+   Last edited:  2026-12-07 by Shadow (v6: side ornaments on the stat grid; v5: ≈ rank cards in their rank's material - metal sheen for Iron-Platinum, cut gem + sparkle for Emerald and up)
    What it does: Makes the colour grades loud and rewarding (TJ: "a sense of
                  satisfaction ... like a dopamine hit"):
                  - every signature-stat card is graded from its tag:
@@ -23,6 +23,9 @@
   const C = HUB === 'zy'
     ? { top: '#b8f29a', top2: '#f04fc0', up: '#5fd6c8', mid: '#93a79a', down: '#ff6b70' }
     : { top: '#ffd76a', top2: '#ff3df2', up: '#3fe0c8', mid: '#9aa6b6', down: '#ff5b62' };
+  const ORN = encodeURIComponent(HUB === 'zy'
+    ? `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 54'><path d='M20.5 3 L3 27 L20.5 51 Z' fill='#0c140f' stroke='${C.top}' stroke-width='2' stroke-linejoin='round'/><path d='M17.5 13 L8 27 L17.5 41' fill='none' stroke='#6fbf5a' stroke-width='1'/><path d='M17 21 L11.5 27 L17 33 Z' fill='${C.top2}'/></svg>`
+    : `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 54'><path d='M20.5 3 L3 27 L20.5 51 Z' fill='#0c121c' stroke='${C.top}' stroke-width='2' stroke-linejoin='miter'/><path d='M17.5 13 L8 27 L17.5 41' fill='none' stroke='#c8aa6e' stroke-width='1'/><path d='M17 21 L11.5 27 L17 33 Z' fill='${C.top}'/></svg>`);
   const css = `
   .sg.gr{border:2px solid var(--gc)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 30%,transparent),0 6px 22px color-mix(in srgb,var(--gc) 22%,transparent)!important;transition:box-shadow .3s,border-color .3s}
   .sg.gr::after{width:5px!important;background:var(--gc)!important}
@@ -69,6 +72,15 @@
   .sg.gRk.rkM{background:linear-gradient(180deg,color-mix(in srgb,var(--m1) 28%,#11161d),#0f141b)!important}
   .sg.gRk .nt b.goal{color:var(--m2)!important}
   @media (prefers-reduced-motion:reduce){.sg.gRk::before,.sg.gRk .tag,.sg.gRk .v,.sg.gRk .tag::after{animation:none!important}}
+
+  /* side ornaments on the stat grid (TJ, Dec 7): hextech gold for Yi, vine + thorn for Zyra */
+  #sgGrid{position:relative}
+  #sgGrid::before,#sgGrid::after{content:"";position:absolute;top:50%;width:22px;height:54px;margin-top:-27px;pointer-events:none;z-index:2;
+    background:no-repeat center/contain url("data:image/svg+xml,${ORN}");filter:drop-shadow(0 0 6px ${C.top}aa);animation:ornPulse 3.2s ease-in-out infinite}
+  #sgGrid::before{left:-26px}
+  #sgGrid::after{right:-26px;transform:scaleX(-1)}
+  @keyframes ornPulse{50%{filter:drop-shadow(0 0 12px ${C.top})}}
+  @media (max-width:760px){#sgGrid::before,#sgGrid::after{display:none}}
   .sg.g-pop{animation:grPop .9s ease-out}
   @keyframes grPop{0%{transform:scale(1)}25%{transform:scale(1.045)}60%{transform:scale(.99)}100%{transform:scale(1)}}
   #grBoard{margin:6px 0 14px;padding:14px 16px;border-radius:14px;border:2px solid var(--bc);background:linear-gradient(90deg,color-mix(in srgb,var(--bc) 12%,#0d1218),#0d1218 70%);
