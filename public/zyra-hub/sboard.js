@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v1)
+   Last edited:  2026-12-07 by Shadow (v2: Wuju/Sprig explain each square in its popup; row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -27,6 +27,49 @@
   const F = { n0: v => Math.round(v).toLocaleString(), n1: v => (+v).toFixed(1), n2: v => (+v).toFixed(2), pct: v => Math.round(v) + '%', pct1: v => (+v).toFixed(1) + '%',
     pm: v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString(), mn: v => { const m = Math.floor(v), s = Math.round((v - m) * 60); return m + ':' + String(s === 60 ? 59 : s).padStart(2, '0'); } };
   const fm = (o, v) => v == null ? '–' : (F[o.fmt] || F.n1)(v);
+  const WHO = ZY ? 'Sprig' : 'Wuju', OPP = ZY ? 'their support' : 'their jungler';
+  /* one plain line per stat: what it is, then what to do (shown when you click a square) */
+  const TXT = {
+    kills: ['Champions you killed.', ZY ? 'Supports win by setting up kills, not taking them. Leave the last hit to your ADC.' : 'Kills snowball a jungler. Gank lanes that are pushed and low.'],
+    deaths: ['Times you died.', 'The cheapest win in the game: every death you skip is gold and time you keep.'],
+    assists: ['Kills you helped with.', ZY ? 'Land E or R in fights and you get these for free.' : 'Show up to fights your lanes start.'],
+    kda: ['(Kills + assists) ÷ deaths.', 'Mostly a result of the other stats. Fix deaths and it climbs by itself.'],
+    kp: ['Share of your team\'s kills you were part of.', 'On its own it barely changes who wins. Be at the big fights, skip the pointless ones.'],
+    dpm: ['Damage to champions per minute.', ZY ? 'Plants do most of it. Seed under every fight.' : 'Stay in fights longer by not dying first.'],
+    dshare: ['Your share of your team\'s champion damage.', 'Context only: it goes up when your team does less.'],
+    ccm: ['Seconds of crowd control you land per minute.', ZY ? 'Your E root starts fights. Land it on the carry, not the tank.' : 'Context only for Yi.'],
+    takenm: ['Damage you take per minute.', 'Lower is better here: taking less means you are positioned well.'],
+    d15: ['Deaths before 15:00.', 'Early deaths hand the enemy lane and jungle the game. Two or fewer.'],
+    solo: ['Deaths with no enemy needing help.', 'A solo death is a mistake you made alone: face-checks and bad trades.'],
+    deadp: ['Share of the game spent dead.', 'Among the strongest win signals. Stay alive, and dying late costs more than dying early.'],
+    life: ['Your longest time alive in one stretch.', 'Long lives mean you stayed useful. Back before you\'re low, not after.'],
+    gpm: ['Gold earned per minute.', ZY ? 'Poke with Q to finish the support quest, then take objectives.' : 'Full clears, no idle time, take every free camp.'],
+    cspm: ['Minions and monsters per minute.', ZY ? 'Supports shouldn\'t farm much. Leave the wave to your ADC.' : 'Never walk past a camp that is up.'],
+    cs10: ['CS at 10 minutes.', ZY ? 'Low is normal for a support.' : 'A clean full clear plus scuttle puts you on target.'],
+    g10: ['Total gold at 10 minutes.', 'Early gold comes from clean farm and not dying.'],
+    g15: ['Total gold at 15 minutes.', 'Gold at 15 is the best single read of how the early game went.'],
+    gd15: [`Your gold minus ${OPP}'s at 15.`, 'Strong win signal: ahead at 15 wins most games. Don\'t give him free gold by dying.'],
+    xd15: [`Your XP minus ${OPP}'s at 15.`, ZY ? 'Stay in lane for the XP. Roam only when the wave is pushed.' : 'Levels win early skirmishes. Farm while you path, don\'t wander.'],
+    lv15: ['Your level at 15 minutes.', 'Comes from XP: stay near minions and camps.'],
+    l6: ['When you hit level 6.', 'Earlier ult = earlier kill threat. Lower is better.'],
+    fitem: ['When you finish your first big item.', 'Earlier first item = earlier power spike. Lower is better.'],
+    vspm: ['Vision score per minute.', ZY ? 'Wards placed, wards cleared, seeds that spot people.' : 'Context for a jungler: helpful but not a win stat.'],
+    wpm: ['Wards placed per minute (Zyra seeds not counted).', 'Barely changes who wins on its own at this level. Ward with a reason, not for the number.'],
+    wkm: ['Enemy wards cleared per minute.', 'Clear their river and drake wards before an objective.'],
+    cw: ['Control wards bought per game.', 'One on every back. Drop it at the next objective.'],
+    w15: ['Wards placed before 15:00.', 'River and drake wards before 3:00 and 6:00 are the ones that matter.'],
+    fdrake: ['How often your team takes the first drake.', 'Part of the win condition. Ward the pit a minute before it spawns.'],
+    fgrubs: ['How often your team takes the first grubs.', 'Free tower damage early. Take them when bot or top is pushed.'],
+    drakes: ['Drakes your team takes per game.', 'Strong win signal. Rotate to every drake with priority.'],
+    objm: ['Damage to objectives (drakes, grubs, towers) per minute.', 'Strong win signal: hit objectives whenever the map is safe.'],
+    towm: ['Damage to towers per minute.', 'Towers win games. After a kill, hit the tower instead of backing.'],
+    fb: ['How often you were part of first blood.', 'Nice when it happens, but don\'t force it.'],
+    jcs10: ['Jungle camps farmed by 10:00.', 'A full clear by 3:15 then no idle time.'],
+    invade: ['Camps you took from their jungle.', 'Take their camps when you know he is on the other side.'],
+    scut: ['Scuttle crabs you took.', 'First scuttle is a 2v2 fight: go when your lanes have push.'],
+    hsm: ['Heals and shields on teammates per minute.', 'Context: Zyra doesn\'t heal, so this mostly reflects which champion you played.'],
+    quest: ['When you finish the support item quest.', 'Earlier is better: poke and last-hit with Q.']
+  };
   const IMP = { strong: ['●●●', 'Strong: lines up with winning'], some: ['●●○', 'Some: a little to do with winning'], little: ['●○○', 'Little: barely changes who wins'] };
   const css = `
   #sbWrap{position:relative}
@@ -39,7 +82,7 @@
   .sbView{display:none}.sbView.on{display:block}#sgGrid.sbOff{display:none!important}
   .sbBar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 12px;font:500 12.5px system-ui,sans-serif;color:#9aa6b6}
   .sbBar label{display:flex;gap:6px;align-items:center;cursor:pointer;color:#d6dde3;font-weight:600}.sbBar i{font-style:normal;color:${C};letter-spacing:1px}
-  .sbRow{margin:0 0 14px}.sbRow h5{margin:0 0 7px;font:700 12px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:${C}}
+  .sbRow{margin:0 0 14px;position:relative}.sbRow h5{margin:0 0 9px;min-height:24px;line-height:24px;font:700 12px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:${C}}
   .sbRow h5 small{color:#7d8899;letter-spacing:.06em;margin-left:8px;font-weight:600}
   .sbG{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
   .sbT{position:relative;text-align:left;border:2px solid transparent;border-radius:11px;padding:8px 9px 7px;cursor:pointer;color:#e8efe9;min-height:84px;
@@ -65,6 +108,8 @@
   #sbPop h6{margin:0 0 6px;font:800 15px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:${C}}
   #sbPop table{width:100%;border-collapse:collapse;margin:4px 0}#sbPop td{padding:2px 0}#sbPop td:last-child{text-align:right;font-weight:700;color:#fff}
   #sbPop .x{position:absolute;top:6px;right:9px;border:0;background:none;color:#8d97a6;font:700 14px system-ui;cursor:pointer}#sbPop p{margin:6px 0 0;color:#9aa6b6;font-size:12px}
+  #sbPop .sbEx{margin-top:9px;padding-top:8px;border-top:1px solid #ffffff14;font-size:12.5px;color:#d6dde3}#sbPop .sbEx span{display:block;font:800 10.5px Consolas,monospace;letter-spacing:.16em;color:${C2};margin-bottom:3px}#sbPop .sbEx b{color:#fff;font-weight:600}
+  .sbRow > .wjGlow,.sbRow.zyGlow{box-shadow:none!important;outline:0!important}.sbRow > .wjGlow{display:none!important}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
   @media (max-width:760px){.sbArr{display:none}.sbG{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}`;
   const stE = document.createElement('style'); stE.textContent = css; document.head.appendChild(stE);
@@ -82,7 +127,7 @@
   }
   function rows(fn) {
     const S = window.SB; return S.order.map(g => { const L = S.stats.filter(o => o.group === g); if (!L.length) return '';
-      return `<div class="sbRow"><h5>${g}<small>${L.length} stats</small></h5><div class="sbG">${L.map(fn).join('')}</div></div>`; }).join('');
+      return `<div class="sbRow" data-g="${g}"><h5>${g}<small>${L.length} stats</small></h5><div class="sbG">${L.map(fn).join('')}</div></div>`; }).join('');
   }
   function board() {
     const S = window.SB, el = document.getElementById('sbBoard');
@@ -118,7 +163,8 @@
     p.innerHTML = `<button class="x">✕</button><h6>${esc(o.label)}</h6><table><tr><td><b>You</b> (${o.n} games)</td><td>${fm(o, o.me)}</td></tr>${gl}</table>
       <p><b style="color:${C}">Goal:</b> ${goal} (one-trick level) · ${o.rank ? esc(o.rank.t) : 'no rank'}</p>
       <p><b style="color:${C}">${IMP[o.tier][0]}</b> ${IMP[o.tier][1]} (on its own it calls ${Math.round(o.auc * 100)}% of game pairs right; 50% is a coin flip). ${o.low ? 'Lower is better.' : 'Higher is better.'}</p>
-      ${o.progress ? `<p>Last 10 games: ${fm(o, o.progress.now)} · before: ${fm(o, o.progress.before)}</p>` : ''}`;
+      ${o.progress ? `<p>Last 10 games: ${fm(o, o.progress.now)} · before: ${fm(o, o.progress.before)}</p>` : ''}
+      ${TXT[o.k] ? `<div class="sbEx"><span>${WHO.toUpperCase()} EXPLAINS</span>${esc(TXT[o.k][0])} <b>${esc(TXT[o.k][1])}</b></div>` : ''}`;
     document.body.appendChild(p);
     const r = btn.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
     p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px'; p.style.top = (r.bottom + h + 8 < innerHeight ? r.bottom + 6 : Math.max(8, r.top - h - 6)) + 'px';
