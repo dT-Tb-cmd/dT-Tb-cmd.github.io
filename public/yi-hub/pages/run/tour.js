@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\run\tour.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (WUJU ▸ buttons: simple text box with Wuju in the corner, like Sprig)
+   Last edited:  2026-12-07 by Shadow (WUJU ▸ tabs moved to the top-right corner, like Sprig; simple text box)
    Prev edited:  2026-12-05 by Shadow (v3: '▶ Wuju' explain button on every box, lines in explain.js)
    What it does: PRESENTER TOURS. Wuju stands big on the right side of the
                  screen (about 60% of its height) and teaches how to USE each page:
@@ -410,13 +410,13 @@
     .wjGlow.upd{animation:wjNeon 1.8s ease-in-out infinite}
     .wjGlow.hot{box-shadow:0 0 0 2px #ff3df2,0 0 16px #ff3df2aa,0 0 40px #00e5ff66,inset 0 0 22px #00e5ff33!important;opacity:1!important}
     @keyframes wjNeon{0%,100%{box-shadow:0 0 0 1px #00e5ffaa,0 0 12px #00e5ff55,0 0 30px #ff3df233,inset 0 0 14px #00e5ff22}50%{box-shadow:0 0 0 2px #00e5ff,0 0 22px #00e5ffaa,0 0 48px #ff3df266,inset 0 0 24px #00e5ff44}}
-    .wjQ{position:absolute;bottom:-11px;left:14px;z-index:50;border:1px solid #ff3df2;background:#07040ef0;color:#ff7af6;border-radius:4px;padding:3px 9px 3px 8px;cursor:pointer;
+    .wjQ{position:absolute;top:8px;right:10px;z-index:50;border:1px solid #ff3df2;background:#07040ef0;color:#ff7af6;border-radius:4px;padding:3px 9px 3px 8px;cursor:pointer;
       font:700 11px/14px Consolas,'Courier New',monospace;letter-spacing:.18em;white-space:nowrap;text-shadow:0 0 6px #ff3df2,0 0 12px #ff3df288;box-shadow:0 0 8px #ff3df266,inset 0 0 6px #ff3df233;transition:all .2s}
     .wjQ b{color:#7ff6ff;text-shadow:0 0 6px #00e5ff,0 0 12px #00e5ff88;font-weight:700;margin-left:4px}
     .wjQ:hover{background:#ff3df2;color:#07040e;text-shadow:none;box-shadow:0 0 14px #ff3df2,0 0 30px #ff3df288;animation:wjFlick .5s steps(1) 1}
     .wjQ:hover b{color:#07040e;text-shadow:none}
     @keyframes wjFlick{0%{opacity:1}20%{opacity:.4}25%{opacity:1}55%{opacity:.7}60%{opacity:1}}
-    .wjQ.in{bottom:6px;left:8px}
+    .wjQ.in{top:8px;right:10px}
     .wjQ.seen{opacity:.4;box-shadow:none;text-shadow:none;border-color:#6b4d7a;color:#a58cb5}.wjQ.seen b{color:#8fb7bd;text-shadow:none}
     .wjQ.seen:hover{opacity:1}
     .wjQ.upd{border-color:#00e5ff;color:#7ff6ff;text-shadow:0 0 6px #00e5ff;box-shadow:0 0 12px #00e5ff88}
