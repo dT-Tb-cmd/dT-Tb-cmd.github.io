@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Zyra Hub
    File:         duo\zyra-hub\sprig.js
    Made by:      Shadow (Claude)
-   Last edited:  2026-12-07 by Shadow (v2: DEEP NOTES on every SPRIG tab; tabs on the new profile sections)
+   Last edited:  2026-12-07 by Shadow (v3: UPDATED / seen tab states like Wuju; tabs on every tile, lead at 15, forecast, game list, call sheet)
    What it does: The Zyra Hub's world and its guide, SPRIG (an original
                  gardener-spirit mascot), modelled on the Yi Hub's Wuju layer:
                  - SPRIG'S GARDEN: a room behind the page that follows the real
@@ -97,6 +97,9 @@
   .zyTab{position:absolute;top:8px;right:10px;z-index:5;border:1px solid #f04fc0;background:#0b0610;color:#ff8ad8;border-radius:5px;padding:2px 7px;
     font:800 10.5px/1.2 Consolas,monospace;letter-spacing:.12em;cursor:pointer;box-shadow:0 0 8px #f04fc055}
   .zyTab:hover{background:#f04fc0;color:#050a07}.zyTabHost{position:relative}
+  .zyTab.seen{opacity:.45;box-shadow:none;border-color:#6b4d7a;color:#a58cb5}.zyTab.seen:hover{opacity:1}
+  .zyTab.upd{opacity:1;border-color:#00e5ff;color:#7ff6ff;text-shadow:0 0 6px #00e5ff;box-shadow:0 0 12px #00e5ff88}
+  .ww>*{position:relative;padding-bottom:34px!important}.ww>*>.zyTab{top:auto;bottom:8px}
   .sp-bub .nb{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:#93a79a}
   .sp-bub .nb button{border:1px solid #f04fc0;background:none;color:#ff8ad8;border-radius:5px;padding:2px 9px;font:700 11px Consolas,monospace;letter-spacing:.1em;cursor:pointer}
   .zyNotes{position:fixed;left:24px;top:70px;width:min(560px,42vw);max-height:calc(100vh - 140px);overflow:auto;z-index:2147483090;padding:16px 20px 14px;border-radius:14px;
@@ -292,6 +295,8 @@
     champs: [['How to read it', 'Pick a champion. The radar puts you against Master+ supports on that champion: the dashed ring is their average, further out is better.'], ['Where the numbers come from', 'Your support games on that champion vs Master+ ranked games on it (10+ games needed).'],
       ['Why it matters', 'It shows the shape of your game: where you match good players and where you fall short.'], ['The trap', 'Under 10 games of yours the shape is rough.'], ['What to do', 'Look for the point furthest inside the ring. That is the habit to copy first.']]
   };
+  NOTES.lead = NOTES.lead || [['What it measures', 'Your gold minus the enemy support\'s gold at 15:00, split into support item & farm, kill gold and assist gold, and what your deaths cost.'], ['Where the numbers come from', 'Riot\'s 15-minute frames and kill log for your support games. Assist gold and gold lost while dead are estimates.'], ['Why it matters', 'Supports that are ahead at 15 win far more. Most of the gap at low elo is bounties handed over by dying.'], ['The trap', 'A few games make big swings. Wait for 10+ before trusting it.'], ['What to do', 'Zero deaths before 15 first. Then poke for the support item stacks.']];
+  NOTES.fc = NOTES.fc || [['What it measures', 'Your win rate predicted from four early numbers: deaths before 15, gold vs their support, wards before 15, first drake. Then again with one fixed at a time.'], ['Where the numbers come from', 'A logistic regression trained on every ranked support game in the warehouse (Bronze, Plat II, elite).'], ['Why it matters', 'It ranks your fixes by how many wins each is worth.'], ['The trap', 'It shows what goes with winning, it cannot prove cause, and it only calls about 6 games in 10 right.'], ['What to do', 'Work on the longest bar first.']];
   let NP = null;
   function closeNotes() { if (NP) { NP.remove(); NP = null; } }
   function openNotes(key, title) { closeNotes(); const n = NOTES[key]; if (!n) return;
@@ -301,7 +306,12 @@
   /* explain tabs: what it is -> why it wins -> how to read yours -> what to do */
   const EXPL = [
     ['.wc', 'wc', 'WIN CONDITION', () => `<b>Your win condition.</b> Two rules from ${W.n || '–'} ranked games with a Zyra-type support. Deaths are the big one: 4 or fewer wins ${p(W.deaths && W.deaths.met_win)}, more wins ${p(W.deaths && W.deaths.not_win)}. First drake adds the rest. You hit rule 1 in ${p(S.deaths_le4)} of your support games, so that's the one to work on.`],
-    ['#wwTiles', 'ww', 'WHAT WINS', () => `<b>What wins.</b> Each tile is a habit and the win rate when supports do it. Deaths and drake you control; lane gold and vision come from playing your poke and warding every minute.`],
+    ['#leadWhy', 'lead', 'LEAD AT 15', () => `<b>Your lead at 15.</b> Your gold minus the enemy support's at 15:00, split by where it came from. Left side: what you earned. Right side: what your deaths gave away. If the red bars are bigger than the whole lead, deaths are the fix, not farming.`],
+    ['#fcBox', 'fc', 'FORECAST', () => `<b>Your forecast.</b> A win model trained on thousands of ranked support games, fed only your first 15 minutes. Each bar is your win rate if you fixed one thing. The longest bar is the habit worth the most. It is a forecast, not a promise.`],
+    ['#glist', 'review', 'YOUR GAMES', () => `<b>Your games.</b> Every game pulled, newest first. Click one to check it against your two rules.`],
+    ['#esup', 'lane', 'THEIR SUPPORT', () => `<b>Their support.</b> What the enemy support does to you and the one thing to watch for. Read it in loading screen.`],
+    ['#ejg', 'jg', 'THEIR JUNGLER', () => `<b>Their jungler.</b> Where he likes to be early, so your seed goes there before he does.`],
+    ['#otList', 'ot', 'ONE-TRICKS', () => `<b>The one-tricks.</b> The best Zyra players on the ladder, with their numbers. Click one to put yourself next to them.`],
     ['#fixList', 'fix', 'FIX FIRST', () => `<b>Fix first.</b> I only list what's below your elo, biggest first. Fix one per session, not all of them.`],
     ['#impBox', 'imp', 'TRACKER', () => `<b>Improvement tracker.</b> Your goals with where you started, your last 10 and the target. A goal turns green when your games pass the target.`],
     ['#dmBox', 'dmap', 'DEATH MAP', () => `<b>Death map.</b> Every death before 15:00. A cluster is a habit. Hover a dot to replay the fight and see who caught you.`],
@@ -318,12 +328,24 @@
     const sig = document.querySelectorAll('#sgGrid .sg');
     sig.forEach(el => { const h = el.querySelector('h4'); addTab(el, () => { const nt = el.querySelector('.nt'), tg = el.querySelector('.tag');
       return `<b>${h ? h.textContent : ''}.</b> ${nt ? nt.textContent : ''} ${tg ? 'Right now: <b>' + tg.textContent.toLowerCase() + '</b>.' : ''} Get the pink dot past the grey one first, then chase the green.`; }, 'sig', h ? h.textContent.toUpperCase() : 'STAT'); });
+    document.querySelectorAll('#wwTiles > *').forEach((el, i) => { if (!el.offsetParent) return; const b = el.querySelector('b,strong'), s = el.querySelector('span,small'), lab = (el.innerText || '').replace(/SPRIG ▸|UPDATED ▸/g, '').trim().split('\n');
+      addTab(el, () => `<b>${lab[0] || ''} ${lab[1] || ''}.</b> That is the win rate for Zyra-type supports when this happens. ${lab.slice(2).join(' ')}: the gap between the two numbers is how much this habit is worth.`, 'ww', 'WHAT WINS ' + (i + 1)); });
+    document.querySelectorAll('.wc-part').forEach((el, i) => { if (!el.offsetParent) return; const h = el.querySelector('h4');
+      addTab(el, () => `<b>${h ? h.textContent : 'Rule ' + (i + 1)}.</b> One of your two win-condition rules. The big number is the win rate when it happens, the small one when it doesn't. ${(el.querySelector('.wc-cue') || {}).textContent || ''}`, 'wc', 'RULE ' + (i + 1)); });
     EXPL.forEach(([sel, nk, title, fn]) => { const el = document.querySelector(sel); if (el && el.offsetParent !== null || (el && sel.startsWith('#v-'))) addTab(el.closest('.pf-card,.wc,.dmap,.imp,.ppick,.ch') || el, fn, nk, title); });
   }
+  /* seen / UPDATED (like Wuju): dim once read, glows cyan UPDATED when the box's numbers change after you read it */
+  const SEENK = 'zyhub-sp-seen';
+  function hashOf(el) { const t = (el.innerText || '').replace(/SPRIG ▸|UPDATED ▸/g, '').replace(/\s+/g, ' ').slice(0, 4000); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h); }
+  function seenMap() { try { return JSON.parse(localStorage.getItem(SEENK) || '{}'); } catch (e) { return {}; } }
+  function tState(t) { const m = seenMap(), k = t.dataset.key, h = hashOf(t.__host), seen = m[k] === h, upd = !!m[k] && m[k] !== h;
+    t.classList.toggle('seen', seen); t.classList.toggle('upd', upd); const tx = upd ? 'UPDATED ▸' : 'SPRIG ▸'; if (t.textContent !== tx) t.textContent = tx; }
+  function tMark(t) { const m = seenMap(); m[t.dataset.key] = hashOf(t.__host); try { localStorage.setItem(SEENK, JSON.stringify(m)); } catch (e) { } tState(t); }
   function addTab(host, fn, nk, title) {
-    if (!host || host.querySelector(':scope > .zyTab')) return;
+    if (!host) return; const ex = host.querySelector(':scope > .zyTab'); if (ex) { tState(ex); return; }
     host.classList.add('zyTabHost'); const t = document.createElement('button'); t.className = 'zyTab'; t.textContent = 'SPRIG ▸'; t.title = 'Sprig explains this';
-    t.onclick = e => { e.stopPropagation(); explain(host, fn(), nk, title); }; host.appendChild(t);
+    t.__host = host; t.dataset.key = (location.hash || '#profile') + '|' + title;
+    t.onclick = e => { e.stopPropagation(); tMark(t); explain(host, fn(), nk, title); }; host.appendChild(t); tState(t);
   }
   let EA = null;
   async function explain(host, html, nk, title) {
