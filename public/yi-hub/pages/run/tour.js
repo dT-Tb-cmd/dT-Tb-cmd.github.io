@@ -295,7 +295,7 @@
     closeNotes(); if (!n) return; if (T) { T.paused = true; const p = bar && bar.querySelector('[data-a=pause]'); if (p) { p.textContent = '▶︎ Play'; p.classList.add('on'); } }
     npanel = document.createElement('div'); npanel.className = 'wjNotes';
     npanel.innerHTML = `<div class="hd"><span>WUJU'S NOTES</span><b>${(S.tag || '').replace(/</g, '')}</b><button>✕</button></div>` +
-      n.map(([h, t]) => `<h4>${h}</h4><p>${String(t).replace(/</g, '&lt;')}</p>`).join('') + '<div class="ft">paused · close notes to keep going</div>';
+      n.map(([h, t]) => `<h4>${h}</h4><p>${String(t).replace(/</g, '&lt;')}</p>`).join('') + (T ? '<div class="ft">paused · close notes to keep going</div>' : '');
     document.documentElement.appendChild(npanel); npanel.querySelector('button').onclick = () => { closeNotes(true); };
   }
   function closeNotes(resume) { if (npanel) { npanel.remove(); npanel = null; if (resume && T && T.paused) act('pause'); } }
