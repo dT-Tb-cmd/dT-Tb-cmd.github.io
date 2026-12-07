@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v8: practice -> ranked -> locked-in track on the lever; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -171,6 +171,18 @@
   #leadWhy.lwUp .lwp>div{border:2px solid var(--tc,#2a3442);background:linear-gradient(180deg,color-mix(in srgb,var(--tc,#2a3442) 12%,#121a22),#0f141b)!important;box-shadow:0 0 12px color-mix(in srgb,var(--tc,#000) 22%,transparent)}
   #leadWhy.lwUp .lwp>div>b{color:var(--tc)!important;font-size:30px!important;text-shadow:0 0 10px color-mix(in srgb,var(--tc) 45%,transparent)}
   @media (max-width:760px){#leadWhy .lwHero{grid-template-columns:1fr}#leadWhy .lwHero .big{font-size:40px}}
+  .tk{grid-column:1/-1;margin-top:2px;padding:10px 12px;border:1px solid #ffffff14;border-radius:10px;background:#0b1016}
+  .tk .tkSteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:800 11px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5d6876}
+  .tk .tkSteps span{padding:4px 9px;border-radius:999px;border:1.5px solid #2a3442}.tk .tkSteps span.on{border-color:${C};color:#07090c;background:${C};box-shadow:0 0 10px ${C}77}
+  .tk .tkSteps span.done{border-color:#3ed492;color:#3ed492}.tk .tkSteps b{color:#5d6876}
+  .tk .tkT{margin:8px 0 6px;font:600 13px system-ui,sans-serif;color:#c9d1dc}.tk .tkT b{color:#fff}
+  .tk .tkRow{display:grid;grid-template-columns:62px 1fr 40px;gap:8px;align-items:center;margin:4px 0}.tk .tkRow small{font:700 11px system-ui,sans-serif;color:#9aa6b6}.tk .tkRow small:last-child{text-align:right;color:#fff}
+  .tk .tkBar{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.tk .tkBar i{height:12px;border-radius:3px;background:#1b2330;border:1px solid #2a3442}
+  .tk .tkBar i.h{background:#3ed492;border-color:#3ed492;box-shadow:0 0 8px #3ed49288}.tk .tkBar i.m{background:color-mix(in srgb,${RED} 25%,#1b2330);border-color:${RED}}
+  .tk .tkBar i.need{outline:2px dashed ${C};outline-offset:1px}.tk .tkBar.dim{opacity:.4}
+  .tk p{margin:6px 0 0;font:500 12.5px/1.45 system-ui,sans-serif;color:#c9d1dc}.tk p b{color:#fff}.tk p.sm{color:#9aa6b6;font-size:12px}
+  .tk .tkDr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tk .tkDr a{padding:4px 11px;border-radius:999px;border:1.5px solid ${C};color:${C};text-decoration:none;font:800 11.5px system-ui,sans-serif}.tk .tkDr a:hover{background:${C};color:#07090c}
+  .tk .tkSoon{padding:4px 11px;border-radius:999px;border:1.5px dashed #5d6876;color:#9aa6b6;font:700 11.5px system-ui,sans-serif}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
   @media (max-width:760px){.sbArr{display:none}.sbG{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}`;
   const stE = document.createElement('style'); stE.textContent = css; document.head.appendChild(stE);
@@ -193,7 +205,7 @@
   function board() {
     const S = window.SB, el = document.getElementById('sbBoard');
     const top = S.stats.filter(o => o.rank && o.rank.k === 'top').length;
-    el.innerHTML = `<div class="sbBar"><span><b style="color:${C}">★ ${top} / ${S.stats.length}</b> at one-trick level, over your last ${S.games} games</span>
+    el.innerHTML = `<div class="sbBar"><span><b style="color:${C}">★ ${top} / ${S.stats.length}</b> at one-trick level, over your last ${S.games} ${S.ranked_only ? 'ranked games (normals are practice)' : 'games (all queues until you have 10 ranked)'}</span>
       <label><input type="checkbox" id="sbOnly" ${ONLY ? 'checked' : ''}> Only stats that win games</label>
       <span>Win impact: <i>●●●</i> strong <i>●●○</i> some <i>●○○</i> little</span></div><div id="sbRows" class="${ONLY ? 'sbOnly' : ''}">` +
       rows(o => { const [k, sty] = tileCls(o), nm = rankName(o);
@@ -246,7 +258,7 @@
     const steps = lv0 ? lv0.steps : STEPS[o.k] || (TXT[o.k] ? [TXT[o.k][1]] : []);
     const lv = o.k === 'gd15' ? leverText() : null;
     return `<h6>${WHO.toUpperCase()}'S COACHING · ${esc(o.label)}</h6>
-      ${lv ? `<div class="sbDo"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div><h6 style="margin-top:10px">WHY THIS ONE</h6><p>${esc(lv.why)}</p>` : TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : ''}
+      ${lv ? `<div class="sbDo"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div>${trackHTML()}<h6 style="margin-top:10px">WHY THIS ONE</h6><p>${esc(lv.why)}</p>` : TXT[o.k] ? `<div class="sbDo"><span>DO THIS</span>${esc(TXT[o.k][1])}</div>` : ''}
       <p><b>Goal:</b> ${goalTxt} (${c.goal === o.groups.ot ? 'one-trick level' : 'your win condition'}). You're at <b>${fm(o, o.me)}</b> and hit it in <b>${c.n_hit} of ${c.n}</b> games.</p>
       ${lead ? `<p>${lead}</p>` : ''}${wl}
       ${steps.length ? `<h6 style="margin-top:10px">HOW TO DO IT</h6><ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
@@ -302,6 +314,24 @@
     else steps = [act, 'Before walking into fog, check where their jungler was last seen.', 'After an early death, play the next 3 minutes safe.'];
     return { act, steps, why: why + (rest ? ` Other leaks: ${rest} gold.` : '') + ` From your last ${L.games} games.` };
   }
+  /* practice (draft normals) -> ranked -> locked in, for the current lever */
+  function trackHTML() {
+    const L = window.SB && window.SB.lever, T = L && L.track; if (!T) return '';
+    const seg = (G, need, on) => { const a = G.slice(-10); return `<div class="tkBar${on ? '' : ' dim'}">${Array.from({ length: 10 }, (_, i) => { const g = a[i]; return `<i class="${g ? (g.hit ? 'h' : 'm') : ''}${i === need - 1 ? ' need' : ''}" title="${g ? esc(g.date) + ': ' + (g.v == null ? '–' : g.v) + ' ' + esc(T.unit) + (g.hit ? ' ✓' : ' ✗') : 'not played yet'}"></i>`; }).join('')}</div>`; };
+    const st = T.status, stepC = k => st === k ? 'on' : (k === 'practice' && st !== 'practice') || (k === 'ranked' && st === 'locked') ? 'done' : '';
+    const drill = ZY ? '<span class="tkSoon">Poke drill: coming next</span>'
+      : L.pick === 'farm' ? '<a href="#clear-trainer">Clear Trainer ▸</a><a href="#first-clear">First Clear card ▸</a>'
+      : L.pick === 'fights' ? '<span class="tkSoon">Gank-or-farm drill: coming next</span>' : '<a href="#dodge-trainer">Dodge Trainer ▸</a>';
+    const ck = T.check, pays = ck.win_hit != null && ck.win_miss != null ? (ck.win_hit > ck.win_miss + 3 ? `In your last ${ck.n} ranked games you won <b>${ck.win_hit}%</b> when you hit it, <b>${ck.win_miss}%</b> when you didn't: this lever pays off.` : `In your last ${ck.n} ranked games hitting it hasn't won you more (${ck.win_hit}% vs ${ck.win_miss}%): if that holds, the next lever takes over.`) : '';
+    const msg = st === 'practice' ? `Play <b>draft normals</b> until 7 of your last 10 hit it (<b>${T.practice_hits} / 7</b> so far, ${T.practice.length} played). Win or lose doesn't count, only the target.`
+      : st === 'ranked' ? `Practice passed. Now in <b>ranked</b>: keep hitting it in 6 of 10 (<b>${T.ranked_hits} / 6</b>, ${T.ranked.length} played). Under 6 sends it back to normals.`
+      : `<b>Locked in.</b> ${T.ranked_hits} of your last 10 ranked games hit it. The next biggest lever is up next.`;
+    return `<div class="tk"><div class="tkSteps"><span class="${stepC('practice')}">1 · Practice (normals)</span><b>→</b><span class="${stepC('ranked')}">2 · Ranked</span><b>→</b><span class="${stepC('locked')}">3 · Locked in</span></div>
+      <div class="tkT">Target each game: <b>${esc(T.target)}</b></div>
+      <div class="tkRow"><small>Normals</small>${seg(T.practice, 7, st === 'practice')}<small>${T.practice_hits}/7</small></div>
+      <div class="tkRow"><small>Ranked</small>${seg(T.ranked, 6, st !== 'practice')}<small>${T.ranked_hits}/6</small></div>
+      <p>${msg}</p>${pays ? `<p class="sm">${pays}</p>` : ''}<div class="tkDr">${drill}</div></div>`;
+  }
   function upgradeLead() {
     const el = document.getElementById('leadWhy'); if (!el || el.hidden || !el.querySelector('.lwc') || el.querySelector('.lwHero')) return;
     const h3 = el.querySelector('h3'), m = /is\s*([+−-]?[\d,]+)/.exec(h3 ? h3.firstChild.textContent : ''); if (!m) return;
@@ -315,7 +345,7 @@
       <div><span class="tg">${esc(tag)}</span><div class="gl">${goal != null ? `Goal: ${F.pm(goal)} or more vs ${OPP} at 15 (one-trick level)` : `Gold vs ${OPP} at 15`}</div>
         <div class="sub">${c ? `You hit it in ${c.n_hit} of ${c.n} games${c.win_hit != null && c.win_miss != null ? ` · won ${c.win_hit}% when you did, ${c.win_miss}% when you didn't` : ''}.` : ''}</div></div>
       ${c ? '<button class="co">COACHING ▸</button>' : '<span></span>'}
-      ${(() => { const lv = leverText(); return lv ? `<div class="do"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div>` : `<div class="do"><span>DO THIS</span>${esc((TXT.gd15 || [])[1] || '')}</div>`; })()}`;
+      ${(() => { const lv = leverText(); return lv ? `<div class="do"><span>DO THIS · YOUR BIGGEST LEVER</span>${esc(lv.act)}</div>${trackHTML()}` : `<div class="do"><span>DO THIS</span>${esc((TXT.gd15 || [])[1] || '')}</div>`; })()}`;
     el.insertBefore(hero, h3); const cb = hero.querySelector('.co'); if (cb) cb.onclick = () => coach('gd15');
     el.querySelectorAll('.lwe').forEach(e => { e.style.color = /[−-]/.test(e.textContent) ? RED2 : C; });
     el.querySelectorAll('.lwp>div').forEach(d => { const b = d.querySelector('b'); if (!b) return; const t = b.textContent.trim(), pc = /%$/.test(t), v = parseFloat(t.replace(/[−]/, '-').replace(/[+,%]/g, ''));
