@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v5: 'Why your lead at 15' restyled like the cards; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -48,7 +48,7 @@
     cs10: [ZY ? 'CS at 10 minutes. Low is normal for a support.' : 'CS at 10 minutes.', ZY ? 'Leave the wave to your ADC.' : 'A clean full clear plus scuttle puts you on target.'],
     g10: ['Total gold at 10 minutes.', 'Early gold comes from clean farm and not dying.'],
     g15: ['Total gold at 15 minutes, the best single read of how the early game went.', 'No idle time and no early deaths.'],
-    gd15: [`Your gold minus ${OPP}'s at 15. Being ahead at 15 wins most games.`, 'Don\'t give him free gold by dying.'],
+    gd15: [`Your gold minus ${OPP}'s at 15. Being ahead at 15 wins most games.`, 'Don\'t give them free gold by dying.'],
     xd15: [`Your XP minus ${OPP}'s at 15.`, ZY ? 'Stay in lane for the XP. Roam only when the wave is pushed.' : 'Levels win early skirmishes. Farm while you path, don\'t wander.'],
     lv15: ['Your level at 15 minutes. It comes from XP.', 'Stay near minions and camps.'],
     l6: ['When you hit level 6. Earlier ult = earlier kill threat.', 'Don\'t leave XP behind: stay on camps or in lane until 6.'],
@@ -152,6 +152,24 @@
   #sbCoach .sm{font-size:12px;color:#8d97a6}#sbCoach .x{position:absolute;top:8px;right:10px;border:0;background:none;color:#8d97a6;font:700 15px system-ui;cursor:pointer}
   #sbPop .sbEx{margin-top:9px;padding-top:8px;border-top:1px solid #ffffff14;font-size:12.5px;color:#d6dde3}#sbPop .sbEx span{display:block;font:800 10.5px Consolas,monospace;letter-spacing:.16em;color:${C2};margin-bottom:3px}#sbPop .sbEx b{color:#fff;font-weight:600}
   .sbRow > .wjGlow,.sbRow.zyGlow{box-shadow:none!important;outline:0!important}.sbRow > .wjGlow{display:none!important}
+  /* "Why your lead at 15" in the card style (TJ, Dec 7) */
+  #leadWhy.lwUp{border:2px solid var(--lc)!important;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,#10151c),#0e1319)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 25%,transparent),0 8px 26px color-mix(in srgb,var(--lc) 18%,transparent)}
+  #leadWhy .lwHero{display:grid;grid-template-columns:auto 1fr auto;gap:6px 18px;align-items:center;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #ffffff12}
+  #leadWhy .lwHero .big{font:800 48px/1 "Barlow Condensed",system-ui,sans-serif;color:var(--lc);text-shadow:0 0 16px color-mix(in srgb,var(--lc) 50%,transparent)}
+  #leadWhy .lwHero .tg{display:inline-block;margin-bottom:4px;padding:3px 10px;border-radius:999px;background:var(--lc);color:#07090c;font:800 11.5px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  #leadWhy .lwHero .gl{font:700 13.5px system-ui,sans-serif;color:var(--lc)}#leadWhy .lwHero .sub{font-size:12.5px;color:#9aa6b6;margin-top:2px}
+  #leadWhy .lwHero .do{grid-column:1/-1;padding:7px 11px;border-radius:8px;background:color-mix(in srgb,var(--lc) 14%,transparent);border-left:3px solid var(--lc);color:#fff;font-weight:700;font-size:14px}
+  #leadWhy .lwHero .do span{display:block;font:800 10px Consolas,monospace;letter-spacing:.16em;color:var(--lc);margin-bottom:2px}
+  #leadWhy .lwHero .co{border:1.5px solid ${C2};background:none;color:${C2};border-radius:6px;padding:5px 12px;font:800 11px Consolas,monospace;letter-spacing:.12em;cursor:pointer;white-space:nowrap}#leadWhy .lwHero .co:hover{background:${C2};color:#0a0a0a}
+  #leadWhy.lwUp h3{font-size:15px!important;color:#c9d1dc}
+  #leadWhy.lwUp .lwt{height:14px!important;border-radius:7px!important;background:#1a2230!important;overflow:visible}
+  #leadWhy.lwUp .lwt i{border-radius:7px;box-shadow:0 0 10px currentColor;filter:saturate(1.2)}
+  #leadWhy.lwUp .lwr>b{display:inline-block;justify-self:end;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;background:color-mix(in srgb,currentColor 12%,transparent);font-weight:800}
+  #leadWhy.lwUp .lwe{display:inline-block;float:right;margin-top:8px;padding:4px 12px;border-radius:999px;border:1.5px solid currentColor;font:800 15px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.04em}
+  #leadWhy.lwUp .lwc>div:after{content:"";display:block;clear:both}
+  #leadWhy.lwUp .lwp>div{border:2px solid var(--tc,#2a3442);background:linear-gradient(180deg,color-mix(in srgb,var(--tc,#2a3442) 12%,#121a22),#0f141b)!important;box-shadow:0 0 12px color-mix(in srgb,var(--tc,#000) 22%,transparent)}
+  #leadWhy.lwUp .lwp>div>b{color:var(--tc)!important;font-size:30px!important;text-shadow:0 0 10px color-mix(in srgb,var(--tc) 45%,transparent)}
+  @media (max-width:760px){#leadWhy .lwHero{grid-template-columns:1fr}#leadWhy .lwHero .big{font-size:40px}}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
   @media (max-width:760px){.sbArr{display:none}.sbG{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}`;
   const stE = document.createElement('style'); stE.textContent = css; document.head.appendChild(stE);
@@ -244,6 +262,26 @@
     'kill participation': 'kp', 'damage / min': 'dpm', 'gold at 15': 'g15', 'jungle cs at 10': 'jcs10', 'jungle cs at 8': 'jcs8', 'cs at 15': 'cs15', 'level 4': 'lvl4', 'first back': 'back' };
   function keyFor(title) { const t = String(title || '').toLowerCase().trim(); const k = ALIAS[t] || (window.SB && (window.SB.stats.find(o => o.label.toLowerCase() === t) || {}).k);
     return k && window.SB.stats.find(o => o.k === k && o.coach) ? k : null; }
+  function upgradeLead() {
+    const el = document.getElementById('leadWhy'); if (!el || el.hidden || !el.querySelector('.lwc') || el.querySelector('.lwHero')) return;
+    const h3 = el.querySelector('h3'), m = /is\s*([+−-]?[\d,]+)/.exec(h3 ? h3.firstChild.textContent : ''); if (!m) return;
+    const lead = +m[1].replace(/[−]/, '-').replace(/,/g, ''), o = window.SB && window.SB.stats.find(x => x.k === 'gd15'), c = o && o.coach;
+    const goal = c ? c.goal : null, RED2 = RED, TEAL = '#5fd6c8';
+    const atGoal = goal != null && lead >= goal - Math.abs(goal) * .03;   // same 3% rule as the cards
+    const lc = atGoal ? C : lead > 0 ? TEAL : RED2; el.style.setProperty('--lc', lc); el.classList.add('lwUp');
+    const tag = atGoal ? '★ One-trick level' : lead <= 0 ? 'Behind ' + OPP : o && o.rank && o.rank.k !== 'top' ? o.rank.t : 'Ahead, below one-trick level';
+    const hero = document.createElement('div'); hero.className = 'lwHero';
+    hero.innerHTML = `<div class="big">${lead > 0 ? '+' : lead < 0 ? '−' : ''}${Math.abs(lead).toLocaleString()}</div>
+      <div><span class="tg">${esc(tag)}</span><div class="gl">${goal != null ? `Goal: ${F.pm(goal)} or more vs ${OPP} at 15 (one-trick level)` : `Gold vs ${OPP} at 15`}</div>
+        <div class="sub">${c ? `You hit it in ${c.n_hit} of ${c.n} games${c.win_hit != null && c.win_miss != null ? ` · won ${c.win_hit}% when you did, ${c.win_miss}% when you didn't` : ''}.` : ''}</div></div>
+      ${c ? '<button class="co">COACHING ▸</button>' : '<span></span>'}
+      <div class="do"><span>DO THIS</span>${esc((TXT.gd15 || [])[1] || 'Don\'t die before 15.')} Your deaths are the red bars on the right: cut those and the lead grows by itself.</div>`;
+    el.insertBefore(hero, h3); const cb = hero.querySelector('.co'); if (cb) cb.onclick = () => coach('gd15');
+    el.querySelectorAll('.lwe').forEach(e => { e.style.color = /[−-]/.test(e.textContent) ? RED2 : C; });
+    el.querySelectorAll('.lwp>div').forEach(d => { const b = d.querySelector('b'); if (!b) return; const t = b.textContent.trim(), pc = /%$/.test(t), v = parseFloat(t.replace(/[−]/, '-').replace(/[+,%]/g, ''));
+      d.style.setProperty('--tc', isNaN(v) ? '#2a3442' : pc ? (v >= 50 ? '#3ed492' : RED2) : (v > 0 ? '#3ed492' : RED2)); });
+  }
+  setInterval(upgradeLead, 900);
   function show(v) {
     VIEW = ((v + 1) % 3 + 3) % 3 - 1;   // loops: progress ▸ wraps to full board, full board ◂ wraps to progress
     const g = document.getElementById('sgGrid'), b = document.getElementById('sbBoard'), pr = document.getElementById('sbProg');
