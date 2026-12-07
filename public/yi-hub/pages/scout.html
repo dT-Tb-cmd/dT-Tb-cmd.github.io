@@ -79,6 +79,10 @@ footer{color:var(--faint);font-size:12px;margin-top:18px}
 .pv{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#4FD39414;font-size:14px}.pv.go{background:#ffb35c1c}
 @media (max-width:760px){.pr{grid-template-columns:1.1fr .9fr .9fr}.pr em{grid-column:1/-1}}
 .srow{transition:opacity .15s}.srow:hover{background:#ffffff0d}.srow.sel{outline:2px solid #ffd166;background:#ffd16614}.srow.dim{opacity:.45}
+.proto{background:#0e141b;border:1px solid #2a3542;border-radius:14px;padding:12px;margin-bottom:12px}.proto .pt{font-weight:900;font-size:15px;margin-bottom:8px}.proto .pt small{font-weight:500;opacity:.6;font-size:11px;margin-left:6px}
+.ps{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:#ffffff08;border-radius:10px;padding:8px 10px;margin:6px 0;cursor:pointer}.ps:hover{background:#ffffff12}
+.pn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0b0f14}.ph{font-size:11px;font-weight:800;letter-spacing:.06em;opacity:.75;margin-bottom:2px}.ph small{font-weight:500;letter-spacing:0}
+.ps b{font-size:14px}.ps .pw b,.ps div>b:not(:first-child){font-size:inherit}.pw{font-size:12px;opacity:.7;margin-top:2px}.ps ul{margin:2px 0 0 16px;padding:0;font-size:13px}
 </style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
 <script>
 // ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
@@ -110,6 +114,7 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
      <div class="mins">${[1,2,3,4,5,6,8,10].map(m=>`<button data-m="${m}" class="${m===MIN?'on':''}">${m}:00</button>`).join('')}</div>
      <div class="legend" id="lgd"></div>
    </div><div>
+     ${protoBox(D)}
      <div class="calls">${D.calls.length?D.calls.map(card).join(''):'<div class="empty">No strong habits found. Play your own plan.</div>'}</div>
      ${planBox(D)}
      ${stealBox()}
@@ -120,6 +125,9 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
   document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{SIDE=+b.dataset.s;render()});
   document.querySelectorAll('.mins button').forEach(b=>b.onclick=()=>{MIN=+b.dataset.m;render()});
   document.querySelectorAll('#lay button').forEach(b=>b.onclick=()=>{LON[b.dataset.l]=!LON[b.dataset.l];try{localStorage.setItem('wj-layers',JSON.stringify(LON))}catch(e){};render()});
+  document.querySelectorAll('.ps').forEach(r=>r.onclick=()=>{const a=r.dataset.act;if(a==='edge'){const e=document.querySelector('.edge .wh')||document.querySelector('.edge');e&&e.scrollIntoView({behavior:'smooth',block:'center'});return}
+    SEL=null;Object.keys(LON).forEach(k=>LON[k]=false);a.split(',').forEach(k=>LON[k]=true);try{localStorage.setItem('wj-layers',JSON.stringify(LON))}catch(e){};render();
+    if(a==='steal'){const b=[...document.querySelectorAll('.edge')].find(x=>x.textContent.includes('AFTER YOUR STEAL'));b&&b.scrollIntoView({behavior:'smooth',block:'start'})}else if(innerWidth<900)$('.map').scrollIntoView({behavior:'smooth',block:'center'})});
   document.querySelectorAll('.srow').forEach(r=>r.onclick=()=>{const i=+r.dataset.i;SEL=SEL===i?null:i;if(SEL!=null){LON.steal=true;if(innerWidth<900)setTimeout(()=>$('.map').scrollIntoView({behavior:'smooth',block:'center'}),50)}render()});
   heat(D,lanes)}
 
@@ -224,6 +232,33 @@ function stealLayer(D,IV,PL){const P=stealPlan();if(!P)return'';const CXY=(IV&&I
     g+=`<line x1="${ox}" y1="${oy}" x2="${ex}" y2="${ey}" stroke="#ffd166" stroke-width="${w}" stroke-opacity=".75" stroke-dasharray="${p.pct<10?'1 .7':''}" marker-end="url(#ah3)"/>`;
     g+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#4FD394" stroke="#0b0f14" stroke-width=".5"/><text x="${x}" y="${y+1.1}" text-anchor="middle" font-size="3.2" font-weight="900" fill="#0b0f14">${i+1}</text>`});
   return g}
+
+
+// ---- YOUR PROTOCOL (Shadow, 2026-12-06): the whole call sheet as 4 steps, in order. Tap a step to light up its map layers.
+// 1 hit his weakness (pre-planned) · 2 fight in your windows · 3 no info = clear your camps · 4 know something = react.
+function protoBox(D){const E=D.edge||{},H=E.him||{},A=E.avg||{},P=plans(D),IV=E.invaded,mm=v=>Math.floor(v)+':'+String(Math.round(v%1*60)).padStart(2,'0'),nm=esc(E.name||D.champ||'him');
+  // 1. weakness: invade first, then the stat where he's furthest below his champion's average
+  let w1=null;
+  if(P&&P.go)w1={t:`Invade: take his ${esc((P.target||'camp').toUpperCase())}${P.when?' around '+P.when+':00':''}`,why:P.target&&IV&&IV.camp_wr&&IV.camp_wr[P.target]?`he won only ${IV.camp_wr[P.target][1]} of ${IV.camp_wr[P.target][0]} games when it was taken`:`he loses more when invaded`,lay:['invade','clear']};
+  if(!w1&&H.d10!=null&&A.d10!=null&&H.d10>=A.d10+.3)w1={t:'Punish his first gank',why:`he dies ${(+H.d10).toFixed(1)}× before 10 (${nm} avg ${(+A.d10).toFixed(1)}): sit near the lane he ganks first and counter-gank`,lay:['lanes','pivot']};
+  if(!w1&&H.l6!=null&&A.l6!=null&&H.l6>=A.l6+.4)w1={t:'Fight him before his 6',why:`he hits 6 late (${mm(H.l6)} vs ${nm} avg ${mm(A.l6)})`,lay:['dots']};
+  if(!w1&&H.item1!=null&&A.item1!=null&&H.item1>=A.item1+.8)w1={t:'Fight him before his first item',why:`his ${esc(H.item1_name||'item')} comes late (${mm(H.item1)} vs avg ${mm(A.item1)})`,lay:['dots']};
+  if(!w1&&E.mu&&E.mu.n>=8&&E.mu.win>=52)w1={t:'Out-farm him: the matchup is yours',why:`Yi wins ${E.mu.win}% vs ${nm} (${E.mu.n} games), ahead by ${E.mu.gd15>0?'+':''}${E.mu.gd15} gold at 15`,lay:['clear']};
+  if(!w1)w1={t:'No clear weakness: play your best clear',why:'nothing in his games stands out. Scale and let him make the mistake',lay:['clear']};
+  // 2. fight windows
+  const W=(E.windows||[]).filter(w=>w.who==='you').map(w=>`${mm(w.t0)}–${mm(w.t1)}: ${w.what.startsWith('You hit 6')?'you have 6, he doesn\'t → ALL-IN':'your item is in, his isn\'t → FIGHT'}`);
+  const HW=(E.windows||[]).filter(w=>w.who==='him').map(w=>`${mm(w.t0)}–${mm(w.t1)}: he spikes first → short trades, no all-in`);
+  const ph=(E.phase||[]).filter(p=>p.who==='him').map(p=>`${p.t0}:00–${p.t1}:00 he's usually ahead → short trades only`);
+  const w2=[...W,...HW,...ph];if(!w2.length)w2.push('No timing edge either way: fight when you have more items or levels than him');
+  // 3. default clear
+  const sd=s=>((300-SIDE)===100)===(s==='B')?'topside':'botside',w3=P&&P.A?(P.go&&P.B?`Plan B: ${sd(P.B.side)} start, take his ${esc(P.target||'camp')} on the way`:`Plan A: full clear, ${sd(P.A.side)} start`):'Full clear, then scuttle';
+  const step=(n,col,head,body,act)=>`<div class="ps" data-act="${act}" style="border-left:4px solid ${col}"><div class="pn" style="background:${col}">${n}</div><div><div class="ph">${head}</div>${body}</div></div>`;
+  return `<div class="proto"><div class="pt">🧭 YOUR PROTOCOL vs ${nm} <small>top to bottom, every game · tap a step to show it on the map</small></div>
+  ${step(1,'#ff7a3d','HIT HIS WEAKNESS <small>(planned before the game)</small>',`<b>${w1.t}</b><div class="pw">${w1.why}</div>`,w1.lay.join(','))}
+  ${step(2,'#E8565B','FIGHT ONLY IN YOUR WINDOWS',`<ul>${w2.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="pw">Outside these, don't start the fight. Take what's free.</div>`,'edge')}
+  ${step(3,'#4FD394','NO INFO? CLEAR YOUR CAMPS',`<b>${w3}</b><div class="pw">If you don't know where he is, farm. It's never the losing move.</div>`,'clear')}
+  ${step(4,'#ffd166','KNOW WHERE HE IS? REACT',`<b>Steal only if:</b> his camp is in vision, he's on the far side, and you can get out clean.<div class="pw">Then watch where he goes (ward, pings, missing camps) and tap that row in <b>After your steal</b>: he's far → gank · he's ganking → scuttle · he's coming → farm the other side.</div>`,'steal')}
+  </div>`}
 
 // ---- map layers (Shadow, 2026-12-06): turn any on/off, they stack. All his data is in "rot" frame (his base bottom-left) and flipped by xy().
 const LAYERS=[['dots','● Where he is','#5AA9E6'],['paths','〰 His paths 1–5 min','#c792ea'],['pivot','➜ First pivot','#ff8a8f'],['wards','◆ Ward spots','#D9A441'],['r_me','🚶 Me → ward','#4FD394'],['r_mid','🚶 Mid → ward','#9fd3ff'],['r_top','🚶 Top → ward','#ffb35c'],['r_sup','🚶 Supp → ward','#c792ea'],['clear','🟢 Your best clear','#4FD394'],['lanes','⚔ First gank lanes','#E8565B'],['invade','🗡 Invade him?','#4FD394'],['champ','🔥 All players of his champ','#ff7a3d'],['steal','🎯 After your steal','#ffd166']];
