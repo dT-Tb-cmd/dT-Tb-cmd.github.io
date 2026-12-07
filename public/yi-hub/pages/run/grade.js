@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\grade.js  and  duo\zyra-hub\grade.js (same file)
    Made by:      Shadow (Claude)
-   Last edited:  2026-12-07 by Shadow (v2: goal line styling)
+   Last edited:  2026-12-07 by Shadow (v3: goal line styling; grade from data-g so ≈ rank tags work)
    What it does: Makes the colour grades loud and rewarding (TJ: "a sense of
                  satisfaction ... like a dopamine hit"):
                  - every signature-stat card is graded from its tag:
@@ -80,7 +80,7 @@
     const cnt = { top: 0, up: 0, mid: 0, down: 0 }, M = mem(), gains = [];
     const owner = (document.querySelector('#pfName,.pf-hero h1') || {}).textContent || '';
     cards.forEach(c => {
-      const tg = c.querySelector('.tag'), h = (c.querySelector('h4') || {}).textContent || '', lv = level(tg && tg.textContent); cnt[lv]++;
+      const tg = c.querySelector('.tag'), h = (c.querySelector('h4') || {}).textContent || '', lv = LV[c.dataset.g] ? c.dataset.g : level(tg && tg.textContent); cnt[lv]++;
       if (!c.classList.contains('g-' + lv)) { c.classList.remove('g-top', 'g-up', 'g-mid', 'g-down'); c.classList.add('gr', 'g-' + lv); c.style.setProperty('--gc', LV[lv][0]); c.style.setProperty('--gi', LV[lv][1]); }
       const k = owner + '|' + h, was = M[k];
       if (was != null && LV[lv][2] > was) gains.push([c, lv, h]);
