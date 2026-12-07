@@ -51,12 +51,21 @@ h1 small{display:block;font-size:15px;font-weight:500;line-height:1.3;color:var(
 .empty{color:var(--dim);padding:40px 0;text-align:center;font-size:18px}
 footer{color:var(--faint);font-size:12px;margin-top:18px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}.side{margin-left:0}.t{font-size:24px;min-width:50px}}
-.edge{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}.eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.eh h2{margin:0;font:700 24px var(--disp)}.vd{color:#0b0f14;font:700 14px var(--disp);letter-spacing:1px;padding:3px 10px;border-radius:6px}.eh small{color:var(--dim)}
-.et{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.et th{text-align:right;color:var(--dim);font-weight:600;font-size:12px;padding:4px 6px}.et td{padding:5px 6px;border-top:1px solid var(--ln);text-align:right}.et td:first-child{text-align:left;color:var(--dim)}.et small{color:var(--dim);font-size:11px}.dim{color:var(--faint)!important}
-.ef{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:13px}.ef .up{color:var(--go)}.ef .dn{color:#ff8a8f}
-.wh{margin:12px 0 6px;font:700 18px var(--disp)}.wh small{font:400 12px inherit;color:var(--dim);margin-left:6px;font-family:"Barlow",sans-serif}
-.tl{position:relative;height:30px;background:#0e151c;border-radius:8px;margin-bottom:16px}.tl i,.tl b{position:absolute;top:0;bottom:0;border-radius:6px}.tl b{top:8px;bottom:8px}.tl em{position:absolute;bottom:-16px;font-size:11px;color:var(--faint);font-style:normal;transform:translateX(-50%)}
-.wl{margin:6px 0 0;padding-left:18px;font-size:14px}.tip{margin:8px 0 0;font-size:14px}
+.edge{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}.eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.eh h2{margin:0;font:700 24px var(--disp)}.vd{color:#0b0f14;font:700 15px var(--disp);letter-spacing:1px;padding:4px 12px;border-radius:6px}
+.eh .sc{font:600 15px inherit}.eh .sc b{color:var(--go);font-size:20px}.mu{padding:3px 9px;border-radius:6px;background:#1c2430;font-size:13px}.mu.g{color:var(--go)}.mu.r{color:#ff8a8f}.mu small{color:var(--dim)}
+.vh,.vr{display:grid;grid-template-columns:170px 70px 1fr 70px 70px;gap:10px;align-items:center}.vh{margin-top:10px;font:700 12px var(--disp);letter-spacing:1px;color:var(--dim)}.vh .hh{text-align:right;color:#ff8a8f}.vh .yy{color:var(--go)}.vh .ax{text-align:center;font-weight:500}
+.vr{padding:7px 0;border-top:1px solid var(--ln)}.vl{display:grid;grid-template-columns:26px 1fr}.vl .ic{grid-row:span 2;font-size:18px}.vl b{font-size:14px}.vl small{color:var(--faint);font-size:11px}
+.vv{font:700 18px var(--disp)}.vv.h{text-align:right}.vr.lose .vv.h{color:#ff8a8f}.vr.win .vv.y{color:var(--go)}.vr.win .vv.h,.vr.lose .vv.y{color:var(--dim)}
+.vb{position:relative;height:14px;background:#0e151c;border-radius:7px}.vb .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#ffffff55}.vb .fill{position:absolute;top:0;bottom:0;border-radius:7px}.vr.win .fill{background:var(--go)}.vr.lose .fill{background:var(--stop)}.vr.tie .fill{background:var(--gold)}
+.vt{font:700 13px var(--disp);letter-spacing:1px}.vr.win .vt{color:var(--go)}.vr.lose .vt{color:#ff8a8f}.vr.tie .vt{color:var(--gold)}
+.bs{color:var(--faint);font-size:12px;margin:6px 0 0}
+.wh{margin:14px 0 6px;font:700 20px var(--disp)}.tl2{position:relative;height:58px;background:#0e151c;border-radius:10px;margin-bottom:24px}.tl2 em{bottom:-20px!important}
+.tl2 .sg{position:absolute;top:0;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}.tl2 .sg span{font:700 12px var(--disp);letter-spacing:1px}.sg.you{background:#4FD39440;color:var(--go)}.sg.him{background:#E8565B40;color:#ff8a8f}.sg.even{background:#D9A44126;color:var(--gold)}
+.tl2 .wn{position:absolute;top:32px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0b0f14;white-space:nowrap}.wn.you{background:var(--go)}.wn.him{background:var(--stop)}
+.tl2 em{position:absolute;bottom:-17px;font-size:11px;color:var(--faint);font-style:normal;transform:translateX(-50%)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}.lg .you{color:var(--go)}.lg .him{color:#ff8a8f}
+.wl{margin:8px 0 0;padding-left:18px;font-size:14px}.wl .you{color:var(--go)}.wl .him{color:#ff8a8f}.tip{margin:8px 0 0;font-size:14px}
+@media (max-width:760px){.vh,.vr{grid-template-columns:64px 1fr 64px;row-gap:4px}.vh span:first-child,.vh span:last-child{display:none}.vl{grid-column:1/-1}.vt{display:none}.vh .ax{font-size:10px}.vv.h{text-align:right}}
 </style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
 <script>
 // ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
@@ -96,22 +105,27 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
   document.querySelectorAll('.mins button').forEach(b=>b.onclick=()=>{MIN=+b.dataset.m;render()});
   heat(D,lanes)}
 
-// ---- matchup edge (Shadow, 2026-12-06): him vs his champ's Plat II average, you vs Yi, and the power windows
-function edgeBox(E){if(!E)return'';const H=E.him,A=E.avg,M=E.me,f=(v,d=0)=>v==null?'—':(+v).toFixed(d),pm=v=>v==null?'—':(v>0?'+':'')+Math.round(v),mm=v=>v==null?'—':Math.floor(v)+':'+String(Math.round(v%1*60)).padStart(2,'0');
- const vc={YOU:['FAVOURS YOU','#4FD394'],HIM:['FAVOURS HIM','#E8565B'],EVEN:['EVEN','#D9A441']}[E.verdict];
- const row=(n,a,b,c,good)=>`<tr><td>${n}</td><td>${a}</td><td class="dim">${b}</td><td>${c}</td></tr>`;
+// ---- matchup edge (Shadow, 2026-12-06, v2 visual): one tug-of-war bar per stat.
+// Bar pulls RIGHT + green = you win that stat, LEFT + red = he does. Glance, don't read.
+function edgeBox(E){if(!E)return'';const H=E.him,A=E.avg,M=E.me,pm=v=>(v>0?'+':'')+Math.round(v),mm=v=>Math.floor(v)+':'+String(Math.round(v%1*60)).padStart(2,'0');
+ const R=[['💰','Gold lead @15',H.gd15,M.gd15,A.gd15,false,1000,pm],['💀','Deaths before 10',H.d10,M.d10,A.d10,true,1,v=>(+v).toFixed(1)],
+  ['⚡','Level 6',H.l6,M.l6,A.l6,true,1,mm],['🗡️','First item',H.item1,M.item1,A.item1,true,1.5,mm],['🔥','Damage / min',H.dpm,M.dpm,null,false,150,v=>Math.round(v)]]
+  .filter(r=>r[2]!=null&&r[3]!=null);
+ let won=0;const rows=R.map(([ic,n,h,y,av,low,sc,f])=>{const a=Math.max(-1,Math.min(1,(low?h-y:y-h)/sc)),me=a>0.05,him=a<-0.05;if(me)won++;
+  return `<div class="vr ${me?'win':him?'lose':'tie'}"><div class="vl"><span class="ic">${ic}</span><b>${n}</b>${av!=null?`<small>${esc(E.name)} avg ${f(av)}</small>`:''}</div>
+   <div class="vv h">${f(h)}</div><div class="vb"><i class="mid"></i><i class="fill" style="${a>=0?`left:50%;width:${50*a}%`:`right:50%;width:${-50*a}%`}"></i></div><div class="vv y">${f(y)}</div>
+   <div class="vt">${me?'✔ YOU':him?'✖ HIM':'EVEN'}</div></div>`}).join('');
+ const lost=R.length-won-R.filter(([,,h,y,,low,sc])=>Math.abs((low?h-y:y-h)/sc)<=.05).length,pts=won-lost+(E.mu&&E.mu.n>=8?(E.mu.win-50)/10:0);
+ const vc=pts>=1.5?['FAVOURS YOU','#4FD394']:pts<=-1.5?['FAVOURS HIM','#E8565B']:['EVEN','#D9A441'];
  const span=20,X=t=>Math.min(100,100*t/span);
- const segs=(E.phase||[]).map(p=>`<i style="left:${X(p.t0)}%;width:${X(p.t1)-X(p.t0)}%;background:${p.who==='you'?'#4FD39455':p.who==='him'?'#E8565B55':'#D9A44133'}" title="${esc(p.what)}"></i>`).join('')+
-   (E.windows||[]).map(w=>`<b style="left:${X(w.t0)}%;width:${Math.max(1.5,X(w.t1)-X(w.t0))}%;background:${w.who==='you'?'#4FD394':'#E8565B'}" title="${esc(w.what)}"></b>`).join('');
- return `<div class="edge"><div class="eh"><h2>Matchup edge</h2><span class="vd" style="background:${vc[1]}">${vc[0]}</span><small>${esc(H.basis||'')}</small></div>
-  <table class="et"><tr><th></th><th>Him</th><th class="dim">${esc(E.name)} avg (Plat II)</th><th>You</th></tr>
-   ${row('Gold vs jungler @15',pm(H.gd15),pm(A.gd15),pm(M.gd15))}${row('Deaths before 10',f(H.d10,1),f(A.d10,1),f(M.d10,1))}
-   ${row('Level 6',mm(H.l6),mm(A.l6),mm(M.l6))}${row('First item',mm(H.item1)+(H.item1_name?` <small>${esc(H.item1_name)}</small>`:''),mm(A.item1),mm(M.item1))}
-   ${row('Damage / min',f(H.dpm),'—',f(M.dpm))}${row('Skillshots hit / dodged',H.ssh!=null?f(H.ssh,1)+' hit':'—','—',M.dodge!=null?f(M.dodge,2)+' dodged':'—')}
-   ${E.mu&&E.mu.n?row('Yi vs '+esc(E.name),'',`${E.mu.n} games`,`${E.mu.win}% wins`):''}</table>
-  <div class="ef">${(E.factors||[]).map(x=>`<span class="${x[1]>0?'up':x[1]<0?'dn':''}">${x[1]>0?'▲ you':x[1]<0?'▼ him':'•'} ${esc(x[2])}</span>`).join('')}</div>
-  ${segs?`<h3 class="wh">When to fight <small>green = you're stronger, all-in · red = he is, short trades only</small></h3><div class="tl">${segs}${[0,5,10,15,20].map(t=>`<em style="left:${X(t)}%">${t}:00</em>`).join('')}</div>
-   <ul class="wl">${(E.windows||[]).map(w=>`<li style="color:${w.who==='you'?'#4FD394':'#ff8a8f'}">${esc(w.what)}</li>`).join('')}${(E.phase||[]).map(p=>`<li style="color:${p.who==='you'?'#4FD394':p.who==='him'?'#ff8a8f':'#D9A441'}">${p.t0}–${p.t1} min: ${esc(p.what)}</li>`).join('')}</ul>`:''}
+ const seg=(E.phase||[]).map(p=>`<div class="sg ${p.who}" style="left:${X(p.t0)}%;width:${X(p.t1)-X(p.t0)}%"><span>${p.who==='you'?'ALL-IN':p.who==='him'?'SHORT TRADES':'EVEN'}</span></div>`).join('');
+ const win=(E.windows||[]).map(w=>`<div class="wn ${w.who}" style="left:${X(w.t0)}%;width:${Math.max(3,X(w.t1)-X(w.t0))}%"><span>${w.what.startsWith('You hit 6')||w.what.startsWith('He hits 6')?'⚡ 6':'🗡️ item'}</span></div>`).join('');
+ return `<div class="edge"><div class="eh"><h2>Matchup edge</h2><span class="vd" style="background:${vc[1]}">${vc[0]}</span><span class="sc">You win <b>${won}</b> of ${R.length}</span>${E.mu&&E.mu.n?`<span class="mu ${E.mu.win>50?'g':E.mu.win<50?'r':''}">Yi vs ${esc(E.name)}: ${E.mu.win}% wins <small>(${E.mu.n} games)</small></span>`:''}</div>
+  <div class="vh"><span></span><span class="hh">HIM</span><span class="ax">◀ he's better · you're better ▶</span><span class="yy">YOU</span><span></span></div>${rows}
+  <p class="bs">${esc(H.basis||'')}</p>
+  ${seg||win?`<h3 class="wh">When to fight</h3><div class="tl2">${seg}${win}${[0,5,10,15,20].map(t=>`<em style="left:${X(t)}%">${t}:00</em>`).join('')}</div>
+   <div class="lg"><span class="you">■ you're stronger: all-in</span><span class="him">■ he's stronger: short trades only</span><span>⚡ level 6 first · 🗡️ item first</span></div>
+   <ul class="wl">${(E.windows||[]).map(w=>`<li class="${w.who}">${esc(w.what)}</li>`).join('')}</ul>`:''}
   ${E.tip?`<p class="tip">🎯 ${esc(E.tip)}</p>`:''}</div>`}
 function card(c){const pc=c.conf!=null?`<div class="bar"><i><b style="width:${c.conf}%"></b></i>${c.n} of ${c.of} games</div>`:`<div class="bar">median of ${c.of} games</div>`;
   return `<div class="call ${c.kind}"><div class="t">${mmss(c.t)}</div><div class="hd">${esc(words(c.head))}</div>${pc}
