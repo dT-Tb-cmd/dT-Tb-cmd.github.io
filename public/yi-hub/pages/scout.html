@@ -51,6 +51,12 @@ h1 small{display:block;font-size:15px;font-weight:500;line-height:1.3;color:var(
 .empty{color:var(--dim);padding:40px 0;text-align:center;font-size:18px}
 footer{color:var(--faint);font-size:12px;margin-top:18px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}.side{margin-left:0}.t{font-size:24px;min-width:50px}}
+.edge{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}.eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.eh h2{margin:0;font:700 24px var(--disp)}.vd{color:#0b0f14;font:700 14px var(--disp);letter-spacing:1px;padding:3px 10px;border-radius:6px}.eh small{color:var(--dim)}
+.et{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.et th{text-align:right;color:var(--dim);font-weight:600;font-size:12px;padding:4px 6px}.et td{padding:5px 6px;border-top:1px solid var(--ln);text-align:right}.et td:first-child{text-align:left;color:var(--dim)}.et small{color:var(--dim);font-size:11px}.dim{color:var(--faint)!important}
+.ef{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:13px}.ef .up{color:var(--go)}.ef .dn{color:#ff8a8f}
+.wh{margin:12px 0 6px;font:700 18px var(--disp)}.wh small{font:400 12px inherit;color:var(--dim);margin-left:6px;font-family:"Barlow",sans-serif}
+.tl{position:relative;height:30px;background:#0e151c;border-radius:8px;margin-bottom:16px}.tl i,.tl b{position:absolute;top:0;bottom:0;border-radius:6px}.tl b{top:8px;bottom:8px}.tl em{position:absolute;bottom:-16px;font-size:11px;color:var(--faint);font-style:normal;transform:translateX(-50%)}
+.wl{margin:6px 0 0;padding-left:18px;font-size:14px}.tip{margin:8px 0 0;font-size:14px}
 </style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
 <script>
 // ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
@@ -82,6 +88,7 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
      <div class="legend">Each dot = where he was at ${MIN}:00 in one game. Numbers on lanes = his first lane visit (with an enemy near).</div>
    </div><div>
      <div class="calls">${D.calls.length?D.calls.map(card).join(''):'<div class="empty">No strong habits found. Play your own plan.</div>'}</div>
+     ${edgeBox(D.edge)}
      <div class="you">${(D.you||[]).map(y=>`<div class="yc"><div class="legend">YOU · ${esc(y.head)}</div><div class="big">${esc(y.you)} → <span>${esc(y.target)}</span></div><div class="legend">${esc(y.say)}</div></div>`).join('')}</div>
    </div></div>
    <footer>Wuju's rule: say the hour before it strikes. Voice for teammates who opted in, the ping for everyone. Read before the game, not during a fight.</footer>`;
@@ -89,6 +96,23 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
   document.querySelectorAll('.mins button').forEach(b=>b.onclick=()=>{MIN=+b.dataset.m;render()});
   heat(D,lanes)}
 
+// ---- matchup edge (Shadow, 2026-12-06): him vs his champ's Plat II average, you vs Yi, and the power windows
+function edgeBox(E){if(!E)return'';const H=E.him,A=E.avg,M=E.me,f=(v,d=0)=>v==null?'—':(+v).toFixed(d),pm=v=>v==null?'—':(v>0?'+':'')+Math.round(v),mm=v=>v==null?'—':Math.floor(v)+':'+String(Math.round(v%1*60)).padStart(2,'0');
+ const vc={YOU:['FAVOURS YOU','#4FD394'],HIM:['FAVOURS HIM','#E8565B'],EVEN:['EVEN','#D9A441']}[E.verdict];
+ const row=(n,a,b,c,good)=>`<tr><td>${n}</td><td>${a}</td><td class="dim">${b}</td><td>${c}</td></tr>`;
+ const span=20,X=t=>Math.min(100,100*t/span);
+ const segs=(E.phase||[]).map(p=>`<i style="left:${X(p.t0)}%;width:${X(p.t1)-X(p.t0)}%;background:${p.who==='you'?'#4FD39455':p.who==='him'?'#E8565B55':'#D9A44133'}" title="${esc(p.what)}"></i>`).join('')+
+   (E.windows||[]).map(w=>`<b style="left:${X(w.t0)}%;width:${Math.max(1.5,X(w.t1)-X(w.t0))}%;background:${w.who==='you'?'#4FD394':'#E8565B'}" title="${esc(w.what)}"></b>`).join('');
+ return `<div class="edge"><div class="eh"><h2>Matchup edge</h2><span class="vd" style="background:${vc[1]}">${vc[0]}</span><small>${esc(H.basis||'')}</small></div>
+  <table class="et"><tr><th></th><th>Him</th><th class="dim">${esc(E.name)} avg (Plat II)</th><th>You</th></tr>
+   ${row('Gold vs jungler @15',pm(H.gd15),pm(A.gd15),pm(M.gd15))}${row('Deaths before 10',f(H.d10,1),f(A.d10,1),f(M.d10,1))}
+   ${row('Level 6',mm(H.l6),mm(A.l6),mm(M.l6))}${row('First item',mm(H.item1)+(H.item1_name?` <small>${esc(H.item1_name)}</small>`:''),mm(A.item1),mm(M.item1))}
+   ${row('Damage / min',f(H.dpm),'—',f(M.dpm))}${row('Skillshots hit / dodged',H.ssh!=null?f(H.ssh,1)+' hit':'—','—',M.dodge!=null?f(M.dodge,2)+' dodged':'—')}
+   ${E.mu&&E.mu.n?row('Yi vs '+esc(E.name),'',`${E.mu.n} games`,`${E.mu.win}% wins`):''}</table>
+  <div class="ef">${(E.factors||[]).map(x=>`<span class="${x[1]>0?'up':x[1]<0?'dn':''}">${x[1]>0?'▲ you':x[1]<0?'▼ him':'•'} ${esc(x[2])}</span>`).join('')}</div>
+  ${segs?`<h3 class="wh">When to fight <small>green = you're stronger, all-in · red = he is, short trades only</small></h3><div class="tl">${segs}${[0,5,10,15,20].map(t=>`<em style="left:${X(t)}%">${t}:00</em>`).join('')}</div>
+   <ul class="wl">${(E.windows||[]).map(w=>`<li style="color:${w.who==='you'?'#4FD394':'#ff8a8f'}">${esc(w.what)}</li>`).join('')}${(E.phase||[]).map(p=>`<li style="color:${p.who==='you'?'#4FD394':p.who==='him'?'#ff8a8f':'#D9A441'}">${p.t0}–${p.t1} min: ${esc(p.what)}</li>`).join('')}</ul>`:''}
+  ${E.tip?`<p class="tip">🎯 ${esc(E.tip)}</p>`:''}</div>`}
 function card(c){const pc=c.conf!=null?`<div class="bar"><i><b style="width:${c.conf}%"></b></i>${c.n} of ${c.of} games</div>`:`<div class="bar">median of ${c.of} games</div>`;
   return `<div class="call ${c.kind}"><div class="t">${mmss(c.t)}</div><div class="hd">${esc(words(c.head))}</div>${pc}
    <div class="say">“${esc(words(c.say))}”</div>${c.ping&&c.ping!=='none'?`<div class="ping">${esc(words(c.ping))}</div>`:''}</div>`}
