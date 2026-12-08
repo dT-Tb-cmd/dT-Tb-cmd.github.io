@@ -3,7 +3,7 @@
   Project:      digital me > Shadow LoL coach app > Zyra Hub
   File:         duo\zyra-hub\buildlab\index.html
   Made by:      Shadow (Claude), for TJ and WardTaxEvasion
-  Last edited:  2026-12-07 by Shadow (v1: the Yi Hub's Build Lab, Zyra version)
+  Last edited:  2026-12-07 by Shadow (v2: Zyra splash hero + ability icons, kit cards like the Yi Hub's)
   What it does: Build Lab for Zyra, laid out like the Yi Hub's: every Summoner's
                 Rift item on patch 16.23 (Riot Data Dragon, items.json) with search,
                 category and stat filters, a "Elite Zyras buy it" filter and sort,
@@ -31,13 +31,26 @@ h1{margin:0;font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--g);text-sh
 .box h2{margin:0 0 4px;font:800 22px "Barlow Condensed",sans-serif;color:var(--g);letter-spacing:.03em}.box h2 small{font:500 13px Inter,sans-serif;color:var(--dim);margin-left:6px}
 .rs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rs img{width:34px;height:34px}.rs img.ks{width:46px;height:46px;filter:drop-shadow(0 0 8px #b8f29a66)}
 .pill{display:inline-block;padding:1px 9px;border-radius:999px;border:1.5px solid var(--k,var(--g));color:var(--k,var(--g));background:color-mix(in srgb,var(--k,var(--g)) 13%,transparent);font:800 12px Inter,sans-serif;white-space:nowrap}
-.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}
-.ab{border:1.5px solid var(--line);border-radius:14px;background:#0b120e;padding:12px;cursor:pointer;transition:.15s}.ab:hover,.ab.on{border-color:var(--g);box-shadow:0 0 14px #b8f29a33}
-.ab .hd{display:flex;align-items:center;gap:10px}.ab .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif;color:#07110a;background:var(--g);box-shadow:0 0 12px #b8f29a55}
-.ab .ic.P{background:#c9a7ff}.ab .ic.Q{background:#5fb3ff}.ab .ic.E{background:#ffb35c}.ab .ic.R{background:var(--pk)}
-.ab b{font:800 18px "Barlow Condensed",sans-serif}.ab .cd{font-size:12px;color:var(--dim)}
-.ab ul{margin:8px 0 4px;padding-left:18px;font-size:13px}.ab li{margin:2px 0}.ab .n{font:700 12.5px Inter;color:var(--g)}
-.src{font:800 10px Inter;letter-spacing:.08em;padding:0 5px;border-radius:4px;margin-right:5px;vertical-align:1px}.src.wiki{background:#1d3324;color:var(--g)}.src.test{background:#3a2a07;color:#ffd166}.src.riot{background:#13263a;color:#8fc8ff}
+.hero{position:relative;border-radius:18px;padding:22px 24px 20px;margin:0 0 16px;border:2px solid #b8f29a55;box-shadow:0 0 0 1px #b8f29a1f,0 10px 30px #b8f29a14;
+ background:linear-gradient(180deg,rgba(7,11,9,.86) 0%,rgba(7,11,9,.35) 30%,rgba(7,11,9,.55) 65%,rgba(7,11,9,.95) 100%),url(zyra/splash.jpg) center 20%/cover}
+.hero h1,.hero .sub{text-shadow:0 2px 10px #000}.hero .sub{color:#d3dccf}
+.glass{background:rgba(9,14,11,.72)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kith{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}.kith img{width:30px;height:30px;border-radius:7px;border:1px solid #b8f29a88}
+.kith h2{margin:0;font:800 22px "Barlow Condensed",sans-serif;color:var(--g);text-shadow:0 0 12px #b8f29a55,0 2px 8px #000}.kith span{color:#d3dccf;font-size:12.5px;text-shadow:0 1px 6px #000}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ab{position:relative;background:rgba(9,14,11,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 10px 10px 24px;cursor:pointer;transition:.15s}
+.ab:hover{border-color:#b8f29a88;z-index:2}.ab.on{border-color:var(--g);background:rgba(24,40,20,.8);box-shadow:0 0 16px #b8f29a44}
+.abt{display:flex;gap:10px;align-items:center;padding-right:70px}.abt img{width:46px;height:46px;border-radius:9px;border:1px solid #000;box-shadow:0 0 10px #b8f29a33}
+.abt b{display:block;font-size:14px;line-height:1.2}.abt small{color:var(--dim);font-size:11.5px}
+.key{display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;background:var(--g);color:#07110a;font:800 11px Inter;vertical-align:1px}
+.ab .cnt{margin-top:8px;font:700 12px Inter;color:var(--g)}
+.fbtn{position:absolute;top:10px;right:10px;border:1.5px solid #b8f29a88;background:rgba(7,11,9,.6);color:var(--g);border-radius:8px;padding:2px 8px;font:800 11.5px Inter;cursor:pointer}.fbtn:hover,.fbtn.on{background:var(--g);color:#07110a}
+.hz{position:absolute;left:0;top:0;bottom:0;width:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-radius:12px 0 0 12px;background:linear-gradient(90deg,#b8f29a29,transparent)}.hz i{width:3px;height:3px;border-radius:50%;background:#b8f29acc}
+.facts{position:absolute;left:0;top:0;width:100%;min-height:100%;z-index:6;padding:12px 12px 10px 14px;border-radius:12px;background:rgba(7,11,9,.97);border:1.5px solid #b8f29a88;box-shadow:0 18px 40px #000a;opacity:0;pointer-events:none;transform:translateX(-6px);transition:.15s}
+.facts .fh{font:800 12px Inter;color:var(--g);margin-bottom:4px}.facts ul{margin:0;padding:0;list-style:none;font-size:12.5px}.facts li{margin:4px 0}.facts p{margin:0 0 6px;font-size:12px;color:#c9d1dc}
+.hz:hover+.facts,.facts:hover,.ab.peek .facts{opacity:1;pointer-events:auto;transform:none}
+.kitlegend{margin-top:10px;font-size:11.5px;color:#c9d1dc;text-shadow:0 1px 4px #000}
+@media(max-width:760px){.kit{grid-template-columns:1fr}}
 .wb{width:100%;border-collapse:separate;border-spacing:0 5px}.wb td{padding:8px 10px;background:#ffffff06}.wb td:first-child{border-radius:10px 0 0 10px;border-left:3px solid var(--g)}.wb td:last-child{border-radius:0 10px 10px 0;text-align:right}
 .wb .bn{font:800 16px "Barlow Condensed",sans-serif;color:var(--g)}.wb small{display:block;color:var(--dim)}
 .btn{border:1.5px solid var(--g);background:transparent;color:var(--g);border-radius:9px;padding:6px 12px;font:800 13px Inter;cursor:pointer}.btn:hover{background:var(--g);color:#07110a}
@@ -63,14 +76,15 @@ h1{margin:0;font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--g);text-sh
 .rn{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #1c2a21}.rn img{width:30px;height:30px;flex:0 0 30px}.rn.ks img{width:40px;height:40px;flex-basis:40px}.rn b{font-size:13.5px}.rn small{display:block;color:var(--dim);font-size:12px}
 .rn.zy{background:#b8f29a0d;border-radius:8px}
 .note{color:var(--dim);font-size:12.5px;margin-top:8px}
-</style></head><body><div class="wrap">
+</style></head><body><div class="wrap"><div class="hero">
 <h1>Build Lab <span>· patch <span id="ver">16.23</span></span></h1>
 <div class="sub" id="sub">Every Summoner's Rift item and rune on the current patch, read for Zyra. Click any item for its full text and build path.</div>
 <div class="tabs"><button class="on" data-t="items">Items</button><button data-t="runes">Runes</button></div>
+<div class="box glass" id="rbox"></div>
+<div id="kitBox"><div class="kith"><img src="zyra/P.png" alt=""><h2>Zyra · how items work with her kit</h2><span>Click an ability to see the items that change it. Hover the left edge for what's known. ⤢ Focus shows only that ability's items.</span></div><div class="kit" id="kit"></div>
+ <div class="kitlegend"><span class="src wiki">WIKI</span> LoL Wiki's Zyra page · <span class="src riot">RIOT</span> the item's own text · <span class="src test">TEST</span> not settled: a card in the Hidden mechanics lab · ability icons and cooldowns: Data Dragon 16.23.1</div></div>
+</div>
 <div id="tItems">
- <div class="box" id="rbox"></div>
- <div class="box" id="kitBox"><h2>Zyra · how items work with her kit <small>click an ability to see the items that change it</small></h2><div class="kit" id="kit"></div>
-  <div class="note"><span class="src wiki">WIKI</span> from the LoL Wiki's Zyra page · <span class="src riot">RIOT</span> read from the item's own text · <span class="src test">TEST</span> not settled: it's a card in the Hidden mechanics lab.</div></div>
  <div class="box" id="wbBox"><h2>Which build? <small>find their team, load the build</small></h2><table class="wb" id="wb"></table>
   <div class="note">Rows marked <span class="pill" style="--k:var(--ok)">elite data</span> come from the elite Zyra games; the others are standard item answers (what the item does), not win rates.</div></div>
  <div class="bar"><input id="q" placeholder="Search items (name or effect)…">
@@ -90,9 +104,9 @@ const ZT=(()=>{try{return parent.ZT||null}catch(e){return null}})(),EB=ZT&&ZT.bu
 const tone=(w,b)=>w==null?'#93a79a':w>=b+5?'var(--g)':w>=b-3?'var(--t)':'var(--red)';
 const KIT=[
  {k:'P',n:'Garden of Thorns',d:'Seeds drop around you on a timer. Q or E on a seed grows a plant.',f:[['wiki','1–2 seeds every ~13.6 s at level 1, ~9 s at 18; 8 seeds max, 30 s each.'],['wiki','Plants last 8 s and hit for 15–75 (+20% AP).'],['wiki','Only the first plant on a target does full damage; the rest do 50%.'],['wiki','Plants keep the AP they were born with.'],['wiki','+50–100 bonus damage to normal jungle monsters.']]},
- {k:'Q',n:'Deadly Spines',cd:'',d:'Thorns burst in an area after a short delay. On a seed: Thorn Spitter.',f:[['wiki','60/100/140/180/220 (+65% AP), 0.625 s delay.'],['wiki','A seed it hits grows a Thorn Spitter (ranged plant, 8 s).']]},
- {k:'W',n:'Rampant Growth',cd:'18/16/14/12/10 s per charge',d:'Plant a seed (2 charges). Seeds give a short flash of vision.',f:[['wiki','2 charges, 850 range, W seeds last 60 s.'],['wiki','Kills refill 35% of a charge; big monsters and champion takedowns 100%.'],['wiki','An enemy who stomps a W seed is revealed for 2 s.']]},
- {k:'E',n:'Grasping Roots',d:'Vines that root the first enemy hit. On a seed: Vine Lasher.',f:[['wiki','60/95/130/165/200 (+60% AP); root 1–2 s.'],['wiki','Vine Lashers slow 30% for 2 s, stacking to 60%.'],['wiki','Each lash gives 2 Conqueror stacks (1 Electrocute / Phase Rush).']]},
+ {k:'Q',n:'Deadly Spines',cd:'7/6.5/6/5.5/5 s',d:'Thorns burst in an area after a short delay. On a seed: Thorn Spitter.',f:[['wiki','60/100/140/180/220 (+65% AP), 0.625 s delay.'],['wiki','A seed it hits grows a Thorn Spitter (ranged plant, 8 s).']]},
+ {k:'W',n:'Rampant Growth',cd:'18/16/14/12/10 s a seed',d:'Plant a seed (2 charges). Seeds give a short flash of vision.',f:[['wiki','2 charges, 850 range, W seeds last 60 s.'],['wiki','Kills refill 35% of a charge; big monsters and champion takedowns 100%.'],['wiki','An enemy who stomps a W seed is revealed for 2 s.']]},
+ {k:'E',n:'Grasping Roots',cd:'11 s',d:'Vines that root the first enemy hit. On a seed: Vine Lasher.',f:[['wiki','60/95/130/165/200 (+60% AP); root 1–2 s.'],['wiki','Vine Lashers slow 30% for 2 s, stacking to 60%.'],['wiki','Each lash gives 2 Conqueror stacks (1 Electrocute / Phase Rush).']]},
  {k:'R',n:'Stranglethorns',cd:'110/100/90 s',d:'A thicket that knocks up and powers up plants inside it.',f:[['wiki','Plants inside get +50% health, 25% bigger, and fire 2-shot bursts (75% each).']]}];
 // which items touch which ability, read from the item's Riot text
 function links(it){const t=(it.b||'').replace(/<[^>]+>/g,' '),L=new Set(),N=[];
@@ -113,9 +127,11 @@ fetch('items.json').then(r=>r.json()).then(d=>{$('ver').textContent=d.ver.replac
  $('sub').textContent=`${IT.length} Summoner's Rift items from Riot Data Dragon ${d.ver}${EB?`, next to what ${EB.n} elite Zyra games actually bought`:''}. Click any item for its full text and build path.`;kit();wb();bar();grid();});
 fetch('runes.json').then(r=>r.json()).then(d=>{RU=d;trees()});
 function kit(){$('kit').innerHTML=KIT.map(a=>{const n=IT.filter(i=>i.z.L.includes(a.k)&&['legendary','boots','support'].includes(i.c)).length;
- return `<div class="ab ${FOC===a.k?'on':''}" data-k="${a.k}"><div class="hd"><span class="ic ${a.k}">${a.k}</span><div><b>${a.n}</b><div class="cd">${a.k==='P'?'Passive':a.cd?'Cooldown '+a.cd:''}</div></div></div><div style="font-size:13px;margin-top:6px">${a.d}</div>
- <ul>${a.f.map(([s,t])=>`<li><span class="src ${s}">${s.toUpperCase()}</span>${t}</li>`).join('')}</ul><div class="n">${n} items change this →</div></div>`}).join('');
- $('kit').querySelectorAll('.ab').forEach(e=>e.onclick=()=>{FOC=FOC===e.dataset.k?null:e.dataset.k;kit();grid();$('grid').scrollIntoView({behavior:'smooth',block:'start'})});}
+ return `<div class="ab ${FOC===a.k?'on':''}" data-k="${a.k}"><div class="hz" title="What's known"><i></i><i></i><i></i></div><div class="facts"><div class="fh">${a.n} · what's known</div><p>${a.d}</p><ul>${a.f.map(([s,t])=>`<li><span class="src ${s}">${s.toUpperCase()}</span>${t}</li>`).join('')}</ul></div>
+ <div class="abt"><img src="zyra/${a.k}.png" alt=""><div><b><span class="key">${a.k==='P'?'Passive':a.k}</span>${a.n}</b><small>${a.k==='P'?'Passive':a.k==='W'?'Recharge '+a.cd:'Cooldown '+a.cd}</small></div></div>
+ <button class="fbtn ${FOC===a.k?'on':''}" title="Show only this ability's items">⤢ Focus</button><div class="cnt">${FOC===a.k?'Showing '+n+' items · click again to clear':n+' items change this →'}</div></div>`}).join('');
+ $('kit').querySelectorAll('.ab').forEach(e=>{const go=()=>{FOC=FOC===e.dataset.k?null:e.dataset.k;kit();bar();grid();if(FOC)$('grid').scrollIntoView({behavior:'smooth',block:'start'})};
+  e.onclick=go;e.querySelector('.hz').onclick=ev=>{ev.stopPropagation();e.classList.toggle('peek')};e.querySelector('.facts').onclick=ev=>ev.stopPropagation();});}
 function wb(){const nm=n=>IT.find(i=>i.n===n),path=EB&&(EB.paths||[]).find(p=>p.k.map(x=>x.name).join()==="Liandry's Torment,Void Staff"),f0=EB&&(EB.first||[])[0];
  const R=[['Two or more tanks or bruisers',"Liandry's Torment → Void Staff",path?`${path.n} elite games won ${path.win}%`:'% max-health burn + magic pen',["Liandry's Torment",'Void Staff'],!!path],
   ['Healers or heavy self-heal (Soraka, Aatrox, Vladimir…)','Morellonomicon','Grievous Wounds on your magic damage',['Morellonomicon'],false],
