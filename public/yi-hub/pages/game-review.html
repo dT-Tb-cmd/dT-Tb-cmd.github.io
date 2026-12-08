@@ -250,5 +250,6 @@ function show(i){cur=i;games();window.scrollTo(0,0);const g=G.games[i],B=g.bench
  $('wjGo').onclick=()=>{const P=window.parent;if(!P||!P.wujuTour)return;(P.WJ_TOURS=P.WJ_TOURS||{})['game-run']={title:'Game review',route:'game-review',frame:true,steps:g.wuju.map(s=>Object.assign({doc:'route'},s)).concat(momentSteps(g))};P.wujuTour('game-run');};
 }
 </script>
+<script src="gr2.js?v=1208a"></script>
 <script src="gr-style.js?v=1207c"></script>
 </body></html>
