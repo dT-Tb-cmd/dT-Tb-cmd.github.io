@@ -311,6 +311,8 @@ html.zyE #zySkin{display:none}
  <a class="nv" href="#why">Why Zyra</a>
  <a class="nv" href="#build-lab">Build Lab <em>16.23</em></a>
  <a class="nv" href="#item-impact">Item impact <em>WPA</em></a>
+ <div class="grp">Practice</div>
+ <a class="nv" href="#mechanics">Hidden mechanics lab <em>new</em></a>
  <div class="grp">Compare</div>
  <a class="nv" href="#one-tricks">Elite one-tricks <em id="nvOt"></em></a>
  <div class="grp">Your games</div>
@@ -392,6 +394,10 @@ html.zyE #zySkin{display:none}
 <section class="view band" id="v-game-review"><div class="wrap">
  <iframe id="grFrame" title="Game review" src="review/game-review.html?v=1207c" style="display:block;width:100%;height:2400px;border:0;background:transparent" loading="lazy"></iframe>
  <div hidden><p class="lead" id="rvsub"></p><div class="glist" id="glist"></div><div class="pf-card" id="rvbox"></div></div>
+</div></section>
+
+<section class="view band" id="v-mechanics"><div class="wrap">
+ <iframe id="hmFrame" title="Zyra Hidden Mechanics Lab" src="mechanics.html?v=1207a" style="display:block;width:100%;height:2600px;border:0;background:transparent" loading="lazy"></iframe>
 </div></section>
 
 <section class="view band" id="v-deaths"><div class="wrap">
@@ -628,7 +634,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 })();
 
 /* ---- Game review frame height (Shadow, 2026-12-07): the review page reports its height */
-addEventListener('message',e=>{const h=e.data&&e.data.zyGrH,f=document.getElementById('grFrame');if(h&&f&&Math.abs(f.offsetHeight-h)>4)f.style.height=h+'px'});
+addEventListener('message',e=>{const h=e.data&&e.data.zyGrH,f=document.getElementById('grFrame');if(h&&f&&Math.abs(f.offsetHeight-h)>4)f.style.height=h+'px';const m=e.data&&e.data.zyHmH,g=document.getElementById('hmFrame');if(m&&g&&Math.abs(g.offsetHeight-m)>4)g.style.height=m+'px'});
 </script>
 <script>
 {let POOLC=[['Zyra','Main','#b8f29a','Your main from here on: the mage support your Yi wins most with.']];
@@ -947,4 +953,4 @@ addEventListener('message',e=>{const h=e.data&&e.data.zyGrH,f=document.getElemen
   el.innerHTML=`<div class="pfs-k">Profile</div><div class="pfs-list">${L.map(p=>`<button class="pfs${p.id===CUR?' on':''}" data-id="${esc(p.id)}" title="${esc(p.id)}"><img src="assets/champ/${ckey(p.main)}.png" alt=""><span>${esc(p.name)}<small>#${esc(p.tag)}</small></span></button>`).join('')}<button class="pfs add" id="pfsAdd" title="Add an account">＋</button></div><div class="pfs-help" id="pfsHelp" hidden>Send Shadow the account's Riot ID (like <b>Name#TAG</b>). Shadow pulls its last 100 ranked games and adds it here.</div>`;}
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',apply);else apply();
 })();
-</script><script src="sprig.js?v=1207i"></script><script src="grade.js?v=1207k"></script><script src="guide.js?v=1207c"></script><script src="board.js?v=1207f"></script><script src="drills.js?v=1207a"></script><script src="sboard.js?v=1207t"></script><script src="tools.js?v=1207a"></script><script src="ztools.js?v=1207e"></script></body></html>
+</script><script src="sprig.js?v=1207j"></script><script src="grade.js?v=1207k"></script><script src="guide.js?v=1207c"></script><script src="board.js?v=1207f"></script><script src="drills.js?v=1207a"></script><script src="sboard.js?v=1207t"></script><script src="tools.js?v=1207a"></script><script src="ztools.js?v=1207e"></script></body></html>

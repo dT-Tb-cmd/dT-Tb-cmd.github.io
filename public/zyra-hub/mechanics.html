@@ -1,0 +1,159 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Zyra Hub
+  File:         duo\zyra-hub\mechanics.html
+  Made by:      Shadow (Claude), for TJ and WardTaxEvasion
+  Last edited:  2026-12-07 by Shadow (v1)
+  What it does: Zyra Hidden Mechanics Lab, the Zyra version of the Yi Hub's
+                lab: a Practice Tool test sheet. Each card is one mechanic the
+                LoL Wiki describes (seeds, plants, ult, runes/items), with what
+                to buy, the steps, and what to look for. You mark it CONFIRMED,
+                CHANGED (write what you saw) or BROKEN; marks are kept on this
+                device, and "Copy results" puts them on the clipboard to send.
+                Claims come from the wiki's Zyra page; the game beats the wiki.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zyra Hidden Mechanics Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b09;--panel:#0f1712;--panel2:#152019;--line:#22302a;--text:#e6efe2;--dim:#93a79a;--g:#b8f29a;--t:#5fd6c8;--pk:#f04fc0;--ok:#3ed492;--ch:#ffb35c;--br:#ff6b70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#070b09 75%,#070b0900);padding:18px 20px}
+h1{font:800 32px/1 "Barlow Condensed",sans-serif;margin:0;letter-spacing:.02em;color:var(--g);text-shadow:0 0 18px #b8f29a55}
+.sub{color:var(--dim);font-size:13px;margin-top:4px}
+.bar{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:200px;height:12px;background:var(--panel2);border-radius:7px;overflow:hidden;display:flex;box-shadow:inset 0 0 0 1px #ffffff10}.prog span{height:100%}
+.counts{font:700 16px "Barlow Condensed",sans-serif;display:flex;gap:14px}.counts b{font-size:20px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button,.cp{background:var(--panel2);border:1.5px solid var(--line);color:var(--dim);padding:5px 11px;border-radius:999px;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.06em;cursor:pointer}
+.filters button.on{color:#07110a;background:var(--g);border-color:var(--g);box-shadow:0 0 10px #b8f29a55}.cp{border-color:var(--g);color:var(--g)}.cp:hover{background:var(--g);color:#07110a}
+.setup{margin:0 20px 16px;padding:12px 14px;background:color-mix(in srgb,var(--g) 7%,#0d1218);border:2px solid var(--g);border-radius:14px;font-size:14px;box-shadow:0 0 16px #b8f29a22}
+.setup b{color:var(--g)}
+kbd{background:#1b2a20;border:1px solid #33503d;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font:700 13px "Barlow Condensed",sans-serif;color:var(--text)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;padding:0 20px 30px}
+.card{--k:#2b4033;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 9%,#10151c),#0e1319);border:2px solid color-mix(in srgb,var(--k) 70%,transparent);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 0 16px color-mix(in srgb,var(--k) 20%,transparent)}
+.card[data-s=ok]{--k:var(--ok)}.card[data-s=changed]{--k:var(--ch)}.card[data-s=broken]{--k:var(--br)}
+.top{display:flex;align-items:center;gap:10px}.num{font:800 24px "Barlow Condensed",sans-serif;color:var(--g);width:30px}
+.tag{font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.1em;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor}
+.tag.P{color:#c9a7ff}.tag.Q{color:#5fb3ff}.tag.W{color:var(--g)}.tag.E{color:var(--ch)}.tag.R{color:var(--pk)}.tag.U{color:#ffd76a}
+.star{margin-left:auto;font:800 11px "Barlow Condensed",sans-serif;color:var(--pk);letter-spacing:.1em}
+h2{font:800 21px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.claim{font-size:14px}.lbl{font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--g);margin-bottom:2px}
+.buy{font-size:13px;color:#c9d1dc}ol{margin:0;padding-left:20px;font-size:13.5px}li{margin:2px 0}
+.look{padding:8px 10px;border-radius:10px;border:1.5px solid var(--t);background:color-mix(in srgb,var(--t) 8%,transparent);font-size:13.5px}
+.need{font-size:12.5px;color:var(--ch)}
+.st{display:flex;gap:6px;flex-wrap:wrap}.st button{flex:1;border:1.5px solid var(--line);background:#0b1015;color:var(--dim);border-radius:10px;padding:6px 0;font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.08em;cursor:pointer}
+.st button[data-v=ok].on{background:var(--ok);border-color:var(--ok);color:#07110a}.st button[data-v=changed].on{background:var(--ch);border-color:var(--ch);color:#160b02}.st button[data-v=broken].on{background:var(--br);border-color:var(--br);color:#160206}
+textarea{width:100%;min-height:52px;background:#0b1015;border:1.5px solid var(--line);border-radius:10px;color:var(--text);font:13px Inter,sans-serif;padding:7px 9px;resize:vertical}
+footer{padding:0 20px 40px;color:var(--dim);font-size:13px}footer a{color:var(--g)}
+</style></head><body>
+<header>
+ <h1>ZYRA HIDDEN MECHANICS LAB</h1>
+ <div class="sub">Practice Tool test sheet · do the inputs, mark what the game really did, then copy the results and send them over</div>
+ <div class="bar"><div class="prog" id="prog"></div>
+  <div class="counts"><span style="color:var(--ok)"><b id="cOk">0</b> confirmed</span><span style="color:var(--ch)"><b id="cCh">0</b> changed</span><span style="color:var(--br)"><b id="cBr">0</b> broken</span><span style="color:var(--dim)"><b id="cLeft">0</b> left</span></div>
+  <div class="filters" id="filters"><button data-f="all" class="on">ALL</button><button data-f="P">PASSIVE</button><button data-f="Q">Q</button><button data-f="W">W</button><button data-f="E">E</button><button data-f="R">R</button><button data-f="U">RUNES &amp; ITEMS</button><button data-f="todo">TO DO</button></div>
+  <button class="cp" id="copy">Copy results</button></div>
+</header>
+<div class="setup"><b>Before you start:</b> Practice Tool → Zyra. Turn on <b>Unlimited gold</b>. Leave <b>No cooldowns</b> ON unless a card says ⏱ OFF. Spawn 1–2 <b>target dummies</b> in an open part of a lane, and record your screen if you can (Win + Alt + R on Windows) so anything odd can be checked frame by frame.
+ <div style="margin-top:6px">Keys used below: <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd> = your Zyra spells. Seeds = the little green pods on the ground; plants = what a seed grows into when Q or E hits it.</div></div>
+<main id="grid"></main>
+<footer>What each card expects comes from the community wiki's Zyra page (patch history up to V25.16). Numbers can move with patches: if the game does something different, mark it <b style="color:var(--ch)">CHANGED</b> and write what you saw. That's the point of the lab.
+ Source: <a href="https://wiki.leagueoflegends.com/en-us/Zyra" target="_blank" rel="noopener">LoL Wiki – Zyra</a></footer>
+<script>
+const TESTS=[
+ {id:"p-timer",ab:"P",star:true,title:"Free seeds on a timer",
+  claim:"Garden of Thorns drops 1 or 2 seeds near you on its own, every ~13.6 s at level 1 down to ~9 s at level 18, up to 900 units away.",
+  buy:"Nothing. ⏱ No cooldowns OFF.",
+  steps:["Level 1, stand still in lane, no spells.","Count seconds between new seeds for a minute (or watch the passive icon).","Set level 18 and time it again."],
+  look:"About 13–14 s between drops at level 1 and about 9 s at 18, sometimes 2 seeds at once."},
+ {id:"p-cap",ab:"P",title:"8-seed limit, W seeds win",
+  claim:"You can have at most 8 seeds out. Your W seeds take priority over the free passive ones.",
+  buy:"Nothing. ⏱ No cooldowns ON.",
+  steps:["Spam W around you until the ground is full.","Count the seeds.","Keep pressing W and watch which seeds disappear."],
+  look:"It stops at 8. New W seeds push out the passive seeds first, not your other W seeds."},
+ {id:"p-brush",ab:"P",title:"No free seeds while you hide in brush",
+  claim:"Seeds can land in brush but never on walls, and the passive stops planting while you are hidden in brush (unless an enemy ward sees you).",
+  buy:"Nothing.",
+  steps:["Stand inside a lane bush for 30 s.","Step out and stand next to the bush for 30 s.","Note where seeds land: any on walls?"],
+  look:"No passive seeds while hidden; they start again once you step out. None land on walls."},
+ {id:"p-sight",ab:"P",title:"Seeds give a flash of vision",
+  claim:"Passive seeds give 1 second of sight where they land. W seeds give sight that shrinks after 1 second.",
+  buy:"Nothing.",
+  steps:["W a seed into a bush you can't see into.","Watch the fog where it lands.","Compare with a passive seed landing in fog."],
+  look:"A short reveal around each seed. The W one starts bigger and shrinks."},
+ {id:"w-charges",ab:"W",star:true,title:"Two charges, 18 → 10 s recharge",
+  claim:"Rampant Growth holds 2 seed charges, and each recharges in 18/16/14/12/10 s by W rank. W range is 850.",
+  buy:"Nothing. ⏱ No cooldowns OFF.",
+  steps:["Max W (rank 5). Use both charges.","Time how long until one charge comes back.","Rank 1 W: do the same."],
+  look:"About 10 s per charge at rank 5, 18 s at rank 1, and never more than 2 stored."},
+ {id:"w-kills",ab:"W",star:true,title:"Kills refill seeds",
+  claim:"Every enemy you kill fills 35% of a W charge. Big monsters and champion takedowns fill a whole one.",
+  buy:"Nothing. ⏱ No cooldowns OFF.",
+  steps:["Use both W charges.","Last-hit 3 minions right away (or kill a large jungle monster).","Look at the W charge timer."],
+  look:"3 minion kills ≈ one charge back early. A large monster gives a full charge at once."},
+ {id:"w-reveal",ab:"W",title:"Stepping on a W seed reveals them",
+  claim:"Enemy champions can stomp a W seed after 1.5 s, and doing it reveals them for 2 s. Passive seeds can be stomped after 1 s.",
+  buy:"Nothing.",need:"Needs a second player (a custom game with TJ): the Practice Tool has no enemy champions that walk.",
+  steps:["W a seed in the river.","Have the other player walk over it straight away, then again after 2 s.","Watch if their champion is revealed."],
+  look:"Instant stomp does nothing; after 1.5 s it pops and they're visible for 2 s."},
+ {id:"q-spitter",ab:"Q",title:"Q on a seed = Thorn Spitter",
+  claim:"Deadly Spines hitting a seed grows a Thorn Spitter (ranged plant) that lives 8 s.",
+  buy:"Nothing.",
+  steps:["W a seed next to a dummy.","Q so the area covers the seed and the dummy.","Count how long the plant shoots."],
+  look:"A spitter appears and shoots the dummy for about 8 s."},
+ {id:"e-lasher",ab:"E",title:"E on a seed = Vine Lasher (slows)",
+  claim:"Grasping Roots hitting a seed grows a Vine Lasher (8 s). Each lash slows 30% for 2 s and stacks to 60%.",
+  buy:"Nothing.",
+  steps:["W two seeds next to a dummy.","E through both seeds and the dummy.","Look at the dummy's slow icon / move speed."],
+  look:"Two lashers; the slow reads 30% after one lash and 60% when both have hit."},
+ {id:"q-half",ab:"Q",star:true,title:"Second plant on the same target hits for half",
+  claim:"Only the first plant to hit a target does full damage. Every other plant hitting that same target does 50%.",
+  buy:"Nothing.",
+  steps:["Grow ONE spitter on a dummy, note its damage number.","Grow THREE spitters on the same dummy.","Compare the numbers."],
+  look:"With 3 plants, one shows the full number and the other two show about half."},
+ {id:"p-snapshot",ab:"P",title:"Plants keep their birth stats",
+  claim:"A plant doesn't get stronger if you level up or gain AP while it's alive. It keeps the damage it was born with.",
+  buy:"Have Rabadon's Deathcap ready in the shop (unlimited gold).",
+  steps:["Grow a spitter on a dummy near the fountain, note its damage.","While it's alive, buy Rabadon's (or level up with the Practice Tool).","Watch its next shots, then grow a new plant."],
+  look:"The old plant's numbers stay the same; only the new plant hits harder."},
+ {id:"p-monster",ab:"P",title:"Plants shred jungle camps",
+  claim:"Plants do 50–100 bonus damage (by level) to normal jungle monsters. Not dragon, Baron or other epic monsters.",
+  buy:"Nothing.",
+  steps:["Grow a spitter on a dummy, note its damage.","Grow one on Krugs or Raptors at the same level.","Try one on Drake."],
+  look:"Bigger numbers on the camp than on the dummy; Drake gets the normal number."},
+ {id:"r-plants",ab:"R",star:true,title:"Ult supercharges plants",
+  claim:"Stranglethorns over plants gives them +50% health, makes them 25% bigger, and they attack in bursts of 2 shots (75% damage each = 150% per burst).",
+  buy:"Nothing. Level 6+.",
+  steps:["Grow 2 spitters on a dummy.","R on top of them.","Compare plant size and the damage numbers before and after."],
+  look:"Plants grow, fire twice per attack, and each shot shows ~75% of the old number."},
+ {id:"u-conq",ab:"U",title:"Vine Lashers stack Conqueror fast",
+  claim:"Each Vine Lasher hit gives 2 Conqueror stacks (1 for Electrocute and Phase Rush).",
+  buy:"Runes: Conqueror keystone (just for the test).",
+  steps:["Out of combat, Conqueror at 0.","W one seed next to the dummy, E it.","Watch the Conqueror counter after one lash."],
+  look:"+2 stacks per lash, so a couple of lashers fill Conqueror almost at once."},
+ {id:"u-liandry",ab:"U",star:true,title:"Do plants apply Liandry's burn?",
+  claim:"Riot changed pets to trigger 'on ability hit' effects. If that holds for Zyra's plants, their hits should apply item burns like Liandry's Torment.",
+  buy:"Liandry's Torment. Don't hit the dummy yourself.",
+  steps:["Grow one spitter on a dummy without any of your own spells touching the dummy.","Watch for the Liandry's burn icon and orange tick numbers.","Repeat with Rylai's: does the plant slow the dummy?"],
+  look:"Write down which items the plant applied (burn / slow / neither). This one isn't settled on the wiki, so your test is the answer."}
+];
+const K='zyhub-hm',st=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}})();let F='all';
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function count(){const v=TESTS.map(t=>(st[t.id]||{}).s),n=TESTS.length,c=x=>v.filter(y=>y===x).length;
+ document.getElementById('cOk').textContent=c('ok');document.getElementById('cCh').textContent=c('changed');document.getElementById('cBr').textContent=c('broken');document.getElementById('cLeft').textContent=n-c('ok')-c('changed')-c('broken');
+ document.getElementById('prog').innerHTML=[['ok','var(--ok)'],['changed','var(--ch)'],['broken','var(--br)']].map(([k,col])=>`<span style="width:${100*c(k)/n}%;background:${col}"></span>`).join('');}
+function draw(){const g=document.getElementById('grid');
+ g.innerHTML=TESTS.map((t,i)=>({t,i})).filter(({t})=>F==='all'||(F==='todo'?!(st[t.id]||{}).s:t.ab===F)).map(({t,i})=>{const r=st[t.id]||{};
+  return `<div class="card" data-s="${r.s||''}" data-id="${t.id}"><div class="top"><span class="num">${i+1}</span><span class="tag ${t.ab}">${t.ab==='U'?'RUNES/ITEMS':t.ab==='P'?'PASSIVE':t.ab}</span>${t.star?'<span class="star">★ BIG ONE</span>':''}</div>
+  <h2>${t.title}</h2><div class="claim">${t.claim}</div><div class="buy"><span class="lbl">SET UP</span><br>${t.buy}</div>${t.need?`<div class="need">⚠ ${t.need}</div>`:''}
+  <div><div class="lbl">DO THIS</div><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div><div class="look"><div class="lbl" style="color:var(--t)">LOOK FOR</div>${t.look}</div>
+  <div class="st">${[['ok','CONFIRMED'],['changed','CHANGED'],['broken','BROKEN']].map(([v,l])=>`<button data-v="${v}" class="${r.s===v?'on':''}">${l}</button>`).join('')}</div>
+  <textarea placeholder="What did you see? (numbers, timings…)">${(r.n||'').replace(/</g,'&lt;')}</textarea></div>`}).join('');
+ g.querySelectorAll('.card').forEach(c=>{const id=c.dataset.id;c.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{st[id]=st[id]||{};st[id].s=st[id].s===b.dataset.v?'':b.dataset.v;save();draw();count();});
+  c.querySelector('textarea').oninput=e=>{st[id]=st[id]||{};st[id].n=e.target.value;save();};});}
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));draw();});
+document.getElementById('copy').onclick=()=>{const t='Zyra Hidden Mechanics Lab results\n'+TESTS.map((x,i)=>{const r=st[x.id]||{};return `${i+1}. ${x.title}: ${(r.s||'not tested').toUpperCase()}${r.n?' | '+r.n:''}`}).join('\n');
+ try{navigator.clipboard.writeText(t);document.getElementById('copy').textContent='Copied ✓';setTimeout(()=>document.getElementById('copy').textContent='Copy results',1500)}catch(e){prompt('Copy this:',t)}};
+draw();count();
+setInterval(()=>{try{parent.postMessage({zyHmH:document.documentElement.scrollHeight},'*')}catch(e){}},700);
+</script></body></html>

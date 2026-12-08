@@ -253,12 +253,12 @@
       { sel: '#otCmp', pose: 'point', say: `You next to <b>Bronze</b>, Plat II and the <b>best Zyras</b> on the same numbers. Teal means one-trick level, red means below your elo.` },
       { sel: '#otList', pose: 'thumbs', say: `The one-tricks themselves. Watch how often they ward and how few times they die.` } ],
     'game-review': [
-      { sel: '#glist', pose: 'point', say: `Every support game you played. A tick means you hit the rule.` },
-      { sel: '#rvbox', pose: 'point', say: `The review: did you hit both rules, what went right, what to fix, and where you died on the map.` } ],
+      { sel: '#grFrame', pose: 'point', say: `Game review, laid out like TJ's: your habits, then pick a game for the win-chance line, the 3 biggest swings, and how you did next to elite supports. Hit <b>▶ Sprig: run down this game</b> and I'll walk you through it.` } ],
+    mechanics: [ { sel: '#hmFrame', pose: 'point', say: `The <b>Hidden mechanics lab</b>: hidden rules of your seeds and plants to test in the Practice Tool. Do each card, mark it confirmed, changed or broken, then hit <b>Copy results</b> and send them over.` } ],
     deaths: [ { sel: '.dmap', pose: 'point', say: `Every death on one map. Yellow is before 15 minutes. Where the dots bunch up is where you face-check: send a seed in first.` } ]
   };
-  const ORDER = ['profile', 'call-sheet', 'vision', 'protocol', 'kit', 'why', 'one-tricks', 'game-review', 'deaths'];
-  const NAMES = { profile: 'Profile', 'call-sheet': 'Call sheet', vision: 'Vision clock', protocol: 'Duo protocol', kit: 'Zyra kit', why: 'Why Zyra', 'one-tricks': 'Elite one-tricks', 'game-review': 'Game review', deaths: 'Death map' };
+  const ORDER = ['profile', 'call-sheet', 'vision', 'protocol', 'kit', 'why', 'mechanics', 'one-tricks', 'game-review', 'deaths'];
+  const NAMES = { profile: 'Profile', 'call-sheet': 'Call sheet', vision: 'Vision clock', protocol: 'Duo protocol', kit: 'Zyra kit', why: 'Why Zyra', 'one-tricks': 'Elite one-tricks', 'game-review': 'Game review', deaths: 'Death map', mechanics: 'Hidden mechanics lab' };
 
 
   /* ---------------- deep notes (like Wuju's NOTES): what it measures, where the number comes from, why it matters, the trap, what to do ---------------- */
