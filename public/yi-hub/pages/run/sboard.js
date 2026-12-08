@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v11: forecast box restyled; v10: How-to-do-it steps open the trainer with the target loaded; v9: vs AI drills; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v12: improvement tracker + what-wins tiles restyled; v11: forecast box restyled; v10: How-to-do-it steps open the trainer with the target loaded; v9: vs AI drills; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -210,6 +210,22 @@
   #fcBox.fcUp .fr>b em{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1.5px solid #3ed492;color:#3ed492;font-style:normal;font-weight:800;font-size:12px}
   #fcBox.fcUp .fr.all{padding:6px 8px;border-radius:10px;border:1.5px solid ${C}66;background:${C}0f}
   #fcBox.fcUp .fr.all>b{color:${C};font-size:15px}
+  /* improvement tracker + what-wins tiles in the card style (TJ, Dec 7) */
+  #impBox.imUp{border:2px solid ${C}!important;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,${C} 6%,#10151c),#0e1319)!important;box-shadow:0 0 0 1px ${C}33,0 8px 26px ${C}1f}
+  #impBox.imUp .imp-w>div>b{font-size:30px!important;text-shadow:0 0 12px currentColor}
+  #impBox.imUp .lg{border:2px solid var(--lgc,#2a3442)!important;border-radius:14px;box-shadow:0 0 14px color-mix(in srgb,var(--lgc,#000) 25%,transparent)}
+  #impBox.imUp .lg-r span{border-width:2px!important;font-weight:700;box-shadow:0 0 10px color-mix(in srgb,currentColor 30%,transparent)}
+  #impBox.imUp .ig{border:2px solid var(--ic,#2a3442)!important;border-left-width:2px!important;border-radius:14px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--ic,#2a3442) 11%,#121a22),#0f141b)!important;box-shadow:0 0 16px color-mix(in srgb,var(--ic,#000) 22%,transparent)}
+  #impBox.imUp .ig .iv b{color:var(--ic)!important;text-shadow:0 0 10px color-mix(in srgb,var(--ic) 40%,transparent)}
+  #impBox.imUp .ig .iv b.t{color:#fff!important;padding:0 8px;border-radius:999px;border:1.5px solid ${C};text-shadow:none}
+  #impBox.imUp .ig .gbt{height:12px!important;border-radius:6px!important}
+  #impBox.imUp .ig .gbf{border-radius:6px;box-shadow:0 0 10px var(--ic)}
+  #impBox.imUp .ig .gbs b{display:inline-block;padding:1px 9px;border-radius:999px;border:1.5px solid var(--ic);color:var(--ic)!important;background:color-mix(in srgb,var(--ic) 12%,transparent)}
+  #impBox.imUp .ig.top{box-shadow:0 0 0 1px var(--ic),0 0 24px color-mix(in srgb,var(--ic) 45%,transparent)!important}
+  #impBox.imUp .ig.top .ih h4::after{content:" ★";color:var(--ic)}
+  #wwTiles.wwUp>div{border:2px solid ${C}66!important;border-radius:14px!important;background:linear-gradient(180deg,color-mix(in srgb,${C} 9%,#10151c),#0f141b)!important;box-shadow:0 0 14px ${C}22}
+  #wwTiles.wwUp>div>b{color:${C}!important;text-shadow:0 0 12px ${C}88}
+  #wwTiles.wwUp>div>em{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:999px;border:1.5px solid ${RED};color:${RED}!important;background:color-mix(in srgb,${RED} 10%,transparent);font-style:normal;font-weight:700}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
   @media (max-width:760px){.sbArr{display:none}.sbG{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}`;
   const stE = document.createElement('style'); stE.textContent = css; document.head.appendChild(stE);
@@ -450,6 +466,17 @@
       <div class="sub">Your forecast win rate as you play now, and with every fix below. The biggest single one: <b>${esc((best && best.n) || '')}</b> (+${best ? best.d.toFixed(1) : 0}). These are perfect-game what-ifs; your lever in the box above is the realistic first step toward them.</div>`;
     el.insertBefore(hero, el.querySelector('h3').nextSibling);
   }
+  function upgradeImp() {
+    const w = document.getElementById('wwTiles'); if (w && w.children.length) w.classList.add('wwUp');
+    const b = document.getElementById('impBox'); if (!b || !b.querySelector('.ig')) return; b.classList.add('imUp');
+    b.querySelectorAll('.ig').forEach(g => { const t = ((g.querySelector('.gbs') || {}).textContent || '').toLowerCase();
+      const k = /target (hit|met|reached)|on target|at target|goal hit/.test(t) ? 'top' : /better/.test(t) ? 'up' : /worse/.test(t) ? 'down' : 'flat';
+      if (g.dataset.ik === k) return; g.dataset.ik = k; g.classList.toggle('top', k === 'top');
+      g.style.setProperty('--ic', k === 'top' ? C : k === 'up' ? '#3ed492' : k === 'down' ? RED : '#8d97a6'); });
+    const lg = b.querySelector('.lg'); if (lg) { const no = lg.querySelectorAll('.lg-r .no').length, ok = lg.querySelectorAll('.lg-r .ok').length; lg.style.setProperty('--lgc', no === 0 && ok ? '#3ed492' : ok >= no ? C : RED); }
+    const W = b.querySelectorAll('.imp-w>div>b'); if (W.length >= 2) { const a = parseFloat(W[0].textContent), z = parseFloat(W[1].textContent); if (!isNaN(a) && !isNaN(z)) W[1].style.color = z > a ? '#3ed492' : z < a ? RED : '#c9d1dc'; }
+  }
+  setInterval(upgradeImp, 1000);
   setInterval(upgradeFc, 900);
   setInterval(upgradeLead, 900); setInterval(() => { if (document.getElementById('sbWrap') && !document.getElementById('sbDrills')) drills(); }, 1000);
   function show(v) {
