@@ -104,7 +104,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const KIND={hunted:'Caught',facecheck:'Ran into them',fight:'Lost a fight',overstay:'Stayed too long'};
 let GAMES=[],G=null,MI=0,ANG=0,A=null,CUES=[],CI=-1,AUTO=true,VIDS=[],VINFO={};
-const CATS=[['review','Wuju reviews','r'],['play','The Play','h'],['clear','First clears','c'],['roast','Death roasts','d'],['replay','Narrated replays','v']];
+const CATS=[['review','Wuju reviews','r'],['play','The Play','h'],['clear','First clears','c'],['roast','Death roasts','d'],['replay','Narrated replays','v'],['trailer','Trailers & tours','v']];
 function vcat(v){const c=v.cat||(/^wuju_/.test(v.id)?'review':/^clear_/.test(v.id)?'clear':/^play_/.test(v.id)&&v.kind==='short'?'play':'replay');const f=CATS.find(x=>x[0]===c)||CATS[4];return{c,n:f[1],k:f[2]}}
 
 // ---- build the show list: every game that has at least one clip -------------

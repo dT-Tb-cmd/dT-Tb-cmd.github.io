@@ -7,6 +7,31 @@
  },
  "videos": [
   {
+   "id": "wuju_way",
+   "kind": "long",
+   "cat": "trailer",
+   "title": "The Wuju Way: An AI Coach That Reviews Every Game and Makes the Videos For You",
+   "file": "long/the_wuju_way.mp4",
+   "upload": "../local_clips/upload/the_wuju_way.mp4",
+   "poster": "long/the_wuju_way.jpg",
+   "length": "5:37",
+   "voice": "Kokoro stand-in (swap to Wuju Master when ElevenLabs credits are back)",
+   "desc": "A tour of the dojo: everything the Yi Hub does for a Master Yi jungler.\n\n0:00 Intro\n0:29 Coaching\n1:03 Live game\n1:50 Post-game\n2:35 Training\n3:19 Scaling + econ\n4:03 The videos\n5:18 Outro\n\nSubtitles: turn on CC.\n#leagueoflegends #masteryi #jungle #coaching",
+   "tags": [
+    "league of legends",
+    "master yi",
+    "league coaching",
+    "ai coach",
+    "jungle guide",
+    "league tools",
+    "wuju"
+   ],
+   "captions": "long/the_wuju_way.srt",
+   "captions_vtt": "long/the_wuju_way.vtt",
+   "status": "ready",
+   "note": "Channel trailer. Upload only after TJ says go."
+  },
+  {
    "id": "wuju_ep1",
    "kind": "long",
    "title": "Coach Roasts My Master Yi: 18 Kills, 7 Dumb Deaths | Wuju Reviews Ep. 1",
