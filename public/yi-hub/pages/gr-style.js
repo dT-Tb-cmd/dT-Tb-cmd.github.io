@@ -45,7 +45,48 @@
   .spTab:hover,.spTab.on{background:${C};color:#07090c}
   .spEx{margin:0 0 10px;padding:9px 11px;border:1.5px dashed ${C};border-radius:10px;background:#0d1a12;font-size:13.5px;color:#dfeedd}
   .spEx b{color:${C}}
-  .card,.head{position:relative}`;
+  .card,.head{position:relative}
+  /* v2: every section graded like the profile (TJ, Dec 7) */
+  .mo{position:relative;border:2px solid var(--mc,${C}44)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--mc,${C}) 9%,#10151c),#0e1319)!important;box-shadow:0 0 16px color-mix(in srgb,var(--mc,${C}) 22%,transparent)}
+  .mo:has(h4 .pos){--mc:${UP}}.mo:has(h4 .neg){--mc:${RED}}
+  .mo h4{font-size:19px!important}.mo h4 span{display:inline-block;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;background:color-mix(in srgb,currentColor 12%,transparent);text-shadow:0 0 8px currentColor}
+  .mo .lbl{color:${C}!important;opacity:.85}
+  .mo .root{border-left:4px solid var(--mc,#ffb35c)!important;background:color-mix(in srgb,var(--mc,#ffb35c) 10%,#141b22)!important;border-radius:0 10px 10px 0!important}
+  .mo .root b{color:#fff}
+  .it{border:1.5px solid #ffffff10;border-radius:10px;padding:7px 10px!important;margin:5px 0;border-bottom:1.5px solid #ffffff10!important}
+  .it:has(.v.pos:nth-child(2)){border-color:${UP}66;background:color-mix(in srgb,${UP} 6%,transparent);box-shadow:0 0 10px ${UP}1f}
+  .it:has(.v.neg:nth-child(2)){border-color:${RED}66;background:color-mix(in srgb,${RED} 6%,transparent);box-shadow:0 0 10px ${RED}1f}
+  .it .v.pos,.it .v.neg{justify-self:end;padding:1px 9px;border-radius:999px;border:1.5px solid currentColor;background:color-mix(in srgb,currentColor 12%,transparent)}
+  table{border-collapse:separate!important;border-spacing:0 4px!important}
+  td,th{border-bottom:0!important}
+  tr:has(td){background:#ffffff06}tr:has(td)>td:first-child{border-radius:8px 0 0 8px;border-left:3px solid #ffffff18}tr:has(td)>td:last-child{border-radius:0 8px 8px 0}
+  tr:has(td.pos)>td{background:color-mix(in srgb,${UP} 7%,transparent)}tr:has(td.pos)>td:first-child{border-left-color:${UP}}
+  tr:has(td.neg)>td{background:color-mix(in srgb,${RED} 7%,transparent)}tr:has(td.neg)>td:first-child{border-left-color:${RED}}
+  td.pos,td.neg{font-size:15px}
+  th{color:${C}!important;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+  .find ol{list-style:none;padding:0!important;counter-reset:f}
+  .find li{counter-increment:f;position:relative;padding:9px 12px 9px 40px;margin:6px 0!important;border:1.5px solid var(--fc,#272b38);border-radius:12px;background:color-mix(in srgb,var(--fc,#272b38) 8%,#10161d);box-shadow:0 0 12px color-mix(in srgb,var(--fc,#000) 18%,transparent)}
+  .find li::before{content:counter(f);position:absolute;left:11px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--fc);color:#07090c;font:800 12px/20px var(--mono,monospace);text-align:center}
+  .good li{list-style:none;margin:5px 0!important;padding:7px 12px;border:1.5px solid ${UP}66;border-radius:10px;background:color-mix(in srgb,${UP} 7%,transparent)}.good ul{padding:0}.good li::before{content:"✓ ";color:${UP};font-weight:800}
+  .items div{border:1.5px solid ${C}55!important;border-radius:10px!important;box-shadow:0 0 10px ${C}1f;background:color-mix(in srgb,${C} 6%,#141b22)!important}
+  .items small{color:${C}!important}
+  .tags span{border-color:${RED}55!important;background:color-mix(in srgb,${RED} 7%,transparent)!important}
+  .ir{border:1.5px solid #ffffff10!important;border-radius:10px;padding:8px 10px!important;margin:6px 0}
+  .ir:has(.dn){border-color:${RED}55!important}.ir:has(.up){border-color:${UP}55!important}
+  .ia span{border:1px solid #ffb35c66}
+  .lv div{box-shadow:inset 0 -2px 0 #ffffff14;font-size:14px!important}.lv .late{box-shadow:0 0 10px ${RED}88}
+  .bar b{color:#e6efe2}.bar span{font-weight:700!important}
+  .card:not(#cDmg) .bar:not(.low) .t i{background:linear-gradient(90deg,color-mix(in srgb,${C} 60%,#000),${C})!important}
+  .bar.low .t i{background:linear-gradient(90deg,#7a2a30,${RED})!important}
+  .bar.low span{color:${RED}!important}
+  #cDeaths p b{display:inline-block;padding:2px 10px;margin:2px;border-radius:999px;border:1.5px solid ${RED};color:${RED};background:color-mix(in srgb,${RED} 10%,transparent);text-shadow:0 0 8px ${RED}66}
+  .ld{border-radius:12px!important;border:1.5px solid ${C}55!important}
+  .ld b{font-size:16px}
+  .scSay,.iw{border-style:solid!important;border-width:1.5px!important}
+  #cScale .scb button.on,.pick button.on,.games button.on{border-color:${C}!important;color:#fff!important;background:color-mix(in srgb,${C} 18%,#0b1016)!important;box-shadow:0 0 10px ${C}55}
+  .pick select{border:1.5px solid ${C}66!important}
+  .tk{border-width:2px!important;box-shadow:0 0 14px ${C}2e}
+  .mo .tg button.on{box-shadow:0 0 10px #ffb35c66}`;
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
 
   const ST = { 'LOCKED': C, 'SOLID': ZY ? '#5fd6c8' : '#3fe0c8', 'CLIMBING': UP, 'SLIPPING': RED, 'WORK': RED, 'NOT': '#5d6876' };
