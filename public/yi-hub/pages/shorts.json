@@ -1,0 +1,145 @@
+{
+ "_about": "Yi Hub Shorts studio list. Project: Yi Hub. File: pages/shorts.json. Made by: Shadow. Last edited 2026-12-08. Every video made for YouTube (cat: review/play/clear/roast/replay; at: game second, -1 = top; games: game info for games outside game-review.json), with title, description, tags and captions. upload = full-quality file for YouTube (PC only, in local_clips, not on the phone app); file = phone-size copy.",
+ "channel": {
+  "name": "Pawel Kuklinski",
+  "handle": "@pawelkuklinski6491",
+  "url": "https://www.youtube.com/@pawelkuklinski6491"
+ },
+ "videos": [
+  {
+   "id": "wuju_ep1",
+   "kind": "long",
+   "title": "Coach Roasts My Master Yi: 18 Kills, 7 Dumb Deaths | Wuju Reviews Ep. 1",
+   "file": "long/wuju_reviews_ep1.mp4",
+   "poster": "long/wuju_reviews_ep1.jpg",
+   "game": "NA1_5694441928",
+   "length": "7:24",
+   "voice": "Kokoro stand-in (swap to Wuju Master when ElevenLabs credits are back)",
+   "desc": "Coach Wuju breaks down a full Master Yi jungle game: a faster-than-elite first clear, two solo kills on Wukong, Baron... and 5 deaths that all came seconds after getting a kill.\n\n0:00 Cold open\n0:32 The draft\n0:49 First clear\n1:51 Early game\n2:38 The deaths (paused and broken down)\n5:46 The big play\n6:21 The finish\n6:41 Report card\n\nSubtitles: turn on CC.\n#leagueoflegends #masteryi #jungle #coaching",
+   "tags": [
+    "league of legends",
+    "master yi",
+    "master yi jungle",
+    "yi guide",
+    "league coaching",
+    "game review",
+    "jungle tips",
+    "wuju"
+   ],
+   "captions": "long/wuju_reviews_ep1.srt",
+   "captions_vtt": "long/wuju_reviews_ep1.vtt",
+   "status": "ready",
+   "note": "Pilot. Upload only after TJ says go.",
+   "cat": "review",
+   "at": -1,
+   "upload": "../local_clips/upload/wuju_reviews_ep1.mp4"
+  },
+  {
+   "id": "play_5694441928",
+   "kind": "short",
+   "title": "Karma + Ezreal in 7 seconds #MasterYi #Shorts",
+   "file": "shorts/the_play_short.mp4",
+   "poster": "shorts/the_play_short.jpg",
+   "game": "NA1_5694441928",
+   "length": "1:03",
+   "voice": "Kokoro stand-in (swap to Wuju Master when ElevenLabs credits are back)",
+   "desc": "20:04 - Karma goes down. 20:11 - Ezreal solo, shutdown gold. Master Yi jungle, Lethal Tempo. Subtitles: turn on CC.\n\n#leagueoflegends #masteryi #jungle #shorts",
+   "tags": [
+    "league of legends",
+    "master yi",
+    "yi jungle",
+    "lol shorts",
+    "outplay",
+    "double kill"
+   ],
+   "captions": "shorts/the_play_short.srt",
+   "captions_vtt": "shorts/the_play_short.vtt",
+   "status": "ready",
+   "note": "Upload only after TJ says go.",
+   "cat": "play",
+   "at": 1204,
+   "upload": "../local_clips/upload/the_play_short.mp4"
+  },
+  {
+   "id": "clear_5694441928",
+   "kind": "short",
+   "title": "Level 4 before Master-tier Yis | First Clear #Shorts",
+   "file": "shorts/first_clear_short.mp4",
+   "poster": "shorts/first_clear_short.jpg",
+   "game": "NA1_5694441928",
+   "length": "1:22",
+   "voice": "Kokoro stand-in (swap to Wuju Master when ElevenLabs credits are back)",
+   "desc": "Full first clear, explained: level 2 at 1:13, level 4 at 2:48 (elite Yis average 2:56), solo kill on Wukong at 4:06, +955 gold by 6:00. One fix: take W third (Q > E > W > Q). Subtitles: turn on CC.\n\n#leagueoflegends #masteryi #jungle #shorts",
+   "tags": [
+    "league of legends",
+    "master yi",
+    "first clear",
+    "jungle clear",
+    "yi guide",
+    "lol shorts"
+   ],
+   "captions": "shorts/first_clear_short.srt",
+   "captions_vtt": "shorts/first_clear_short.vtt",
+   "status": "ready",
+   "note": "Upload only after TJ says go.",
+   "cat": "clear",
+   "at": 50,
+   "upload": "../local_clips/upload/first_clear_short.mp4"
+  },
+  {
+   "id": "play_5694441928_long",
+   "kind": "long",
+   "title": "The Play: Karma + Ezreal (narrated, full frame)",
+   "file": "clips/NA1_5694441928_1204_play_narrated.mp4",
+   "poster": "",
+   "game": "NA1_5694441928",
+   "length": "1:03",
+   "voice": "Kokoro stand-in",
+   "desc": "Narrated replay of the 20-minute double kill, with rewind and slow motion. 16:9 version for the channel or a future montage.\n\n#leagueoflegends #masteryi",
+   "tags": [
+    "league of legends",
+    "master yi",
+    "outplay",
+    "replay breakdown"
+   ],
+   "captions": "",
+   "captions_vtt": "clips/NA1_5694441928_1204_play_narrated.vtt",
+   "status": "ready",
+   "note": "Best used inside the montage later.",
+   "cat": "replay",
+   "at": 1205
+  }
+ ],
+ "ideas": [
+  {
+   "title": "Yi montage (5-10 min, 16:9)",
+   "what": "Splice the best narrated plays from many games into one long video. Builds up as more plays get made.",
+   "status": "collecting plays"
+  },
+  {
+   "title": "Wuju Master voice swap",
+   "what": "Redo the narration in the Wuju Master voice once ElevenLabs credits reset or get topped up.",
+   "status": "waiting on credits"
+  },
+  {
+   "title": "Clear + Play every new game",
+   "what": "After each game: first clear Short and The Play Short together.",
+   "status": "on"
+  }
+ ],
+ "games": {
+  "NA1_5694441928": {
+   "champ": "Master Yi",
+   "opp": "Wukong",
+   "win": true,
+   "kda": [
+    18,
+    7,
+    7
+   ],
+   "date": "Dec 07",
+   "ts": 1796702013403,
+   "queue": "Normal"
+  }
+ }
+}

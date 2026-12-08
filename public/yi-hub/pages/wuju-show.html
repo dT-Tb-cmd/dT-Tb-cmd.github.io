@@ -3,7 +3,8 @@
   Project:      digital me > Shadow LoL coach app > Yi Hub > Wuju's breakdown
   File:         yi-hub\pages\wuju-show.html
   Made by:      Shadow (Claude), for TJ
-  Last edited:  2026-12-06 by Shadow
+  Last edited:  2026-12-08 by Shadow (videos: each game's Wuju review + Shorts play in its breakdown,
+                and an "All videos" tab with every video by category; data pages/shorts.json)
   What it does: Wuju's own booth. Pick a game; Wuju runs it like a commentary
                 show: the replay clip plays big, Wuju stands beside it and
                 reacts (points, thumbs up, confused, cries at deaths, freaks
@@ -76,11 +77,25 @@ video#v{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .dmap .mp{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#05080c}.dmap .mp img{width:100%;height:100%;opacity:.6;display:block}.dmap svg{position:absolute;inset:0;width:100%;height:100%}
 .dmap .dd{cursor:pointer}.dmap .dd.on circle:first-child{stroke:#fff;stroke-width:1.2}.dl{margin:8px 0 0;padding-left:0;list-style:none;font-size:13px}.dl li{padding:3px 0}.dl li b{display:inline-block;width:18px;color:var(--gold)}.dl small{color:var(--dim)}.dl i{color:#ff9bea;font-style:normal}
 .dim{color:var(--dim);font-size:12px;margin:6px 2px 0}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tabs button{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:999px;padding:8px 16px;font:700 15px var(--disp);letter-spacing:.5px;cursor:pointer}
+.tabs button.on{border-color:var(--pink);color:#fff;background:#ff4fd822;box-shadow:0 0 16px #ff4fd833}
+.tg.r{background:#2a0d2e;color:#ff9bea}.tg.v{background:#10243a;color:#8ec5ff}.tg.c{background:#12261c;color:#7be0a6}
+.stage.vid{--booth:0px;padding-right:0}.stage.vid .booth{display:none}.stage.vid .vbox{border-radius:12px}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.cats button{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:999px;padding:6px 12px;font:700 13px inherit;cursor:pointer}.cats button.on{border-color:var(--gold);color:var(--gold)}
+.vsec h3{font:700 22px var(--disp);color:var(--gold);margin:16px 2px 8px}.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vc{background:var(--sf);border:1px solid var(--ln);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);font:inherit;padding:0}
+.vc:hover{border-color:var(--pink)}.vc .th{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat}.vc.sh .th{aspect-ratio:16/9;background-size:contain}
+.vc .th span{position:absolute;right:6px;bottom:6px;background:#000c;border-radius:5px;padding:1px 6px;font:700 12px var(--disp)}
+.vc .th i{position:absolute;left:6px;top:6px;font:700 11px var(--disp);letter-spacing:1px;padding:2px 6px;border-radius:4px;font-style:normal;background:#ff4fd8;color:#160616}
+.vc .tx{padding:8px 10px}.vc b{display:block;font-weight:700;line-height:1.25}.vc small{color:var(--dim)}
+.vbtn{display:flex;gap:6px;margin-top:6px}.vbtn a{font:700 12px inherit;color:var(--gold);text-decoration:none;border:1px solid #d9a44166;border-radius:999px;padding:3px 9px}
 </style></head><body><div class="wrap">
 <h1>🎙 <span>Wuju's</span> breakdown</h1>
-<div class="sub">Pick a game. Wuju runs it moment by moment: your deaths, your highlights, and what he thinks about all of it.</div>
-<div class="games" id="games"></div>
-<div class="main" id="main"><div class="empty">Loading Wuju's notes…</div></div>
+<div class="sub">Pick a game. Wuju runs it moment by moment: your deaths, your highlights, his full review episode and the Shorts from that game.</div>
+<div class="tabs" id="tabs"><button data-t="show" class="on">🎙 Breakdowns</button><button data-t="all">🎬 All videos</button></div>
+<div id="tShow"><div class="games" id="games"></div>
+<div class="main" id="main"><div class="empty">Loading Wuju's notes…</div></div></div>
+<div id="tAll" hidden></div>
 </div>
 <script src="../assets/mascot/mascot.js?v=1206o" data-mode="show"></script>
 <script>
@@ -88,30 +103,35 @@ const TJ='Remove Scoundrel#NA1',$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const KIND={hunted:'Caught',facecheck:'Ran into them',fight:'Lost a fight',overstay:'Stayed too long'};
-let GAMES=[],G=null,MI=0,ANG=0,A=null,CUES=[],CI=-1,AUTO=true;
+let GAMES=[],G=null,MI=0,ANG=0,A=null,CUES=[],CI=-1,AUTO=true,VIDS=[],VINFO={};
+const CATS=[['review','Wuju reviews','r'],['play','The Play','h'],['clear','First clears','c'],['roast','Death roasts','d'],['replay','Narrated replays','v']];
+function vcat(v){const c=v.cat||(/^wuju_/.test(v.id)?'review':/^clear_/.test(v.id)?'clear':/^play_/.test(v.id)&&v.kind==='short'?'play':'replay');const f=CATS.find(x=>x[0]===c)||CATS[4];return{c,n:f[1],k:f[2]}}
 
 // ---- build the show list: every game that has at least one clip -------------
 async function load(){
   const J=u=>fetch(u).then(r=>r.json()).catch(()=>null);
-  const [PF,HL,GR]=await Promise.all([J('profiles.json'),J('highlights.json'),J('game-review.json')]);
+  const [PF,HL,GR,SV]=await Promise.all([J('profiles.json'),J('highlights.json'),J('game-review.json'),J('shorts.json?t='+Date.now())]);VIDS=(SV&&SV.videos)||[];VINFO=(SV&&SV.games)||{};
   const L=PF?(Array.isArray(PF.profiles)?PF.profiles:Object.values(PF.profiles)):[];const me=L.find(p=>p.id===TJ);
   const by={};const add=(m,o)=>(by[m]=by[m]||[]).push(o);
   (me&&me.rp&&me.rp.deaths||[]).forEach(d=>{const f=d[15];if(!f||typeof f!=='object'||!f.clip)return;const mm=f.clip.match(/(NA1_\d+)_(\d+)/);if(!mm)return;
     const a=f.angles||{},V=[];if(a.narrated)V.push(['🎙 Wuju',a.narrated,a.cc]);V.push(['Overhead',f.clip]);if(a.sh)V.push(['Your shoulder',a.sh]);if(a.kv)V.push(["Killer's view",a.kv]);
     add(mm[1],{t:+mm[2],kind:'d',title:`${KIND[d[7]]||'Death'} to ${d[3]}`,where:d[5],views:V,note:a.narrated?'':'Wuju hasn’t recorded this one yet. His notes show as text.'})});
   (HL&&HL.plays||[]).forEach(p=>{const[mn,sc]=(p.at||'0:0').split(':').map(Number);add(p.match,{t:mn*60+sc,kind:'h',title:p.title,where:p.blurb,views:[['🎙 Wuju',p.clip,p.cc]],kill_at:p.kill_at||[]})});
-  const RV={},TS={};(GR&&GR.games||[]).forEach(g=>{RV[g.id]=g;TS[g.ts]=g.id});
+  // videos made from a game (Wuju review episode, Shorts, narrated replays) sit in that game's breakdown, in game order
+  VIDS.forEach(v=>{if(!v.game)return;const c=vcat(v);add(v.game,{t:v.at!=null?v.at:-1,kind:c.k,title:v.title,where:`${c.n} · ${v.length||''}${v.kind==='short'?' · vertical Short':''}`,views:[[c.k==='r'?'🎙 Wuju review':'🎬 Video',v.file,null,v.captions_vtt]],vid:v.id})});
+  const RV={},TS={};(GR&&GR.games||[]).forEach(g=>{RV[g.id]=g;TS[g.ts]=g.id});Object.entries(VINFO).forEach(([m,r])=>{if(!RV[m])RV[m]=Object.assign({id:m},r)});
   const DM={};(me&&me.rp&&me.rp.deaths||[]).forEach(d=>{const gm=(me.rp.games||[])[d[6]];const m=gm&&TS[gm.t];if(!m)return;const f=d[15]&&typeof d[15]==='object'?d[15]:{};const mm=(f.clip||'').match(/NA1_\d+_(\d+)/);
     (DM[m]=DM[m]||[]).push({t:Math.round(d[0]*60),x:d[1],y:d[2],kind:d[7],killer:d[3],where:d[5],clipT:mm?+mm[1]:null})});
   Object.keys(DM).forEach(m=>{if(!by[m])by[m]=[]});
-  GAMES=Object.entries(by).filter(([m])=>RV[m]).map(([m,list])=>{const r=RV[m];list.sort((a,b)=>a.t-b.t);return{m,list,r,deaths:(DM[m]||[]).sort((a,b)=>a.t-b.t)}}).sort((a,b)=>(b.list.length>0)-(a.list.length>0)||(b.r.ts||0)-(a.r.ts||0)).slice(0,20);
+  GAMES=Object.entries(by).filter(([m])=>RV[m]).map(([m,list])=>{const r=RV[m];list.sort((a,b)=>a.t-b.t);return{m,list,r,deaths:(DM[m]||[]).sort((a,b)=>a.t-b.t)}}).sort((a,b)=>(b.list.some(x=>x.vid))-(a.list.some(x=>x.vid))||(b.list.length>0)-(a.list.length>0)||(b.r.ts||0)-(a.r.ts||0)).slice(0,20);
   if(!GAMES.length){$('#main').innerHTML='<div class="empty">No replay clips yet. Play a game and record the replay, and Wuju will break it down.</div>';return}
   let pick=null;try{pick=JSON.parse(sessionStorage.getItem('wjShow')||'null');sessionStorage.removeItem('wjShow')}catch(e){}
   const gi=Math.max(0,pick?GAMES.findIndex(g=>g.m===pick.g):0);
-  drawGames();choose(gi<0?0:gi,pick&&pick.t!=null?Math.max(0,GAMES[gi<0?0:gi].list.findIndex(x=>x.t===+pick.t)):0);
+  drawGames();choose(gi<0?0:gi,pick&&pick.v?Math.max(0,GAMES[gi<0?0:gi].list.findIndex(x=>x.vid===pick.v)):pick&&pick.t!=null?Math.max(0,GAMES[gi<0?0:gi].list.findIndex(x=>x.t===+pick.t)):0);
+  allTab();
 }
 function drawGames(){$('#games').innerHTML=GAMES.map((g,i)=>{const r=g.r,ck=(r.champ||'Master Yi').replace(/[^A-Za-z]/g,'');
-  return `<button class="gc ${G===g?'on':''}" data-g="${i}"><img src="../assets/champ/${ck}.png" alt=""><span><b>${esc(r.champ||'Master Yi')} vs ${esc(r.opp||'?')}</b><small><span class="${r.win?'w':'l'}">${r.win==null?'':r.win?'WIN':'LOSS'}</span> ${esc(Array.isArray(r.kda)?r.kda.join('/'):(r.kda||''))} · ${esc(r.date||'')} · ${g.list.length?g.list.length+' moment'+(g.list.length>1?'s':''):'map only'}</small></span></button>`}).join('');
+  return `<button class="gc ${G===g?'on':''}" data-g="${i}"><img src="../assets/champ/${ck}.png" alt=""><span><b>${esc(r.champ||'Master Yi')} vs ${esc(r.opp||'?')}</b><small><span class="${r.win?'w':'l'}">${r.win==null?'':r.win?'WIN':'LOSS'}</span> ${esc(Array.isArray(r.kda)?r.kda.join('/'):(r.kda||''))} · ${esc(r.date||'')} · ${g.list.length?g.list.length+' moment'+(g.list.length>1?'s':''):'map only'}${g.list.some(x=>x.vid)?' · 🎬 '+g.list.filter(x=>x.vid).length:''}</small></span></button>`}).join('');
   document.querySelectorAll('.gc').forEach(b=>b.onclick=()=>{choose(+b.dataset.g,0)})}
 
 // ---- the stage ----------------------------------------------------------
@@ -119,9 +139,9 @@ function choose(gi,mi){G=GAMES[gi];drawGames();const r=G.r;
   const wl=(r.wuju||[]).map(x=>x.say).filter(Boolean);
   $('#main').innerHTML=`<div><div class="stage" id="stage"><div class="vbox"><video id="v" playsinline preload="metadata"></video></div>
      <div class="booth" id="booth"><div class="onair" id="air">ON AIR</div><div class="desk"><i>WUJU · BREAKDOWN</i></div></div><div class="bub" id="bub"></div></div>
-   <div class="bar"><button class="pp" id="pp">▶ Play</button><button id="prev">⏮</button><button id="next">⏭</button><button data-r="1" class="on">1×</button><button data-r=".5">0.5×</button><button id="auto" class="on">Auto-next</button><button class="fs" id="fs">⛶ Full screen</button></div>
+   <div class="bar"><button class="pp" id="pp">▶ Play</button><button id="prev">⏮</button><button id="next">⏭</button><button data-r="1" class="on">1×</button><button data-r=".5">0.5×</button><button id="auto" class="on">Auto-next</button><button id="cc" style="display:none">CC</button><button class="fs" id="fs">⛶ Full screen</button></div>
    <div class="ang" id="ang"></div><div class="now" id="now"></div></div>
-   <div><div class="rail"><h3>The game, moment by moment</h3>${G.list.map((x,i)=>`<div class="mo" data-i="${i}"><div class="tm">${clock(x.t)}</div><div><span class="tg ${x.kind}">${x.kind==='d'?'DEATH':'HIGHLIGHT'}</span><b>${esc(x.title)}</b></div><div><small>${esc(x.where||'')}</small></div></div>`).join('')}</div>
+   <div><div class="rail"><h3>The game, moment by moment</h3>${G.list.map((x,i)=>`<div class="mo" data-i="${i}"><div class="tm">${x.t<0?'🎬':clock(x.t)}</div><div><span class="tg ${x.kind}">${{d:'DEATH',h:x.vid?'SHORT':'HIGHLIGHT',r:'REVIEW',c:'CLEAR',v:'VIDEO'}[x.kind]||'MOMENT'}</span><b>${esc(x.title)}</b></div><div><small>${esc(x.where||'')}</small></div></div>`).join('')}</div>
    ${deathMap(G)}
    ${wl.length?`<div class="wrapup"><b>WUJU'S WRAP-UP</b>${wl.slice(0,4).map(s=>`<p>${esc(s)}</p>`).join('')}</div>`:''}</div>`;
   const v=$('#v');
@@ -130,7 +150,7 @@ function choose(gi,mi){G=GAMES[gi];drawGames();const r=G.r;
   $('#auto').onclick=e=>{AUTO=!AUTO;e.target.classList.toggle('on',AUTO)};
   document.querySelectorAll('.bar [data-r]').forEach(b=>b.onclick=()=>{v.playbackRate=+b.dataset.r;document.querySelectorAll('.bar [data-r]').forEach(x=>x.classList.toggle('on',x===b))});
   document.querySelectorAll('.mo').forEach(m=>m.onclick=()=>moment(+m.dataset.i,true));
-  $('#fs').onclick=full;v.ondblclick=full;
+  $('#fs').onclick=full;v.ondblclick=full;$('#cc').classList.toggle('on',CC);$('#cc').onclick=()=>{CC=!CC;$('#cc').classList.toggle('on',CC);[...v.textTracks].forEach(t=>t.mode=CC?'showing':'hidden')};
   v.ontimeupdate=tick;v.onended=ended;
   addEventListener('resize',placeWuju);document.addEventListener('fullscreenchange',()=>setTimeout(placeWuju,150));
   document.querySelectorAll('#dmap .dd').forEach(n=>n.onclick=()=>{const d=G.deaths[+n.dataset.i],k=d.clipT!=null?G.list.findIndex(x=>x.kind==='d'&&x.t===d.clipT):-1;
@@ -147,9 +167,13 @@ function moment(i,play){if(!G.list.length)return;MI=i;ANG=0;const x=G.list[i];do
   const on=document.querySelector('.mo.on');on&&on.scrollIntoView({block:'nearest'});
   $('#ang').innerHTML=x.views.length>1?x.views.map((w,k)=>`<button data-k="${k}" class="${k?'':'on'}">${w[0]}</button>`).join(''):'';
   document.querySelectorAll('#ang button').forEach(b=>b.onclick=()=>{ANG=+b.dataset.k;document.querySelectorAll('#ang button').forEach(y=>y.classList.toggle('on',y===b));src(true)});
-  $('#now').innerHTML=`<b>${clock(x.t)} · ${esc(x.title)}</b><p>${esc(x.where||'')}</p>${x.note?`<p>${esc(x.note)}</p>`:''}`;
-  src(play);react(x.kind==='d'?'point':'pointup',true);}
-async function src(play){const x=G.list[MI],w=x.views[ANG],v=$('#v');v.src='../'+w[1];CUES=[];CI=-1;bubble('');v.muted=!(w[0]||'').includes('Wuju');
+  $('#now').innerHTML=`<b>${x.t<0?'':clock(x.t)+' · '}${esc(x.title)}</b><p>${esc(x.where||'')}</p>${x.note?`<p>${esc(x.note)}</p>`:''}`;
+  src(play);if(!x.vid)react(x.kind==='d'?'point':'pointup',true);}
+async function src(play){const x=G.list[MI],w=x.views[ANG],v=$('#v'),isv=!!x.vid;$('#stage').classList.toggle('vid',isv);placeWuju();
+  v.querySelectorAll('track').forEach(t=>t.remove());v.src=isv?w[1]:'../'+w[1];CUES=[];CI=-1;bubble('');v.muted=isv?false:!(w[0]||'').includes('Wuju');
+  if(isv&&w[3]){const tr=document.createElement('track');tr.kind='subtitles';tr.label='English';tr.srclang='en';tr.src=w[3];v.appendChild(tr);tr.track.mode=CC?'showing':'hidden'}
+  $('#cc')&&($('#cc').style.display=isv&&w[3]?'':'none');
+  if(isv){if(play)v.play().catch(()=>{});return}
   if(w[2]){try{CUES=parse(await (await fetch('../'+w[2])).text())}catch(e){}}
   if(play)v.play().catch(()=>{});}
 function parse(t){const o=[],s=(h,mi,se,ms)=>+h*3600+ +mi*60+ +se+ +ms/1000;
@@ -162,14 +186,14 @@ function bubble(t){const b=$('#bub');if(!b)return;if(!t){b.classList.remove('on'
 function mood(t){if(/!/.test(t)&&/nice|good|kill|yes|clean|huge|let'?s go|quadra|triple|penta|ace/i.test(t))return'thumbs';
   if(/\.\.\.|not walking|really|why|\?/i.test(t))return'confused';if(/die|dead|gone|oof|ouch|no+\b/i.test(t))return'deadpan';
   if(/okay|ok,|see|so |now/i.test(t))return'ohisee';return'point'}
-let rbusy=0;
+let rbusy=0,CC=false;
 async function react(name,loop){if(!A||!window.WUJU)return;const id=++rbusy;
   if(loop||WUJU.M.clips[name].loop){A.show(name,{loop:true});placeWuju();return}
   placeWuju(name);await A.play(name);if(id===rbusy){A.show('vibe',{loop:true});placeWuju()}}
 function tick(){const v=$('#v'),t=v.currentTime,x=G.list[MI];let k=-1;CUES.forEach((c,i)=>{if(t>=c.a&&t<=c.b+.6)k=i});
   if(k!==CI){CI=k;if(k>=0){bubble(CUES[k].s);react(mood(CUES[k].s))}else bubble('')}
   if(x.kill_at&&x.kill_at.some(ka=>t>=ka-.1&&t<ka+.2)&&A&&A.name!=='freakout')react('freakout');}
-async function ended(){const x=G.list[MI];bubble('');
+async function ended(){const x=G.list[MI];bubble('');if(x.vid){if(AUTO&&MI<G.list.length-1)moment(MI+1,true);return}
   if(x.kind==='d'){bubble(x.views[ANG][0].includes('Wuju')?'':'And that’s how that one ended. Next.');await react('cry')}else await react('dance');
   if(AUTO&&MI<G.list.length-1)moment(MI+1,true);else{const r=G.r;bubble(r.win?'That’s the game. Win. Now go fix the deaths.':'That’s the game. We learn, we queue.');react(r.win?'thumbs':'deadpan')}}
 async function wuju(){if(!window.WUJU||!WUJU.M){return setTimeout(wuju,300)}if(A)A.kill();
@@ -183,5 +207,21 @@ function placeWuju(name){if(!A)return;const st=$('#stage'),bo=$('#booth');if(!st
 function full(){const st=$('#stage');const r=st.requestFullscreen?st.requestFullscreen():st.webkitRequestFullscreen?st.webkitRequestFullscreen():null;
   if(!r){const v=$('#v');v.webkitEnterFullscreen&&v.webkitEnterFullscreen();return}
   Promise.resolve(r).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}
+// ---- All videos: every video made for YouTube, by category --------------------
+let VF='all';
+function allTab(){const el=$('#tAll');if(!VIDS.length){el.innerHTML='<div class="empty">No videos yet. Play a game and Wuju makes them.</div>';return}
+  const n=c=>VIDS.filter(v=>vcat(v).c===c).length;
+  el.innerHTML=`<div class="cats">${[['all','All · '+VIDS.length]].concat(CATS.filter(c=>n(c[0])).map(c=>[c[0],c[1]+' · '+n(c[0])])).map(([k,t])=>`<button data-c="${k}" class="${VF===k?'on':''}">${esc(t)}</button>`).join('')}</div>`+
+   CATS.filter(c=>(VF==='all'||VF===c[0])&&n(c[0])).map(c=>`<div class="vsec"><h3>${esc(c[1])}</h3><div class="vgrid">${VIDS.filter(v=>vcat(v).c===c[0]).map(v=>{const r=VINFO[v.game]||{};
+     return `<button class="vc ${v.kind==='short'?'sh':''}" data-v="${esc(v.id)}"><div class="th" style="background-image:url('${esc(v.poster||'')}')"><i>${v.kind==='short'?'SHORT':'VIDEO'}</i><span>${esc(v.length||'')}</span></div>
+       <div class="tx"><b>${esc(v.title)}</b><small>${esc(r.champ||'')}${r.opp?' vs '+esc(r.opp):''}${r.date?' · '+esc(r.date):''}${v.status?' · '+esc(v.status==='ready'?'ready to post':v.status):''}</small>
+       <div class="vbtn"><a href="#" data-play="${esc(v.id)}">▶ Watch in breakdown</a><a href="#" data-post="1">⬆ Post kit</a></div></div></button>`}).join('')}</div></div>`).join('');
+  el.querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{VF=b.dataset.c;allTab()});
+  el.querySelectorAll('.vc').forEach(b=>b.onclick=e=>{e.preventDefault();if(e.target.dataset.post){(window.top||window).location.hash='shorts';return}
+    const id=b.dataset.v,gi=GAMES.findIndex(g=>g.list.some(x=>x.vid===id));if(gi<0)return;tab('show');choose(gi,GAMES[gi].list.findIndex(x=>x.vid===id));
+    setTimeout(()=>{const v=$('#v');v&&v.play().catch(()=>{})},200);window.scrollTo(0,0)})}
+function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#tShow').hidden=t!=='show';$('#tAll').hidden=t!=='all';if(t==='show')setTimeout(placeWuju,50)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+if(/[?&]tab=all/.test(location.search))tab('all');
 load();
 </script></body></html>
