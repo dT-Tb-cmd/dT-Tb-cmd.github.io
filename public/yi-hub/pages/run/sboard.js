@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v10: How-to-do-it steps open the trainer with the target loaded; v9: vs AI drills; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v11: forecast box restyled; v10: How-to-do-it steps open the trainer with the target loaded; v9: vs AI drills; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -196,6 +196,20 @@
   #sbDrills .drF{margin-top:6px;font:500 11px system-ui,sans-serif;color:#6b7686}
   #sbPop .sbDr{margin:10px 0 0 6px;border:1.5px solid #3ed492;background:none;color:#3ed492;border-radius:6px;padding:4px 12px;font:800 11px Consolas,monospace;letter-spacing:.1em;cursor:pointer}#sbPop .sbDr.on{background:#3ed492;color:#07090c}
   #sbCoach .sbTr{margin:5px 0 2px;border:1.5px solid #3ed492;background:#3ed4921a;color:#3ed492;border-radius:999px;padding:4px 12px;font:800 11.5px system-ui,sans-serif;cursor:pointer}#sbCoach .sbTr:hover{background:#3ed492;color:#07110a}#sbCoach .sbTrP{font-size:12px;color:#c9d1dc}
+  /* forecast box in the card style (TJ, Dec 7) */
+  #fcBox.fcUp{border:2px solid ${C}!important;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,${C} 7%,#10151c),#0e1319)!important;box-shadow:0 0 0 1px ${C}33,0 8px 26px ${C}22}
+  #fcBox .fcHero{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #ffffff12}
+  #fcBox .fcHero .now{font:800 40px/1 "Barlow Condensed",system-ui,sans-serif;color:#c9d1dc}#fcBox .fcHero .arr{font:800 26px/1 system-ui;color:#5d6876}
+  #fcBox .fcHero .best{font:800 48px/1 "Barlow Condensed",system-ui,sans-serif;color:${C};text-shadow:0 0 16px ${C}88}
+  #fcBox .fcHero .tg{display:inline-block;padding:3px 10px;border-radius:999px;background:${C};color:#07090c;font:800 11.5px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  #fcBox .fcHero .sub{flex-basis:100%;font:500 12.5px/1.45 system-ui,sans-serif;color:#9aa6b6}#fcBox .fcHero .sub b{color:#fff}
+  #fcBox.fcUp .fct>div:not(.fh){border:1px solid #ffffff10}
+  #fcBox.fcUp .fct>div:not(.fh)>b:nth-of-type(1){justify-self:end;padding:1px 10px;border-radius:999px;border:1.5px solid currentColor;background:color-mix(in srgb,currentColor 12%,transparent);font-weight:800}
+  #fcBox.fcUp .ftk{height:14px!important;border-radius:7px!important;background:#1a2230!important}
+  #fcBox.fcUp .ftk i{border-radius:7px;box-shadow:0 0 10px currentColor}
+  #fcBox.fcUp .fr>b em{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1.5px solid #3ed492;color:#3ed492;font-style:normal;font-weight:800;font-size:12px}
+  #fcBox.fcUp .fr.all{padding:6px 8px;border-radius:10px;border:1.5px solid ${C}66;background:${C}0f}
+  #fcBox.fcUp .fr.all>b{color:${C};font-size:15px}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
   @media (max-width:760px){.sbArr{display:none}.sbG{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}`;
   const stE = document.createElement('style'); stE.textContent = css; document.head.appendChild(stE);
@@ -425,6 +439,18 @@
     el.querySelectorAll('.lwp>div').forEach(d => { const b = d.querySelector('b'); if (!b) return; const t = b.textContent.trim(), pc = /%$/.test(t), v = parseFloat(t.replace(/[−]/, '-').replace(/[+,%]/g, ''));
       d.style.setProperty('--tc', isNaN(v) ? '#2a3442' : pc ? (v >= 50 ? '#3ed492' : RED2) : (v > 0 ? '#3ed492' : RED2)); });
   }
+  function upgradeFc() {
+    const el = document.getElementById('fcBox'); if (!el || el.hidden || !el.querySelector('.fcs') || el.querySelector('.fcHero')) return;
+    const R = [...el.querySelectorAll('.fcs .fr')], num = r => parseFloat(((r.querySelector('b') || {}).textContent || '').replace(/[^\d.\-]/g, ' ').trim().split(' ')[0]);
+    if (R.length < 2) return; const now = num(R[0]), all = num(R[R.length - 1]); if (isNaN(now) || isNaN(all)) return;
+    const best = R.slice(1, -1).map(r => ({ n: (r.querySelector('span') || {}).firstChild ? r.querySelector('span').firstChild.textContent.trim() : '', d: num(r) - now })).sort((a, b) => b.d - a.d)[0];
+    el.classList.add('fcUp'); R.forEach(r => { const em = r.querySelector('b em'); if (em) r.querySelector('.ftk i:last-child').style.color = getComputedStyle(r.querySelector('.ftk i:last-child')).backgroundColor; });
+    const hero = document.createElement('div'); hero.className = 'fcHero';
+    hero.innerHTML = `<span class="now">${now}%</span><span class="arr">→</span><span class="best">${all}%</span><span class="tg">+${(all - now).toFixed(1)} win rate on the table</span>
+      <div class="sub">Your forecast win rate as you play now, and with every fix below. The biggest single one: <b>${esc((best && best.n) || '')}</b> (+${best ? best.d.toFixed(1) : 0}). These are perfect-game what-ifs; your lever in the box above is the realistic first step toward them.</div>`;
+    el.insertBefore(hero, el.querySelector('h3').nextSibling);
+  }
+  setInterval(upgradeFc, 900);
   setInterval(upgradeLead, 900); setInterval(() => { if (document.getElementById('sbWrap') && !document.getElementById('sbDrills')) drills(); }, 1000);
   function show(v) {
     VIEW = ((v + 1) % 3 + 3) % 3 - 1;   // loops: progress ▸ wraps to full board, full board ◂ wraps to progress
