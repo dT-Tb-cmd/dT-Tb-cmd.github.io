@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub + Zyra Hub
    File:         yi-hub\pages\run\sboard.js  and  duo\zyra-hub\sboard.js (same file)
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-07 by Shadow (v12: improvement tracker + what-wins tiles restyled; v11: forecast box restyled; v10: How-to-do-it steps open the trainer with the target loaded; v9: vs AI drills; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
+   Last edited:  2026-12-07 by Shadow (v13: death map restyled; v12: improvement tracker + what-wins tiles restyled; v11: forecast box restyled; v10: How-to-do-it steps open the trainer with the target loaded; v9: vs AI drills; v8: practice -> ranked track; v7: lever = one line in the box, details + its own steps in Coaching; v6: biggest lever, from your games; v5: lead restyled; v4: views loop around; v3: action first, COACHING panel per stat from your own games; v2: explains + row tabs)
    What it does: Turns the stat-card section into three views, flipped with the
                  triangles on each side (TJ, Dec 7):
                    ◂ FULL BOARD  every stat we can measure (~30), one square each,
@@ -226,6 +226,28 @@
   #wwTiles.wwUp>div{border:2px solid ${C}66!important;border-radius:14px!important;background:linear-gradient(180deg,color-mix(in srgb,${C} 9%,#10151c),#0f141b)!important;box-shadow:0 0 14px ${C}22}
   #wwTiles.wwUp>div>b{color:${C}!important;text-shadow:0 0 12px ${C}88}
   #wwTiles.wwUp>div>em{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:999px;border:1.5px solid ${RED};color:${RED}!important;background:color-mix(in srgb,${RED} 10%,transparent);font-style:normal;font-weight:700}
+  /* death map in the card style (TJ, Dec 7) */
+  #dmBox.dmUp{border:2px solid ${C}!important;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,${C} 6%,#10151c),#0e1319)!important;box-shadow:0 0 0 1px ${C}33,0 8px 26px ${C}1f}
+  #dmBox.dmUp .dm-h h3{color:${C}!important;text-shadow:0 0 12px ${C}66;letter-spacing:.08em}
+  #dmBox.dmUp .dm-ch button.on,#dmBox.dmUp .dm-pre button.on{border:1.5px solid ${C}!important;background:color-mix(in srgb,${C} 18%,#0b1016)!important;color:#fff!important;box-shadow:0 0 10px ${C}55}
+  #dmBox.dmUp .dm-hist i.on{background:linear-gradient(180deg,${RED},${C})!important;box-shadow:0 0 8px ${RED}66}
+  #dmBox.dmUp #dmLbl{color:${C}!important;text-shadow:0 0 10px ${C}77}
+  #dmBox.dmUp .dm-mw svg.dm-m{border:2px solid ${C}88;border-radius:14px;box-shadow:0 0 18px ${C}2e}
+  #dmBox.dmUp .dm-big{font:800 24px/1.2 "Barlow Condensed",Inter,sans-serif!important;color:#fff!important}
+  #dmBox.dmUp .dm-big::first-line{color:${RED};text-shadow:0 0 12px ${RED}55}
+  #dmBox.dmUp .dm-tip{position:relative;padding:10px 12px 10px 12px;border:2px solid ${C};border-radius:12px;background:color-mix(in srgb,${C} 10%,#0d1218);color:#fff!important;font-weight:600;box-shadow:0 0 14px ${C}33}
+  #dmBox.dmUp .dm-tip::before{content:"DO THIS";display:block;margin-bottom:4px;font:800 11px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.14em;color:${C}}
+  #dmBox.dmUp .dmGoal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;padding:8px 12px;border:1.5px solid var(--gc);border-radius:12px;background:color-mix(in srgb,var(--gc) 9%,#0d1218);font:500 13px/1.4 system-ui,sans-serif;color:#c9d1dc}
+  #dmBox.dmUp .dmGoal b{color:var(--gc)}#dmBox.dmUp .dmGoal .pl{padding:1px 9px;border-radius:999px;border:1.5px solid var(--gc);color:var(--gc);font-weight:800;font-size:12px}
+  #dmBox.dmUp .dmGoal button{margin-left:auto;border:1.5px solid ${C};background:transparent;color:${C};border-radius:999px;padding:3px 11px;font:800 11.5px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.1em;cursor:pointer}
+  #dmBox.dmUp .dmGoal button:hover{background:${C};color:#07090c}
+  #dmBox.dmUp .dm-spot,#dmBox.dmUp .dm-how{border:1.5px solid #ffffff14;border-radius:12px!important}
+  #dmBox.dmUp .dm-spot i,#dmBox.dmUp .dm-how i,#dmBox.dmUp .dm-z i{height:11px!important;border-radius:6px!important;box-shadow:0 0 9px color-mix(in srgb,currentColor 0%,transparent),0 0 8px #ffffff10}
+  #dmBox.dmUp .dm-how i{box-shadow:0 0 10px rgba(255,255,255,.08)}
+  #dmBox.dmUp .dm-z div:first-child i{box-shadow:0 0 12px ${RED}88}#dmBox.dmUp .dm-z div:first-child span,#dmBox.dmUp .dm-z div:first-child b{color:${RED};font-weight:800}
+  #dmBox.dmUp .dm-k>div{border:2px solid var(--kc,${C}55);border-radius:12px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--kc,${C}) 10%,#10151c),#0b1016)!important;box-shadow:0 0 12px color-mix(in srgb,var(--kc,${C}) 22%,transparent)}
+  #dmBox.dmUp .dm-k>div b{color:var(--kc,#fff)!important;text-shadow:0 0 10px color-mix(in srgb,var(--kc,${C}) 45%,transparent);font-size:24px!important}
+  #dmBox.dmUp .dm-fc{border:1.5px solid ${C}44;border-radius:12px}
   .sbEmpty{padding:18px;border:1px dashed #ffffff22;border-radius:12px;color:#9aa6b6;font:500 14px system-ui,sans-serif}
   @media (max-width:760px){.sbArr{display:none}.sbG{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}`;
   const stE = document.createElement('style'); stE.textContent = css; document.head.appendChild(stE);
@@ -477,6 +499,30 @@
     const W = b.querySelectorAll('.imp-w>div>b'); if (W.length >= 2) { const a = parseFloat(W[0].textContent), z = parseFloat(W[1].textContent); if (!isNaN(a) && !isNaN(z)) W[1].style.color = z > a ? '#3ed492' : z < a ? RED : '#c9d1dc'; }
   }
   setInterval(upgradeImp, 1000);
+  function upgradeDm() {
+    const b = document.getElementById('dmBox'); if (!b || !b.querySelector('.dm-s')) return; b.classList.add('dmUp');
+    const own = /^your/i.test(((b.querySelector('.dm-h h3') || {}).textContent || '').trim());
+    const lbl = ((document.getElementById('dmLbl') || {}).textContent || ''), full = /^0:00\s*.\s*15:00/.test(lbl.trim());
+    const st = window.SB && (window.SB.stats || []).find(x => x.k === 'd15'), cg = st && st.coach;
+    const key = (own ? 1 : 0) + '|' + lbl + '|' + b.querySelectorAll('.dm-d').length;
+    if (b.dataset.dmk === key && b.querySelector('.dm-k[data-g]')) return; b.dataset.dmk = key;
+    const K = [...b.querySelectorAll('.dm-k>div')];
+    K.forEach(d => { const t = (d.querySelector('small') || {}).textContent || '', v = parseFloat((d.querySelector('b') || {}).textContent);
+      let c = '';
+      if (/per game/i.test(t) && full && own && cg && cg.goal != null && !isNaN(v)) c = v <= cg.goal ? '#3ed492' : v <= cg.goal * 1.5 ? C : RED;
+      else if (/worst window/i.test(t)) c = RED;
+      if (c) d.style.setProperty('--kc', c); else d.style.removeProperty('--kc'); });
+    const k = b.querySelector('.dm-k'); if (k) k.dataset.g = 1;
+    const old = b.querySelector('.dmGoal'); if (old) old.remove();
+    if (!own || !cg || cg.goal == null || !st.n) return;
+    const tip = b.querySelector('.dm-tip'); if (!tip) return;
+    const hit = st.me != null && st.me <= cg.goal, gc = hit ? '#3ed492' : RED, decides = cg.win_hit > cg.win_miss + 3;
+    const g = document.createElement('div'); g.className = 'dmGoal'; g.style.setProperty('--gc', gc);
+    g.innerHTML = `<span>Goal: <b>${cg.goal} or fewer deaths before 15</b></span><span class="pl">you ${st.me == null ? '—' : (+st.me).toFixed(1)}</span><span>hit in ${cg.n_hit} of ${cg.n} games${decides ? ` · you win <b>${cg.win_hit}%</b> when you hit it, ${cg.win_miss}% when you don't` : ` · hasn't been what decides your wins yet`}</span><button type="button">COACHING ▸</button>`;
+    g.querySelector('button').onclick = () => window.SBOARD && SBOARD.coach('d15');
+    tip.after(g);
+  }
+  setInterval(upgradeDm, 800);
   setInterval(upgradeFc, 900);
   setInterval(upgradeLead, 900); setInterval(() => { if (document.getElementById('sbWrap') && !document.getElementById('sbDrills')) drills(); }, 1000);
   function show(v) {
