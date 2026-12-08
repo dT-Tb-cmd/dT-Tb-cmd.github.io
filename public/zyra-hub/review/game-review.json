@@ -1,6 +1,1088 @@
 {
-"built": "2026-12-07 21:20",
+"built": "2026-12-07 23:39",
 "games": [
+{
+"id": "NA1_5694441928",
+"ts": 1796702013403,
+"date": "Dec 07",
+"champ": "Zyra",
+"opp": "Karma",
+"win": 1,
+"kda": [
+4,
+6,
+17
+],
+"min": 36.9,
+"patch": "26.23",
+"queue": "Normal draft",
+"skills": {
+"seq": "EWQQQRQEQEREEWWR",
+"first3": "EWQ",
+"max": "QEW",
+"r_late": []
+},
+"casts": {
+"q": 1.98,
+"w": 3.53,
+"e": 1.55,
+"r": 0.27
+},
+"lvl6": 10.1,
+"build": [
+[
+"Liandry's Torment",
+21.4
+],
+[
+"Rylai's Crystal Scepter",
+30.7
+],
+[
+"Sorcerer's Shoes",
+33.6
+]
+],
+"quest": null,
+"comp": {
+"champs": [
+"Poppy",
+"Wukong",
+"Lissandra",
+"Ezreal",
+"Karma"
+],
+"tanky": [
+"Poppy",
+"Wukong"
+],
+"ap": [
+"Lissandra",
+"Karma"
+],
+"healers": [],
+"click_cc": [
+"Poppy",
+"Lissandra"
+]
+},
+"deaths15": [
+10.7
+],
+"vision": {
+"vpm": 2.2,
+"wpm": 1.06,
+"wk": 2,
+"cw": 10,
+"vs": 81
+},
+"kp": 60,
+"at": {
+"10": {
+"gold": 2110,
+"xp": 2325,
+"level": 5,
+"cs": 7
+},
+"15": {
+"gold": 3025,
+"xp": 3438,
+"level": 7,
+"cs": 11
+}
+},
+"bench": {
+"q": 3.49,
+"w": 3.34,
+"e": 1.37,
+"r": 0.35,
+"gold10": 3026.5,
+"gold15": 4530.0,
+"cs10": 14.5,
+"cs15": 26.0,
+"xp10": 3032.5,
+"xp15": 4495.0,
+"lvl6": 8.1,
+"item1": 13.5,
+"item2": 25.3,
+"quest": 12.9,
+"vpm": 2.92,
+"wpm": 1.1,
+"wk": 9.5,
+"cw": 7.0,
+"kp": 52.48,
+"d15": 2.0,
+"n": 40,
+"label": "elite Zyra",
+"same": true,
+"max": "QWE",
+"first3": "QWE"
+},
+"lead15": {
+"me": {
+"gold": 3025,
+"kills": 0,
+"assists": 0,
+"farm": 2525,
+"deaths": 1,
+"given": 300,
+"lost": 81
+},
+"him": {
+"gold": 3955,
+"kills": 0,
+"assists": 440,
+"farm": 3015,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -930,
+"from": {
+"farm": -490,
+"kills": 0,
+"assists": -440
+}
+},
+"findings": [
+[
+2,
+"skills",
+"You maxed Q first (QEW). 58% of elite Zyra players max Q first (QWE)."
+],
+[
+2,
+"casts",
+"Q: 1.98 casts a minute, elite Zyra players use it 3.49 a minute (43% less)."
+],
+[
+2,
+"deaths",
+"6 deaths this game, over your 4-death win rule."
+],
+[
+2,
+"lane",
+"-930 gold vs their Karma at 15."
+],
+[
+2,
+"tempo",
+"Level 6 at 10.1 min. Elite Zyra hit it at 8.1."
+],
+[
+2,
+"build",
+"First item (Liandry's Torment) done at 21.4 min. Elite Zyra finish theirs at 13.5."
+]
+],
+"good": [
+"R ranked on time at 6/11/16.",
+"Kill participation 60%, at or above elite Zyra."
+],
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+647
+],
+[
+3,
+806
+],
+[
+4,
+1036
+],
+[
+5,
+1213
+],
+[
+6,
+1407
+],
+[
+7,
+1583
+],
+[
+8,
+1784
+],
+[
+9,
+1958
+],
+[
+10,
+2110
+],
+[
+11,
+2262
+],
+[
+12,
+2415
+],
+[
+13,
+2609
+],
+[
+14,
+2838
+],
+[
+15,
+3025
+],
+[
+16,
+3177
+],
+[
+17,
+3627
+],
+[
+18,
+3882
+],
+[
+19,
+4122
+],
+[
+20,
+4298
+],
+[
+21,
+4508
+],
+[
+22,
+4775
+],
+[
+23,
+5256
+],
+[
+24,
+5433
+],
+[
+25,
+5694
+],
+[
+26,
+5870
+],
+[
+27,
+6428
+],
+[
+28,
+7291
+],
+[
+29,
+7467
+],
+[
+30,
+7664
+],
+[
+31,
+7854
+],
+[
+32,
+8100
+],
+[
+33,
+8613
+],
+[
+34,
+9123
+],
+[
+35,
+9673
+],
+[
+36,
+9954
+],
+[
+37,
+11137
+]
+],
+"x": [
+[
+1,
+0
+],
+[
+2,
+141
+],
+[
+3,
+498
+],
+[
+4,
+740
+],
+[
+5,
+1008
+],
+[
+6,
+1329
+],
+[
+7,
+1686
+],
+[
+8,
+2009
+],
+[
+9,
+2170
+],
+[
+10,
+2325
+],
+[
+11,
+2466
+],
+[
+12,
+2751
+],
+[
+13,
+2971
+],
+[
+14,
+3438
+],
+[
+15,
+3438
+],
+[
+16,
+3558
+],
+[
+17,
+4086
+],
+[
+18,
+4471
+],
+[
+19,
+5212
+],
+[
+20,
+5646
+],
+[
+21,
+6084
+],
+[
+22,
+6375
+],
+[
+23,
+8089
+],
+[
+24,
+8089
+],
+[
+25,
+8168
+],
+[
+26,
+8245
+],
+[
+27,
+8793
+],
+[
+28,
+9593
+],
+[
+29,
+9593
+],
+[
+30,
+9670
+],
+[
+31,
+10037
+],
+[
+32,
+10303
+],
+[
+33,
+12352
+],
+[
+34,
+13264
+],
+[
+35,
+14639
+],
+[
+36,
+15204
+],
+[
+37,
+16466
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+500.0,
+505
+],
+[
+2,
+683,
+685.5,
+699
+],
+[
+3,
+878,
+897.0,
+939
+],
+[
+4,
+1072,
+1153.0,
+1286
+],
+[
+5,
+1291,
+1354.5,
+1508
+],
+[
+6,
+1510,
+1617.0,
+2024
+],
+[
+7,
+1792,
+1963.5,
+2225
+],
+[
+8,
+2027,
+2288.5,
+2552
+],
+[
+9,
+2313,
+2629.0,
+2959
+],
+[
+10,
+2572,
+3026.5,
+3287
+],
+[
+11,
+2857,
+3256.5,
+3688
+],
+[
+12,
+3195,
+3735.5,
+3996
+],
+[
+13,
+3541,
+4003.5,
+4479
+],
+[
+14,
+3826,
+4275.0,
+4833
+],
+[
+15,
+4042,
+4530.0,
+5166
+],
+[
+16,
+4411,
+4865.5,
+5504
+],
+[
+17,
+4809,
+5265.0,
+5806
+],
+[
+18,
+5141,
+5665.0,
+6077
+],
+[
+19,
+5492,
+5957.0,
+6474
+],
+[
+20,
+5889,
+6441,
+6808
+],
+[
+21,
+6155,
+6691,
+7247
+],
+[
+22,
+6501,
+6967,
+7629
+],
+[
+23,
+6741,
+7561,
+7876
+],
+[
+24,
+7031,
+7950.5,
+8351
+],
+[
+25,
+7393,
+8159,
+8657
+],
+[
+26,
+7740,
+8547,
+9043
+],
+[
+27,
+8204,
+8803.5,
+9630
+],
+[
+28,
+8531,
+9128,
+9757
+],
+[
+29,
+8461,
+9339,
+10078
+],
+[
+30,
+8848,
+9764,
+10387
+],
+[
+31,
+9065,
+9721,
+11543
+],
+[
+32,
+9930,
+10450.5,
+12005
+],
+[
+33,
+9831,
+10784,
+11942
+],
+[
+34,
+10059,
+10960.0,
+12124
+]
+],
+"x": [
+[
+1,
+0,
+0.0,
+0
+],
+[
+2,
+342,
+362.0,
+402
+],
+[
+3,
+733,
+774.0,
+814
+],
+[
+4,
+955,
+1089.5,
+1182
+],
+[
+5,
+1284,
+1352.0,
+1476
+],
+[
+6,
+1615,
+1701.5,
+1857
+],
+[
+7,
+1799,
+1970.0,
+2175
+],
+[
+8,
+2069,
+2292.0,
+2489
+],
+[
+9,
+2370,
+2736.5,
+2895
+],
+[
+10,
+2701,
+3032.5,
+3305
+],
+[
+11,
+2960,
+3325.5,
+3591
+],
+[
+12,
+3340,
+3603.5,
+3960
+],
+[
+13,
+3719,
+3989.0,
+4282
+],
+[
+14,
+3947,
+4242.5,
+4592
+],
+[
+15,
+4262,
+4495.0,
+4880
+],
+[
+16,
+4576,
+4903.5,
+5301
+],
+[
+17,
+5085,
+5348.5,
+5824
+],
+[
+18,
+5437,
+5760.5,
+6049
+],
+[
+19,
+5685,
+6193.0,
+6546
+],
+[
+20,
+6140,
+6619,
+7148
+],
+[
+21,
+6374,
+7235,
+7730
+],
+[
+22,
+7074,
+7474,
+8158
+],
+[
+23,
+7376,
+7958,
+8436
+],
+[
+24,
+7917,
+8593.5,
+9246
+],
+[
+25,
+8207,
+8766,
+9508
+],
+[
+26,
+8733,
+9672,
+10100
+],
+[
+27,
+9061,
+10192.5,
+10617
+],
+[
+28,
+9757,
+10398,
+10947
+],
+[
+29,
+10024,
+10989,
+11461
+],
+[
+30,
+10370,
+11301,
+11776
+],
+[
+31,
+10707,
+11776,
+12295
+],
+[
+32,
+11544,
+12467.0,
+13030
+],
+[
+33,
+12407,
+13182,
+13515
+],
+[
+34,
+12621,
+13436.5,
+13969
+]
+]
+}
+},
+"pivots": [
+{
+"t": 348,
+"kind": "obj",
+"what": "Your team took drake",
+"before": -142,
+"after": -380,
+"delta": -238,
+"say": "5:48: Your team took drake. Gap 142 under before, 380 under after."
+},
+{
+"t": 503,
+"kind": "obj",
+"what": "Your team took a grub",
+"before": -504,
+"after": -916,
+"delta": -412,
+"say": "8:23: Your team took a grub. Gap 504 under before, 916 under after."
+},
+{
+"t": 606,
+"kind": "lvl",
+"what": "Level 6",
+"before": -916,
+"after": -1320,
+"delta": -404,
+"say": "10:06: Level 6. Gap 916 under before, 1,320 under after."
+},
+{
+"t": 643,
+"kind": "death",
+"what": "You died to Ezreal; They took drake",
+"before": -916,
+"after": -1394,
+"delta": -478,
+"say": "10:43: You died to Ezreal; They took drake. You were 916 under the elite Zyra gold path, two minutes later 1,394 under. About 478 gold of tempo went with it."
+},
+{
+"t": 921,
+"kind": "obj",
+"what": "Your team took herald",
+"before": -1505,
+"after": -1638,
+"delta": -133,
+"say": "15:21: Your team took herald. Gap 1,505 under before, 1,638 under after."
+},
+{
+"t": 982,
+"kind": "fight",
+"what": "You died to Wukong; You got an assist on Wukong",
+"before": -1688,
+"after": -1783,
+"delta": -95,
+"say": "16:22: a fight. You died to Wukong; You got an assist on Wukong. Gap 1,688 under before, 1,783 under after. Even trade."
+},
+{
+"t": 1093,
+"kind": "fight",
+"what": "Your team took drake; You died to Wukong; You got an assist on Wukong",
+"before": -1783,
+"after": -2143,
+"delta": -360,
+"say": "18:13: a fight. Your team took drake; You died to Wukong; You got an assist on Wukong. Gap 1,783 under before, 2,143 under after. You lost the trade."
+},
+{
+"t": 1276,
+"kind": "fight",
+"what": "You died to Wukong; You got an assist on Wukong",
+"before": -2183,
+"after": -2305,
+"delta": -122,
+"say": "21:16: a fight. You died to Wukong; You got an assist on Wukong. Gap 2,183 under before, 2,305 under after. Even trade."
+},
+{
+"t": 1284,
+"kind": "item",
+"what": "Liandry's Torment done",
+"before": -2183,
+"after": -2305,
+"delta": -122,
+"say": "21:24: Liandry's Torment done. Your gold path was 2,183 under elite Zyra when it landed."
+},
+{
+"t": 1357,
+"kind": "lvl",
+"what": "Level 11",
+"before": -2192,
+"after": -2518,
+"delta": -326,
+"say": "22:37: Level 11. Gap 2,192 under before, 2,518 under after."
+},
+{
+"t": 1358,
+"kind": "fight",
+"what": "Your team took baron; You got an assist on Ezreal; You got an assist on Lissandra; You died to Wukong",
+"before": -2192,
+"after": -2465,
+"delta": -273,
+"say": "22:38: a fight. Your team took baron; You got an assist on Ezreal; You got an assist on Lissandra; You died to Wukong. Gap 2,192 under before, 2,465 under after. You lost the trade."
+},
+{
+"t": 1444,
+"kind": "objx",
+"what": "They took drake",
+"before": -2518,
+"after": -2677,
+"delta": -159,
+"say": "24:04: They took drake. Gap 2,518 under before, 2,677 under after. You weren't there for it."
+},
+{
+"t": 1579,
+"kind": "kill",
+"what": "You got a kill on Ezreal",
+"before": -2677,
+"after": -1837,
+"delta": 840,
+"say": "26:19: You got a kill on Ezreal. Gap went from 2,677 under to 1,837 under. A play that bent the curve up."
+},
+{
+"t": 1652,
+"kind": "fight",
+"what": "You got a kill on Lissandra; You got an assist on Karma; You died to Ezreal",
+"before": -2376,
+"after": -2100,
+"delta": 276,
+"say": "27:32: a fight. You got a kill on Lissandra; You got an assist on Karma; You died to Ezreal. Gap 2,376 under before, 2,100 under after. You won the trade."
+},
+{
+"t": 1786,
+"kind": "objx",
+"what": "They took drake",
+"before": -1872,
+"after": -1867,
+"delta": 5,
+"say": "29:46: They took drake. Gap 1,872 under before, 1,867 under after."
+}
+],
+"habits": {
+"d15": true,
+"deaths4": false,
+"vision": false,
+"control": true,
+"r_on_time": true,
+"lead15": false,
+"quest": false,
+"kp": true
+},
+"sprig": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"say": "Dec 07, Zyra versus Karma, a win, 4/6/17 in 37 minutes. Here's what the numbers say."
+},
+{
+"t": "#cSkills",
+"tag": "SKILLS",
+"say": "You maxed Q first (QEW). 58% of elite Zyra players max Q first (QWE)."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "Q: 1.98 casts a minute, elite Zyra players use it 3.49 a minute (43% less)."
+},
+{
+"t": "#cDeaths",
+"tag": "DEATHS",
+"say": "6 deaths this game, over your 4-death win rule."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "Vision: 2.20 score a minute (elite Zyra 2.92), 1.06 wards a minute, 10 control wards, 2 cleared."
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Biggest drop: 10:43: You died to Ezreal; They took drake. You were 916 under the elite Zyra gold path, two minutes later 1,394 under. About 478 gold of tempo went with it. Biggest gain: 26:19: You got a kill on Ezreal. Gap went from 2,677 under to 1,837 under. A play that bent the curve up."
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: R ranked on time at 6/11/16. Kill participation 60%, at or above elite Zyra."
+}
+]
+},
 {
 "id": "NA1_5682495604",
 "ts": 1795058009433,
@@ -6822,6 +7904,59 @@
 }
 ],
 "bench": {
+"Zyra": {
+"q": 3.49,
+"w": 3.34,
+"e": 1.37,
+"r": 0.35,
+"vpm": 2.92,
+"wpm": 1.1,
+"wk": 9.5,
+"cw": 7.0,
+"kp": 52.48,
+"gold10": 3026.5,
+"cs10": 14.5,
+"xp10": 3032.5,
+"gold15": 4530.0,
+"cs15": 26.0,
+"xp15": 4495.0,
+"lvl6": 8.1,
+"item1": 13.5,
+"item2": 25.3,
+"d15": 2.0,
+"quest": 12.9,
+"n": 40,
+"same": true,
+"label": "elite Zyra",
+"max_order": [
+[
+"QWE",
+23
+],
+[
+"QEW",
+13
+],
+[
+"EQW",
+4
+]
+],
+"first3": [
+[
+"QWE",
+22
+],
+[
+"QEW",
+11
+],
+[
+"EQW",
+7
+]
+]
+},
 "Nautilus": {
 "q": 1.54,
 "w": 1.4,
