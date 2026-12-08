@@ -32,6 +32,81 @@
    "captions_vtt": "long/sprig_reviews_ep1.vtt",
    "status": "ready",
    "note": "Pilot. Upload only after TJ (and Ward) say go."
+  },
+  {
+   "id": "sprig_short_assists",
+   "cat": "play",
+   "at": 1962,
+   "title": "Supports Make the Kill: 3 Assists in 10 Seconds #Zyra #Shorts",
+   "length": "0:31",
+   "desc": "Watch the Zyra, not the kills. 32:42 Poppy, 32:43 Lissandra, 32:52 Wukong: three assists in ten seconds. Subtitles: turn on CC.\n\n#leagueoflegends #zyra #support #shorts",
+   "tags": [
+    "league of legends",
+    "zyra",
+    "zyra support",
+    "support tips",
+    "lol shorts",
+    "teamfight"
+   ],
+   "kind": "short",
+   "game": "NA1_5694441928",
+   "voice": "Kokoro bm_fable (Sprig)",
+   "status": "ready",
+   "note": "Upload only after TJ (and Ward) say go.",
+   "file": "shorts/sprig_assists_short.mp4",
+   "poster": "shorts/sprig_assists_short.jpg",
+   "captions": "shorts/sprig_assists_short.srt",
+   "captions_vtt": "shorts/sprig_assists_short.vtt"
+  },
+  {
+   "id": "sprig_short_closer",
+   "cat": "play",
+   "at": 2167,
+   "title": "Everyone Says Supports Can't Carry #Zyra #Shorts",
+   "length": "0:28",
+   "desc": "36:07 Ezreal, hers. 36:18 Karma, hers too. 17 assists all game and she still closes it out. Subtitles: turn on CC.\n\n#leagueoflegends #zyra #support #shorts",
+   "tags": [
+    "league of legends",
+    "zyra",
+    "zyra support",
+    "support carry",
+    "lol shorts",
+    "outplay"
+   ],
+   "kind": "short",
+   "game": "NA1_5694441928",
+   "voice": "Kokoro bm_fable (Sprig)",
+   "status": "ready",
+   "note": "Upload only after TJ (and Ward) say go.",
+   "file": "shorts/sprig_closer_short.mp4",
+   "poster": "shorts/sprig_closer_short.jpg",
+   "captions": "shorts/sprig_closer_short.srt",
+   "captions_vtt": "shorts/sprig_closer_short.vtt"
+  },
+  {
+   "id": "sprig_short_rule1",
+   "cat": "roast",
+   "at": 1276,
+   "title": "Rule #1 of Support (Wukong Learned It the Hard Way) #Shorts",
+   "length": "0:22",
+   "desc": "Their jungler missing? Don't stand alone. 21:15 Wukong catches the Zyra, 21:16 her Yi deletes him. Revenge is nice, the death timer isn't. Subtitles: turn on CC.\n\n#leagueoflegends #zyra #support #shorts",
+   "tags": [
+    "league of legends",
+    "zyra",
+    "support tips",
+    "support guide",
+    "lol shorts",
+    "wukong"
+   ],
+   "kind": "short",
+   "game": "NA1_5694441928",
+   "voice": "Kokoro bm_fable (Sprig)",
+   "status": "ready",
+   "note": "Upload only after TJ (and Ward) say go.",
+   "file": "shorts/sprig_rule1_short.mp4",
+   "poster": "shorts/sprig_rule1_short.jpg",
+   "captions": "shorts/sprig_rule1_short.srt",
+   "captions_vtt": "shorts/sprig_rule1_short.vtt"
   }
  ],
  "games": {
