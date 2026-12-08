@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Zyra Hub
    File:         duo\zyra-hub\ztools.js
    Made by:      Shadow (Claude), for TJ / WardTaxEvasion
-   Last edited:  2026-12-07 by Shadow (v1)
+   Last edited:  2026-12-07 (Draft check in the Yi Hub layout: VS board, graded rows, call card) |  2026-12-07 by Shadow (v1)
    What it does: The three Yi Hub tools, rebuilt for a Zyra support:
                  #draft       Draft check - pick their support, their ADC, their
                               jungler and your ADC; see how Zyra (and mage supports)
@@ -18,7 +18,7 @@
 (function () {
   const Z = window.ZT; if (!Z) return;
   const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const DD = 'https://ddragon.leagueoflegends.com/cdn/16.23.1/img/', CI = n => `${DD}champion/${n}.png`, II = id => `${DD}item/${id}.png`, RI = p => `https://ddragon.leagueoflegends.com/cdn/img/${p}`;
+  const DD = 'https://ddragon.leagueoflegends.com/cdn/16.23.1/img/', CK = { 'Wukong': 'MonkeyKing', 'Nunu & Willump': 'Nunu', 'Renata Glasc': 'Renata', "Kai'Sa": 'Kaisa', "Cho'Gath": 'Chogath', "Kha'Zix": 'Khazix', 'LeBlanc': 'Leblanc', "Vel'Koz": 'Velkoz', "Bel'Veth": 'Belveth', "Kog'Maw": 'KogMaw', "Rek'Sai": 'RekSai', "K'Sante": 'KSante' }, CI = n => `${DD}champion/${CK[n] || String(n).replace(/[^A-Za-z]/g, '')}.png`, II = id => `${DD}item/${id}.png`, RI = p => `https://ddragon.leagueoflegends.com/cdn/img/${p}`;
   const img = (src, cls = '') => `<img class="${cls}" src="${src}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
   const pm = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString();
   const G = '#b8f29a', T = '#5fd6c8', R = '#ff6b70', N = '#93a79a';
@@ -89,24 +89,99 @@
     L.push('Every game: <b>4 deaths or fewer</b> and <b>first drake</b>. Those two rules win more than any matchup.');
     return L;
   }
+  /* Draft check, Yi Hub layout (TJ, Dec 7): both teams top to support on a VS board over the rift,
+     the rows our data covers (their support / ADC / jungler, your ADC) graded green / teal / red,
+     lane numbers on the side rails, then the call card: biggest threat, Zyra build, the call. */
+  const ROLES = [['top', 'Top'], ['jgl', 'Jungle'], ['mid', 'Mid'], ['adc', 'Bot'], ['sup', 'Support']];
+  const RI_ = { top: '⛰', jgl: '🌿', mid: '✦', adc: '➶', sup: '✚' };
+  const css2 = `
+  .zd .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .zd .top h1{margin:0}.zd .top .sub{margin:4px 0 0}
+  .zd .btns{display:flex;gap:8px}.zd .btns button,.zd .cbtn{border:1.5px solid ${G};background:#0c140f;color:${G};border-radius:10px;padding:8px 14px;font:800 13px system-ui;cursor:pointer}
+  .zd .btns button:hover,.zd .cbtn:hover{background:${G};color:#07110a}
+  .zd .vs{position:relative;display:grid;grid-template-columns:34px 1fr 1fr 34px;gap:0;border:2px solid ${G}55;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px ${G}22,0 10px 34px ${G}1a;
+    background:linear-gradient(180deg,#0a120dcc,#0a120ddd),url(assets/map/rift_hd.jpg) center/cover}
+  .zd .rail{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:12px 0;background:#08100bcc;border-right:1px solid ${G}33}
+  .zd .rail.r{border-right:0;border-left:1px solid ${G}33}
+  .zd .rail b{font:800 20px/1 "Barlow Condensed",system-ui;color:var(--k,${N});text-shadow:0 0 10px var(--k,transparent)}
+  .zd .rail span{writing-mode:vertical-rl;transform:rotate(180deg);font:800 11px system-ui;letter-spacing:.18em;color:${G}}
+  .zd .side{padding:10px 12px}.zd .side h4{margin:0 0 8px;font:800 13px system-ui;letter-spacing:.16em;color:${G};display:flex;justify-content:space-between}
+  .zd .side.th h4{flex-direction:row-reverse;color:#ff9bb0}.zd .side h4 small{font:500 11px system-ui;letter-spacing:0;color:#93a79a}
+  .zd .slot{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--k,#ffffff14);background:linear-gradient(90deg,color-mix(in srgb,var(--k,#000) 14%,#0b120ecc),#0b120e99);box-shadow:0 0 14px color-mix(in srgb,var(--k,#000) 22%,transparent)}
+  .zd .side.th .slot{flex-direction:row-reverse;text-align:right}
+  .zd .slot .pt{width:52px;height:52px;border-radius:50%;border:2px solid var(--k,#2b4033);background:#0b1015 center/cover;flex:0 0 52px;box-shadow:0 0 12px color-mix(in srgb,var(--k,#000) 40%,transparent)}
+  .zd .slot .tx{flex:1;min-width:0}.zd .slot .rl{font:800 10.5px system-ui;letter-spacing:.14em;color:#93a79a;text-transform:uppercase}
+  .zd .slot input{width:100%;background:none;border:0;color:#fff;font:800 18px "Barlow Condensed",system-ui;outline:none;padding:1px 0}
+  .zd .side.th .slot input{text-align:right}.zd .slot input::placeholder{color:#56685c;font-weight:600}
+  .zd .slot .tg{font-size:11.5px;color:#c9d1dc;min-height:14px}
+  .zd .slot .pl{font:800 14px system-ui;padding:3px 10px;border-radius:999px;border:1.5px solid var(--k);color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);text-shadow:0 0 8px var(--k);white-space:nowrap}
+  .zd .slot .pl small{display:block;font:600 10px system-ui;color:#93a79a;text-shadow:none;text-align:center}
+  .zd .slot.key{border-width:2px}
+  .zd .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;border:3px solid #ff6b9a;display:grid;place-items:center;
+    font:900 44px/1 "Barlow Condensed",system-ui;font-style:italic;color:#ffd1e0;text-shadow:0 0 18px #ff3d7f;background:radial-gradient(#0a120dee,#0a120d88);box-shadow:0 0 30px #ff3d7f55,inset 0 0 20px #ff3d7f33;pointer-events:none}
+  .zd .cc{margin-top:16px;border:2px solid ${G};border-radius:18px;padding:16px 18px;background:linear-gradient(180deg,color-mix(in srgb,${G} 6%,#10151c),#0e1319);box-shadow:0 0 0 1px ${G}22,0 8px 26px ${G}1a}
+  .zd .thr{border:2px solid var(--k);border-radius:14px;padding:10px 14px;margin-bottom:14px;background:color-mix(in srgb,var(--k) 9%,#0d1218);box-shadow:0 0 16px color-mix(in srgb,var(--k) 25%,transparent)}
+  .zd .thr em{display:block;font:800 11px system-ui;letter-spacing:.16em;color:var(--k);font-style:normal;margin-bottom:4px}
+  .zd .thr b{font:800 20px "Barlow Condensed",system-ui;color:#fff}
+  .zd .bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.zd .bh h2{margin:0;font:800 26px "Barlow Condensed",system-ui;color:#fff}
+  .zd .bh small{display:block;color:#93a79a;font-size:13px}
+  .zd .bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:14px 0}
+  .zd .bg h5{margin:0 0 8px;font:800 11.5px system-ui;letter-spacing:.16em;color:${G}}
+  .zd .bg .ic{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}.zd .bg .ic img{width:32px;height:32px;border-radius:7px;border:1px solid #2b4033}
+  .zd .bg p{margin:0;font-size:13px;color:#c9d1dc}.zd .bg p b{color:#fff}
+  .zd .cl li{margin:7px 0;line-height:1.45}.zd .cl li b{color:${G}}
+  @media(max-width:860px){.zd .vs{grid-template-columns:1fr}.zd .rail,.zd .mid{display:none}.zd .side.th .slot{flex-direction:row;text-align:left}.zd .side.th .slot input{text-align:left}.zd .side.th h4{flex-direction:row}}`;
+  const st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
+  const EX = { a_sup: 'Zyra', a_adc: 'Jinx', e_sup: 'Leona', e_adc: 'Caitlyn', e_jgl: 'Lee Sin', e_top: 'Darius', e_mid: 'Ahri', a_top: 'Garen', a_jgl: 'Master Yi', a_mid: 'Lux' };
+  const KEYS = ['a_top', 'a_jgl', 'a_mid', 'a_adc', 'a_sup', 'e_top', 'e_jgl', 'e_mid', 'e_adc', 'e_sup'];
+  const OLD = { e_sup: 'zt_esup', e_adc: 'zt_eadc', e_jgl: 'zt_ejgl', a_adc: 'zt_aadc' };
   function draft() {
     const el = $('ztDraft'); if (!el) return;
-    if (!el.dataset.on) {
-      el.dataset.on = 1;
-      el.innerHTML = `<h1>Draft check</h1><p class="sub">Type their support, their ADC and their jungler, and your ADC, like the loading screen. The numbers come from ${D.base.zyra_n} ranked Zyra games and ${D.base.mage_n.toLocaleString()} mage-support games. Zyra numbers are used when there are 3 or more games, mage supports otherwise. Green = better than average, teal = about average, red = worse.</p>
+    if (!el.dataset.on2) {
+      el.dataset.on2 = 1; el.classList.add('zd');
+      const side = (t, cls, title, note) => `<div class="side ${cls}"><h4><span>${title}</span><small>${note}</small></h4>${ROLES.map(([r, l]) => `<div class="slot" id="zs_${t}_${r}"><div class="pt"></div><div class="tx"><div class="rl">${RI_[r]} ${l}${t === 'a' && r === 'sup' ? ' · you' : ''}</div><input id="zd_${t}_${r}" list="ztCh" placeholder="Type a champion" autocomplete="off"><div class="tg"></div></div><div class="pv"></div></div>`).join('')}</div>`;
+      el.innerHTML = `<div class="top"><div><h1>Draft check</h1><p class="sub">Fill both teams top to support, like the loading screen. Graded rows are the ones our numbers cover: their support, ADC and jungler, and your ADC (${D.base.zyra_n} ranked Zyra games, ${D.base.mage_n.toLocaleString()} mage-support games). Green = better than average, teal = about average, red = worse.</p></div>
+        <div class="btns"><button id="zdEx">Load example</button><button id="zdClr">Clear</button></div></div>
        <datalist id="ztCh">${CH.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-       <div class="pick">${PK.map(([id, l]) => `<div><label for="zt_${id}">${l}</label><div class="in">${img('', 'pi')}<input id="zt_${id}" list="ztCh" placeholder="Type a champion" autocomplete="off"></div></div>`).join('')}</div>
-       <div class="grid" id="ztDS"></div><div class="card call" id="ztCall" style="margin-top:14px"></div>`;
-      PK.forEach(([id]) => { const i = $('zt_' + id); i.addEventListener('input', paint); try { i.value = localStorage.getItem('zt_' + id) || ''; } catch (e) { } });
+       <div class="vs"><div class="rail" id="zdRl"><b>–</b><span>YOUR BOT LANE</span></div>${side('a', 'mi', 'YOUR TEAM', 'Zyra by default')}${side('e', 'th', 'THEIR TEAM', 'their bot lane + jungler count most')}<div class="rail r" id="zdRr"><b>–</b><span>LANE MATCHUP</span></div><div class="mid">VS</div></div>
+       <div class="cc" id="ztCall"></div>`;
+      KEYS.forEach(k => { const i = $('zd_' + k); let v = ''; try { v = localStorage.getItem('zd_' + k) || (OLD[k] ? localStorage.getItem(OLD[k]) : '') || ''; } catch (e) { } i.value = v || (k === 'a_sup' ? 'Zyra' : ''); i.addEventListener('input', paint); });
+      $('zdEx').onclick = () => { KEYS.forEach(k => $('zd_' + k).value = EX[k] || ''); paint(); };
+      $('zdClr').onclick = () => { KEYS.forEach(k => $('zd_' + k).value = k === 'a_sup' ? 'Zyra' : ''); paint(); };
     }
     paint();
   }
   function paint() {
-    const v = id => { const x = ($('zt_' + id).value || '').trim(), m = CH.find(c => c.toLowerCase() === x.toLowerCase()); try { localStorage.setItem('zt_' + id, x); } catch (e) { } return m || ''; };
-    const s = v('esup'), e = v('eadc'), j = v('ejgl'), a = v('aadc');
-    PK.forEach(([id], i) => { const ch = [s, e, j, a][i], im = $('zt_' + id).parentNode.querySelector('img'); im.style.visibility = ch ? 'visible' : 'hidden'; if (ch) im.src = CI(ch); });
-    $('ztDS').innerHTML = dStat('Their support', s, look('vs_sup', s), 'against') + dStat('Their ADC', e, look('vs_adc', e), 'against') + jStat(j) + dStat('Your ADC', a, look('with_adc', a), 'with');
-    $('ztCall').innerHTML = `<h3>The call</h3><ol>${call(s, e, j, a).map(x => `<li>${x}</li>`).join('')}</ol><p class="src">Matchup numbers are ranked games in the warehouse. Lines about engage or mage supports come from the champion's class, not from your games.</p>`;
+    const V = {}; KEYS.forEach(k => { const x = ($('zd_' + k).value || '').trim(); try { localStorage.setItem('zd_' + k, x); } catch (e) { } V[k] = CH.find(c => c.toLowerCase() === x.toLowerCase()) || ''; });
+    const s = V.e_sup, e = V.e_adc, j = V.e_jgl, a = V.a_adc;
+    const RS = look('vs_sup', s), RE = look('vs_adc', e), RA = look('with_adc', a), RJ = D.jungler[j];
+    const jk = RJ ? (RJ.per_game >= D.jungler_avg * 1.25 ? R : RJ.per_game <= D.jungler_avg * .8 ? G : T) : null;
+    const grade = { e_sup: RS && [tone(RS.win, RS.base), RS.win + '%', RS.n + ' games'], e_adc: RE && [tone(RE.win, RE.base), RE.win + '%', RE.n + ' games'], a_adc: RA && [tone(RA.win, RA.base), RA.win + '%', RA.n + ' games'], e_jgl: RJ && [jk, RJ.per_game + ' kills', 'bot, pre-8:00'] };
+    KEYS.forEach(k => { const [t, r] = k.split('_'), sl = $('zs_' + k), ch = V[k], gr = grade[k];
+      sl.querySelector('.pt').style.backgroundImage = ch ? `url(${CI(ch)})` : 'none';
+      sl.querySelector('.tg').textContent = ch ? (D.tags[ch] || []).join(' · ') : '';
+      sl.classList.toggle('key', !!gr); sl.style.setProperty('--k', gr ? gr[0] : (ch ? '#2b4033' : '#ffffff14'));
+      sl.querySelector('.pv').innerHTML = gr ? `<span class="pl">${gr[1]}<small>${gr[2]}</small></span>` : (ch && ['e_sup', 'e_adc', 'e_jgl', 'a_adc'].includes(k) ? '<span class="pl" style="--k:#56685c">no games</span>' : ''); });
+    const rail = (id, r) => { const x = $(id); x.style.setProperty('--k', r ? tone(r.win, r.base) : N); x.querySelector('b').textContent = r ? r.win + '%' : '–'; };
+    rail('zdRl', RA); rail('zdRr', RS);
+    // biggest threat = the worst graded row
+    const cand = [['their support', s, RS, 'vs_sup'], ['their ADC', e, RE], ['your ADC pairing', a, RA]].filter(x => x[2]).map(x => ({ who: x[0], ch: x[1], r: x[2], gap: x[2].win - x[2].base }));
+    if (RJ) cand.push({ who: 'their jungler', ch: j, jg: RJ, gap: -100 * (RJ.per_game / D.jungler_avg - 1) / 4 });
+    const worst = cand.sort((x, y) => x.gap - y.gap)[0];
+    const thr = worst ? (worst.jg ? `<div class="thr" style="--k:${jk}"><em>BIGGEST THREAT · THEIR JUNGLER</em><b>${esc(worst.ch)}</b> — ${worst.jg.per_game} bot-lane kills before 8:00 a game (all junglers ${D.jungler_avg}). Seed the river bush at 2:45 and 5:30.</div>`
+      : `<div class="thr" style="--k:${tone(worst.r.win, worst.r.base)}"><em>${worst.gap < -3 ? 'BIGGEST THREAT' : 'WATCH'} · ${worst.who.toUpperCase()}</em><b>${esc(worst.ch)}</b> — ${worst.r.win}% over ${worst.r.n} ${worst.r.src} games (average ${worst.r.base}%).</div>`)
+      : `<div class="thr" style="--k:${N}"><em>BIGGEST THREAT</em>Fill in their bot lane and jungler to see it.</div>`;
+    const eb = B.elite, p0 = (B.elite_full_pages || [])[0], path = (eb.paths || [])[0], sm = (eb.summs || [])[0];
+    const tanks = [V.e_top, V.e_jgl, V.e_mid, V.e_adc, V.e_sup].filter(c => c && (D.tags[c] || []).includes('Tank')).length;
+    const heal = [V.e_top, V.e_jgl, V.e_mid, V.e_adc, V.e_sup].filter(c => c && /Soraka|Yuumi|Sona|Nami|Aatrox|Vladimir|Sylas|Warwick|Dr. Mundo|Fiddlesticks|Swain|Briar|Illaoi|Olaf|Volibear|Renata Glasc|Seraphine|Milio|Senna|Gwen/.test(c));
+    $('ztCall').innerHTML = thr + `<div class="bh"><div><h2>Zyra · elite build</h2><small>What the ${eb.n} elite Zyra games run most${tanks >= 2 ? ` · ${tanks} tanks on their side: Liandry's / Void Staff matter` : ''}${heal.length ? ` · healing (${heal.map(esc).join(', ')}): Morellonomicon` : ''}</small></div>
+      <div class="btns"><button class="cbtn" id="zdCopy">Copy the call</button><button class="cbtn" onclick="location.hash='build-lab'">Open in Build Lab</button></div></div>
+      <div class="bg"><div><h5>RUNES</h5>${p0 ? `<div class="ic">${p0.icons.map(ic => `<img src="${RI(ic)}" alt="" onerror="this.style.visibility='hidden'">`).join('')}</div><p><b>${esc(p0.keystone)}</b> · ${esc(p0.minors.join(' · '))} | ${esc(p0.secondary.join(' · '))}</p><p>${p0.n} games · ${wp(p0.win, eb.win)}</p>` : '<p>Not enough games.</p>'}</div>
+       <div><h5>FIRST TWO ITEMS</h5>${path ? `<div class="ic">${path.k.map(i => img(II(i.id))).join('')}</div><p><b>${path.k.map(i => esc(i.name)).join(' → ')}</b></p><p>${path.n} games · ${wp(path.win, eb.win)}</p>` : '<p>Not enough games.</p>'}</div>
+       <div><h5>SUMMS</h5>${sm ? `<p><b>${esc(sm.k.join(' + '))}</b></p><p>${sm.n} games · ${wp(sm.win, eb.win)}</p>` : '<p>Not enough games.</p>'}</div></div>
+      <h5 style="margin:6px 0 4px;font:800 11.5px system-ui;letter-spacing:.16em;color:${G}">THE CALL</h5><ol class="cl">${call(s, e, j, a).map(x => `<li>${x}</li>`).join('')}</ol>
+      <p class="src znote">Matchup numbers are ranked games in the warehouse. Lines about engage or mage supports come from the champion's class, not from your games. Top and mid aren't graded: we have no support numbers for them yet.</p>`;
+    $('zdCopy').onclick = () => { const t = [...$('ztCall').querySelectorAll('.thr,.cl li')].map(x => x.textContent.trim()).join('\n'); try { navigator.clipboard.writeText(t); $('zdCopy').textContent = 'Copied ✓'; } catch (e) { } };
   }
 
   /* ------------------------------------------------------------ Build Lab */
