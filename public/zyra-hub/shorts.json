@@ -34,6 +34,33 @@
    "note": "Pilot. Upload only after TJ (and Ward) say go."
   },
   {
+   "id": "sprig_ep2",
+   "kind": "long",
+   "cat": "review",
+   "at": -1,
+   "game": "NA1_5694441928",
+   "title": "Learning Zyra Without Getting Overwhelmed: Full Game Review | Sprig Reviews Ep. 2",
+   "file": "long/sprig_reviews_ep2.mp4",
+   "upload": "local_clips/upload/sprig_reviews_ep2.mp4",
+   "poster": "long/sprig_reviews_ep2.jpg",
+   "length": "4:43",
+   "voice": "Kokoro bm_fable (Sprig's voice)",
+   "desc": "A full Zyra support game graded on two practice goals: stay alive, and seed the enemy jungler's pivot points. Plus how to learn without getting overwhelmed: one goal per game.\n\n0:00 Cold open\n0:23 The goals\n0:31 The lane\n1:03 Goal 2: pivot seeds\n1:34 Goal 1: stay alive\n2:31 Objectives\n3:02 The fight\n3:26 Feeling overwhelmed?\n4:02 Report card\n\nSubtitles: turn on CC.\n#leagueoflegends #zyra #support #coaching",
+   "tags": [
+    "league of legends",
+    "zyra",
+    "zyra support",
+    "support guide",
+    "how to improve at league",
+    "game review",
+    "sprig"
+   ],
+   "captions": "long/sprig_reviews_ep2.srt",
+   "captions_vtt": "long/sprig_reviews_ep2.vtt",
+   "status": "ready",
+   "note": "Upload only after TJ (and Ward) say go."
+  },
+  {
    "id": "sprig_short_assists",
    "cat": "play",
    "at": 1962,
