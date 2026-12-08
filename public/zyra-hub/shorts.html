@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Zyra Hub
+  File:         duo\zyra-hub\shorts.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-08 by Shadow (ported from the Yi Hub's Shorts studio, Zyra colours)
+  What it does: Shorts studio: everything made for YouTube in one place.
+                Every Short (9:16) and longer video (16:9) with a player, the
+                title, description and tags ready to copy, the captions file
+                (a toggle on YouTube, never burned in), the video file to
+                download, which voice it uses, and its status: ready to upload
+                or uploaded (paste the link when it's up; kept on this device).
+                Plus the queue of ideas still to make. Data: shorts.json.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shorts studio · Zyra Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08100b;--card:#0e1811;--card2:#13211a;--line:#234030;--ink:#e6efe2;--dim:#93a79a;--red:#f04fc0;--gold:#b8f29a;--ok:#6fbf5a;--pk:#ff3df2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,#2a0710 0%,#07080c 55%) fixed,var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1300px;margin:auto;padding:22px 22px 60px}
+h1{margin:0;font:800 40px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}h1 b{color:var(--red);text-shadow:0 0 18px #f04fc088}
+.sub{color:var(--dim);margin:6px 0 16px;max-width:900px}
+.chan{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border:2px solid var(--red);border-radius:16px;background:linear-gradient(90deg,#f04fc018,#0e1811);box-shadow:0 0 22px #f04fc033;margin-bottom:16px}
+.chan b{font:800 20px "Barlow Condensed",sans-serif}.chan span{color:var(--dim)}.chan a{color:var(--gold)}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tabs button{border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 16px;font:800 14px "Barlow Condensed",sans-serif;letter-spacing:.05em;cursor:pointer}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 12px #f04fc066}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:16px}
+.sh{display:grid;grid-template-columns:240px 1fr;gap:14px;padding:14px;border:2px solid var(--k,#f04fc066);border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--k,#f04fc0) 7%,#0e1811),#08100b);box-shadow:0 0 18px color-mix(in srgb,var(--k,#f04fc0) 18%,transparent)}
+.sh.long{grid-template-columns:1fr}.sh video{width:100%;border-radius:12px;background:#000;border:1px solid #000}
+.sh.short video{aspect-ratio:9/16;object-fit:cover}
+.sh h2{margin:0;font:800 24px/1.1 "Barlow Condensed",sans-serif}.meta{color:var(--dim);font-size:12.5px;margin:4px 0 8px}
+.st{display:inline-block;padding:1px 10px;border-radius:999px;border:1.5px solid var(--k);color:var(--k);font:800 11.5px Inter;letter-spacing:.06em}
+.lbl{font:800 11px Inter;letter-spacing:.14em;color:var(--gold);margin:10px 0 3px;display:flex;justify-content:space-between;align-items:center}
+.box{background:#0a0c11;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;white-space:pre-wrap}
+.cp{border:1px solid #ffd76a88;background:transparent;color:var(--gold);border-radius:7px;padding:1px 8px;font:700 11px Inter;cursor:pointer}.cp:hover{background:var(--gold);color:#111}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{border:1.5px solid var(--red);background:transparent;color:#fff;border-radius:10px;padding:6px 12px;font:700 13px Inter;cursor:pointer;text-decoration:none}.btn:hover{background:var(--red)}
+.btn.g{border-color:var(--ok)}.btn.g:hover{background:var(--ok);color:#07110a}
+.note{font-size:12px;color:#ffb35c;margin-top:6px}
+.up{display:flex;gap:6px;margin-top:8px}.up input{flex:1;background:#0a0c11;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:5px 8px;font:13px Inter}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.idea{padding:12px 14px;border:1.5px dashed #ffd76a66;border-radius:14px;background:#0e1811}.idea b{font:800 18px "Barlow Condensed",sans-serif;color:var(--gold)}.idea p{margin:4px 0 0;color:#c9c3cc;font-size:13px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.sh{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<h1>Shorts <b>studio</b></h1>
+<div class="sub">Everything made for YouTube, in one place: watch it, copy the title, description and tags, grab the file and captions, then mark it uploaded with the link.</div>
+<div class="chan" id="chan"></div>
+<div class="tabs" id="tabs"><button data-f="ready" class="on">Ready to upload</button><button data-f="uploaded">Uploaded</button><button data-f="all">All</button><button data-f="ideas">Ideas queue</button></div>
+<div class="grid" id="grid"></div>
+<div class="ideas" id="ideas" hidden></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const K='zyhub-shorts',ST=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}})();const save=()=>{try{localStorage.setItem(K,JSON.stringify(ST))}catch(e){}};
+let D=null,F='ready';
+fetch('shorts.json?t='+Date.now()).then(r=>r.json()).then(d=>{D=d;draw()});
+function stat(v){const u=ST[v.id];return u&&u.url?'uploaded':v.status||'ready'}
+function draw(){const c=D.channel||{};$('chan').innerHTML=`<b>📺 ${esc(c.name||'Your channel')}</b><span>${esc(c.handle||'')}</span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">open channel ↗</a>`:''}<span style="margin-left:auto">${D.videos.filter(v=>stat(v)==='ready').length} ready · ${D.videos.filter(v=>stat(v)==='uploaded').length} uploaded</span>`;
+ $('ideas').hidden=F!=='ideas';$('grid').hidden=F==='ideas';
+ $('ideas').innerHTML=(D.ideas||[]).map(i=>`<div class="idea"><b>${esc(i.title)}</b><p>${esc(i.what)}</p><p style="color:var(--dim)">${esc(i.status||'')}</p></div>`).join('');
+ const L=D.videos.filter(v=>F==='all'||stat(v)===F);
+ $('grid').innerHTML=L.map(v=>{const s=stat(v),k=s==='uploaded'?'#3ed492':'#f04fc0',u=ST[v.id]||{};return `<div class="sh ${v.kind}" style="--k:${k}" data-id="${v.id}">
+  <div><video controls preload="metadata" playsinline src="${esc(v.file)}"${v.poster?` poster="${esc(v.poster)}"`:''}>${v.captions_vtt?`<track kind="subtitles" srclang="en" label="English" src="${esc(v.captions_vtt)}">`:''}</video></div>
+  <div><span class="st">${s==='uploaded'?'UPLOADED':'READY TO UPLOAD'}</span> <span class="st" style="--k:#9a93a0">${v.kind==='short'?'SHORT · 9:16':'VIDEO · 16:9'}</span>
+   <h2>${esc(v.title)}</h2><div class="meta">${esc(v.game||'')} · ${esc(v.length||'')} · voice: ${esc(v.voice||'')}</div>
+   <div class="lbl">TITLE <button class="cp" data-c="title">copy</button></div><div class="box">${esc(v.title)}</div>
+   <div class="lbl">DESCRIPTION <button class="cp" data-c="desc">copy</button></div><div class="box">${esc(v.desc)}</div>
+   <div class="lbl">TAGS <button class="cp" data-c="tags">copy</button></div><div class="box">${esc((v.tags||[]).join(', '))}</div>
+   <div class="btns"><a class="btn" href="${esc(v.upload&&!/github\.io$/.test(location.hostname)?v.upload:v.file)}" download>⬇ Video file${v.upload&&!/github\.io$/.test(location.hostname)?' (full quality)':''}</a>${v.captions?`<a class="btn" href="${esc(v.captions)}" download>⬇ Captions (.srt)</a>`:''}${u.url?`<a class="btn g" href="${esc(u.url)}" target="_blank" rel="noopener">▶ On YouTube</a>`:''}</div>
+   ${v.note?`<div class="note">${esc(v.note)}</div>`:''}
+   <div class="up"><input placeholder="Paste the YouTube link once it's up" value="${esc(u.url||'')}"><button class="btn g">${u.url?'Update':'Mark uploaded'}</button></div></div></div>`}).join('')||'<div class="sub">Nothing here yet.</div>';
+ $('grid').querySelectorAll('.sh').forEach(el=>{const v=D.videos.find(x=>x.id===el.dataset.id);
+  el.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const t=b.dataset.c==='title'?v.title:b.dataset.c==='desc'?v.desc:(v.tags||[]).join(', ');try{navigator.clipboard.writeText(t);b.textContent='copied ✓';setTimeout(()=>b.textContent='copy',1200)}catch(e){}});
+  el.querySelector('.up .btn').onclick=()=>{const x=el.querySelector('.up input').value.trim();if(x){ST[v.id]={url:x,at:Date.now()}}else delete ST[v.id];save();draw()};});}
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{F=b.dataset.f;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+</script></body></html>

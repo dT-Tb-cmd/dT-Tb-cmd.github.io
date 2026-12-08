@@ -1,0 +1,414 @@
+{
+"_about": "Quick counter summaries for Yi's hardest junglers (from the old Counter cards page, Nov 17). zones=[start,end,fight|avoid|even] minutes; yi/op = item 1-3 finish minutes; lv=[Yi, enemy] level-6 minute. Strips come from 2-7 warehouse games each: leads, not proof. Builds from patch 26.19.",
+"cards": {
+"Rammus": {
+"name": "Rammus",
+"badge": "Rammus 52.2% vs Yi",
+"src": "u.gg 26.21 Emerald+ (3,440 games). Warehouse: Yi 4–3 (n=7). You: 2–1.",
+"keys": [
+"Hail of Blades",
+"Sudden Impact",
+"Sixth Sense",
+"Ultimate Hunter"
+],
+"shards": [
+"Ability Haste",
+"Adaptive",
+"Tenacity"
+],
+"build": [
+"Collector",
+"Berserker's",
+"Infinity Edge",
+"LDR",
+"Navori",
+"GA"
+],
+"swap": "2+ point CC → Mercury's",
+"plan": [
+[
+"Win the farm race. No fight before 7.",
+"Other Yis vs Rammus: ahead at 10 = 2–0, behind = 0–2. You were ahead in all 3."
+],
+[
+"Never auto into Ball Curl (W). Wait it out.",
+"Q is not an auto. Q is safe into W."
+],
+[
+"Fight only when his W is on cooldown.",
+"Late game is yours: item 3 at 22.6 vs his 26.6."
+]
+],
+"zones": [
+[
+0,
+7,
+"avoid"
+],
+[
+7,
+18,
+"even"
+],
+[
+18,
+30,
+"fight"
+]
+],
+"yi": [
+10.7,
+18.4,
+22.6
+],
+"op": [
+10.3,
+19.4,
+26.6
+],
+"lv": [
+7.5,
+7.1
+]
+},
+"Elise": {
+"name": "Elise",
+"badge": "Δ2 −3.1 (hard)",
+"src": "Lolalytics Gold Δ2 −3.1 (~175k games, Nov 2). u.gg: Elise 52.3% vs Yi. Warehouse n=2.",
+"keys": [
+"Hail of Blades",
+"Sudden Impact",
+"Sixth Sense",
+"Ultimate Hunter"
+],
+"shards": [
+"Ability Haste",
+"Adaptive",
+"Tenacity"
+],
+"build": [
+"Kraken",
+"Mercury's",
+"Navori",
+"Titanic",
+"Maw / Death's Dance",
+"IE"
+],
+"swap": "she is fed → Maw",
+"plan": [
+[
+"Levels 2–6: she wins fights. Ward your side.",
+"Do not fight near the lane she ganks."
+],
+[
+"Hold Q for Cocoon. Q dodges it.",
+"Cocoon is a skillshot stun."
+],
+[
+"After your first item, take objectives.",
+"Your item 1 at 9.3 vs her 13.3. +555 gold at 10."
+]
+],
+"zones": [
+[
+0,
+9,
+"avoid"
+],
+[
+9,
+30,
+"fight"
+]
+],
+"yi": [
+9.3,
+16.4,
+23.2
+],
+"op": [
+13.3,
+21.8,
+28.6
+],
+"lv": [
+6.3,
+7.2
+]
+},
+"Khazix": {
+"name": "Kha'Zix",
+"badge": "Δ2 −3.1 (hard)",
+"src": "Lolalytics Gold Δ2 −3.1 (~175k games, Nov 2). Warehouse: Yi 2–2 (n=4).",
+"keys": [
+"Hail of Blades",
+"Sudden Impact",
+"Sixth Sense",
+"Ultimate Hunter"
+],
+"shards": [
+"Ability Haste",
+"Adaptive",
+"Health"
+],
+"build": [
+"Kraken",
+"Berserker's",
+"Navori",
+"Titanic",
+"Maw / Death's Dance",
+"IE"
+],
+"swap": "he snowballs → Death's Dance 2nd",
+"plan": [
+[
+"Never be alone. His Q hits isolated targets harder.",
+"Fight near your minions or allies."
+],
+[
+"Q-dodge his W.",
+"Then auto-reset him down."
+],
+[
+"His item 1 lands first (10.6 vs 11.3). Skip 10–12 duels.",
+"Team fights: kill him first."
+]
+],
+"zones": [
+[
+0,
+10,
+"even"
+],
+[
+10,
+12.5,
+"avoid"
+],
+[
+12.5,
+18,
+"even"
+],
+[
+18,
+30,
+"fight"
+]
+],
+"yi": [
+11.3,
+18.6,
+22.3
+],
+"op": [
+10.6,
+18.4,
+24.1
+],
+"lv": [
+7.1,
+6.9
+]
+},
+"Shaco": {
+"name": "Shaco",
+"badge": "Shaco 52.8% vs Yi",
+"src": "u.gg 26.21 Emerald+ (3,125 games, a top Yi counter). Warehouse: Yi 2–3 (n=5).",
+"keys": [
+"Hail of Blades",
+"Sudden Impact",
+"Sixth Sense",
+"Ultimate Hunter"
+],
+"shards": [
+"Ability Haste",
+"Adaptive",
+"Health"
+],
+"build": [
+"Kraken",
+"Mercury's",
+"Navori",
+"Titanic",
+"Maw / Death's Dance",
+"IE"
+],
+"swap": "first back → Sweeper (boxes)",
+"plan": [
+[
+"Expect an invade before 3:00. Ward your buff.",
+"Do not face-check bushes."
+],
+[
+"Q needs a visible target. No Q on stealth.",
+"Wait for him to show, then Q."
+],
+[
+"You out-item him. Survive to 10, then end by 30.",
+"Item 1: 9.5 vs 11.9. Shaco wins 68% of games past 30 min."
+]
+],
+"zones": [
+[
+0,
+6,
+"avoid"
+],
+[
+6,
+9.5,
+"even"
+],
+[
+9.5,
+28,
+"fight"
+],
+[
+28,
+30,
+"even"
+]
+],
+"yi": [
+9.5,
+16.2,
+22.1
+],
+"op": [
+11.9,
+21.4,
+28.3
+],
+"lv": [
+7.4,
+7.6
+]
+},
+"Sejuani": {
+"name": "Sejuani",
+"badge": "Sejuani 52.5% vs Yi",
+"src": "u.gg 26.21 Emerald+. Lolalytics NA Gold 16.22: top-3 Yi counter. Warehouse: Yi 2–1 (n=3).",
+"keys": [
+"Hail of Blades",
+"Sudden Impact",
+"Sixth Sense",
+"Ultimate Hunter"
+],
+"shards": [
+"Ability Haste",
+"Adaptive",
+"Tenacity"
+],
+"build": [
+"Kraken",
+"Mercury's",
+"Navori",
+"Titanic",
+"IE",
+"BotRK"
+],
+"swap": "2+ tanks → Last-Stand Sustain",
+"plan": [
+[
+"She hits 6 first (6.1 vs 7.3). Avoid fights 6–8.",
+"Gold is even at 10."
+],
+[
+"Hold Q for her R. Q dodges it.",
+"Her R is a skillshot stun."
+],
+[
+"You scale. Farm, split, fight after item 2.",
+"+1,100 gold at 20 in the warehouse."
+]
+],
+"zones": [
+[
+0,
+6,
+"even"
+],
+[
+6,
+8,
+"avoid"
+],
+[
+8,
+19,
+"even"
+],
+[
+19,
+30,
+"fight"
+]
+],
+"yi": [
+10.9,
+18.9,
+23.3
+],
+"op": [
+11.8,
+19.9,
+24.1
+],
+"lv": [
+7.3,
+6.1
+]
+},
+"Zyra": {
+"name": "Zyra",
+"badge": "New: top-3 counter",
+"src": "Lolalytics NA Gold 16.22: Yi is countered most by Zyra, Shen, Sejuani. No warehouse games yet.",
+"keys": [
+"Hail of Blades",
+"Sudden Impact",
+"Sixth Sense",
+"Ultimate Hunter"
+],
+"shards": [
+"Ability Haste",
+"Adaptive",
+"Tenacity"
+],
+"build": [
+"Kraken",
+"Mercury's",
+"Navori",
+"Wit's End",
+"Maw",
+"IE"
+],
+"swap": "she is fed → Maw earlier",
+"plan": [
+[
+"Hold Q for her root (E). Q dodges it.",
+"The root sets up her whole combo."
+],
+[
+"Never chase into her plant field.",
+"Wait for plants to die, then go."
+],
+[
+"Magic damage: Wit's End and Maw.",
+"No data yet. Log your Zyra games."
+]
+],
+"zones": [
+[
+0,
+30,
+"nodata"
+]
+],
+"yi": [],
+"op": [],
+"lv": []
+}
+}
+}

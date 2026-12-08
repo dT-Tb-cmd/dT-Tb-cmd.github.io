@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<!--
+  Project:      digital me > Shadow LoL coach app
+  What it does: Yi Dodge Trainer. A browser drill (not League, no game files, never run in a game) with two modes:
+                1) Q-dodge: time Alpha Strike so you are untargetable when an enemy spell lands.
+                2) Sidestep: right-click to walk out of skillshots.
+  Made by:      Shadow, 2026-11-12
+  Numbers:      Yi move speed 355 (base), Q range 600, Yi hitbox radius 65. Q untargetable window is set to 0.9 s by
+                default (about 1 s; adjustable). Spell ranges, widths, speeds and wind-ups are close to the live game
+                but approximate — they are training values, not data pulled from the client.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yi Dodge Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0b0e13; --panel:#161b22; --line:#2a303b; --text:#e8ebf0; --dim:#8a93a3;
+    --gold:#e2b65b; --w:#6fb3ff; --good:#45d18a; --bad:#ff5d5d; --warn:#ffb648;
+    --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--body);overflow:hidden}
+  canvas#cv{position:fixed;inset:0;z-index:1;display:block;width:100%;height:100%;cursor:crosshair;background:transparent}
+  .overlay,#suiteBack{z-index:5}
+  .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.88);overflow:auto;padding:24px}
+  .overlay[hidden]{display:none}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 30px;max-width:980px;width:100%}
+  h1{font-family:var(--display);font-size:46px;margin:0 0 4px;line-height:1}
+  h2{font-family:var(--display);font-size:22px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin:18px 0 8px}
+  p,li{color:var(--dim);line-height:1.5;font-size:15px}
+  b{color:var(--text)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  button{font:600 16px var(--body);color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer}
+  button.primary{background:var(--gold);color:#1a1408;border-color:var(--gold);font-size:18px;padding:12px 26px}
+  button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  button:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mode{border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;text-align:left;background:transparent;color:var(--text);font:inherit}
+  .mode[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+  .mode .t{font-family:var(--display);font-size:30px;line-height:1}
+  .mode .s{color:var(--dim);font-size:14px;margin-top:6px;line-height:1.45}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .key{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--dim)}
+  .key kbd{font-family:var(--display);font-size:22px;color:var(--text);margin-right:6px}
+  label{color:var(--dim);font-size:14px} select{background:#0f1319;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
+  input[type=range]{accent-color:var(--gold);vertical-align:middle}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+  th{color:var(--dim);font-weight:500}
+  .good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+  .big{font-family:var(--display);font-size:54px;line-height:1}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .l{color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:1px}
+  @media (max-width:900px){.modes,.grid3{grid-template-columns:1fr}.keys{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<a href="index.html" id="suiteBack" style="position:fixed;left:12px;bottom:12px;z-index:99999;font:600 13px 'IBM Plex Sans',system-ui,sans-serif;color:#e2b65b;background:rgba(11,14,19,.85);border:1px solid #2a303b;border-radius:999px;padding:6px 12px;text-decoration:none">&larr; Training Suite</a>
+<canvas id="cv"></canvas>
+
+<div class="overlay" id="menu">
+  <div class="card">
+    <h1>Yi Dodge Trainer</h1>
+    <p>Two dodge drills for Master Yi, seen through League's camera: tilted, locked on Yi, about 2600 units across, with Yi's real hitbox (the gold ring) and missiles drawn at their real widths. Like in game you only see the enemy wind up (they glow and the orb grows) and then the spell; turn on <b>Learn</b> to see their indicators. This is a practice page, not League: nothing here touches the game. Spell numbers are close to the real ones but approximate.</p>
+    <h2>Drill</h2>
+    <div class="modes">
+      <button class="mode" id="mQ" aria-pressed="true">
+        <div class="t">Q dodge</div>
+        <div class="s">Enemies cast at you and you stand still. Put your cursor on a unit inside the gold ring and press <b>Q</b> so you're <b>untargetable when the spell lands</b>. Each dodge is graded in ms: too early and Q runs out before the hit, too late and you're already caught.</div>
+      </button>
+      <button class="mode" id="mS" aria-pressed="false">
+        <div class="t">Sidestep</div>
+        <div class="s">No Q. <b>Right-click to walk</b> out of skillshots. Step <b>sideways</b> to the missile's path, not backwards. Every dodge shows how many units you cleared it by; every hit shows how far you still had to go.</div>
+      </button>
+    </div>
+    <h2>Keys</h2>
+    <div class="keys">
+      <div class="key"><kbd>R-click</kbd>walk</div>
+      <div class="key"><kbd>Q</kbd>Alpha Strike (quick cast on the unit nearest your cursor)</div>
+      <div class="key"><kbd>S</kbd>stop</div>
+      <div class="key"><kbd>Esc</kbd>end the drill</div>
+      <div class="key"><kbd>C</kbd>League camera / top-down</div>
+    </div>
+    <h2>Settings</h2>
+    <div class="row" style="gap:18px">
+      <label>Difficulty <select id="diff"><option value="0">Learn (slower, enemy indicators shown)</option><option value="1" selected>Normal (like the game: no indicators, read the cast)</option><option value="2">Hard (faster, two at once, aimed where you walk)</option></select></label>
+      <label>Spells per drill <select id="reps"><option>20</option><option selected>30</option><option>50</option></select></label>
+      <label>Move speed <select id="ms"><option value="355" selected>355 (no boots)</option><option value="400">400 (T1 boots)</option><option value="455">455 (T2 boots)</option></select></label>
+    </div>
+    <div class="row" style="gap:18px;margin-top:10px">
+      <label>Q untargetable window <input type="range" id="unt" min="600" max="1100" step="50" value="900"> <b id="untv">0.90 s</b> <span style="color:var(--dim)">(about 1 s in game)</span></label>
+      <label><input type="checkbox" id="realcd"> Real Q cooldown (18 s; off = Q back for every spell)</label>
+    </div>
+    <div class="row" style="margin-top:18px"><button class="primary" id="go">Start (Enter)</button><span id="best" style="color:var(--dim)"></span></div>
+  </div>
+</div>
+
+<div class="overlay" id="results" hidden><div class="card" id="resCard"></div></div>
+
+<script src="three.min.js"></script>
+<script src="rift.js"></script>
+<script src="rift3d.js"></script>
+<script>
+// ------------------------------------------------------------------------------------------
+// Spells (approximate live values). kind: line = missile, circle = delayed ground circle,
+// dash = champion dashes to a point and knocks up in a radius.
+// ------------------------------------------------------------------------------------------
+const SPELLS = [
+  {id:'morg', champ:'Morgana', name:'Dark Binding (Q)', kind:'line', range:1300, speed:1200, width:140, cast:0.25, color:'#b48cff', cc:'root 2 s'},
+  {id:'blitz',champ:'Blitzcrank', name:'Rocket Grab (Q)', kind:'line', range:1100, speed:1800, width:140, cast:0.25, color:'#ffd35a', cc:'hook'},
+  {id:'thresh',champ:'Thresh', name:'Death Sentence (Q)', kind:'line', range:1100, speed:1900, width:140, cast:0.5, color:'#5ef0b0', cc:'hook'},
+  {id:'lux',  champ:'Lux', name:'Light Binding (Q)', kind:'line', range:1240, speed:1200, width:140, cast:0.25, color:'#fff2a8', cc:'root 2 s'},
+  {id:'ez',   champ:'Ezreal', name:'Mystic Shot (Q)', kind:'line', range:1200, speed:2000, width:120, cast:0.25, color:'#7fd3ff', cc:'damage'},
+  {id:'naut', champ:'Nautilus', name:'Dredge Line (Q)', kind:'line', range:1100, speed:2000, width:180, cast:0.25, color:'#6fe0d8', cc:'hook'},
+  {id:'ashe', champ:'Ashe', name:'Enchanted Crystal Arrow (R)', kind:'line', range:2400, speed:1600, width:260, cast:0.25, color:'#a8dcff', cc:'stun', far:true},
+  {id:'xer',  champ:'Xerath', name:'Eye of Destruction (W)', kind:'circle', range:1000, radius:200, delay:0.75, cast:0.25, color:'#6fa8ff', cc:'slow'},
+  {id:'annie',champ:'Annie', name:'Summon: Tibbers (R)', kind:'circle', range:600, radius:290, delay:0.0, cast:0.25, color:'#ff7a3d', cc:'stun', qOnly:true},
+  {id:'malph',champ:'Malphite', name:'Unstoppable Force (R)', kind:'dash', range:1000, speed:1835, radius:300, cast:0.0, color:'#c7a77a', cc:'knock-up'},
+  {id:'luxr', champ:'Lux', name:'Final Spark (R)', kind:'beam', range:3400, width:200, delay:1.0, cast:0.0, color:'#fff7c2', cc:'damage', far:true},
+];
+const YI_R = 65, Q_RANGE = 600, Q_PICK = 220;   // hitbox, Q range, how close the cursor must be to a unit
+// World: 3000 x 1800 units, Yi starts in the middle.
+const WW = 14800, WH = 14800;        // Summoner's Rift, League's own units (y up)
+const SPOTS = [ {name:'bot river', p:[8900,5400]}, {name:'mid lane', p:[7400,7400]}, {name:'top river', p:[5900,9300]}, {name:'blue jungle', p:[3800,6900]}, {name:'red jungle', p:[11000,7900]} ];
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let W=0, H=0;
+function resize(){ W = cv.width = innerWidth*devicePixelRatio; H = cv.height = innerHeight*devicePixelRatio; }
+addEventListener('resize', resize); resize();
+// League-style camera (same as the Clear Trainer): locked on Yi, pitched ~56°, ~40° field of view,
+// ~2600 units across the screen. World y grows "down" the map here, so further away = smaller y.
+const CAM = { tilt:true, pitch:56, fov:40, zoom:1 };
+try { Object.assign(CAM, JSON.parse(localStorage.getItem('yiDodgeCam')||'{}')); } catch(e){}
+function scale(){ return Math.max(0.35, W/2600)*CAM.zoom; }
+function camP(){ const th=CAM.pitch*Math.PI/180, F=(H/2)/Math.tan(CAM.fov*Math.PI/360), s0=scale(); return {F, D:F/s0, c:Math.cos(th), s:Math.sin(th)}; }
+let CXv=WW/2, CYv=WH/2;
+function P(x,y){ const k=scale(); if(!CAM.tilt) return [W/2+(x-CXv)*k, H/2-(y-CYv)*k];
+  const p=camP(), dx=x-CXv, dz=y-CYv, zc=Math.max(p.D*0.12, dz*p.c+p.D); return [W/2+dx/zc*p.F, H/2-dz*p.s/zc*p.F]; }
+function toWorld(sx,sy){ const k=scale(); if(!CAM.tilt) return [CXv+(sx-W/2)/k, CYv-(sy-H/2)/k];
+  const p=camP(), a=(sx-W/2)/p.F, b=(H/2-sy)/p.F, den=p.s-b*p.c, dz=den>1e-3? b*p.D/den : 1e5, zc=dz*p.c+p.D; return [CXv+a*zc, CYv-dz]; }
+function kAt(x,y){ const a=P(x,y), b=P(x+100,y); return Math.abs(b[0]-a[0])/100; }   // pixels per unit at a spot
+let mouseS=[0,0];
+const toW = (px,py)=>toWorld(px*devicePixelRatio, py*devicePixelRatio);
+
+// ---------------- settings ----------------
+let MODE = 'Q';
+const $ = id=>document.getElementById(id);
+$('mQ').onclick=()=>{MODE='Q';$('mQ').setAttribute('aria-pressed','true');$('mS').setAttribute('aria-pressed','false');showBest();};
+$('mS').onclick=()=>{MODE='S';$('mS').setAttribute('aria-pressed','true');$('mQ').setAttribute('aria-pressed','false');showBest();};
+$('unt').oninput=()=>$('untv').textContent=(+$('unt').value/1000).toFixed(2)+' s';
+function load(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function showBest(){ const b = load('yiDodgeBest_'+MODE); $('best').textContent = b ? `Best ${MODE==='Q'?'Q dodge':'sidestep'}: ${b.pct}% (${b.date})` : ''; }
+showBest();
+
+// ---------------- audio ----------------
+let AC=null;
+function beep(f, d=0.08, type='sine', v=0.08){ try{ AC = AC || new AudioContext(); const o=AC.createOscillator(), g=AC.createGain();
+  o.type=type; o.frequency.value=f; g.gain.value=v; g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+d);
+  o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d); }catch(e){} }
+
+// ---------------- game state ----------------
+let G = null;
+function newGame(){
+  const diff = +$('diff').value;
+  G = { t:0, diff, reps:+$('reps').value, ms:+$('ms').value, unt:+$('unt').value/1000, realcd:$('realcd').checked,
+    spot:SPOTS[Math.floor(Math.random()*SPOTS.length)], yi:{x:0, y:0, tx:null, ty:null, untUntil:-1, qReady:0, hidden:false, qTarget:null},
+    units:[], casts:[], fx:[], log:[], next:2.0, done:0, spawned:0, mouse:[WW/2,WH/2], running:true, lastClick:null, stunnedUntil:-1 };
+  { const q=RIFT.nearestWalk(G.spot.p); G.yi.x=q[0]; G.yi.y=q[1]; CXv=q[0]; CYv=q[1]; }
+  spawnUnits();
+}
+function spawnUnits(){
+  // Q targets: a few minions / a camp around Yi (only in Q mode they matter, but they're scenery in sidestep too)
+  if (MODE!=='Q') { G.units=[]; return; }
+  G.units = [];
+  const n = 4;
+  for (let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, r = 260 + Math.random()*300;
+    const q=RIFT.nearestWalk([clamp(G.yi.x+Math.cos(a)*r,300,WW-300), clamp(G.yi.y+Math.sin(a)*r,300,WH-300)]);
+    G.units.push({x:q[0], y:q[1], r:48, hp:1}); }
+}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b,c,d)=>Math.hypot(a-c,b-d);
+function pool(){
+  return SPELLS.filter(s => MODE==='Q' ? true : !s.qOnly);
+}
+function castNext(){
+  if (MODE==='Q' && !G.units.some(u=>dist(u.x,u.y,G.yi.x,G.yi.y)<=Q_RANGE)) spawnUnits();
+  const p = pool(); const sp = p[Math.floor(Math.random()*p.length)];
+  const d = G.diff, yi = G.yi;
+  // caster position: at range edge (or far for global spells), on a random side
+  // place the caster somewhere you can actually see it on the League camera (except far globals like Ashe R)
+  let cx, cy;
+  const ocx=CXv, ocy=CYv; CXv=yi.x; CYv=yi.y;
+  for (let tries=0; tries<40; tries++){
+    const a = Math.random()*Math.PI*2;
+    let cr = sp.kind==='line' ? sp.range*(0.72+Math.random()*0.2) : sp.kind==='dash' ? sp.range*0.85 : sp.kind==='beam' ? 1400 : sp.range*0.8;
+    if (sp.id==='annie') cr = 520;
+    cx = clamp(yi.x+Math.cos(a)*cr, 300, WW-300); cy = clamp(yi.y+Math.sin(a)*cr, 300, WH-300);
+    if (!RIFT.isWalk(cx,cy) && tries<35) continue;
+    const [sx,sy]=P(cx,cy); if (sx>W*0.06 && sx<W*0.94 && sy>H*0.14 && sy<H*0.86) break;
+    if (tries>25 && sp.far) break;
+  }
+  CXv=ocx; CYv=ocy;
+  const windExtra = [0.45,0.15,0.0][d];             // extra visible wind-up on easier settings (reaction training)
+  // aim: Yi's position now, or (Hard) where Yi is walking
+  let ax = yi.x, ay = yi.y;
+  if (d===2 && yi.tx!=null){ const dd=dist(yi.x,yi.y,yi.tx,yi.ty); if (dd>5){ const lead = G.ms*0.35; ax = yi.x+(yi.tx-yi.x)/dd*Math.min(lead,dd); ay = yi.y+(yi.ty-yi.y)/dd*Math.min(lead,dd);} }
+  const c = {sp, x:cx, y:cy, ax, ay, t0:G.t, fire:G.t+sp.cast+windExtra, state:'wind', hit:false, dodged:false, minMiss:Infinity, n:++G.spawned, firstInput:null, qAt:null};
+  if (sp.kind==='line'){ const dd=dist(cx,cy,ax,ay); c.dx=(ax-cx)/dd; c.dy=(ay-cy)/dd; c.len = sp.far ? 3800 : sp.range; }
+  if (sp.kind==='beam'){ const dd=dist(cx,cy,ax,ay); c.dx=(ax-cx)/dd; c.dy=(ay-cy)/dd; c.len=sp.range; }
+  if (sp.kind==='circle' || sp.kind==='dash'){ c.px=ax; c.py=ay; }
+  G.casts.push(c); beep(330,0.06,'triangle',0.05);
+}
+function untargetable(){ return G.t < G.yi.untUntil; }
+// ---------------- input ----------------
+cv.addEventListener('contextmenu', e=>e.preventDefault());
+cv.addEventListener('mousemove', e=>{ mouseS=[e.clientX*devicePixelRatio, e.clientY*devicePixelRatio]; });
+cv.addEventListener('mousedown', e=>{
+  if (!G || !G.running) return;
+  if (e.button===2){ const [x,y]=toW(e.clientX,e.clientY); if (G.t<G.stunnedUntil) return;
+    if (MODE==='Q'){ flash('Q drill: stand still — dodge with Q', '#ffb648'); return; }
+    if (G.yi.hidden) return;
+    { const q=RIFT.nearestWalk([x,y]); G.yi.tx=q[0]; G.yi.ty=q[1]; } G.lastClick={x:G.yi.tx,y:G.yi.ty,t:G.t};
+    markInput(); }
+});
+addEventListener('keydown', e=>{
+  if (e.key.toLowerCase()==='c' && (!G || !G.running)){ CAM.tilt=!CAM.tilt; try{localStorage.setItem('yiDodgeCam',JSON.stringify(CAM));}catch(_){} return; }
+  if (!G || !G.running){ if (e.key==='Enter' && !$('menu').hidden) start(); else if (e.key==='Enter' && !$('results').hidden) start(); return; }
+  if (e.key==='Escape'){ finish(true); return; }
+  const k=e.key.toLowerCase();
+  if (k==='c'){ CAM.tilt=!CAM.tilt; try{localStorage.setItem('yiDodgeCam',JSON.stringify(CAM));}catch(_){} return; }
+  if (k==='s'){ G.yi.tx=null; markInput(); }
+  if (k==='q') tryQ();
+});
+function markInput(){ for (const c of G.casts) if (c.state!=='done' && c.firstInput==null) c.firstInput = G.t; }
+function tryQ(){
+  const yi=G.yi;
+  if (MODE!=='Q'){ flash('No Q in sidestep — walk it', '#ffb648'); return; }
+  if (G.t < yi.qReady){ flash('Q on cooldown', '#ff5d5d'); return; }
+  if (G.t < G.stunnedUntil){ flash('Stunned', '#ff5d5d'); return; }
+  // quick cast: unit nearest the cursor, must be within 600 of Yi
+  let best=null, bd=1e9;
+  for (const u of G.units){ const dm=dist(u.x,u.y,G.mouse[0],G.mouse[1]); if (dm<Q_PICK && dm<bd){ bd=dm; best=u; } }
+  if (!best){ flash('No unit under cursor', '#ff5d5d'); recordQFail('no target'); return; }
+  if (dist(best.x,best.y,yi.x,yi.y) > Q_RANGE+best.r){ flash('Out of Q range (600)', '#ff5d5d'); recordQFail('out of range'); return; }
+  yi.untUntil = G.t + G.unt; yi.hidden=true; yi.qTarget=best; yi.qReady = G.t + (G.realcd ? 18 : 0.35);
+  yi.tx=null; markInput();
+  for (const c of G.casts) if (c.state!=='done' && c.qAt==null) c.qAt = G.t;
+  G.fx.push({kind:'slash', x:best.x, y:best.y, t:G.t});
+  beep(880,0.05,'square',0.05); beep(1320,0.05,'square',0.04);
+}
+function recordQFail(why){ for (const c of G.casts) if (c.state!=='done') c.qFail = why; }
+let msg=null;
+function flash(text,color){ msg={text,color,t:performance.now()}; }
+
+// ---------------- update ----------------
+function update(dt){
+  const yi=G.yi; G.t+=dt; G.mouse=toWorld(mouseS[0],mouseS[1]);
+  // Q ends: reappear beside the primary target
+  if (yi.hidden && G.t >= yi.untUntil){ yi.hidden=false; const u=yi.qTarget;
+    if (u){ const a=Math.atan2(yi.y-u.y, yi.x-u.x); const q=RIFT.nearestWalk([u.x+Math.cos(a)*(u.r+YI_R+10), u.y+Math.sin(a)*(u.r+YI_R+10)]); yi.x=q[0]; yi.y=q[1]; }
+    yi.qTarget=null; }
+  if (!yi.hidden && yi.tx!=null && G.t>=G.stunnedUntil){ const d=dist(yi.x,yi.y,yi.tx,yi.ty), step=G.ms*dt;
+    if (d<=step){ yi.x=yi.tx; yi.y=yi.ty; yi.tx=null; }
+    else { const nx=yi.x+(yi.tx-yi.x)/d*step, ny=yi.y+(yi.ty-yi.y)/d*step;
+      if (RIFT.isWalk(nx,ny)){ yi.x=nx; yi.y=ny; }
+      else if (RIFT.isWalk(nx,yi.y)) yi.x=nx; else if (RIFT.isWalk(yi.x,ny)) yi.y=ny; else yi.tx=null; } }
+  // schedule
+  const gap = [2.6,1.9,1.35][G.diff];
+  if (G.spawned < G.reps && G.t >= G.next && G.casts.filter(c=>c.state!=='done').length < (G.diff===2?2:1)){ castNext(); G.next = G.t + gap*(0.8+Math.random()*0.4); }
+  if (MODE==='Q' && G.units.length<3) spawnUnits();
+  // casts
+  for (const c of G.casts){
+    if (c.state==='done') continue;
+    const sp=c.sp;
+    if (c.state==='wind' && G.t>=c.fire){ c.state='fly'; c.tf=G.t;
+      if (sp.kind==='circle'){ c.land = G.t + sp.delay; }
+      if (sp.kind==='beam'){ c.land = G.t + sp.delay; }
+      if (sp.kind==='dash'){ const dd=dist(c.x,c.y,c.px,c.py); c.land = G.t + dd/sp.speed; c.sx=c.x; c.sy=c.y; }
+      if (sp.kind==='line'){ c.mx=c.x; c.my=c.y; c.trav=0;
+        // predicted impact if Yi stood still (used to grade Q timing)
+        const px=yi.x-c.x, py=yi.y-c.y, along=px*c.dx+py*c.dy; c.predImpact = G.t + Math.max(0,(along-YI_R))/sp.speed; }
+      beep(220,0.09,'sawtooth',0.04);
+    }
+    if (c.state!=='fly') continue;
+    if (sp.kind==='line'){
+      const prev=c.trav; c.trav=Math.min(c.len, c.trav+sp.speed*dt); c.mx=c.x+c.dx*c.trav; c.my=c.y+c.dy*c.trav;
+      // distance from Yi to the missile segment covered this frame
+      const ax=c.x+c.dx*prev, ay=c.y+c.dy*prev, d=segDist(yi.x,yi.y,ax,ay,c.mx,c.my);
+      const lateral = Math.abs((yi.x-c.x)*(-c.dy)+(yi.y-c.y)*c.dx);
+      c.minMiss = Math.min(c.minMiss, lateral - (sp.width/2+YI_R));
+      if (d < sp.width/2 + YI_R && !c.hit){
+        if (untargetable()) { c.passedWhileUnt = true; c.impactAt = c.impactAt ?? G.t; }
+        else { resolveHit(c); continue; }
+      }
+      if (c.trav>=c.len) resolveDodge(c);
+    } else if (sp.kind==='circle' || sp.kind==='beam'){
+      if (G.t>=c.land){
+        let inside;
+        if (sp.kind==='circle'){ const d=dist(yi.x,yi.y,c.px,c.py); inside = d < sp.radius + YI_R; c.minMiss = d-(sp.radius+YI_R); }
+        else { const lat=Math.abs((yi.x-c.x)*(-c.dy)+(yi.y-c.y)*c.dx), along=(yi.x-c.x)*c.dx+(yi.y-c.y)*c.dy; inside = lat < sp.width/2+YI_R && along>-YI_R && along<c.len; c.minMiss = lat-(sp.width/2+YI_R); }
+        c.impactAt = G.t; c.predImpact = c.land;
+        if (inside && !untargetable()) resolveHit(c); else { if (inside) c.passedWhileUnt=true; resolveDodge(c); }
+        G.fx.push({kind:'boom', x:sp.kind==='circle'?c.px:c.x+c.dx*c.len/2, y:sp.kind==='circle'?c.py:c.y+c.dy*c.len/2, t:G.t, c});
+      }
+    } else if (sp.kind==='dash'){
+      const u=Math.min(1,(G.t-c.tf)/(c.land-c.tf)); c.cx=c.sx+(c.px-c.sx)*u; c.cy=c.sy+(c.py-c.sy)*u;
+      if (G.t>=c.land){ const d=dist(yi.x,yi.y,c.px,c.py); const inside=d<sp.radius+YI_R; c.minMiss=d-(sp.radius+YI_R); c.impactAt=G.t; c.predImpact=c.land;
+        if (inside && !untargetable()) resolveHit(c); else { if (inside) c.passedWhileUnt=true; resolveDodge(c); }
+        G.fx.push({kind:'boom', x:c.px, y:c.py, t:G.t, c}); }
+    }
+  }
+  // finish
+  if (G.spawned>=G.reps && G.casts.every(c=>c.state==='done') && G.t>G.next-0.5) finish(false);
+}
+function segDist(px,py,ax,ay,bx,by){ const vx=bx-ax, vy=by-ay, L=vx*vx+vy*vy||1; let u=((px-ax)*vx+(py-ay)*vy)/L; u=clamp(u,0,1); return Math.hypot(px-(ax+vx*u), py-(ay+vy*u)); }
+function qTiming(c){ // ms: negative = Q early (window ended before the hit), positive = Q late
+  if (c.qAt==null) return null; const imp = c.impactAt ?? c.predImpact; if (imp==null) return null;
+  const end = c.qAt + G.unt;
+  if (imp < c.qAt) return Math.round((imp - c.qAt)*1000);           // hit came before Q (late) -> report as late (negative impact delta)
+  if (imp > end) return Math.round((end - imp)*1000);               // window over before the hit -> early
+  return Math.round((imp - c.qAt)*1000);                            // inside: ms after pressing Q
+}
+function resolveHit(c){
+  c.hit=true; c.state='done'; c.end=G.t;
+  const cc = c.sp.cc; if (/root|stun|hook|knock/.test(cc)) G.stunnedUntil = G.t + 0.6;
+  let why;
+  if (MODE==='Q'){
+    if (c.qFail) why = c.qFail==='no target' ? 'Q with no unit under cursor' : 'Q target out of range';
+    else if (c.qAt==null) why = 'no Q';
+    else if (c.qAt + G.unt < G.t) why = `Q too early by ${Math.round((G.t-(c.qAt+G.unt))*1000)} ms`;
+    else why = 'Q too late';
+  } else {
+    why = `needed ${Math.max(1,Math.round(-c.minMiss))} more units to get clear`;
+  }
+  c.why = why; G.log.push(rec(c)); G.done++;
+  flash('HIT — '+why, '#ff5d5d'); beep(140,0.18,'sawtooth',0.07);
+}
+function resolveDodge(c){
+  c.dodged=true; c.state='done'; c.end=G.t; let how;
+  if (MODE==='Q'){
+    if (c.passedWhileUnt){ const ms = Math.round(((c.impactAt??G.t) - c.qAt)*1000); how = `Q dodge · hit came ${ms} ms after Q`; c.qGood=true; }
+    else how = 'missed you (no Q needed)';
+  } else how = `cleared by ${Math.round(c.minMiss)} units`;
+  c.why=how; G.log.push(rec(c)); G.done++;
+  flash('DODGED — '+how, '#45d18a'); beep(660,0.07,'triangle',0.06); beep(990,0.07,'triangle',0.05);
+}
+function rec(c){ return {n:c.n, spell:c.sp.champ+' '+c.sp.name, id:c.sp.id, hit:c.hit, why:c.why,
+  react: c.firstInput!=null ? Math.round((c.firstInput-c.fire)*1000) : null, qGood:!!c.qGood, qAt:c.qAt,
+  qDelta: (c.qAt!=null && (c.impactAt??c.predImpact)!=null) ? Math.round(((c.impactAt??c.predImpact)-c.qAt)*1000) : null,
+  margin: isFinite(c.minMiss)?Math.round(c.minMiss):null }; }
+
+// ---------------- draw ----------------
+// ---------------- draw (projected) ----------------
+function gpoly(pts){ ctx.beginPath(); pts.forEach((q,i)=>{ const [x,y]=P(q[0],q[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.closePath(); }
+function garc(x,y,r,a0=0,a1=6.2832){ ctx.beginPath(); const n=48; for(let i=0;i<=n;i++){ const a=a0+(a1-a0)*i/n, [px,py]=P(x+Math.cos(a)*r, y+Math.sin(a)*r); i?ctx.lineTo(px,py):ctx.moveTo(px,py);} }
+function gline(x1,y1,x2,y2){ const a=P(x1,y1), b=P(x2,y2); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); }
+function drawRect(x,y,dx,dy,len,w){ const nx=-dy*w/2, ny=dx*w/2; gpoly([[x+nx,y+ny],[x+dx*len+nx,y+dy*len+ny],[x+dx*len-nx,y+dy*len-ny],[x-nx,y-ny]]); ctx.fill(); }
+// a champion: shadow ellipse on the ground + an upright body (height ~ 1.4x its radius) so it reads like a 3D model
+function champ(x,y,r,body,ring,alpha=1,lift=0){
+  const k=kAt(x,y), [sx,sy]=P(x,y), h=r*2.3*k;
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle='rgba(0,0,0,.35)'; garc(x,y,r); ctx.fill();
+  if (ring){ ctx.strokeStyle=ring; ctx.lineWidth=Math.max(2,4*k*2); garc(x,y,r); ctx.stroke(); }
+  const bw=r*0.75*k; ctx.fillStyle=body;
+  ctx.beginPath(); ctx.ellipse(sx, sy-h*0.55-lift, bw, h*0.55, 0, 0, 7); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(sx-bw*0.3, sy-h*0.75-lift, bw*0.35, h*0.25, 0, 0, 7); ctx.fill();
+  ctx.globalAlpha=1; return [sx, sy-h-lift];
+}
+function bar(sx,sy,frac,col,w=110){ const d=devicePixelRatio; ctx.fillStyle='#000'; ctx.fillRect(sx-w/2*d-2,sy-14*d,w*d+4,10*d); ctx.fillStyle=col; ctx.fillRect(sx-w/2*d,sy-12*d,w*d*frac,6*d); }
+let USE3D = null;
+function draw(){
+  if (USE3D===null) USE3D = !!(window.RIFT3D && RIFT3D.init());
+  if (USE3D) return draw3d();
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle='#0b0e13'; ctx.fillRect(0,0,W,H);
+  if (G){ CXv=G.yi.hidden&&G.yi.qTarget? G.yi.qTarget.x : G.yi.x; CYv=G.yi.hidden&&G.yi.qTarget? G.yi.qTarget.y : G.yi.y; }
+  const d=devicePixelRatio;
+  // Summoner's Rift in the Wuju-gold style (shared renderer, real walls and brush)
+  { const c=[[0,0],[W,0],[0,H],[W,H]].map(q=>toWorld(q[0],q[1])); const vb=[Math.min(...c.map(q=>q[0]))-300, Math.min(...c.map(q=>q[1]))-300, Math.max(...c.map(q=>q[0]))+300, Math.min(Math.max(...c.map(q=>q[1])),CYv+5000)+300];
+    RIFT.draw(ctx, P, vb, scale(), performance.now()/1000, W, H); }
+  if (!G) return;
+  const yi=G.yi, showInd=G.diff===0;
+  // Q range + units (camp monsters / minions)
+  if (MODE==='Q'){
+    ctx.strokeStyle='rgba(226,182,91,.28)'; ctx.setLineDash([14*d,10*d]); ctx.lineWidth=2*d; garc(yi.x,yi.y,Q_RANGE); ctx.stroke(); ctx.setLineDash([]);
+    let hov=null, bd=1e9; for (const u of G.units){ const dd=dist(u.x,u.y,G.mouse[0],G.mouse[1]); if (dd<Q_PICK&&dd<bd){bd=dd;hov=u;} }
+    const order=[...G.units].sort((a,b)=>a.y-b.y);
+    for (const u of order){ const inR=dist(u.x,u.y,yi.x,yi.y)<=Q_RANGE+u.r;
+      const top=champ(u.x,u.y,u.r, inR?'#8a6a55':'#4a403b', u===hov?(inR?'#e2b65b':'#ff5d5d'):null);
+      bar(top[0],top[1],1,'#c0392b',60); }
+  }
+  // casts: ground indicators first
+  for (const c of G.casts){ if (c.state==='done') continue; const sp=c.sp;
+    if (sp.kind==='line' && showInd){ ctx.fillStyle=hex(sp.color,0.12); drawRect(c.x,c.y,c.dx,c.dy,c.len,sp.width); }
+    if ((sp.kind==='circle'||sp.kind==='dash') && (showInd||c.state==='fly')){ ctx.fillStyle=hex(sp.color,0.16); garc(c.px,c.py,sp.radius); ctx.fill();
+      if (c.state==='fly'){ const u=clamp((G.t-c.tf)/Math.max(0.05,(c.land-c.tf)),0,1); ctx.strokeStyle=hex(sp.color,0.95); ctx.lineWidth=3*d; garc(c.px,c.py,sp.radius*u); ctx.stroke(); } }
+    if (sp.kind==='beam' && (showInd||c.state==='fly')){ const u=c.state==='fly'?clamp((G.t-c.tf)/sp.delay,0,1):0; ctx.fillStyle=hex(sp.color,0.06+0.25*u); drawRect(c.x,c.y,c.dx,c.dy,c.len,sp.width); }
+  }
+  // fx on the ground
+  for (const f of G.fx){ const u=(G.t-f.t)/0.5; if (u>1) continue;
+    if (f.kind==='boom'){ const sp=f.c.sp; ctx.fillStyle=hex(sp.color,0.5*(1-u)); if (sp.kind==='beam') drawRect(f.c.x,f.c.y,f.c.dx,f.c.dy,f.c.len,sp.width); else { garc(f.x,f.y,sp.radius*(1+u*0.2)); ctx.fill(); } } }
+  // move click marker (green, like League)
+  if (G.lastClick && G.t-G.lastClick.t<0.35){ const u=(G.t-G.lastClick.t)/0.35; ctx.strokeStyle=`rgba(69,209,138,${1-u})`; ctx.lineWidth=3*d; garc(G.lastClick.x,G.lastClick.y,30+40*u); ctx.stroke(); }
+  // bodies, sorted far to near
+  const bodies=[];
+  for (const c of G.casts){ if (c.state==='done' && G.t-c.end>0.6) continue; const sp=c.sp;
+    const bx = sp.kind==='dash'&&c.cx!=null?c.cx:c.x, by = sp.kind==='dash'&&c.cy!=null?c.cy:c.y; bodies.push({y:by, f:()=>{
+      const al=c.state==='done'?Math.max(0,1-(G.t-c.end)/0.6):1;
+      // wind-up: in game you see the cast animation, not a timer -> the body flashes and leans
+      const wind = c.state==='wind' ? clamp((G.t-c.t0)/(c.fire-c.t0),0,1) : 0;
+      const top=champ(bx,by,65,'#3a2633', wind>0? hex(sp.color,0.4+0.6*wind) : '#a33', al, sp.kind==='dash'&&c.state==='fly'?18*d:0);
+      if (wind>0){ ctx.fillStyle=hex(sp.color,0.25+0.5*wind); ctx.beginPath(); ctx.arc(top[0],top[1]+20*d,(10+18*wind)*d,0,7); ctx.fill(); }
+      bar(top[0],top[1],1,'#c0392b');
+      ctx.globalAlpha=al; ctx.textAlign='center'; ctx.fillStyle='#e8ebf0'; ctx.font=`600 ${13*d}px IBM Plex Sans`; ctx.fillText(sp.champ, top[0], top[1]-18*d);
+      if (showInd){ ctx.fillStyle=sp.color; ctx.font=`600 ${11*d}px IBM Plex Sans`; ctx.fillText(sp.name, top[0], top[1]-32*d); }
+      ctx.globalAlpha=1; }});
+    // missiles (flying a little above the ground)
+    if (sp.kind==='line' && (c.state==='fly'||(c.state==='done'&&c.mx!=null&&G.t-c.end<0.15))){ bodies.push({y:c.my, f:()=>{
+      const k=kAt(c.mx,c.my), [mx,my]=P(c.mx,c.my), tail=P(c.mx-c.dx*240,c.my-c.dy*240), lift=40*k;
+      ctx.strokeStyle=hex(sp.color,0.45); ctx.lineWidth=sp.width*0.4*k; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(tail[0],tail[1]-lift); ctx.lineTo(mx,my-lift); ctx.stroke();
+      ctx.fillStyle=sp.color; ctx.shadowColor=sp.color; ctx.shadowBlur=24*d; ctx.beginPath(); ctx.ellipse(mx,my-lift,sp.width/2*k,sp.width/2*k*0.7,0,0,7); ctx.fill(); ctx.shadowBlur=0;
+      ctx.fillStyle='rgba(0,0,0,.25)'; garc(c.mx,c.my,sp.width/2); ctx.fill(); }}); }
+  }
+  if (!yi.hidden) bodies.push({y:yi.y, f:()=>{
+    if (yi.tx!=null){ ctx.strokeStyle='rgba(69,209,138,.3)'; ctx.lineWidth=2*d; ctx.setLineDash([8*d,8*d]); gline(yi.x,yi.y,yi.tx,yi.ty); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.strokeStyle='rgba(226,182,91,.55)'; ctx.lineWidth=2*d; garc(yi.x,yi.y,YI_R); ctx.stroke();   // true hitbox
+    { const [gx,gy]=P(yi.x,yi.y); RIFT.glow(ctx,gx,gy,160*kAt(yi.x,yi.y),0.45); }
+    const top=champ(yi.x,yi.y,YI_R,'#e2b65b', G.t<G.stunnedUntil?'#ff5d5d':'#45d18a');
+    bar(top[0],top[1],1,'#45d18a'); }});
+  bodies.sort((a,b)=>a.y-b.y).forEach(b=>b.f());
+  // Q slashes + untargetable timer
+  for (const f of G.fx){ const u=(G.t-f.t)/0.5; if (u>1||f.kind!=='slash') continue; const [sx,sy]=P(f.x,f.y);
+    ctx.strokeStyle=`rgba(255,240,180,${1-u})`; ctx.lineWidth=5*d; for(let i=0;i<4;i++){ const a=i*0.8+u*3, r=70*kAt(f.x,f.y); ctx.beginPath(); ctx.moveTo(sx-Math.cos(a)*r,sy-40*d-Math.sin(a)*r); ctx.lineTo(sx+Math.cos(a)*r,sy-40*d+Math.sin(a)*r); ctx.stroke(); } }
+  if (yi.hidden){ const u=clamp((yi.untUntil-G.t)/G.unt,0,1), q=yi.qTarget; ctx.strokeStyle='#e2b65b'; ctx.lineWidth=4*d; garc(q.x,q.y,q.r+40,-Math.PI/2,-Math.PI/2+u*Math.PI*2); ctx.stroke();
+    const [sx,sy]=P(q.x,q.y); ctx.fillStyle='#e2b65b'; ctx.font=`700 ${20*d}px Barlow Condensed`; ctx.textAlign='center'; ctx.fillText('UNTARGETABLE', sx, sy-110*d); }
+  RIFT.aura(ctx,W,H,performance.now()/1000,0.85);
+  hud();
+}
+function hud(){
+  const d=devicePixelRatio;
+  // HUD: ability bar like League's, bottom centre
+  ctx.textAlign='left'; ctx.fillStyle='#e8ebf0'; ctx.font=`700 ${24*d}px Barlow Condensed`;
+  const dodged=G.log.filter(r=>!r.hit).length;
+  ctx.fillText(`${MODE==='Q'?'Q DODGE':'SIDESTEP'} · ${G.done}/${G.reps} · dodged ${dodged} · ${['Learn','Normal','Hard'][G.diff]} · ${G.spot.name}`, 16*d, 30*d);
+  const bx=W/2-140*d, by=H-74*d; ctx.fillStyle='rgba(28,20,12,.88)'; ctx.fillRect(bx-10*d,by-10*d,300*d,64*d); ctx.strokeStyle='#8a6428'; ctx.lineWidth=2*d; ctx.strokeRect(bx-10*d,by-10*d,300*d,64*d);
+  ['Q','W','E','R'].forEach((k,i)=>{ const x=bx+i*70*d; const isQ=k==='Q'; const cd=isQ?Math.max(0,G.yi.qReady-G.t):0; const usable=isQ&&MODE==='Q';
+    ctx.fillStyle= usable ? (cd>0?'#3a2a16':'#6a4a1c') : '#221a12'; ctx.fillRect(x,by,60*d,44*d); ctx.strokeStyle= usable&&cd===0?'#e8b45a':'#4a3a26'; ctx.lineWidth=2*d; ctx.strokeRect(x,by,60*d,44*d);
+    ctx.fillStyle= usable? '#e8ebf0':'#5c6370'; ctx.font=`800 ${22*d}px Barlow Condensed`; ctx.textAlign='center'; ctx.fillText(cd>0?cd.toFixed(1):k, x+30*d, by+30*d); });
+  if (msg){ const age=(performance.now()-msg.t)/1000; if (age<1.6){ ctx.globalAlpha=Math.min(1,(1.6-age)/0.4); ctx.fillStyle=msg.color; ctx.textAlign='center'; ctx.font=`800 ${30*d}px Barlow Condensed`; ctx.fillText(msg.text, W/2, 54*d); ctx.globalAlpha=1; } }
+
+}
+
+// ---------------- 3D (steampunk) view: the scene is drawn by rift3d.js, this canvas only overlays HUD and labels ----------------
+function draw3d(){
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H);
+  const d=devicePixelRatio, tt=performance.now()/1000;
+  if (G){ CXv=G.yi.hidden&&G.yi.qTarget? G.yi.qTarget.x : G.yi.x; CYv=G.yi.hidden&&G.yi.qTarget? G.yi.qTarget.y : G.yi.y; }
+  else { CXv=SPOTS[0].p[0]; CYv=SPOTS[0].p[1]; }
+  RIFT3D.view({tx:CXv, ty:CYv, tilt:CAM.tilt, pitch:CAM.pitch, fov:CAM.fov, s0:scale(), W, H});
+  const U=[], FX=[], labels=[];
+  if (G){
+    const yi=G.yi, showInd=G.diff===0;
+    if (!yi.hidden) U.push({id:'yi', kind:'yi', x:yi.x, y:yi.y, face: yi.tx!=null?[yi.tx,yi.ty]:null, scale:1.15});
+    if (MODE==='Q'){
+      FX.push({kind:'ring', x:yi.x, y:yi.y, r:Q_RANGE, color:'#e2b65b', alpha:0.35});
+      let hov=null, bd=1e9; for (const u of G.units){ const dd=dist(u.x,u.y,G.mouse[0],G.mouse[1]); if (dd<Q_PICK&&dd<bd){bd=dd;hov=u;} }
+      G.units.forEach((u,i)=>{ const inR=dist(u.x,u.y,yi.x,yi.y)<=Q_RANGE+u.r; U.push({id:'u'+i, kind:'drone', tint: inR?'#ffb347':'#7a5a40', x:u.x, y:u.y, scale:1.3, face:[yi.x,yi.y]});
+        if (u===hov) FX.push({kind:'ring', x:u.x, y:u.y, r:u.r+30, color: inR?'#ffd36a':'#ff5d5d', alpha:0.9});
+        labels.push({id:'u'+i, x:u.x, y:u.y, bar:'#c0392b', w:60}); });
+    }
+    for (const c of G.casts){ if (c.state==='done' && G.t-c.end>0.6) continue; const sp=c.sp, live=c.state!=='done';
+      const bx = sp.kind==='dash'&&c.cx!=null?c.cx:c.x, by = sp.kind==='dash'&&c.cy!=null?c.cy:c.y;
+      const wind = c.state==='wind' ? clamp((G.t-c.t0)/(c.fire-c.t0),0,1) : 0;
+      U.push({id:'c'+c.n, kind:'mech', tint:sp.color, x:bx, y:by, face:[c.ax,c.ay], glow:wind, lift: sp.kind==='dash'&&c.state==='fly'?40:0, alpha: live?1:Math.max(0,1-(G.t-c.end)/0.6)});
+      labels.push({id:'c'+c.n, x:bx, y:by, bar:'#c0392b', w:110, name:sp.champ, sub: showInd?sp.name:null});
+      if (sp.kind==='line'){
+        if (showInd && live) FX.push({kind:'rect', x:c.x, y:c.y, dx:c.dx, dy:c.dy, len:c.len, w:sp.width, color:sp.color, alpha:0.16});
+        if (c.state==='fly' || (c.state==='done' && c.mx!=null && G.t-c.end<0.12)) FX.push({kind:'orb', x:c.mx, y:c.my, dx:c.dx, dy:c.dy, r:sp.width/2, color:sp.color, trail:320});
+      } else if (sp.kind==='circle' || sp.kind==='dash'){
+        if (live && (showInd || c.state==='fly')){ FX.push({kind:'disc', x:c.px, y:c.py, r:sp.radius, color:sp.color, alpha:0.14});
+          if (c.state==='fly'){ const u=clamp((G.t-c.tf)/Math.max(0.05,(c.land-c.tf)),0,1); FX.push({kind:'ring', x:c.px, y:c.py, r:Math.max(5,sp.radius*u), color:sp.color, alpha:0.9}); } }
+      } else if (sp.kind==='beam' && live && (showInd || c.state==='fly')){
+        const u=c.state==='fly'?clamp((G.t-c.tf)/sp.delay,0,1):0; FX.push({kind:'rect', x:c.x, y:c.y, dx:c.dx, dy:c.dy, len:c.len, w:sp.width*(0.3+0.7*u), color:sp.color, alpha:0.08+0.3*u});
+      }
+    }
+    for (const f of G.fx){ const u=(G.t-f.t)/0.5; if (u>1) continue;
+      if (f.kind==='boom'){ const sp=f.c.sp; if (sp.kind==='beam') FX.push({kind:'beam', x:f.c.x, y:f.c.y, dx:f.c.dx, dy:f.c.dy, len:f.c.len, w:sp.width, color:sp.color, alpha:0.6*(1-u)});
+        else { FX.push({kind:'disc', x:f.x, y:f.y, r:sp.radius*(1+u*0.2), color:sp.color, alpha:0.5*(1-u)}); FX.push({kind:'ring', x:f.x, y:f.y, r:sp.radius*(1+u*0.5), color:'#ffffff', alpha:0.6*(1-u)}); } }
+      if (f.kind==='slash'){ FX.push({kind:'ring', x:f.x, y:f.y, r:60+140*u, color:'#ffd36a', alpha:1-u}); FX.push({kind:'orb', x:f.x+Math.cos(u*9)*80, y:f.y+Math.sin(u*9)*80, dx:-Math.sin(u*9), dy:Math.cos(u*9), r:22, color:'#ffe6a8', trail:160, h:110}); } }
+    if (G.lastClick && G.t-G.lastClick.t<0.35){ const u=(G.t-G.lastClick.t)/0.35; FX.push({kind:'ring', x:G.lastClick.x, y:G.lastClick.y, r:30+40*u, color:'#45d18a', alpha:1-u}); }
+    if (!yi.hidden){ FX.push({kind:'ring', x:yi.x, y:yi.y, r:YI_R, color: G.t<G.stunnedUntil?'#ff5d5d':'#e2b65b', alpha:0.8}); labels.push({id:'yi', x:yi.x, y:yi.y, bar:'#45d18a', w:110}); }
+    if (yi.hidden){ const u=clamp((yi.untUntil-G.t)/G.unt,0,1), q=yi.qTarget; FX.push({kind:'ring', x:q.x, y:q.y, r:q.r+40+60*u, color:'#ffd36a', alpha:0.9}); }
+  }
+  RIFT3D.sync(U); RIFT3D.fx(FX); RIFT3D.render(tt);
+  // overlays: walking line, HP bars, names, untargetable text
+  if (G){
+    const yi=G.yi;
+    if (!yi.hidden && yi.tx!=null){ ctx.strokeStyle='rgba(69,209,138,.35)'; ctx.lineWidth=2*d; ctx.setLineDash([8*d,8*d]); gline(yi.x,yi.y,yi.tx,yi.ty); ctx.stroke(); ctx.setLineDash([]); }
+    for (const L of labels){ const [sx,sy]=RIFT3D.project(L.x,L.y,RIFT3D.height(L.id)+30); bar(sx,sy,1,L.bar,L.w);
+      if (L.name){ ctx.textAlign='center'; ctx.fillStyle='#f1e6d0'; ctx.font=`600 ${13*d}px IBM Plex Sans`; ctx.fillText(L.name, sx, sy-18*d); }
+      if (L.sub){ ctx.fillStyle='#e2b65b'; ctx.font=`600 ${11*d}px IBM Plex Sans`; ctx.fillText(L.sub, sx, sy-32*d); } }
+    if (yi.hidden){ const q=yi.qTarget, [sx,sy]=RIFT3D.project(q.x,q.y,220); ctx.fillStyle='#ffd36a'; ctx.font=`700 ${20*d}px Barlow Condensed`; ctx.textAlign='center'; ctx.fillText('UNTARGETABLE', sx, sy); }
+  }
+  RIFT.aura(ctx,W,H,tt,0.7);
+  if (!G) return;
+  hud();
+}
+function hex(h,a){ const n=parseInt(h.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
+
+
+// ---------------- loop ----------------
+let last=performance.now();
+function loop(now){ const dt=Math.min(0.05,(now-last)/1000); last=now; if (G && G.running) update(dt); draw(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+function start(){ $('menu').hidden=true; $('results').hidden=true; newGame(); try{ AC = AC || new AudioContext(); }catch(e){} }
+$('go').onclick=start;
+
+// ---------------- results ----------------
+function finish(aborted){
+  if (!G.running) return; G.running=false;
+  const L=G.log, n=L.length||1, dodged=L.filter(r=>!r.hit).length, pct=Math.round(dodged/n*100);
+  const reacts=L.map(r=>r.react).filter(v=>v!=null), avgR = reacts.length ? Math.round(reacts.reduce((a,b)=>a+b,0)/reacts.length) : null;
+  let extra='';
+  if (MODE==='Q'){
+    const qd=L.filter(r=>r.qGood).length, early=L.filter(r=>r.hit && /early/.test(r.why)).length, late=L.filter(r=>r.hit && /late|no Q/.test(r.why)).length,
+      nt=L.filter(r=>r.hit && /unit|range/.test(r.why)).length;
+    const good=L.filter(r=>r.qGood && r.qDelta!=null).map(r=>r.qDelta); const avgD = good.length? Math.round(good.reduce((a,b)=>a+b,0)/good.length):null;
+    extra = `<div class="grid3" style="margin-top:12px">
+      <div class="stat"><div class="l">Q too early</div><div class="big ${early?'bad':''}">${early}</div></div>
+      <div class="stat"><div class="l">Q too late / no Q</div><div class="big ${late?'bad':''}">${late}</div></div>
+      <div class="stat"><div class="l">No unit / out of range</div><div class="big ${nt?'bad':''}">${nt}</div></div></div>
+      <p style="margin-top:12px">On your clean Q dodges the spell landed <b>${avgD!=null?avgD+' ms':'—'}</b> after you pressed Q on average (the window is ${Math.round(G.unt*1000)} ms). ${tipQ(early,late,nt,avgD)}</p>`;
+  } else {
+    const hits=L.filter(r=>r.hit&&r.margin!=null), need=hits.length? Math.round(-hits.reduce((a,b)=>a+b.margin,0)/hits.length):null;
+    extra = `<p style="margin-top:12px">${need!=null?`When you got hit you were on average <b>${need} units</b> short of clearing it (Yi walks that in ${(need/G.ms).toFixed(2)} s at ${G.ms} move speed). `:''}${tipS(avgR)}</p>`;
+  }
+  // per-spell
+  const by={}; for (const r of L){ const k=r.spell; by[k]=by[k]||{n:0,d:0}; by[k].n++; if(!r.hit) by[k].d++; }
+  const rows = Object.entries(by).sort((a,b)=>a[1].d/a[1].n-b[1].d/b[1].n).map(([k,v])=>`<tr><td>${k}</td><td>${v.d}/${v.n}</td><td class="${v.d/v.n>=0.8?'good':v.d/v.n<0.5?'bad':'warn'}">${Math.round(v.d/v.n*100)}%</td></tr>`).join('');
+  const lrows = L.map(r=>`<tr><td>${r.n}</td><td>${r.spell}</td><td class="${r.hit?'bad':'good'}">${r.hit?'HIT':'DODGED'}</td><td>${r.why}</td><td>${r.react!=null?r.react+' ms':'—'}</td></tr>`).join('');
+  const prev=load('yiDodgeBest_'+MODE); let pb='';
+  if (!aborted && L.length>=10 && (!prev || pct>prev.pct)){ save('yiDodgeBest_'+MODE,{pct,date:new Date().toLocaleDateString()}); pb=' <span class="good">· new best</span>'; }
+  $('resCard').innerHTML = `<h1>${MODE==='Q'?'Q dodge':'Sidestep'} results${pb}</h1>
+    <div class="grid3" style="margin-top:14px">
+      <div class="stat"><div class="l">Dodged</div><div class="big ${pct>=80?'good':pct<50?'bad':'warn'}">${pct}%</div><div style="color:var(--dim)">${dodged} of ${L.length}</div></div>
+      <div class="stat"><div class="l">Reaction (cast → your first input)</div><div class="big">${avgR!=null?avgR+' ms':'—'}</div></div>
+      <div class="stat"><div class="l">Difficulty</div><div class="big" style="font-size:34px">${['Learn','Normal','Hard'][G.diff]}</div><div style="color:var(--dim)">${G.ms} move speed</div></div></div>
+    ${extra}
+    <h2>By spell (worst first)</h2><table><tr><th>Spell</th><th>Dodged</th><th></th></tr>${rows}</table>
+    <h2>Every spell</h2><div style="max-height:260px;overflow:auto"><table><tr><th>#</th><th>Spell</th><th></th><th>Why</th><th>Reaction</th></tr>${lrows}</table></div>
+    <div class="row" style="margin-top:18px"><button class="primary" id="again">Again (Enter)</button><button id="toMenu">Menu</button></div>`;
+  $('results').hidden=false; $('again').onclick=start; $('toMenu').onclick=()=>{ $('results').hidden=true; $('menu').hidden=false; showBest(); };
+}
+function tipQ(early,late,nt,avgD){
+  if (nt>Math.max(early,late)) return 'Most misses were Q with nothing to hit: keep your cursor parked on a minion or camp inside the gold ring <b>before</b> the spell flies, so Q is one key press.';
+  if (early>late) return 'You mostly Q’d too early. Wait until the missile is about one Yi-length away (hooks and binds) or the circle is about to fill, then press Q.';
+  if (late>early) return 'You mostly Q’d too late. Start your Q as the missile reaches the last third of its path; on fast hooks (Blitz, Nautilus, Ezreal) that is earlier than it feels.';
+  return 'Timing looks balanced. Try Hard (no indicators) next.';
+}
+function tipS(avgR){
+  return 'Step at a right angle to the missile’s path — walking straight back only buys time, sideways gets you out. Click a short distance (one Yi-width past the edge), not across the map. ' + (avgR!=null && avgR>350 ? 'Your first click came late; start moving on the wind-up ring, not when the missile appears.' : '');
+}
+</script>
+</body>
+</html>

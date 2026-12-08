@@ -1,0 +1,64 @@
+{
+ "_about": "Zyra Hub videos list. Project: Zyra Hub. File: duo/zyra-hub/shorts.json. Made by: Shadow. Last edited 2026-12-08. Every video made from Ward's games, voiced by Sprig (cat: review/play/clear/roast/replay; at: game second, -1 = top; games: game info for games outside review/game-review.json; upload = full-quality file kept on the PC).",
+ "channel": {
+  "name": "New channel (not set up yet)",
+  "handle": "",
+  "url": ""
+ },
+ "videos": [
+  {
+   "id": "sprig_ep1",
+   "kind": "long",
+   "cat": "review",
+   "at": -1,
+   "game": "NA1_5694441928",
+   "title": "Coach Grades My Zyra: 81 Vision Score, 4 Wukong Deaths | Sprig Reviews Ep. 1",
+   "file": "long/sprig_reviews_ep1.mp4",
+   "upload": "local_clips/upload/sprig_reviews_ep1.mp4",
+   "poster": "long/sprig_reviews_ep1.jpg",
+   "length": "4:12",
+   "voice": "Kokoro bm_fable (Sprig's voice)",
+   "desc": "Coach Sprig breaks down a full Zyra support game: elite vision, 25K damage from the support, the four times Wukong hunted her down, and the two kills that closed the game.\n\n0:00 Cold open\n0:33 The draft\n0:47 The good news\n1:13 The Wukong problem\n2:56 The closer\n3:12 The finish\n3:34 Report card\n\nSubtitles: turn on CC.\n#leagueoflegends #zyra #support #coaching",
+   "tags": [
+    "league of legends",
+    "zyra",
+    "zyra support",
+    "support guide",
+    "league coaching",
+    "game review",
+    "sprig"
+   ],
+   "captions": "long/sprig_reviews_ep1.srt",
+   "captions_vtt": "long/sprig_reviews_ep1.vtt",
+   "status": "ready",
+   "note": "Pilot. Upload only after TJ (and Ward) say go."
+  }
+ ],
+ "games": {
+  "NA1_5694441928": {
+   "champ": "Zyra",
+   "opp": "Karma",
+   "win": true,
+   "kda": [
+    4,
+    6,
+    17
+   ],
+   "date": "Dec 07",
+   "ts": 1796702013403,
+   "queue": "Normal"
+  }
+ },
+ "ideas": [
+  {
+   "title": "Sprig Reviews Ep. 1",
+   "what": "Sprig breaks down the Dec 7 Zyra game: vision, the four times Wukong hunted you, and the two kills that closed it.",
+   "status": "done"
+  },
+  {
+   "title": "Support montage",
+   "what": "Best Zyra ults and peels from many games, one long video.",
+   "status": "collecting plays"
+  }
+ ]
+}

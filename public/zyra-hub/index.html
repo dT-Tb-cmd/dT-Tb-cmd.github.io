@@ -3,7 +3,7 @@
   Project:      digital me > Shadow LoL coach app > Zyra Hub
   File:         zyra-hub/index.html
   Made by:      Shadow (Claude)
-  Last edited:  2026-12-07 by Shadow (v3: Yi Hub layout in Zyra colours; his elo + elite one-trick baselines)
+  Last edited:  2026-12-08 by Shadow (Sprig's breakdown + YouTube Shorts views) (v3: Yi Hub layout in Zyra colours; his elo + elite one-trick baselines)
   What it does: The Zyra support hub, built on the Yi Hub's shell (left rail,
                 profile hero, win-condition card, signature-stat cards) in
                 Zyra's colours. Views: profile, call sheet, duo protocol, Zyra
@@ -311,13 +311,21 @@ html.zyE #zySkin{display:none}
  <a class="nv" href="#why">Why Zyra</a>
  <a class="nv" href="#build-lab">Build Lab <em>16.23</em></a>
  <a class="nv" href="#item-impact">Item impact <em>WPA</em></a>
+ <div class="grp">Know their jungler</div>
+ <a class="nv" href="#playbooks">Jungler playbooks <em>80</em></a>
+ <a class="nv" href="#jg-tracking">JG tracking <em>80</em></a>
  <div class="grp">Practice</div>
  <a class="nv" href="#mechanics">Hidden mechanics lab <em>new</em></a>
+ <a class="nv" href="#dodge">Dodge trainer</a>
  <div class="grp">Compare</div>
  <a class="nv" href="#one-tricks">Elite one-tricks <em id="nvOt"></em></a>
  <div class="grp">Your games</div>
  <a class="nv" href="#game-review">Game review <em id="nvGr"></em></a>
  <a class="nv" href="#deaths">Death map</a>
+ <a class="nv" href="#roam">Roam review <em>new</em></a>
+ <a class="nv" href="#highlights">Highlights <em id="nvHl"></em></a>
+ <a class="nv" href="#sprig-show">🌱 Sprig's breakdown <em>new</em></a>
+ <a class="nv" href="#shorts">YouTube Shorts <em id="nvSh"></em></a>
  <div class="grp" id="lnkGrp" hidden>Duo</div>
  <a class="nv" id="lnkYi" href="http://localhost:8811/" target="_blank" rel="noopener" hidden>Yi Hub ↗</a>
 </nav>
@@ -396,6 +404,34 @@ html.zyE #zySkin{display:none}
  <div hidden><p class="lead" id="rvsub"></p><div class="glist" id="glist"></div><div class="pf-card" id="rvbox"></div></div>
 </div></section>
 
+<section class="view band" id="v-playbooks"><div class="wrap">
+ <iframe id="pbFrame" title="Jungler playbooks" data-src="yp/pages/playbooks/index.html?v=1208a" style="display:block;width:100%;height:calc(100vh - 40px);min-height:900px;border:0;background:transparent"></iframe>
+</div></section>
+
+<section class="view band" id="v-jg-tracking"><div class="wrap">
+ <iframe id="jtFrame" title="JG tracking" data-src="yp/pages/jg-tracking.html?v=1208a" style="display:block;width:100%;height:calc(100vh - 40px);min-height:900px;border:0;background:transparent"></iframe>
+</div></section>
+
+<section class="view band" id="v-dodge"><div class="wrap">
+ <iframe id="dgFrame" title="Dodge trainer" data-src="yp/pages/training-suite/dodge.html?v=1208a" style="display:block;width:100%;height:calc(100vh - 40px);min-height:900px;border:0;background:transparent"></iframe>
+</div></section>
+
+<section class="view band" id="v-highlights"><div class="wrap">
+ <iframe id="hlFrame" title="Highlights" data-src="sprig-show.html?tab=all&v=1208a" style="display:block;width:100%;height:calc(100vh - 40px);min-height:900px;border:0;background:transparent"></iframe>
+</div></section>
+
+<section class="view band" id="v-roam"><div class="wrap">
+ <iframe id="rmFrame" title="Roam review" data-src="review/roam.html?v=1208a" style="display:block;width:100%;height:calc(100vh - 40px);min-height:900px;border:0;background:transparent"></iframe>
+</div></section>
+
+<section class="view band" id="v-sprig-show"><div class="wrap">
+ <iframe id="ssFrame" title="Sprig's breakdown" data-src="sprig-show.html?v=1208a" style="display:block;width:100%;height:calc(100vh - 40px);min-height:900px;border:0;background:transparent"></iframe>
+</div></section>
+
+<section class="view band" id="v-shorts"><div class="wrap">
+ <iframe id="shFrame" title="YouTube Shorts" data-src="shorts.html?v=1208a" style="display:block;width:100%;height:calc(100vh - 40px);min-height:900px;border:0;background:transparent"></iframe>
+</div></section>
+
 <section class="view band" id="v-mechanics"><div class="wrap">
  <iframe id="hmFrame" title="Zyra Hidden Mechanics Lab" src="mechanics.html?v=1207a" style="display:block;width:100%;height:2600px;border:0;background:transparent" loading="lazy"></iframe>
 </div></section>
@@ -466,7 +502,9 @@ function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='profile';
  document.querySelectorAll('.rail a.nv').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.querySelector('.brand').classList.toggle('on',h==='profile');$('main').scrollTop=0}
 addEventListener('hashchange',route);route();
-addEventListener('hashchange',lazyV);function lazyV(){if(location.hash==='#vision'){const f=document.querySelector('.vframe');if(!f.src)f.src=f.dataset.src}}lazyV();
+addEventListener('hashchange',lazyV);function lazyV(){if(location.hash==='#vision'){const f=document.querySelector('.vframe');if(!f.src)f.src=f.dataset.src}
+ const L={'#sprig-show':'ssFrame','#shorts':'shFrame','#playbooks':'pbFrame','#jg-tracking':'jtFrame','#dodge':'dgFrame','#highlights':'hlFrame','#roam':'rmFrame'}[location.hash];if(L){const f=document.getElementById(L);if(f&&!f.src)f.src=f.dataset.src}}lazyV();
+fetch('shorts.json?t='+Date.now()).then(r=>r.json()).then(j=>{const e=document.getElementById('nvSh');if(e)e.textContent=(j.videos||[]).length||'';const h=document.getElementById('nvHl');if(h)h.textContent=(j.videos||[]).length||''}).catch(()=>{});
 if(!Z){$('v-profile').querySelector('.wrap').insertAdjacentHTML('afterbegin','<div class="pend">Data file missing (data.js). Run zyra_build.py.</div>')}else{
 const W=Z.wincon,M=Z.me,B=Z.bench,E=B.elite,P2=B.plat,G=Z.games,OT=Z.onetricks||[];
 const eloOK=B.elo&&B.elo.n>=10, L=eloOK?B.elo:P2, LN=eloOK?(B.elo_name||'Bronze'):'Plat II';   /* L = "his elo" baseline */

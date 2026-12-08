@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- ============================================================================
+  Project:      digital me > Shadow LoL coach app > Zyra Hub
+  File:         duo\zyra-hub\review\roam.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-08 by Shadow (new; the Yi Hub's "Pathing review", built for a support)
+  What it does: Roam review. Pick one of Ward's recent support games: the map
+                shows his path minute by minute (0-15) with his own jungler's
+                and the enemy jungler's, a slider to step through it, the zone
+                he spent each minute in, and his split next to elite Zyra
+                supports. Data: roam.json (zyra_roam.py).
+============================================================================= -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roam review</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08100b;--card:#13211a;--line:#234030;--ink:#e6efe2;--mute:#93a79a;--gold:#6fbf5a;--gold2:#b8f29a;--rose:#f04fc0;--red:#ff5b5b;--blue:#5aa9ff}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 4px 30px}h1{font:800 clamp(28px,3.4vw,42px)/1 "Barlow Condensed",sans-serif;margin:0}h1 b{color:var(--rose)}
+.sub{color:var(--mute);margin:6px 0 12px}.pick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.pick button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;font:600 13px inherit;text-align:left}
+.pick button.on{border-color:var(--rose);box-shadow:0 0 14px #f04fc044}.pick small{color:var(--mute);display:block}.w{color:var(--gold)}.l{color:var(--red)}
+.g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}@media(max-width:860px){.g{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.card h3{margin:0 0 8px;font:700 20px "Barlow Condensed",sans-serif;color:var(--gold2)}
+.mp{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#050a07}.mp img{width:100%;height:100%;display:block;opacity:.55}.mp svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:8px}.ctl input{flex:1}.ctl b{font:700 22px "Barlow Condensed",sans-serif;color:var(--gold2);min-width:56px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.zr{display:grid;grid-template-columns:110px 1fr 46px 46px;gap:8px;align-items:center;font-size:14px;margin:6px 0}.zr .t{position:relative;height:14px;background:#0b140e;border-radius:7px;overflow:hidden}
+.zr .t i{position:absolute;left:0;top:0;bottom:7px;background:var(--rose)}.zr .t u{position:absolute;left:0;top:7px;bottom:0;background:var(--gold)}.zr span{text-align:right;color:var(--mute)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kp div{background:#0e1811;border:1px solid var(--line);border-radius:10px;padding:8px}.kp b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--gold2)}.kp small{color:var(--mute)}
+.tl{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;margin-top:8px}.tl div{height:22px;border-radius:3px;font:600 10px/22px inherit;text-align:center;color:#0008}
+.note{color:var(--mute);font-size:13px;margin-top:8px}
+</style></head><body><div class="wrap">
+<h1>Roam <b>review</b></h1><div class="sub" id="sub">Loading…</div>
+<div class="pick" id="pick"></div>
+<div class="g"><div class="card"><h3>Where you were, 0–15 min</h3><div class="mp"><img src="../assets/map/map11.png" alt=""><svg id="svg" viewBox="0 0 100 100"></svg></div>
+ <div class="ctl"><button id="play">▶</button><input type="range" id="mn" min="1" max="15" value="15"><b id="mt">15:00</b></div>
+ <div class="leg"><span><i style="background:var(--rose)"></i>You</span><span><i style="background:var(--blue)"></i>Your jungler</span><span><i style="background:var(--red)"></i>Their jungler</span></div>
+ <div class="tl" id="tl"></div><p class="note">Each square is one minute: the zone you stood in at that minute. Positions come from Riot's minute snapshots, so the lines are straight jumps between them.</p></div>
+<div class="card"><h3>This game</h3><div class="kp" id="kp"></div><h3>Where your minutes go</h3><div id="zones"></div><p class="note" id="zn"></p></div></div>
+</div><script>
+const $=s=>document.querySelector(s),Z={bot:['Bot lane','#6fbf5a'],river:['River','#5aa9ff'],mid:['Mid','#ffd166'],own_jg:['Your jungle','#2fc4b2'],enemy_jg:['Their jungle','#f04fc0'],top:['Top','#ff9b3d'],base:['Base','#556']};
+const X=x=>x/14820*100,Y=y=>100-y/14881*100;let R,G,T=null;
+function zone(x,y,team){const M=14800;if(x==null)return'base';if((x<3000&&y<3000)||(x>11800&&y>11800))return'base';if((y<2700&&x>2700)||(x>12100&&y<12100))return'bot';if((x<2700&&y>2700)||(y>12100&&x<12100))return'top';if(Math.abs(x-y)<1500)return'mid';if(Math.abs(x+y-M)<1300)return'river';return((team===100)?(x+y<M):(x+y>M))?'own_jg':'enemy_jg'}
+fetch('roam.json?t='+Date.now()).then(r=>r.json()).then(j=>{R=j;$('#sub').textContent=`Your last ${j.you.n} support games, minute by minute, next to ${j.elite.n} games from elite Zyra supports.`;
+ $('#pick').innerHTML=j.games.map((g,i)=>`<button data-i="${i}">${g.champ} vs ${g.opp_sup||'?'} · <span class="${g.win?'w':'l'}">${g.win?'Win':'Loss'}</span><small>${new Date(g.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${g.kda.join('/')} · ${g.queue===420?'Ranked':'Normal'}</small></button>`).join('');
+ document.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>show(+b.dataset.i));zones();show(0)});
+function path(fr,m,col,w){const p=fr.filter(f=>f[0]<=m&&f[1]!=null);if(!p.length)return'';const d=p.map((f,i)=>(i?'L':'M')+X(f[1]).toFixed(2)+' '+Y(f[2]).toFixed(2)).join(' '),e=p[p.length-1];
+ return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" opacity=".85"/><circle cx="${X(e[1])}" cy="${Y(e[2])}" r="2.2" fill="${col}" stroke="#000" stroke-width=".5"/>`}
+function draw(){const m=+$('#mn').value;$('#mt').textContent=m+':00';$('#svg').innerHTML=path(G.enemy,m,'#ff5b5b',.6)+path(G.ally,m,'#5aa9ff',.6)+path(G.me,m,'#f04fc0',1)}
+function show(i){G=R.games[i];document.querySelectorAll('#pick button').forEach((b,k)=>b.classList.toggle('on',k===i));
+ $('#kp').innerHTML=`<div><b>${G.first_roam?G.first_roam+':00':'none'}</b><small>first roam (out of bot/river/base after 2:00)</small></div><div><b>${G.vision_min}</b><small>vision score / min</small></div><div><b>${G.wards}</b><small>wards placed (whole game)</small></div>`;
+ $('#tl').innerHTML=Array.from({length:15},(_,k)=>{const f=G.me.find(x=>x[0]===k+1);const z=f?zone(f[1],f[2],G.team):'base';return `<div title="${k+1}:00 ${Z[z][0]}" style="background:${Z[z][1]}">${k+1}</div>`}).join('');
+ $('#mn').value=15;draw()}
+function zones(){const Y_=R.you.zones,E=R.elite.zones;$('#zones').innerHTML=Object.keys(Z).filter(z=>(Y_[z]||0)+(E[z]||0)>0).map(z=>`<div class="zr"><b>${Z[z][0]}</b><div class="t"><i style="width:${(Y_[z]||0)*100}%"></i><u style="width:${(E[z]||0)*100}%"></u></div><span>${Math.round((Y_[z]||0)*100)}%</span><span>${Math.round((E[z]||0)*100)}%</span></div>`).join('');
+ $('#zn').innerHTML=`Pink = you, green = elite Zyra supports (share of minutes 1–15). Median first roam: you <b>${R.you.first_roam??'–'}:00</b>, elite <b>${R.elite.first_roam??'–'}:00</b>.`}
+$('#mn').oninput=draw;$('#play').onclick=()=>{if(T){clearInterval(T);T=null;$('#play').textContent='▶';return}$('#mn').value=1;draw();$('#play').textContent='❚❚';T=setInterval(()=>{const v=+$('#mn').value;if(v>=15){clearInterval(T);T=null;$('#play').textContent='▶';return}$('#mn').value=v+1;draw()},700)};
+</script></body></html>

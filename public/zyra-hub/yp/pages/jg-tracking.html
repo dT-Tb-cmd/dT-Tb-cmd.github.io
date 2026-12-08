@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!--
+=============================================================================
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         pages/jg-tracking.html  (redesign of jg-tracking.html)
+  Made by:      Shadow (Claude), for TJ · 2026-12-04
+  Last edited:  2026-12-04 by Shadow (Pathing heat map; Ward timer from wardtime.json)
+  What it does: JG tracking driven by one 0–15 min timeline: map with hot
+                zones, his usual path and gank arrows; a "right now" card;
+                first-takedown danger band. Same data: jg-tracking.json.
+=============================================================================
+-->
+<html lang="en"><head>
+<script src="../assets/icons.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JG tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e13;--card:#12161d;--line:rgba(255,255,255,.09);--ink:#e8e2d2;--mute:#8d97a6;--gold:#c8aa6e;--gold2:#f0d79a;--foe:#ff6b6e;--you:#4fb4ff;--teal:#2fc4b2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0;line-height:1.05}
+a{color:var(--gold2)}
+.top{padding:18px max(3vw,16px) 14px;background:linear-gradient(90deg,#0a0f17f5,#0a0f17c0 55%,#0a0f1766),url(../assets/cs/map-red.jpg) center 35%/cover;border-bottom:1px solid #c8aa6e44}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hd img{width:54px;height:54px;border-radius:50%;border:2px solid var(--foe);box-shadow:0 0 18px #ff6b6e55}
+.hd h1{font-size:clamp(28px,3.4vw,40px);color:var(--gold2)}.hd h1 span{color:var(--mute);font-weight:600;font-size:.6em;margin-left:6px}
+.hd select{min-height:40px;font-size:15px;background:#0a0f17cc;color:var(--ink);border:1px solid #c8aa6e66;border-radius:10px;padding:4px 10px}
+.hd .pb{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--gold);border-radius:10px;text-decoration:none;font-weight:600}
+.sub{color:#c9c3b4;font-size:13.5px;margin-top:6px}.sub b{color:var(--ink)}
+/* timeline */
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:14px}
+.play{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#0a0f17cc;color:var(--gold2);font-size:16px;cursor:pointer}
+.clock{font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--gold2);min-width:84px;text-align:right}
+.track{position:relative;height:62px;user-select:none;touch-action:none;cursor:pointer;border-radius:8px;outline:none}.track:focus-visible{box-shadow:0 0 0 2px #c8aa6e66}
+.track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.track .dg{fill:#ff6b6e}.track .rail{stroke:#ffffff22;stroke-width:4;stroke-linecap:round}.track .fill{stroke:var(--gold2);stroke-width:4;stroke-linecap:round}
+.track .tk{fill:var(--mute);font:600 11px "IBM Plex Sans";text-anchor:middle}
+.track .mk circle{fill:#0a0f17;stroke:var(--gold);stroke-width:2}.track .mk text{fill:var(--gold2);font:700 10.5px "Barlow Condensed";text-anchor:middle;letter-spacing:.06em}
+.track .knob{fill:var(--gold2);stroke:#0a0f17;stroke-width:3;filter:drop-shadow(0 0 6px #f0d79a)}
+/* body */
+.wrap{display:grid;grid-template-columns:minmax(0,820px) minmax(320px,1fr);gap:16px;padding:16px max(3vw,16px) 24px;max-width:1500px;margin:0 auto}.mapc{max-height:none!important}
+.mapc{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#06090e;max-height:78vh;justify-self:center;width:100%}
+.mapc svg{position:absolute;inset:0;width:100%;height:100%}
+.wtst{position:absolute;left:12px;top:44px;display:flex;gap:4px;z-index:2;flex-wrap:wrap}.wtst button{border:1px solid rgba(255,255,255,.14);background:#0b0e13e6;color:#c9d1dc;border-radius:999px;padding:3px 10px;font:600 12px Inter,sans-serif;cursor:pointer}.wtst button small{color:#8d97a6}.wtst button.on{border-color:#7be0a6;color:#7be0a6;background:#12261d}.wtst button:disabled{opacity:.4;cursor:not-allowed}
+.wtbox{font:13.5px Inter,sans-serif;color:#c9d1dc;border-color:#7be0a655!important}.wtbox h4{margin:0 0 6px;font-size:14px;color:#f0d79a;letter-spacing:.02em}.wtbox p{margin:2px 0}
+.wtp{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.06)}.wtp>b{font:900 18px "Barlow Condensed",sans-serif}.wtbox svg.wtc{display:block;position:static;width:100%;max-width:340px;height:26px;margin:4px 0}.wtp small{color:#8d97a6;font-size:11px}.wtn{font-size:11px;color:#8d97a6;margin-top:6px!important}
+.mmode{position:absolute;left:12px;top:12px;display:flex;gap:4px;align-items:center;z-index:2}.mmode button{border:1px solid rgba(255,255,255,.14);background:#0b0e13e6;color:#c9d1dc;border-radius:999px;padding:4px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer}.mmode button.on{border-color:#f0d79a;color:#f0d79a;background:#2a2414}.mmode span{margin-left:6px;font:600 12px Inter,sans-serif;color:#c9b8ff;background:#0b0e13cc;padding:3px 8px;border-radius:8px}
+
+.mapc{background:#0b0e13!important;border-radius:14px!important}
+.zlab rect{fill:#0b0e13;fill-opacity:.8;stroke:#ff8f91;stroke-opacity:.45}.zlab text{fill:#ffc9ca;font:700 13.5px Inter,system-ui,sans-serif;letter-spacing:.02em}.zlab .p{fill:#ff8f91}
+.trail{fill:none;stroke:#ff6b6e;stroke-width:3;stroke-dasharray:10 7;stroke-linecap:round;opacity:.85}.trail-dot{fill:#ff6b6e}
+.gk{fill:none;stroke-linecap:round}.gkl{font:700 12px "Barlow Condensed";letter-spacing:.04em}
+.corner{font:700 13.5px Inter,sans-serif;letter-spacing:.14em}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5aa8ff;margin-bottom:8px}
+.now .where{font:800 28px/1.05 "Barlow Condensed",sans-serif;color:var(--ink)}.now .where small{font-size:16px;color:var(--mute);font-weight:600;margin-left:6px}
+.now .alt{font-size:13.5px;color:var(--mute);margin-top:2px}
+.risk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;margin-top:12px}
+.risk .lv{font:800 13px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:3px 10px;color:#0a0f17}
+.risk .meter{height:8px;border-radius:9px;background:#ffffff12;overflow:hidden}.risk .meter i{display:block;height:100%;background:linear-gradient(90deg,#b8962e,#ff6b6e)}
+.risk p{grid-column:1/-1;margin:2px 0 0;font-size:13.5px;color:#c9c3b4}
+.step{margin-top:12px;padding:10px 12px;border-radius:10px;background:#0a0f17;border-left:3px solid var(--gold)}
+.step .t{font:700 12px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.step p{margin:2px 0 0}.step small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.lanes .ln{display:grid;grid-template-columns:44px minmax(0,1fr) 120px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.lanes .bar{height:10px;border-radius:9px;background:#ffffff10;position:relative;overflow:hidden}.lanes .bar i{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.lanes b{text-align:right;font-weight:600}.lanes small{color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 max(3vw,16px) 28px;max-width:1500px;margin:0 auto}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.tile h4{margin:0 0 4px;font:700 13px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.tile p{margin:0}.tile .go{color:var(--teal)}
+.tile .big{font:800 30px/1 "Barlow Condensed";color:var(--gold2)}
+.note{font-size:12px;color:#7d8899;margin-top:6px}
+.hit{fill:transparent;cursor:pointer}#map.focus .heat{opacity:.3}#map.focus .gk,#map.focus .trail,#map.focus .trail-dot{opacity:.1!important}#map.focus .zlab{display:none}.tagp rect{fill:#0b0e13;fill-opacity:.85;stroke-opacity:.55}.tagp text{font:700 13.5px Inter,system-ui,sans-serif;letter-spacing:.02em}.nxt{fill:#f0d79a;font:700 12.5px Inter,sans-serif;paint-order:stroke;stroke:#0a0f17;stroke-width:4px}.nx{fill:none;opacity:.85;stroke-linecap:round}.nx.n2{opacity:.5;stroke-dasharray:8 6}.nlab rect{fill:#0a0f17ee;stroke:#ff6b6e}.nlab.n2 rect{stroke:#ffb35c88}.nlab text{fill:#fff;font:700 13px 'IBM Plex Sans',sans-serif}.nlab.n2 text{fill:#c9b896}.cg circle{fill:none;stroke:#f0d79a;stroke-width:3}.cgl rect{fill:#2a2414;stroke:#f0d79a}.cgl text{fill:#f0d79a;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.1em}.hit:hover{fill:#ffffff22;stroke:#fff;stroke-width:1.5}
+.zlab{cursor:pointer}.sel-ring{fill:none;stroke:var(--gold2);stroke-width:2.5;stroke-dasharray:4 3}
+.zoom{border-color:#c8aa6e88;box-shadow:0 0 0 1px #c8aa6e33,0 10px 30px #0008}
+.zh{display:flex;justify-content:space-between;align-items:center}.zh button{border:1px solid var(--line);background:#0a0f17;color:var(--mute);border-radius:8px;width:30px;height:30px;cursor:pointer}
+.zsv{width:100%;aspect-ratio:1.35;display:block;border-radius:10px;border:1px solid var(--line);background:#06090e}
+.zsv .gpath{fill:none;stroke:#ff6b6e;stroke-opacity:.28;stroke-width:1.4}.zsv .from{fill:#ff6b6e}
+.zsv .dest rect{fill:#0a0f17e6;stroke:#ff6b6e99}.zsv .dest text{fill:#fff;font:700 8px "Barlow Condensed";letter-spacing:.02em}
+.zsv .cg circle{fill:none;stroke:var(--gold2);stroke-width:2}.zsv .cg text{fill:var(--gold2);font:800 8px "Barlow Condensed";letter-spacing:.08em}
+.zmeta{font-size:13px;color:var(--mute);margin:8px 0 4px}.zmeta b{color:var(--ink)}
+.zgrp{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:8px;margin:6px 0}.zgrp .zt{grid-row:span 3;font:800 16px/1.2 "Barlow Condensed";color:var(--gold2)}
+.zd{display:grid;grid-template-columns:130px minmax(0,1fr) 42px;gap:8px;align-items:center;font-size:13.5px;margin:2px 0}
+.zd .bar{height:7px;border-radius:9px;background:#ffffff12;overflow:hidden}.zd .bar i{display:block;height:100%;background:#ff6b6e}.zd span:first-child{color:var(--ink)}.zd b{text-align:right}
+.cgbox{margin-top:10px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,#2a2414,#0a0f17);border-left:3px solid var(--gold2)}.cgbox .t{font:700 12px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}.cgbox p{margin:2px 0 0}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="top">
+ <div class="hd"><img id="ci" src="../assets/champ/Khazix.png" alt=""><h1 id="ttl">JG tracking</h1><select id="sel" aria-label="Enemy jungler"></select><a class="pb" id="go" href="#" target="_top">Open his full playbook ↗</a></div>
+ <div class="sub" id="sub"></div>
+ <div class="tl"><button class="play" id="play" aria-label="Play through the minutes">▶</button>
+  <div class="track" id="track" role="slider" tabindex="0" aria-label="Game minute" aria-valuemin="1" aria-valuemax="14"><svg id="tsv"></svg></div>
+  <div class="clock" id="clock">2:00</div></div>
+</div>
+<div class="wrap">
+ <div class="mapc" id="mapc"><svg id="map" viewBox="0 0 500 500" aria-label="Map"></svg><div class="mmode" role="group" aria-label="Map view"><button data-mm="path" class="on">Pathing</button><button data-mm="spot">Spots</button><button data-mm="ward">Ward timer</button><span id="mmlab"></span></div><div class="wtst" id="wtst" hidden></div></div>
+ <div class="side">
+  <div class="card wtbox" id="wtbox" hidden></div>
+  <div class="card zoom" id="zoomc" hidden><div class="zh"><h3 id="zht">If you see him here</h3><button id="zx" aria-label="Close zoom">✕</button></div><div id="zoom"></div></div>
+  <div class="card now" aria-live="polite"><h3>Right now</h3><div id="now"></div></div>
+  <div class="card lanes"><h3>Where he ganks before 15:00</h3><div id="lanes"></div></div>
+ </div>
+</div>
+<div class="tiles" id="tiles"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+/* Approximate spot of each named zone on this map (you bottom-left, him top-right), 0–1 coords. */
+const ZXY={'his red buff':[.48,.25],'his blue buff':[.76,.53],'his gromp':[.86,.57],'his wolves':[.75,.43],'his raptors':[.53,.37],'his krugs':[.44,.17],'his jungle':[.64,.38],'his base':[.88,.12],
+ 'your red buff':[.52,.75],'your blue buff':[.24,.47],'your gromp':[.14,.43],'your wolves':[.25,.57],'your raptors':[.47,.63],'your krugs':[.56,.83],'your jungle':[.36,.62],
+ 'river (top side)':[.31,.31],'river (bot side)':[.69,.69],'mid lane':[.5,.5],'top lane':[.1,.12],'bot lane':[.9,.88]};
+let DATA=null,C=null,MIN=2,timer=null;
+const RISKC=['#2fae6b','#b8962e','#ff8a3d','#ff6b6e'];
+function planSteps(c){const[st,sp]=c.start,[z2,p2]=c.m2,[z3,p3]=c.m3,f=c.first,med=f.length?f[Math.floor(f.length/2)]:null;
+ const face=st==='his red-buff side'?'your blue buff':st==='his blue-buff side'?'your red buff':'his start side',away=st==='his red-buff side'?'red':'blue';
+ const[lw,ln]=c.long,[sw,sn]=c.short,lr=ln?Math.round(100*lw/ln):0,sr=sn?Math.round(100*sw/sn):0;
+ return[{m:1,t:'1:15',lab:'WARD',a:`Ward the river by <b>${face}</b>. He starts on <b>${esc(st)}</b>.`,b:`${sp}% of games.`},
+  {m:2,t:'Start',lab:'START',a:`Start on your <b>${away} buff</b> side, away from him. Laners safe until 3:30.`,b:`At 2:00 he is most often at ${esc(z2)} (${p2}%).`},
+  {m:3,t:'3:00',lab:'SCUTTLE',a:`He is most often at <b>${esc(z3)}</b>. Take the scuttle on the other side.`,b:`${p3}% of games.`},
+  {m:5,t:'Mid game',lab:'RIVER',a:`Fight him <b>in the river</b> only with a ward first.`,b:`${c.rdeaths[0]} of his ${c.rdeaths[1]} early deaths were in the river.`},
+  {m:6,t:'6:00',lab:c.drake6>=50?'DRAKE':'GRUBS',a:c.drake6>=50?`He sets up <b>dragon</b>. You take <b>grubs</b>.`:`He is on the <b>grubs side</b>. You set up <b>dragon</b> with bot.`,b:`${c.drake6>=50?c.drake6:100-c.drake6}% of games on that side.`}];}
+function drawTrack(){const s=$('tsv'),W=s.clientWidth||800,H=62,x0=12,x1=W-12,x=m=>x0+(x1-x0)*(m-1)/13,c=C,G=c.games,f=c.first;
+ let o='';for(let m=1;m<=14;m++){const n=f.filter(t=>t>=(m-1)*60&&t<m*60).length,h=Math.min(24,n/Math.max(1,G)*120);o+=`<rect class="dg" x="${x(m)-((x1-x0)/13)/2+2}" y="${30-h}" width="${(x1-x0)/13-4}" height="${h}" rx="2" opacity="${.25+.6*Math.min(1,n/(G*.15))}"><title>${n} of ${G} first takedowns in minute ${m}</title></rect>`;}
+ o+=`<line class="rail" x1="${x0}" y1="34" x2="${x1}" y2="34"/><line class="fill" x1="${x0}" y1="34" x2="${x(MIN)}" y2="34"/>`;
+ for(let m=1;m<=14;m++)o+=`<text class="tk" x="${x(m)}" y="56">${m}:00</text>`;
+ planSteps(c).forEach(p=>{o+=`<g class="mk"><circle cx="${x(p.m)}" cy="34" r="5"/></g>`});
+ o+=`<circle class="knob" cx="${x(MIN)}" cy="34" r="9"/>`;s.innerHTML=o;$('clock').textContent=MIN+':00';$('track').setAttribute('aria-valuenow',MIN);}
+const BASE="<svg x=\"0\" y=\"0\" width=\"500\" height=\"500\" viewBox=\"0 0 380 380\" class=\"base\" pointer-events=\"none\"><defs> <linearGradient id=\"riv\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#173a57\"/><stop offset=\"1\" stop-color=\"#12314a\"/></linearGradient> <radialGradient id=\"bf\" cx=\"0\" cy=\"1\" r=\"1\"><stop offset=\"0\" stop-color=\"#1f4f86\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#1f4f86\" stop-opacity=\"0\"/></radialGradient> <radialGradient id=\"be\" cx=\"1\" cy=\"0\" r=\"1\"><stop offset=\"0\" stop-color=\"#7a2a2e\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#7a2a2e\" stop-opacity=\"0\"/></radialGradient> <filter id=\"tb\"><feFlood flood-color=\"#5aa8ff\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/><feBlend in2=\"SourceGraphic\" mode=\"multiply\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter> <filter id=\"tr\"><feFlood flood-color=\"#ff6b6e\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/><feBlend in2=\"SourceGraphic\" mode=\"multiply\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter> <filter id=\"glow\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\"><feGaussianBlur stdDeviation=\"3\" result=\"b\"/><feMerge><feMergeNode in=\"b\"/><feMergeNode in=\"SourceGraphic\"/></feMerge></filter> </defs> <clipPath id=\"cl\"><rect width=\"380\" height=\"380\" rx=\"14\"/></clipPath><g clip-path=\"url(#cl)\"><image href=\"playbooks/map11.png\" x=\"0\" y=\"0\" width=\"380\" height=\"380\" style=\"filter:saturate(.75) brightness(.62) contrast(1.05)\"/> <rect width=\"380\" height=\"380\" fill=\"#0b0e13\" opacity=\".12\"/> <image href=\"playbooks/brush.png\" x=\"3.0141427618412275\" y=\"3.704370860927213\" width=\"373.91594396264173\" height=\"372.45033112582774\" preserveAspectRatio=\"none\"/> <image href=\"playbooks/icons/blue.png\" x=\"88.90527018012008\" y=\"162.1139072847682\" width=\"22\" height=\"22\"/><image href=\"playbooks/icons/blue.png\" x=\"271.68045363575715\" y=\"190.0728476821192\" width=\"22\" height=\"22\"/><image href=\"playbooks/icons/blue.png\" x=\"188.81054036024017\" y=\"265.041059602649\" width=\"22\" height=\"22\"/><image href=\"playbooks/icons/blue.png\" x=\"172.054036024016\" y=\"91.6754966887417\" width=\"22\" height=\"22\"/><image href=\"playbooks/icons/camp.png\" x=\"52.043362241494336\" y=\"155.38145695364238\" width=\"18\" height=\"18\"/><image href=\"playbooks/icons/camp.png\" x=\"316.0660440293529\" y=\"205.83841059602648\" width=\"18\" height=\"18\"/><image href=\"playbooks/icons/camp.png\" x=\"89.94196130753836\" y=\"204.52980132450332\" width=\"18\" height=\"18\"/><image href=\"playbooks/icons/camp.png\" x=\"273.0973982655103\" y=\"156.91655629139072\" width=\"18\" height=\"18\"/><image href=\"playbooks/icons/camp.png\" x=\"173.0400266844563\" y=\"233.97350993377484\" width=\"18\" height=\"18\"/><image href=\"playbooks/icons/camp.png\" x=\"193.0920613742495\" y=\"127.22119205298011\" width=\"18\" height=\"18\"/><image href=\"playbooks/icons/camp.png\" x=\"206.8318879252835\" y=\"301.51788079470197\" width=\"18\" height=\"18\"/><image href=\"playbooks/icons/camp.png\" x=\"154.17945296864576\" y=\"62.31920529801323\" width=\"18\" height=\"18\"/><image href=\"playbooks/icons/smallcamp.png\" x=\"107.58305537024683\" y=\"128.39072847682118\" width=\"14\" height=\"14\"/><image href=\"playbooks/icons/smallcamp.png\" x=\"262.21947965310204\" y=\"239.87417218543047\" width=\"14\" height=\"14\"/><image href=\"playbooks/icons/dragon.png\" x=\"239.64743162108073\" y=\"252.39933774834435\" width=\"27\" height=\"27\"/><image href=\"playbooks/icons/baron.png\" x=\"116.47064709806537\" y=\"99.97152317880796\" width=\"27\" height=\"27\"/> <circle cx=\"111.56637758505671\" cy=\"345.4476821192053\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"178.44029352901933\" cy=\"339.6596026490066\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"269.320880587058\" cy=\"351.0847682119205\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"95.59573048699133\" cy=\"283.9682119205298\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"131.01000667111407\" cy=\"255.88344370860926\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"47.354236157438294\" cy=\"319.8543046357616\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"58.22948632421614\" cy=\"331.50596026490064\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"151.2394929953302\" cy=\"216.02119205298015\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"32.676450967311546\" cy=\"269.09536423841064\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"41.37158105403602\" cy=\"208.39602649006622\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"27.910607071380923\" cy=\"114.22649006622515\" r=\"19.64643095396931\" fill=\"#5aa8ff\" fill-opacity=\".07\" stroke=\"#5aa8ff\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"348.41360907271513\" cy=\"110.92980132450333\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"340.88458972648436\" cy=\"169.9682119205298\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"354.54836557705136\" cy=\"263.6092715231788\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"285.2915276851234\" cy=\"94.94966887417218\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"250.63775850567046\" cy=\"122.48079470198678\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"322.7338225483656\" cy=\"47.7139072847682\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"333.91327551701136\" cy=\"59.59205298013245\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"230.05336891260842\" cy=\"162.82119205298014\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"268.7378252168112\" cy=\"33.47019867549665\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"204.3989326217478\" cy=\"39.48476821192054\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><circle cx=\"112.50433622414944\" cy=\"27.807947019867584\" r=\"19.64643095396931\" fill=\"#ff6b6e\" fill-opacity=\".07\" stroke=\"#ff6b6e\" stroke-opacity=\".45\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><image href=\"playbooks/icons/tower.png\" x=\"103.06637758505671\" y=\"336.9476821192053\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"169.94029352901933\" y=\"331.1596026490066\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"260.820880587058\" y=\"342.5847682119205\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"87.09573048699133\" y=\"275.4682119205298\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"122.51000667111407\" y=\"247.38344370860926\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"38.854236157438294\" y=\"311.3543046357616\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"49.72948632421614\" y=\"323.00596026490064\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"142.7394929953302\" y=\"207.52119205298015\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"24.176450967311546\" y=\"260.59536423841064\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"32.87158105403602\" y=\"199.89602649006622\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"19.410607071380923\" y=\"105.72649006622515\" width=\"17\" height=\"17\" filter=\"url(#tb)\"/><image href=\"playbooks/icons/tower.png\" x=\"339.91360907271513\" y=\"102.42980132450333\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"332.38458972648436\" y=\"161.4682119205298\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"346.04836557705136\" y=\"255.1092715231788\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"276.7915276851234\" y=\"86.44966887417218\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"242.13775850567046\" y=\"113.98079470198678\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"314.2338225483656\" y=\"39.2139072847682\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"325.41327551701136\" y=\"51.09205298013245\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"221.55336891260842\" y=\"154.32119205298014\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"260.2378252168112\" y=\"24.970198675496647\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"195.8989326217478\" y=\"30.98476821192054\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/><image href=\"playbooks/icons/tower.png\" x=\"104.00433622414944\" y=\"19.307947019867584\" width=\"17\" height=\"17\" filter=\"url(#tr)\"/></g></svg></g></svg>";
+function drawMap(){const c=C,pts=c.pts[MIN]||[],z=c.zones[MIN]||[],n=(z.find(r=>r[0]==='_n')||[0,1])[1],S=500;
+ let o=BASE+'<g class="heat">';const RH=(MMODE==='path'||MMODE==='ward')&&MIN>1?pathHeat(c,MIN):null;
+ if(RH){const w=RH.cs*S+.4;RH.cells.forEach(([x,y,v])=>{const f=Math.min(1,v/RH.cap);if(v<2)return;o+=`<rect x="${(x*S-w/2).toFixed(1)}" y="${(y*S-w/2).toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" fill="hsl(${270+f*130},90%,${45+f*20}%)" opacity="${((.15+.7*f)*(MMODE==='ward'?.45:1)).toFixed(2)}"/>`});}
+ const GN=40,cs=S/GN,H={};if(!RH)pts.forEach(([x,y])=>{const i=Math.floor(x*GN),j=Math.floor(y*GN);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const k=(i+a)+','+(j+b);H[k]=(H[k]||0)+(a||b?(a&&b?.35:.6):1)}});
+ const hm=Math.max(1,...Object.values(H));if(!RH)Object.entries(H).forEach(([k,v])=>{if(v<.6)return;const[i,j]=k.split(',').map(Number),f=Math.min(1,v/hm);o+=`<rect x="${i*cs+.8}" y="${j*cs+.8}" width="${cs-1.6}" height="${cs-1.6}" rx="2" fill="hsl(${48-f*48},90%,${52+f*6}%)" opacity="${.14+.62*f}"/>`});o+='</g>';
+ const hits=pts.map(([x,y])=>`<circle class="hit" data-x="${x}" data-y="${y}" cx="${x*S}" cy="${y*S}" r="7"><title>Click to zoom in on what he does next</title></circle>`).join('');o+=hits;
+ // gank arrows (thickness = tries, colour = success)
+ const g=c.gank,mx=Math.max(1,...Object.values(g).map(v=>v[0])),GA={top:[[.33,.36],[.13,.16]],mid:[[.6,.42],[.5,.5]],bot:[[.72,.62],[.86,.84]]};
+ Object.entries(GA).forEach(([l,[[a,b],[c2,d]]])=>{const[t,w]=g[l]||[0,0];if(!t||MMODE==='ward')return;const r=w/t,col=r>=.5?'#ff6b6e':r>=.35?'#ffb35c':'#9aa6b6',sw=3+9*t/mx;
+  o+=`<line class="gk" x1="${a*S}" y1="${b*S}" x2="${c2*S}" y2="${d*S}" stroke="${col}" stroke-width="${sw}" opacity=".35"/><polygon class="gk" points="${arrow(a*S,b*S,c2*S,d*S,sw)}" fill="${col}" opacity=".6"/>`;});
+ // trail of his most common spot, minute 1..MIN
+ const tr=[];for(let m=1;m<=MIN;m++){const zz=(c.zones[m]||[]).filter(r=>r[0]!=='_n'&&ZXY[r[0]]);if(zz.length)tr.push(ZXY[zz[0][0]].map(v=>v*S));}
+ if(tr.length>1&&MMODE!=='ward')o+=`<polyline class="trail" points="${tr.map(p=>p.join(',')).join(' ')}"/>`+tr.slice(0,-1).map((p,i)=>`<circle class="trail-dot" cx="${p[0]}" cy="${p[1]}" r="4" opacity="${.4+.5*i/tr.length}"/>`).join('');
+ // hot zone labels (top 3)
+ (MMODE==='ward'?[]:z.filter(r=>r[0]!=='_n'&&ZXY[r[0]])).slice(0,3).forEach(([zn,v],i)=>{const[x,y]=ZXY[zn].map(q=>q*S),pc=Math.round(100*v/n),txt=zn.replace(/^his /,'').replace(/^your /,'your ');const w=(txt.length+4)*7.4+20,lx=Math.max(4,Math.min(S-w-4,x-w/2));
+  o+=`<g class="zlab" data-x="${ZXY[zn][0]}" data-y="${ZXY[zn][1]}" opacity="${1-i*.18}"><rect x="${lx}" y="${y-34}" width="${w}" height="24" rx="12"/><text x="${lx+10}" y="${y-17}">${esc(txt)} <tspan class="p">${pc}%</tspan></text></g>`;});
+ if(MMODE==='ward')o+=wardLayer(S);
+ if(SEL&&SEL.m===MIN&&MMODE!=='ward')o+=selLayer(S);
+ o+=`<text class="corner" x="18" y="484" fill="#5aa8ff">YOU</text><text class="corner" x="482" y="28" text-anchor="end" fill="#ff6b6e">${esc(c.champ.toUpperCase())}</text>`;
+ $('map').innerHTML=o;$('map').classList.toggle('focus',!!(SEL&&SEL.m===MIN));
+ const ml=$('mmlab');wardBox();if(ml)ml.textContent=MMODE==='ward'?`Best wards to place ${MIN-1}:00–${MIN}:00`:MMODE==='path'?(MIN>1?(RH?`Where he walks ${MIN-1}:00 → ${MIN}:00 · ${C.games} games`:'Working out his routes…'):'Minute 1: spots only'):`Where he is at ${MIN}:00`;}
+// ---- Pathing heat map (standard route style): every game's spot at minute m-1 → m routed over walkable ground
+// (nav grid from the playbooks, coarsened 3x for speed); cell = how many games walked through it.
+let MMODE='path',JNAV=null,JNP=null;const PH={};
+fetch('playbooks/nav.json').then(r=>r.json()).then(n=>{const F=3,W=Math.ceil(n.nx/F),Hh=Math.ceil(n.nz/F),ok=new Uint8Array(W*Hh);
+ for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){let c=0,t=0;for(let b=0;b<F;b++)for(let a=0;a<F;a++){const x=i*F+a,y=j*F+b;if(x<n.nx&&y<n.nz){t++;if(n.rows[y][x]!=='0')c++}}ok[j*W+i]=c*2>=t?1:0}
+ JNAV={W,H:Hh,ok,cell:n.cell*F,minx:n.minx,miny:n.miny,fine:n};if(C)drawMap();}).catch(()=>{JNAV=false});
+function jRoute(a,b){const N=JNAV,W=N.W,H=N.H,ok=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&N.ok[j*W+i],cl=([x,y])=>{const gx=x*14870,gy=(1-y)*14980;return[Math.floor((gx-N.minx)/N.cell),Math.floor((gy-N.miny)/N.cell)]},
+  nr=([i,j])=>{if(ok(i,j))return[i,j];for(let r=1;r<15;r++)for(let di=-r;di<=r;di++)for(let dj=-r;dj<=r;dj++){if(Math.max(Math.abs(di),Math.abs(dj))!==r)continue;if(ok(i+di,j+dj))return[i+di,j+dj]}return[i,j]};
+ const[si,sj]=nr(cl(a)),[ti,tj]=nr(cl(b)),s0=sj*W+si,t=tj*W+ti;if(!JNP||JNP.g.length!==W*H)JNP={g:new Float32Array(W*H),par:new Int32Array(W*H),done:new Uint8Array(W*H)};const{g,par,done}=JNP;g.fill(1e9);par.fill(-1);done.fill(0);
+ const h=(i,j)=>{const dx=Math.abs(i-ti),dy=Math.abs(j-tj);return dx+dy-.586*Math.min(dx,dy)},hp=[],push=(f,k)=>{hp.push([f,k]);let c=hp.length-1;while(c>0){const q=(c-1)>>1;if(hp[q][0]<=hp[c][0])break;[hp[q],hp[c]]=[hp[c],hp[q]];c=q}},
+  pop=()=>{const tp=hp[0],l=hp.pop();if(hp.length){hp[0]=l;let c=0;for(;;){let x=2*c+1,y=x+1,m=c;if(x<hp.length&&hp[x][0]<hp[m][0])m=x;if(y<hp.length&&hp[y][0]<hp[m][0])m=y;if(m===c)break;[hp[m],hp[c]]=[hp[c],hp[m]];c=m}}return tp};
+ g[s0]=0;push(h(si,sj),s0);while(hp.length){const[,k]=pop();if(done[k])continue;done[k]=1;if(k===t)break;const i=k%W,j=(k/W)|0;
+  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!di&&!dj)continue;const x=i+di,y=j+dj;if(!ok(x,y)||(di&&dj&&(!ok(i+di,j)||!ok(i,j+dj))))continue;const kk=y*W+x;if(done[kk])continue;const ng=g[k]+(di&&dj?1.414:1);if(ng<g[kk]){g[kk]=ng;par[kk]=k;push(ng+h(x,y),kk)}}}
+ const out=[];if(par[t]<0&&t!==s0)return out;for(let k=t;k!==-1;k=par[k]){out.push(k);if(k===s0)break}return out}
+function pathHeat(c,m){const key=c.key+'|'+m;if(PH[key])return PH[key];if(!JNAV)return null;const A=c.pts[m-1]||[],B=c.pts[m]||[],N=JNAV,cnt=new Map();
+ for(let i=0;i<Math.min(A.length,B.length);i++){const seen=new Set(jRoute(A[i],B[i]));seen.forEach(k=>cnt.set(k,(cnt.get(k)||0)+1))}
+ const cells=[];cnt.forEach((v,k)=>{const i=k%N.W,j=(k/N.W)|0,gx=N.minx+(i+.5)*N.cell,gy=N.miny+(j+.5)*N.cell;cells.push([gx/14870,1-gy/14980,v])});
+ const vs=cells.map(x=>x[2]).sort((a,b)=>a-b),cap=Math.max(3,vs[Math.floor(vs.length*.97)]||3);return PH[key]={cells,cap,cs:N.cell/14870};}
+
+// ---- Ward timer: best spots x placement second, scored on every game's routed path (wardtime.py -> wardtime.json):
+// a stealth ward sees 900 units (walls block) for 90 s; % = games where it sees him at least once. Split by his start side.
+let WT=null,WST='any';fetch('wardtime.json').then(r=>r.json()).then(d=>{WT=d;if(C&&MMODE==='ward')drawMap()}).catch(()=>{WT=false});
+const WSN={any:'Any start',r:'Starts red buff',b:'Starts blue buff'},wmm=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+function wtPicks(){const w=WT&&WT[C.key];if(!w)return null;const st=w.states[WST]&&w.states[WST].m?w.states[WST]:w.states.any;return{w,st,P:(st.m&&st.m[MIN])||[]}}
+function wVis(x,y){const n=JNAV&&JNAV.fine;const gx=x*14870,gy=(1-y)*14980,P=[];for(let k=0;k<72;k++){const a=k*Math.PI/36,c=Math.cos(a),s2=Math.sin(a);let d=0;
+  if(n){while(d<900){const nd=d+40,xx=gx+c*nd,yy=gy+s2*nd,i=Math.floor((xx-n.minx)/n.cell),j=Math.floor((yy-n.miny)/n.cell);if(i<0||j<0||j>=n.nz||i>=n.nx||n.rows[j][i]==='0')break;d=nd}}else d=900;
+  P.push([(gx+c*d)/14870,1-(gy+s2*d)/14980])}return P}
+function wardLayer(S){const r=wtPicks();if(!r||MIN<2||MIN>8)return'';const col=['#ffd166','#7be0a6','#8ec5ff'];let o='';
+ r.P.forEach((p,k)=>{const poly=wVis(p[0],p[1]);o+=`<polygon points="${poly.map(q=>(q[0]*S).toFixed(1)+','+(q[1]*S).toFixed(1)).join(' ')}" fill="${col[k]}" fill-opacity=".13" stroke="${col[k]}" stroke-opacity=".7" stroke-width="1.5"/>`});
+ r.P.forEach((p,k)=>{const x=p[0]*S,y=p[1]*S;o+=`<g transform="translate(${x},${y})"><path d="M0,-13L10,0L0,13L-10,0Z" fill="#0b0e13" stroke="${col[k]}" stroke-width="2.6"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="${col[k]}" font-family="Inter,sans-serif">${k+1}</text></g><g class="zlab"><rect x="${Math.max(4,Math.min(S-128,x-60))}" y="${y+16}" width="120" height="22" rx="11"/><text x="${Math.max(4,Math.min(S-128,x-60))+10}" y="${y+31}">${wmm(p[2])} <tspan class="p">${Math.round(p[3]*100)}%</tspan></text></g>`});
+ return o;}
+function wardBox(){const st=$('wtst'),bx=$('wtbox');const on=MMODE==='ward';if(st)st.hidden=!on;if(bx)bx.hidden=!on;if(!on)return;const r=wtPicks();
+ if(!r){bx.innerHTML=WT===null?'<p>Loading ward timer…</p>':'<p>No ward-timer data for this jungler yet.</p>';st.innerHTML='';return}
+ st.innerHTML=Object.keys(WSN).map(k=>{const v=r.w.states[k]||{n:0},ok=k==='any'||(v.m&&v.n>=8);return`<button data-ws="${k}" class="${WST===k?'on':''}" ${ok?'':'disabled title="Fewer than 8 games"'}>${WSN[k]} <small>${v.n}</small></button>`}).join('');
+ if(MIN<2||MIN>8){bx.innerHTML='<p>Ward timer covers wards placed between 1:00 and 8:00. Move the timeline to 2:00–8:00.</p>';return}
+ const col=['#ffd166','#7be0a6','#8ec5ff'],thin=r.st.n<20?` <b style="color:#ffb35c">thin sample</b>`:'';
+ bx.innerHTML=`<h4>Ward placed ${MIN-1}:00–${MIN}:00 · ${WSN[WST in r.w.states&&r.w.states[WST].m?WST:'any']} · ${r.st.n} games${thin}</h4>`+(r.P.length?r.P.map((p,k)=>{const mx=Math.max(...p[4],.01);return`<div class="wtp"><b style="color:${col[k]}">${k+1}</b><div><p>Place at <b>${wmm(p[2])}</b> near <b>${esc(near(p[0],p[1]))}</b>: sees ${esc(C.champ)} in <b>${Math.round(p[3]*100)}%</b> of games within 90 s.</p><svg class="wtc" viewBox="0 0 ${p[4].length*6} 22" preserveAspectRatio="none">${p[4].map((v,i)=>`<rect x="${i*6+.5}" y="${22-20*v/mx}" width="5" height="${20*v/mx}" fill="${col[k]}" opacity="${Math.abs(i*20-(p[2]-(MIN-2)*60))<11?1:.45}"/>`).join('')}</svg><small>Bars: the same spot placed from ${MIN-2>0?MIN-2:0}:00 to ${MIN+1}:00. Too early and it expires before he arrives.</small></div></div>`}).join(''):'<p>No spot sees him in 15%+ of games this minute.</p>')+`<p class="wtn">Read from his minute spots routed over walkable ground. A stealth ward sees 900 units (walls block, brush not modelled) and lasts 90 s.</p>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('#wtst button');if(!b||b.disabled)return;WST=b.dataset.ws;drawMap();});
+document.addEventListener('click',e=>{const b=e.target.closest('.mmode button');if(!b)return;MMODE=b.dataset.mm;document.querySelectorAll('.mmode button').forEach(x=>x.classList.toggle('on',x===b));drawMap();});
+const KN={bot:'bot side',top:'top side',mid:'mid',farm:'his jungle',invade:'your jungle',base:'his base',other:'elsewhere'};
+function selLayer(S){const{cx,cy,r,kind,ids,dirs,m}=SEL,X=cx*S,Y=cy*S,used=[];let o=`<circle class="sel-ring" cx="${X}" cy="${Y}" r="${r*S}"/>`,lab='';
+ const pill=(lx,ly,t,col)=>{const w=t.length*7.6+22;lx=Math.max(4,Math.min(S-w-4,lx-w/2));ly=Math.max(18,Math.min(S-14,ly));while(used.some(([ux,uy,uw])=>lx<ux+uw&&lx+w>ux&&Math.abs(uy-ly)<26))ly+=27;used.push([lx,ly,w]);
+  return `<g class="tagp"><rect x="${lx}" y="${ly-15}" width="${w}" height="25" rx="12.5" stroke="${col}"/><text x="${lx+11}" y="${ly+2}" fill="${col}">${esc(t)}</text></g>`};
+ if(ids.length>=2)dirs.filter(d=>d.f>=.15).slice(0,3).forEach(d=>{let tx=d.x*S,ty=d.y*S;const dx=tx-X,dy=ty-Y,L=Math.hypot(dx,dy),main=d.k===kind,col=main?'#ff6b6e':'#ffb35c',sw=3+7*d.f;
+  if(L>r*S+16){const ux=dx/L,uy=dy/L,sx=X+ux*r*S,sy=Y+uy*r*S,mx=(sx+tx)/2-uy*L*.1,my=(sy+ty)/2+ux*L*.1,dd=`M${sx},${sy} Q${mx},${my} ${tx},${ty}`;
+   o+=`<path d="${dd}" fill="none" stroke="${col}" stroke-width="${sw+7}" opacity=".13" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" ${main?'':'stroke-dasharray="10 7"'} opacity="${main?.95:.75}"/><polygon points="${arrow(mx,my,tx,ty,sw)}" fill="${col}" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;}
+  else{o+=`<circle cx="${X}" cy="${Y}" r="${r*S+8}" stroke="${col}" stroke-width="${sw}" fill="none" opacity=".8"/>`;tx=X;ty=Y-r*S-8}
+  lab+=pill(tx,ty-22,`${KN[d.k]} ${Math.round(d.f*100)}%`,main?'#ff8f91':'#ffc98a');});
+ if({bot:1,top:1,mid:1}[kind]){const d=dirs.find(q=>q.k===kind),k2=.28,wx=(d.x+(.1-d.x)*k2)*S,wy=(d.y+(.9-d.y)*k2)*S,col='#f7d35c';
+  o+=`<circle cx="${wx}" cy="${wy}" r="30" fill="${col}" fill-opacity=".07" stroke="${col}" stroke-dasharray="4 4" stroke-opacity=".8"/><g transform="translate(${wx},${wy})"><path d="M0,-15 L11,0 L0,15 L-11,0Z" fill="#0b0e13" stroke="${col}" stroke-width="3"/><circle r="3.2" fill="${col}"/></g>`;
+  lab+=pill(wx,wy+48,'You: wait here',col);}
+ lab+=`<text class="nxt" x="${Math.max(80,Math.min(S-80,X))}" y="${Math.min(S-10,Y+r*S+20)}" text-anchor="middle">where he goes by ${m+1}:00</text>`;
+ return o+lab;}
+function arrow(x1,y1,x2,y2,w){const a=Math.atan2(y2-y1,x2-x1),L=12+w,W=6+w*.8;const p=[[x2,y2],[x2-L*Math.cos(a)+W*Math.sin(a),y2-L*Math.sin(a)-W*Math.cos(a)],[x2-L*Math.cos(a)-W*Math.sin(a),y2-L*Math.sin(a)+W*Math.cos(a)]];return p.map(q=>q.join(',')).join(' ');}
+function drawNow(){const c=C,z=(c.zones[MIN]||[]).filter(r=>r[0]!=='_n'),n=((c.zones[MIN]||[]).find(r=>r[0]==='_n')||[0,1])[1],G=c.games,f=c.first;
+ const top=z[0],alt=z.slice(1,3),by=f.filter(t=>t<MIN*60).length,inMin=f.filter(t=>t>=(MIN-1)*60&&t<MIN*60).length,pct=Math.round(100*by/Math.max(1,G)),rate=inMin/Math.max(1,G);
+ const lv=rate>=.12?3:rate>=.07?2:rate>=.03?1:0,LV=['Low','Rising','High','Peak'];
+ const steps=planSteps(c),st=[...steps].reverse().find(s=>s.m<=MIN)||steps[0];
+ $('now').innerHTML=`${top?`<div class="where">${esc(top[0])}<small>${Math.round(100*top[1]/n)}% of games</small></div><div class="alt">${alt.map(a=>`${esc(a[0])} ${Math.round(100*a[1]/n)}%`).join(' · ')}</div>`:'<div class="alt">No position data this minute.</div>'}
+  <div class="risk"><span class="lv" style="background:${RISKC[lv]}">${LV[lv]} gank risk</span><span class="meter"><i style="width:${Math.min(100,rate/.15*100)}%"></i></span>
+  <p>${inMin} of his ${G} first takedowns land in minute ${MIN}. By ${MIN}:00, ${pct}% of games already have one.</p></div>
+  <div class="step"><span class="t">Your plan · ${esc(st.t)}</span><p>${st.a}</p><small>${st.b}</small></div>`;}
+function drawLanes(){const g=C.gank,mx=Math.max(1,...Object.values(g).map(v=>v[0]));
+ $('lanes').innerHTML=['bot','mid','top'].map(l=>{const[t,w]=g[l]||[0,0],r=t?w/t:0,col=r>=.5?'#ff6b6e':r>=.35?'#ffb35c':'#9aa6b6';
+  return `<div class="ln"><span>${l[0].toUpperCase()+l.slice(1)}</span><span class="bar"><i style="width:${t/mx*100}%;background:${col}"></i></span><b>${Math.round(r*100)}% work <small>· ${w}/${t}</small></b></div>`}).join('')+
+  `<div class="note">Bar = how often he goes there; colour and % = how often it gets a kill or assist within a minute. Same as the arrows on the map.</div>`;}
+function drawTiles(){const c=C,k=c.kit,[lw,ln]=c.long,[sw,sn]=c.short,lr=ln?Math.round(100*lw/ln):null,sr=sn?Math.round(100*sw/sn):null;
+ $('tiles').innerHTML=[['Early',k.open],['Ganks',k.gank],['Fights',k.late]].map(([t,p])=>`<div class="tile"><h4>${t}</h4><p>${p[0]}</p><p class="go">→ ${p[1]}</p></div>`).join('')+
+  `<div class="tile"><h4>Game length</h4>${lr!=null&&sr!=null?`<div class="big">${lr}%</div><p>his win rate over 30 min (${lw}/${ln}), ${sr}% under 30.</p><p class="go">→ ${lr>sr?'End by 30. He gets stronger late.':'He doesn\'t get stronger late. Scale.'}</p>`:'<p>Too few long games to read his late game.</p>'}</div>`;}
+let SEL=null;
+const near=(x,y)=>{let b=null,bd=9;for(const[k,[a,c]]of Object.entries(ZXY)){const d=Math.hypot(a-x,c-y);if(d<bd){bd=d;b=k}}return b};
+const KIND=z=>/bot lane|river \(bot/.test(z)?'bot':/top lane|river \(top/.test(z)?'top':/mid lane/.test(z)?'mid':/^his base/.test(z)?'base':/^his /.test(z)?'farm':/^your /.test(z)?'invade':'other';
+function zoomAt(x,y){const c=C,m=MIN,R=.075,P=c.pts[m]||[],ids=[];P.forEach((p,i)=>{if(Math.hypot(p[0]-x,p[1]-y)<R)ids.push(i)});
+ const step=k=>{const cnt={};let n=0;ids.forEach(i=>{const q=(c.pts[m+k]||[])[i];if(!q)return;n++;const z=near(q[0],q[1]);cnt[z]=(cnt[z]||0)+1});return{n,top:Object.entries(cnt).sort((a,b)=>b[1]-a[1])}};
+ const cx=ids.length?ids.reduce((a,i)=>a+P[i][0],0)/ids.length:x,cy=ids.length?ids.reduce((a,i)=>a+P[i][1],0)/ids.length:y;
+ const s1=step(1),s2=step(2),KS={};s1.top.forEach(([z,v])=>{const k=KIND(z);KS[k]=(KS[k]||0)+v});const bk=Object.entries(KS).sort((a,b)=>b[1]-a[1])[0];
+ const strong=ids.length>=5&&s1.n&&bk&&bk[1]/s1.n>=.45,kind=ids.length<5?'few':strong?bk[0]:'other',dest=strong?s1.top.find(t=>KIND(t[0])===kind)[0]:null,kpc=strong?Math.round(100*bk[1]/s1.n):0;
+ const grp={};ids.forEach(i=>{const q=(c.pts[m+1]||[])[i];if(!q)return;const k=KIND(near(q[0],q[1])),g=grp[k]||(grp[k]={n:0,x:0,y:0});g.n++;g.x+=q[0];g.y+=q[1]});
+ const dirs=Object.entries(grp).map(([k,g])=>({k,f:g.n/Math.max(1,s1.n),x:g.x/g.n,y:g.y/g.n})).sort((a,b)=>b.f-a.f);
+ SEL={m,x,y,r:R,cx,cy,ids,s1,s2,kind,dest,kpc,dirs,here:near(cx,cy)};drawMap();drawSel();}
+function drawSel(){const box=$('zoomc');if(!SEL||SEL.m!==MIN){box.hidden=true;return}box.hidden=false;
+ const{m,ids,s1,s2,kind,dest,here,kpc}=SEL,c=C,pc=(st,v)=>Math.round(100*v/st.n),d1=kpc;
+ const ADV={bot:`Next minute he heads <b>bot side</b> (${d1}% of these games). Ping bot, ward the bot river, and be in the river by ${m+1}:00.`,top:`Next minute he heads <b>top side</b> (${d1}%). Ping top and hover the top river by ${m+1}:00.`,mid:`Next minute he walks to <b>mid</b> (${d1}%). Ping mid and come through your raptors to collapse.`,farm:`From here he usually <b>farms his own camps</b> next (${d1}%), so no gank from this spot at ${m+1}:00. Take scuttle or play the other side.`,invade:`From here he comes <b>into your jungle</b> (${d1}%). Ward your camps and fight with your laners close.`,base:`From here he <b>backs</b> (${d1}%). Free window: take scuttle or a lane push.`,other:`From here he splits several ways. No safe read: keep wards up.`,few:`Only ${ids.length} game${ids.length==1?'':'s'} had him here at ${m}:00, too few for a call. Try a busier spot.`};
+ $('zoom').innerHTML=`<p class="zmeta">Seen near <b>${esc(here)}</b> at <b>${m}:00</b> in <b>${ids.length}</b> of ${c.games} games. The arrows on the map show where those games went a minute later.</p>
+  <div class="cgbox"><span class="t">Your move</span><p>${ADV[kind]}</p></div>
+  ${ids.length>=2?[[s1,m+1],[s2,m+2]].filter(([st])=>st.n).map(([st,mm])=>`<div class="zgrp"><span class="zt">${mm}:00</span>`+st.top.slice(0,3).map(([z,v])=>`<div class="zd"><span>${esc(z)}</span><span class="bar"><i style="width:${100*v/st.n}%"></i></span><b>${pc(st,v)}%</b></div>`).join('')+'</div>').join(''):''}`;}
+$('map').addEventListener('click',e=>{const t=e.target.closest('.hit,.zlab');if(t)zoomAt(+t.dataset.x,+t.dataset.y)});
+$('zx').onclick=()=>{SEL=null;drawSel();drawMap()};
+function setMin(m){if(SEL&&SEL.m!==m){SEL=null;drawSel()}MIN=Math.max(1,Math.min(14,m));drawTrack();drawMap();drawNow();}
+function show(key){C=DATA.champs[key]||DATA.champs[DATA.index[0].key];try{localStorage.setItem('yiTrack',C.key)}catch(e){}
+ $('sel').value=C.key;$('ci').src='../assets/champ/'+C.key+'.png';$('ttl').innerHTML='JG tracking <span>vs</span> '+esc(C.champ);document.title='JG tracking: '+C.champ;
+ const tt=Object.entries(C.tiers).map(([k,v])=>v+' '+k).join(', ');
+ $('sub').innerHTML=`<b>${C.games}</b> ${esc(C.champ)} jungle games (${esc(tt)}; he won ${C.wins})${C.games<15?' · <b style="color:#ffb35c">thin sample</b>':''}. You are bottom-left, he is top-right. Drag the timeline or press ▶. <b>Click any dot or label on the map</b> to see where he goes next and where to wait. Leads, not proof.`;
+ $('go').href='../index.html#playbooks-'+C.key;drawLanes();drawTiles();setMin(MIN);}
+const tr=$('track');const pick=e=>{const r=tr.getBoundingClientRect(),x=(e.clientX-r.left-12)/(r.width-24);setMin(Math.round(1+x*13));};
+tr.addEventListener('pointerdown',e=>{tr.setPointerCapture(e.pointerId);pick(e);tr.onpointermove=pick;});tr.addEventListener('pointerup',()=>tr.onpointermove=null);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setMin(MIN+1);e.preventDefault()}if(e.key==='ArrowLeft'){setMin(MIN-1);e.preventDefault()}});
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶';return}if(MIN>=14)setMin(1);$('play').textContent='❚❚';timer=setInterval(()=>{if(MIN>=14){clearInterval(timer);timer=null;$('play').textContent='▶';return}setMin(MIN+1)},1100);};
+addEventListener('resize',()=>C&&drawTrack());
+fetch('jg-tracking.json').then(r=>r.json()).then(d=>{DATA=d;$('sel').innerHTML=d.index.map(o=>`<option value="${o.key}">${esc(o.name)} · ${o.games} game${o.games===1?'':'s'}${o.games<15?' (thin)':''}</option>`).join('');
+ $('sel').onchange=e=>{location.hash=e.target.value;show(e.target.value)};
+ let k=location.hash.slice(1);if(!d.champs[k]){try{k=localStorage.getItem('yiTrack')}catch(e){}}if(!d.champs[k])k='Khazix';show(k);});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(DATA&&DATA.champs[k])show(k)});
+}
+</script>
+<!-- Yi Hub map skin (Made by: Shadow, 2026-12-05): swaps the flat minimap for the HD top-down Rift stitched from
+     replay camera shots (pages/playbooks/rift_hd.jpg, same game area as map11.png), everything else stays on top. -->
+<style>#yiSkin{position:fixed;right:14px;bottom:14px;z-index:9000;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,12,16,.88);border:1px solid rgba(255,255,255,.14);font:700 12px Inter,system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#yiSkin span{color:#8d97a6;padding:4px 6px 4px 9px}#yiSkin button{border:0;background:transparent;color:#c9d1dc;padding:4px 11px;border-radius:999px;font:inherit;cursor:pointer}
+#yiSkin button.on{background:#ffd166;color:#14110a}</style>
+<script>(function(){const K='yihub-mapskin';let s='hd';try{s=localStorage.getItem(K)||'hd'}catch(e){}
+const HD='saturate(.9) brightness(.62) contrast(1.06)';
+function apply(){document.querySelectorAll('image').forEach(im=>{const h=im.getAttribute('href')||'';
+  if(/map11\.png$/.test(h)&&s==='hd'){if(im.dataset.f===undefined)im.dataset.f=im.getAttribute('style')||'';im.setAttribute('href',h.replace(/map11\.png$/,'rift_hd.jpg'));im.setAttribute('style',(im.dataset.f||'').replace(/filter:[^;"]*;?/,'')+';filter:'+HD)}
+  else if(/rift_hd\.jpg$/.test(h)&&s!=='hd'){im.setAttribute('href',h.replace(/rift_hd\.jpg$/,'map11.png'));im.setAttribute('style',im.dataset.f||'')}})}
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;apply()})}}).observe(document.documentElement,{subtree:true,childList:true});
+function bar(){if(document.getElementById('yiSkin'))return;const b=document.createElement('div');b.id='yiSkin';b.innerHTML='<span>Map</span><button data-v="hd">HD</button><button data-v="classic">Classic</button>';
+  b.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x.dataset.v===s);x.onclick=()=>{s=x.dataset.v;try{localStorage.setItem(K,s)}catch(e){}b.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));apply()}});document.body.appendChild(b)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{bar();apply()});else{bar();apply()}})();</script>
+<script>/* Shadow 2026-12-05: TJ's own deaths to this jungler, from death-patterns.json (deathrun.py) */
+(function(){fetch('death-patterns.json?t='+Date.now()).then(r=>r.json()).then(P=>{const B=P.by_killer||{},zp=z=>/^(your|their)/.test(z)?z:'the '+z;
+ const put=()=>{const t=document.getElementById('ttl'),s=document.getElementById('sub');if(!t||!s)return;const m=(t.textContent||'').match(/vs\s+(.+)$/);const ch=m&&m[1].trim();
+  let d=document.getElementById('dfBox');if(!d){d=document.createElement('div');d.id='dfBox';d.style.cssText='margin:6px 0 0;font-size:13.5px;color:#ffb3ba';s.after(d);}
+  const k=ch&&B[ch];d.textContent=k?`You: ${ch} has killed you ${k.n} times before 15 in your last ${P.games} games, mostly ${k.how_txt||k.how}, in ${zp(k.zone)} around ${Math.round(k.avg_min)} min. ${k.tip[0].toUpperCase()+k.tip.slice(1)}.`:'';};
+ put();const t=document.getElementById('ttl');if(t)new MutationObserver(put).observe(t,{childList:true,subtree:true,characterData:true});}).catch(()=>{});})();</script>
+</body></html>
