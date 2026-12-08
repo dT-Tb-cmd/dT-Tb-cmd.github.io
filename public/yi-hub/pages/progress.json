@@ -1,5 +1,5 @@
 {
-"built": "2026-12-06 12:38",
+"built": "2026-12-07 23:38",
 "window": "last 10 games vs the 20 before them",
 "habits": [
 {
@@ -90,6 +90,56 @@
 1,
 0,
 0,
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+1
+]
+},
+{
+"key": "dodge",
+"label": "Dodging skillshots like elite",
+"status": "LOCKED IN",
+"recent": [
+9,
+10
+],
+"before": [
+8,
+20
+],
+"last5": [
+4,
+5
+],
+"locked_since": "Dec 07",
+"trend": [
+1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+1,
+1,
+1,
+1,
 1,
 1,
 1,
@@ -551,25 +601,6 @@
 1,
 1
 ]
-},
-{
-"key": "dodge",
-"label": "Dodging skillshots like elite",
-"status": "NOT ENOUGH GAMES",
-"recent": [
-0,
-0
-],
-"before": [
-0,
-0
-],
-"last5": [
-0,
-0
-],
-"locked_since": null,
-"trend": []
 }
 ]
 }
