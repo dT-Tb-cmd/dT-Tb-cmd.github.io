@@ -117,6 +117,12 @@
   .zd .slot .pl{font:800 14px system-ui;padding:3px 10px;border-radius:999px;border:1.5px solid var(--k);color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);text-shadow:0 0 8px var(--k);white-space:nowrap}
   .zd .slot .pl small{display:block;font:600 10px system-ui;color:#93a79a;text-shadow:none;text-align:center}
   .zd .slot.key{border-width:2px}
+  .zd .btns .lv{border-color:#ff6b9a;color:#ffd1e0;display:inline-flex;align-items:center;gap:7px}.zd .btns .lv i{width:9px;height:9px;border-radius:50%;background:#ff3d7f;box-shadow:0 0 8px #ff3d7f;animation:zdP 1.4s infinite}
+  .zd .btns .lv:hover{background:#ff6b9a;color:#160610}@keyframes zdP{50%{opacity:.35}}
+  .zd .lvs{margin:-2px 0 12px;padding:10px 14px;border:2px solid var(--k,#ff6b9a);border-radius:14px;background:color-mix(in srgb,var(--k,#ff6b9a) 9%,#0d1218);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 0 14px color-mix(in srgb,var(--k,#ff6b9a) 25%,transparent)}
+  .zd .lvs b{color:#fff}.zd .lvs em{font:800 11px system-ui;letter-spacing:.14em;color:var(--k,#ff6b9a);font-style:normal}
+  .zd .lvs button{border:1.5px solid var(--k,#ff6b9a);background:transparent;color:var(--k,#ff6b9a);border-radius:999px;padding:4px 12px;font:800 12px system-ui;cursor:pointer}.zd .lvs button:hover{background:var(--k,#ff6b9a);color:#07090c}
+  .zd .slot .sp{font-size:10.5px;color:#93a79a}
   .zd .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;border:3px solid #ff6b9a;display:grid;place-items:center;
     font:900 44px/1 "Barlow Condensed",system-ui;font-style:italic;color:#ffd1e0;text-shadow:0 0 18px #ff3d7f;background:radial-gradient(#0a120dee,#0a120d88);box-shadow:0 0 30px #ff3d7f55,inset 0 0 20px #ff3d7f33;pointer-events:none}
   .zd .cc{margin-top:16px;border:2px solid ${G};border-radius:18px;padding:16px 18px;background:linear-gradient(180deg,color-mix(in srgb,${G} 6%,#10151c),#0e1319);box-shadow:0 0 0 1px ${G}22,0 8px 26px ${G}1a}
@@ -141,14 +147,31 @@
       el.dataset.on2 = 1; el.classList.add('zd');
       const side = (t, cls, title, note) => `<div class="side ${cls}"><h4><span>${title}</span><small>${note}</small></h4>${ROLES.map(([r, l]) => `<div class="slot" id="zs_${t}_${r}"><div class="pt"></div><div class="tx"><div class="rl">${RI_[r]} ${l}${t === 'a' && r === 'sup' ? ' · you' : ''}</div><input id="zd_${t}_${r}" list="ztCh" placeholder="Type a champion" autocomplete="off"><div class="tg"></div></div><div class="pv"></div></div>`).join('')}</div>`;
       el.innerHTML = `<div class="top"><div><h1>Draft check</h1><p class="sub">Fill both teams top to support, like the loading screen. Graded rows are the ones our numbers cover: their support, ADC and jungler, and your ADC (${D.base.zyra_n} ranked Zyra games, ${D.base.mage_n.toLocaleString()} mage-support games). Green = better than average, teal = about average, red = worse.</p></div>
-        <div class="btns"><button id="zdEx">Load example</button><button id="zdClr">Clear</button></div></div>
+        <div class="btns"><button id="zdLive" class="lv"><i></i>Load live game</button><button id="zdEx">Load example</button><button id="zdClr">Clear</button></div></div>
+       <div class="lvs" id="zdLs" hidden></div>
        <datalist id="ztCh">${CH.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
        <div class="vs"><div class="rail" id="zdRl"><b>–</b><span>YOUR BOT LANE</span></div>${side('a', 'mi', 'YOUR TEAM', 'Zyra by default')}${side('e', 'th', 'THEIR TEAM', 'their bot lane + jungler count most')}<div class="rail r" id="zdRr"><b>–</b><span>LANE MATCHUP</span></div><div class="mid">VS</div></div>
        <div class="cc" id="ztCall"></div>`;
-      KEYS.forEach(k => { const i = $('zd_' + k); let v = ''; try { v = localStorage.getItem('zd_' + k) || (OLD[k] ? localStorage.getItem(OLD[k]) : '') || ''; } catch (e) { } i.value = v || (k === 'a_sup' ? 'Zyra' : ''); i.addEventListener('input', paint); });
-      $('zdEx').onclick = () => { KEYS.forEach(k => $('zd_' + k).value = EX[k] || ''); paint(); };
-      $('zdClr').onclick = () => { KEYS.forEach(k => $('zd_' + k).value = k === 'a_sup' ? 'Zyra' : ''); paint(); };
+      KEYS.forEach(k => { const i = $('zd_' + k); let v = ''; try { v = localStorage.getItem('zd_' + k) || (OLD[k] ? localStorage.getItem(OLD[k]) : '') || ''; } catch (e) { } i.value = v || (k === 'a_sup' ? 'Zyra' : ''); i.addEventListener('input', () => { i.dataset.sp = ''; paint(); }); });
+      $('zdLive').onclick = () => live(false);
+      $('zdEx').onclick = () => { KEYS.forEach(k => { $('zd_' + k).value = EX[k] || ''; $('zd_' + k).dataset.sp = ''; }); $('zdLs').hidden = true; paint(); };
+      $('zdClr').onclick = () => { KEYS.forEach(k => { $('zd_' + k).value = k === 'a_sup' ? 'Zyra' : ''; $('zd_' + k).dataset.sp = ''; }); $('zdLs').hidden = true; paint(); };
     }
+    paint();
+  }
+  const QN = { 420: 'Ranked solo', 440: 'Flex', 400: 'Normal draft', 430: 'Normal blind', 490: 'Quickplay', 450: 'ARAM' };
+  const RM = { TOP: 'top', JUNGLE: 'jgl', MIDDLE: 'mid', BOTTOM: 'adc', UTILITY: 'sup' };
+  function lvMsg(k, html) { const b = $('zdLs'); b.hidden = false; b.style.setProperty('--k', k); b.innerHTML = html; const t = b.querySelector('[data-t]'); if (t) t.onclick = () => live(true); }
+  async function live(test) {
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { lvMsg('#ffb35c', '<em>LIVE GAME</em><span>This works in the desktop Zyra Hub (it asks Riot through the PC). Open it on the PC.</span>'); return; }
+    lvMsg('#5fd6c8', `<em>LIVE GAME</em><span>${test ? 'Finding a ranked game that\'s live right now…' : 'Asking Riot if WardTaxEvasion is in a game…'}</span>`);
+    let d; try { d = await (await fetch('/api/live?' + (test ? 'test=1' : 'id=' + encodeURIComponent('WardTaxEvasion#IRS')), { cache: 'no-store' })).json(); } catch (e) { d = { ok: false, msg: 'The desktop hub\'s server didn\'t answer. Restart the Zyra Hub.' }; }
+    if (!d.ok) { lvMsg(d.why === 'notingame' ? '#ffb35c' : R, `<em>LIVE GAME</em><span>${esc(d.msg || 'No game found.')}</span>${d.why === 'notingame' || d.why === 'none' ? '<button data-t="1">Test with someone else\'s live game</button>' : ''}`); return; }
+    const put = (t, list) => list.forEach(p => { const r = RM[p.role]; if (!r) return; const i = $('zd_' + t + '_' + r); if (i) { i.value = p.name; i.dataset.sp = (p.spells || []).filter(Boolean).join(' + '); } });
+    KEYS.forEach(k => { $('zd_' + k).value = ''; $('zd_' + k).dataset.sp = ''; });
+    put('a', d.allies || []); put('e', d.enemies || []);
+    const me = (d.allies || []).find(p => p.me), mins = d.length ? Math.max(0, Math.round(d.length / 60)) : 0;
+    lvMsg(d.test ? '#f04fc0' : G, `<em>${d.test ? 'TEST · SOMEONE ELSE\'S LIVE GAME' : 'LIVE NOW'}</em><span><b>${esc(QN[d.queue] || d.mode || 'Game')}</b> · ${d.side} side · ${d.length > 60 ? mins + ' min in' : 'loading in now'}${me ? ` · ${d.test ? 'you\'re sat in the support seat' : 'you'}: <b>${esc(me.name)}</b>` : ''}. Roles are a best guess (Riot doesn't say who plays which lane).</span>${d.test ? '<button data-t="1">Another test game</button>' : ''}`);
     paint();
   }
   function paint() {
@@ -159,7 +182,7 @@
     const grade = { e_sup: RS && [tone(RS.win, RS.base), RS.win + '%', RS.n + ' games'], e_adc: RE && [tone(RE.win, RE.base), RE.win + '%', RE.n + ' games'], a_adc: RA && [tone(RA.win, RA.base), RA.win + '%', RA.n + ' games'], e_jgl: RJ && [jk, RJ.per_game + ' kills', 'bot, pre-8:00'] };
     KEYS.forEach(k => { const [t, r] = k.split('_'), sl = $('zs_' + k), ch = V[k], gr = grade[k];
       sl.querySelector('.pt').style.backgroundImage = ch ? `url(${CI(ch)})` : 'none';
-      sl.querySelector('.tg').textContent = ch ? (D.tags[ch] || []).join(' · ') : '';
+      sl.querySelector('.tg').textContent = ch ? (D.tags[ch] || []).join(' · ') + ($('zd_' + k).dataset.sp ? '  ·  ' + $('zd_' + k).dataset.sp : '') : '';
       sl.classList.toggle('key', !!gr); sl.style.setProperty('--k', gr ? gr[0] : (ch ? '#2b4033' : '#ffffff14'));
       sl.querySelector('.pv').innerHTML = gr ? `<span class="pl">${gr[1]}<small>${gr[2]}</small></span>` : (ch && ['e_sup', 'e_adc', 'e_jgl', 'a_adc'].includes(k) ? '<span class="pl" style="--k:#56685c">no games</span>' : ''); });
     const rail = (id, r) => { const x = $(id); x.style.setProperty('--k', r ? tone(r.win, r.base) : N); x.querySelector('b').textContent = r ? r.win + '%' : '–'; };
