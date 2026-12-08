@@ -390,9 +390,8 @@ html.zyE #zySkin{display:none}
 </div></section>
 
 <section class="view band" id="v-game-review"><div class="wrap">
- <h1 class="pg">Game review</h1><p class="lead" id="rvsub"></p>
- <div class="glist" id="glist"></div>
- <div class="pf-card" id="rvbox" style="margin-top:14px"></div>
+ <iframe id="grFrame" title="Game review" src="review/game-review.html" style="display:block;width:100%;height:2400px;border:0;background:transparent" loading="lazy"></iframe>
+ <div hidden><p class="lead" id="rvsub"></p><div class="glist" id="glist"></div><div class="pf-card" id="rvbox"></div></div>
 </div></section>
 
 <section class="view band" id="v-deaths"><div class="wrap">
@@ -621,12 +620,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
  function pick(g){const L=[...document.querySelectorAll('.gi')];return L.find(b=>{const t=b.textContent;return t.includes((g.w?'Win':'Loss')+' · '+g.c)&&new RegExp('\\d+/'+g.deaths+'/\\d+').test(t)})}
  new MutationObserver(()=>{const box=document.getElementById('dmFc');if(!box)return;
   box.querySelectorAll('small').forEach(sm=>{const m=(sm.textContent||'').match(/^Game (\d+) on/);if(!m||sm.querySelector('.df-gr'))return;
-   const P=window.DMLAST,g=P&&P.rp&&(P.rp.games||[])[+m[1]-1];if(!g||!pick(g))return;
+   const P=window.DMLAST,g=P&&P.rp&&(P.rp.games||[])[+m[1]-1];if(!g)return;
    const a=document.createElement('a');a.className='df-gr';a.href='#game-review';a.textContent=' · ▶ full game review';
    a.style.cssText='color:#b8f29a;font-weight:700;text-decoration:none;cursor:pointer';
-   a.onclick=e=>{e.stopPropagation();setTimeout(()=>{const b=pick(g);if(b){b.click();b.scrollIntoView({block:'nearest'})}},250)};
+   a.onclick=e=>{e.stopPropagation();try{localStorage.setItem('zyhub-gr-pick',String(g.t))}catch(_){}};
    sm.appendChild(a)})}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* ---- Game review frame height (Shadow, 2026-12-07): the review page reports its height */
+addEventListener('message',e=>{const h=e.data&&e.data.zyGrH,f=document.getElementById('grFrame');if(h&&f&&Math.abs(f.offsetHeight-h)>4)f.style.height=h+'px'});
 </script>
 <script>
 {let POOLC=[['Zyra','Main','#b8f29a','Your main from here on: the mage support your Yi wins most with.']];
@@ -945,4 +947,4 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
   el.innerHTML=`<div class="pfs-k">Profile</div><div class="pfs-list">${L.map(p=>`<button class="pfs${p.id===CUR?' on':''}" data-id="${esc(p.id)}" title="${esc(p.id)}"><img src="assets/champ/${ckey(p.main)}.png" alt=""><span>${esc(p.name)}<small>#${esc(p.tag)}</small></span></button>`).join('')}<button class="pfs add" id="pfsAdd" title="Add an account">＋</button></div><div class="pfs-help" id="pfsHelp" hidden>Send Shadow the account's Riot ID (like <b>Name#TAG</b>). Shadow pulls its last 100 ranked games and adds it here.</div>`;}
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',apply);else apply();
 })();
-</script><script src="sprig.js?v=1207h"></script><script src="grade.js?v=1207k"></script><script src="guide.js?v=1207c"></script><script src="board.js?v=1207f"></script><script src="drills.js?v=1207a"></script><script src="sboard.js?v=1207t"></script><script src="tools.js?v=1207a"></script><script src="ztools.js?v=1207a"></script></body></html>
+</script><script src="sprig.js?v=1207i"></script><script src="grade.js?v=1207k"></script><script src="guide.js?v=1207c"></script><script src="board.js?v=1207f"></script><script src="drills.js?v=1207a"></script><script src="sboard.js?v=1207t"></script><script src="tools.js?v=1207a"></script><script src="ztools.js?v=1207a"></script></body></html>

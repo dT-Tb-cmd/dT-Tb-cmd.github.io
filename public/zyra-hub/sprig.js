@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Zyra Hub
    File:         duo\zyra-hub\sprig.js
    Made by:      Shadow (Claude)
-   Last edited:  2026-12-07 by Shadow (v3: UPDATED / seen tab states like Wuju; tabs on every tile, lead at 15, forecast, game list, call sheet)
+   Last edited:  2026-12-07 (death rundown button) |  2026-12-07 by Shadow (v3: UPDATED / seen tab states like Wuju; tabs on every tile, lead at 15, forecast, game list, call sheet)
    What it does: The Zyra Hub's world and its guide, SPRIG (an original
                  gardener-spirit mascot), modelled on the Yi Hub's Wuju layer:
                  - SPRIG'S GARDEN: a room behind the page that follows the real
@@ -390,7 +390,7 @@
   function tour(which) {
     if (looking) look(false); if (EA) { EA.kill(); EA = null; } closeSheet();
     const pages = which === 'all' ? ORDER : [view()];
-    const steps = []; pages.forEach(pg => (TOUR[pg] || []).forEach((s, i) => steps.push(Object.assign({ page: pg, first: i === 0 }, s))));
+    const steps = Array.isArray(which) ? which : []; if (!Array.isArray(which)) pages.forEach(pg => (TOUR[pg] || []).forEach((s, i) => steps.push(Object.assign({ page: pg, first: i === 0 }, s))));
     T = { steps, i: 0 }; document.documentElement.classList.add('zyT');
     const h = small() ? 170 : Math.min(innerHeight * .5, 380); TA = new Sprig(h); TA.at(innerWidth + 120, innerHeight - 8);
     TA.walkTo(innerWidth - h * (small() ? .32 : .38), innerHeight - 8, 700).then(() => go(0));
@@ -398,7 +398,8 @@
   async function go(i) {
     if (!T) return; T.i = Math.max(0, Math.min(T.steps.length - 1, i)); const s = T.steps[T.i];
     if (view() !== s.page) { location.hash = s.page; await new Promise(r => setTimeout(r, 350)); }
-    ctl.querySelector('span').textContent = `${NAMES[s.page]} · ${T.i + 1} / ${T.steps.length}`;
+    ctl.querySelector('span').textContent = `${s.label || NAMES[s.page]} · ${T.i + 1} / ${T.steps.length}`;
+    if (s.act) { try { s.act(); } catch (e) { } await new Promise(r => setTimeout(r, 300)); if (!T) return; }
     const el = document.querySelector('.view.on ' + s.sel) || document.querySelector(s.sel);
     if (el) { el.scrollIntoView({ block: small() ? 'start' : 'center', behavior: 'smooth' }); await new Promise(r => setTimeout(r, 450));
       const r = el.getBoundingClientRect(), pad = 8, maxH = innerHeight * (small() ? .5 : .8);
@@ -437,6 +438,52 @@
 
   const ready = () => { setTimeout(tabs, 300); setInterval(tabs, 1500); };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ready); else ready();
+
+  /* ---------------- death rundown (Shadow, 2026-12-07; same idea as Wuju's in the Yi Hub) ----------------
+     Built live from his own death list (profile rp.deaths): each window (0-4, 4-8, 8-12, 12-15) gets its
+     count, worst zone and how they happened; a real death is replayed; a rule only where there are 8+ deaths. */
+  function deathRun() {
+    const P = window.DMLAST, R = P && P.rp; if (!R || !R.deaths || !R.deaths.length) return;
+    const D = R.deaths, G = R.games || [], ng = G.length, MIN = 8, pc = (a, b) => b ? Math.round(100 * a / b) : 0;
+    const HOW = { hunted: 'caught', facecheck: 'ran into them', fight: 'lost a fight' };
+    const zp = z => /^(your|their)/.test(z) ? z : 'the ' + z, inW = (d, a, b) => d[0] >= a && d[0] < (b >= 15 ? b + 1 : b);
+    const top = xs => { const c = {}; xs.forEach(x => c[x] = (c[x] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1])[0] || [null, 0]; };
+    const clk = q => { const b = document.querySelector(q); if (b) b.click(); };
+    const pre = (a, b) => () => clk(`.dm-pre button[data-a="${a}"][data-b="${b}"]`);
+    const mm = m => `${Math.floor(m)}:${String(Math.round(m % 1 * 60)).padStart(2, '0')}`;
+    const RULE = { hunted: z => `Mostly you got caught: they saw you first and walked to you. Ward ahead of where you walk in ${zp(z)}, and move with your ADC or toward your team, not alone.`,
+      facecheck: z => `Mostly you walked into them. No walking into fog in ${zp(z)}: drop a ward or a W seed first, or go around.`,
+      fight: z => `Mostly you took a fight and lost it. Before you go in, count them. Two or more, or behind on levels? Back off and wait for your team.` };
+    const all = D.filter(d => d[0] < 16);
+    const st = [{ page: 'profile', label: 'Death rundown', sel: '#dmBox .dm-h', pose: 'wave',
+      act: () => { clk('.dm-ch button[data-c=""]'); clk('.dm-ch button[data-k=""]'); pre(0, 15)(); },
+      say: `<b>Death rundown.</b> ${all.length} deaths before 15 minutes in your last ${ng} support games. Let's go window by window, worst spot first.` }];
+    [[0, 4, 'Laning start'], [4, 8, 'Early laning'], [8, 12, 'First objectives'], [12, 15, 'Pre-15']].forEach(([a, b, nm]) => {
+      const W = D.filter(d => inW(d, a, b)), n = W.length;
+      if (!n) { st.push({ page: 'profile', label: nm, sel: '#dmBox svg.dm-m', act: pre(a, b), say: `<b>${nm}, ${a}–${b} min:</b> no deaths here. Keep it that way.`, pose: 'thumbs' }); return; }
+      const [z, zn] = top(W.map(d => d[5])), ZW = W.filter(d => d[5] === z), [h] = top(ZW.map(d => d[7])), multi = pc(W.filter(d => d[4] >= 2).length, n);
+      let say = `<b>${nm}, ${a}–${b} min:</b> ${n} death${n > 1 ? 's' : ''}. Worst spot: ${zp(z)}, ${zn} of them. ${multi}% had two or more enemies in them.`;
+      if (n < MIN) say += ` Only ${n} here, too few to call it a pattern yet.`;
+      else { const gw = new Set(ZW.map(d => d[6])), wi = [...gw], wo = G.map((_, i) => i).filter(i => !gw.has(i));
+        if (wi.length >= 5 && wo.length >= 5) say += ` You won ${pc(wi.filter(i => G[i].w).length, wi.length)}% of games with a death there, ${pc(wo.filter(i => G[i].w).length, wo.length)}% without.`; }
+      st.push({ page: 'profile', label: nm, sel: '#dmBox svg.dm-m', act: pre(a, b), say, pose: 'point' });
+      const ex = ZW.filter(d => d[7] === h).sort((x, y) => (G[y[6]] || {}).t - (G[x[6]] || {}).t)[0];
+      if (ex) { const i = W.indexOf(ex);
+        st.push({ page: 'profile', label: nm + ' · replay', sel: '#dmBox .dm-g', pose: 'point',
+          act: () => { pre(a, b)(); setTimeout(() => { const dot = document.querySelector(`#dmBox .dm-d[data-i="${i}"]`); if (dot) dot.dispatchEvent(new MouseEvent('click', { bubbles: true })); }, 150); },
+          say: `Here's one: ${mm(ex[0])}, ${ex[3]} got you${ex[4] >= 2 ? `, with ${ex[4] - 1} more` : ', one on one'} (${HOW[ex[7]] || ex[7]}). ` + (n >= MIN ? RULE[h](z) : 'Watch the replay on the right: where were you, and who could see you?') }); }
+    });
+    if (all.length >= MIN) { const [z, zn] = top(all.map(d => d[5])), [h] = top(all.filter(d => d[5] === z).map(d => d[7]));
+      st.push({ page: 'profile', label: 'Fix this one', sel: '#dmBox svg.dm-m', pose: 'thumbs', act: pre(0, 15),
+        say: `<b>If you fix one thing:</b> ${zp(z)}. ${zn} of your ${all.length} deaths before 15 are there, mostly ${HOW[h] || h}. ${RULE[h](z)}` }); }
+    else st.push({ page: 'profile', label: 'Wrap-up', sel: '#dmBox svg.dm-m', pose: 'thumbs', act: pre(0, 15), say: `Only ${all.length} deaths so far, so no big rule yet. Play more games and I'll find the pattern.` });
+    tour(st);
+  }
+  setInterval(() => { const h = document.querySelector('#dmBox .dm-h'); if (!h || h.querySelector('.zy-dr') || !/^your/i.test((h.querySelector('h3') || {}).textContent || '')) return;
+    const b = document.createElement('button'); b.className = 'zy-dr'; b.type = 'button'; b.textContent = '▶ Sprig: run down my deaths';
+    b.style.cssText = 'margin:2px 0 6px;border:1.5px solid #b8f29a;background:#b8f29a1a;color:#b8f29a;border-radius:999px;padding:4px 12px;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 10px #b8f29a33';
+    b.onclick = e => { e.stopPropagation(); deathRun(); }; h.insertBefore(b, h.querySelector('h3').nextSibling); }, 1200);
+  window.zyDeathRun = deathRun;
   window.zyTour = tour; window.ZY_WORLD = { look, stops: STOPS, stopNow };
   if (/[?&]tour=(page|all)/.test(location.search)) setTimeout(() => tour(RegExp.$1), 800);
 })();

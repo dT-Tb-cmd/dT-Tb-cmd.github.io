@@ -1,0 +1,265 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Zyra Hub
+  File:         duo\zyra-hub\review\game-review.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-07 by Shadow (v1: the Yi Hub's Game review, support version)
+  What it does: Game review for WardTaxEvasion's support games, laid out like the
+                Yi Hub's: habits (last 10 vs the 20 before), pick a game, win-chance
+                line with the end-of-review marker, the 3 biggest swings (micro /
+                macro / enemy view / next 28 s / likely root), pro stats and pings vs
+                elite supports, Sprig's findings, vision, skill order, ability use,
+                build, gold/CS/XP + lead over their support at 15, scaling path vs
+                the elite path, deaths before 15. "▶ Sprig: run down this game"
+                walks through it. Data: game-review.json, review-extras.json,
+                progress.json (duo\zyra_review.py).
+-->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game review · Zyra Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070b09;--panel:#0c120f;--panel2:#101814;--line:#22302a;--ink:#e6efe2;--dim:#93a79a;--faint:#5f7166;
+ --you:#b8f29a;--foe:#ff5d6e;--hit:#3ed492;--gold:#f04fc0;--warn:#ffb35c;--q:#4fb4ff;--w:#3ed492;--e:#f0d79a;--r:#c77dff;
+ --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+h1{font:700 clamp(30px,5vw,44px)/1 var(--display);margin:0;text-transform:uppercase;letter-spacing:.02em}h1 b{color:var(--you)}
+.sub{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:6px 0 18px}
+.games{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.games button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 11px;font:600 12px var(--body);cursor:pointer}
+.games button.on{border-color:var(--you);background:#16261b}.games button i{font-style:normal;font-weight:800;margin-left:4px}
+.w{color:var(--hit)}.l{color:var(--foe)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.head h2{margin:0;font:700 30px/1 var(--display);text-transform:uppercase}.head .m{color:var(--dim);font-size:14px}
+.wj{border:1px solid #b8f29a;background:#0f1d14;color:#eaffe0;border-radius:999px;padding:9px 16px;font:800 14px var(--body);cursor:pointer;box-shadow:0 0 14px #b8f29a44}.wj:hover{background:#b8f29a;color:#07090c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 10px;font:700 20px/1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.card .n{color:var(--dim);font-size:13px;margin-top:8px}
+.find{grid-column:1/-1}
+.find li,.good li{margin:6px 0}.find ol{margin:0;padding-left:22px}
+.sz3::marker{color:var(--foe)}.sz2::marker{color:var(--warn)}.sz1::marker{color:var(--dim)}
+.find li b{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-right:8px;padding:2px 6px;border-radius:5px;background:#272b38}
+.lv{display:grid;grid-template-columns:repeat(18,1fr);gap:3px}
+.lv div{text-align:center;border-radius:5px;padding:5px 0 3px;font:700 13px var(--mono);background:#1b1f2b}.lv small{display:block;font:500 9px var(--mono);color:var(--faint)}
+.lv .Q{background:#123150;color:var(--q)}.lv .W{background:#103526;color:var(--w)}.lv .E{background:#3a3218;color:var(--e)}.lv .R{background:#2e1846;color:var(--r)}.lv .late{outline:2px solid var(--foe)}
+.bar{display:grid;grid-template-columns:120px 1fr 90px;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.bar .t{position:relative;height:14px;background:#1b1f2b;border-radius:7px}.bar .t i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--you)}
+.bar .t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold)}.bar span{font:600 12.5px var(--mono);color:var(--dim);text-align:right}
+.bar.low .t i{background:var(--foe)}
+.items{display:flex;flex-wrap:wrap;gap:6px}.items div{background:#1b1f2b;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px}.items small{color:var(--dim);font-family:var(--mono);margin-left:6px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.tags span{font-size:12px;border-radius:999px;padding:2px 9px;background:#1b1f2b;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--dim);font-weight:600}
+.neg{color:var(--foe)}.pos{color:var(--hit)}
+.note{color:var(--faint);font-size:12.5px;margin-top:16px}
+.hab{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:0 0 18px}
+.hb{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative;overflow:hidden}
+.hb b{display:block;font:600 14px var(--body);margin:2px 0 4px}.hb small{color:var(--dim);font:500 12px var(--mono)}
+.st{display:inline-block;font:800 11px var(--mono);letter-spacing:.1em;padding:3px 8px;border-radius:5px;background:#272b38;color:var(--dim)}
+.st.LOCKED{background:#3a2a07;color:#ffd166;box-shadow:0 0 12px #ffd16655}.st.CLIMBING{background:#0f2c22;color:var(--hit)}.st.SLIPPING{background:#3a1218;color:var(--foe)}.st.SOLID{background:#122033;color:var(--you)}
+.hb.LOCKED{border-color:#ffd16688}.hb.LOCKED:after{content:'LOCKED IN';position:absolute;right:-6px;top:8px;transform:rotate(12deg);font:900 15px Impact,sans-serif;letter-spacing:1px;color:#ffd16633;border:2px solid #ffd16633;padding:0 6px;border-radius:4px}
+.tr{display:flex;gap:2px;margin-top:7px}.tr i{flex:1;height:6px;border-radius:2px;background:#3a1218}.tr i.y{background:#1d5a43}.tr i.sep{flex:0 0 2px;background:var(--gold)}
+.pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.pick select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font:600 13px var(--body);max-width:100%}
+.pick button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:7px 12px;font:700 13px var(--body);cursor:pointer}.pick button.on{border-color:var(--you);background:#16261b}
+h2.sec{font:700 22px/1 var(--display);text-transform:uppercase;margin:6px 0 10px;letter-spacing:.03em}
+.full{grid-column:1/-1}
+.wpsvg{width:100%;height:auto;display:block}.wpsvg text{font:600 10px var(--mono);fill:var(--dim)}
+.endm{background:#2a1418;border:1px solid #5a2630;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:14px}.endm b{color:var(--foe);font:800 11px var(--mono);letter-spacing:.1em;margin-right:8px}
+.endm.ok{background:#0f2c22;border-color:#1d5a43}.endm.ok b{color:var(--hit)}
+.mom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mo{background:#11141d;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13.5px}
+.mo h4{margin:0 0 6px;font:700 17px var(--display);text-transform:uppercase}.mo h4 span{font:700 12px var(--mono);margin-left:6px}
+.mo .lbl{font:700 10.5px var(--mono);letter-spacing:.1em;color:var(--faint);margin:8px 0 2px;text-transform:uppercase}.mo ul{margin:0;padding-left:16px}.mo li{margin:1px 0}
+.mo .root{background:#1b1f2b;border-left:3px solid var(--warn);padding:6px 8px;margin-top:8px;border-radius:0 6px 6px 0}
+.mo .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.mo .tg button,.tmr{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:3px 9px;font:600 12px var(--body);cursor:pointer}.mo .tg button.on{border-color:var(--warn);background:#3a2a07}
+.tk{background:#122016;border:1px solid #3d7a4a;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:14px}.tk b{font:800 11px var(--mono);letter-spacing:.1em;color:#b8f29a;margin-right:8px}
+.it{display:grid;grid-template-columns:1fr 80px 80px 90px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}.it small{color:var(--dim)}.it .v{font:700 13px var(--mono);text-align:right}
+.tmr{font:700 13px var(--mono);padding:8px 13px}.tmr.run{border-color:var(--warn);color:var(--warn)}
+@media(max-width:900px){.mom{grid-template-columns:1fr}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+#cScale svg{width:100%;height:260px;display:block;background:#0b1118;border-radius:10px;margin-top:8px}
+#cScale .scb{display:flex;gap:6px}#cScale .scb button{background:#131c25;color:#dee7ee;border:1px solid #22303c;border-radius:999px;padding:5px 12px;font:600 13px inherit;cursor:pointer}#cScale .scb button.on{border-color:#d9a441;color:#d9a441}
+.scSay{margin:8px 0 4px;padding:10px 12px;background:#0d1a12;border:1px dashed #b8f29a;border-radius:10px;min-height:42px}.wjq{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;background:#b8f29a;color:#07120a;padding:2px 6px;border-radius:4px;margin-right:4px}
+.scKey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#8c9dab}.scKey i{font-style:normal;margin-right:4px}
+.wjlink{display:inline-block;margin-top:6px;color:#ff9bea;font-weight:600}
+.ld{margin-top:10px;padding:10px 12px;border-radius:10px;background:#151c26;display:grid;gap:3px;font-size:13px}.ld b{color:#f0d79a}.ld .bad{color:#ff8a8c}.ld .ok{color:#7be0a6}
+.il{margin-top:12px;border-top:1px solid #22303c;padding-top:10px}.il h4{margin:0 0 8px;font-size:13px;color:#c9d1dc;letter-spacing:.04em;text-transform:uppercase}
+.ir{padding:8px 0;border-bottom:1px dashed #22303c}.ir:last-of-type{border-bottom:0}.itm b{display:block}.itm small{color:#8c9dab}.itm .up{color:#4fd394}.itm .dn{color:#ff6b6e}
+.ih2,.ia{font-size:12.5px;margin-top:4px;color:#8c9dab;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.ih2 span,.ia span{background:#1a2230;border-radius:6px;padding:2px 7px;color:#c9d1dc}.ia{color:#ffb35c}.ia em{font-style:normal;color:#8c9dab;font-size:11.5px}
+.iw{margin:8px 0 0;font-size:13px;padding:8px 10px;background:#140a18;border:1px dashed #ff4fd8;border-radius:10px}
+
+.lv{grid-template-columns:repeat(18,1fr)}
+#spBox{position:absolute;right:14px;top:0;z-index:50;display:none;align-items:flex-end;gap:8px;max-width:min(520px,94vw)}
+#spBox.on{display:flex}#spBox img{width:96px;height:auto;filter:drop-shadow(0 6px 14px #0008)}
+#spBox .b{background:#0f1a13;border:2px solid #b8f29a;border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 0 22px #b8f29a33}
+#spBox .b em{display:block;font:800 11px var(--mono);letter-spacing:.12em;color:#b8f29a;font-style:normal;margin-bottom:4px}
+#spBox .c{display:flex;gap:6px;margin-top:8px}#spBox .c button{border:1px solid #b8f29a66;background:transparent;color:#b8f29a;border-radius:999px;padding:3px 10px;font:700 12px var(--body);cursor:pointer}
+.spot{outline:3px solid #b8f29a;outline-offset:4px;box-shadow:0 0 28px #b8f29a55!important;transition:outline .2s}
+.vb .t i{background:#5fd6c8}
+</style></head><body><div class="wrap">
+<h1>Game <b>review</b></h1>
+<div class="sub" id="sub">Your support games, next to elite supports of the same champion</div>
+<h2 class="sec">Habits · last 10 games vs the 20 before</h2><div class="hab" id="hab"></div>
+<h2 class="sec">Pick a game</h2><div class="pick"><button id="prev">◀</button><select id="gsel"></select><button id="next">▶</button><button data-f="all" class="on">All</button><button data-f="loss">Losses</button><button data-f="ranked">Ranked</button></div>
+<div id="body"></div>
+<div class="note" id="note"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let G=null,cur=0,X=null,IW=null,CL=[];
+fetch('review-extras.json?t='+Date.now()).then(r=>r.json()).then(j=>{X=j;if(G)show(cur);}).catch(()=>{});
+const f1=x=>x==null?'—':(+x).toFixed(1),f2=x=>x==null?'—':(+x).toFixed(2),k=x=>x==null?'—':Math.round(x).toLocaleString();
+fetch('game-review.json?t='+Date.now()).then(r=>r.json()).then(j=>{G=j;$('sub').textContent=`Your last ${j.games.length} support games · each next to elite (Master+) supports: ${Object.entries(j.bench).map(([c,b])=>`${b.n} ${b.label} games`).join(', ')} · built ${j.built}`;$('note').textContent=j.note;habits();if(!pickFromMap()){games();show(0);}});
+let FIL='all';
+function list(){return G.games.map((g,i)=>[g,i]).filter(([g])=>FIL==='all'||(FIL==='loss'&&!g.win)||(FIL==='ranked'&&/^Ranked|^Flex/.test(g.queue||'')));}
+function games(){const L=list();$('gsel').innerHTML=L.map(([g,i])=>`<option value="${i}" ${i===cur?'selected':''}>${esc(g.date)} · ${esc(g.champ)}${g.opp?' vs '+esc(g.opp):''} · ${g.win?'W':'L'} · ${g.kda.join('/')}${g.findings.length?' · '+g.findings.length+' to fix':''} · ${esc(g.queue||'')}</option>`).join('');
+ $('gsel').onchange=e=>show(+e.target.value);const step=d=>{const L=list(),k=L.findIndex(([,i])=>i===cur);const n=L[Math.max(0,Math.min(L.length-1,k+d))];if(n)show(n[1]);};$('prev').onclick=()=>step(1);$('next').onclick=()=>step(-1);
+ document.querySelectorAll('.pick [data-f]').forEach(b=>b.onclick=()=>{FIL=b.dataset.f;document.querySelectorAll('.pick [data-f]').forEach(x=>x.classList.toggle('on',x===b));const L=list();if(!L.some(([,i])=>i===cur)&&L.length)cur=L[0][1];games();show(cur);});}
+function pickFromMap(){let t=null;try{t=+localStorage.getItem('zyhub-gr-pick');localStorage.removeItem('zyhub-gr-pick');}catch(e){}if(!t||!G)return false;const i=G.games.findIndex(g=>Math.abs(g.ts-t)<120000);if(i<0)return false;FIL='all';show(i);return true;}
+addEventListener('storage',e=>{if(e.key==='zyhub-gr-pick'&&e.newValue)pickFromMap();});
+function habits(){fetch('progress.json?t='+Date.now()).then(r=>r.json()).then(P=>{$('hab').innerHTML=P.habits.map(h=>{const c=h.status.split(' ')[0];const tr=h.trend.map((v,j)=>(j===h.trend.length-10?'<i class="sep"></i>':'')+`<i class="${v?'y':''}"></i>`).join('');
+ return `<div class="hb ${c}"><span class="st ${c}">${h.status}</span><b>${esc(h.label)}</b><small>${h.recent[1]?`${h.recent[0]} of last ${h.recent[1]}`+(h.before[1]?` · was ${h.before[0]} of ${h.before[1]}`:` · trend needs 16+ games`):'waiting for data'}${h.locked_since?` · locked in ${esc(h.locked_since)}`:''}</small>${h.trend.length?`<div class="tr" title="green = did it, gold line = start of the last 10">${tr}</div>`:''}</div>`;}).join('');}).catch(()=>{$('hab').innerHTML='';});}
+function bar(lbl,you,el,fmt){const mx=Math.max(you||0,el||0)*1.25||1,low=el&&you/el<.72;return `<div class="bar ${low?'low':''}"><b>${lbl}</b><div class="t"><i style="width:${100*(you||0)/mx}%"></i>${el?`<u style="left:${100*el/mx}%" title="elite"></u>`:''}</div><span>${fmt(you)} / ${fmt(el)}</span></div>`;}
+
+const pc=x=>x==null?'—':(x>0?'+':'')+x;
+function chart(w,mo,end){if(!w||!w.length)return '';const W=600,H=150,n=w.length-1,X1=i=>24+i*(W-34)/n,Y=p=>10+(1-p)*(H-30);
+ const d=w.map((p,i)=>`${i?'L':'M'}${X1(i).toFixed(1)},${Y(p).toFixed(1)}`).join(' ');
+ const ticks=[0,5,10,15,20,25,30,35,40,45].filter(t=>t<n).map(t=>`<text x="${X1(t)}" y="${H-4}" text-anchor="middle">${t}</text>`).join('');
+ const mk=mo.map((m,j)=>{const cx=X1(m.minute+.5),cy=Y((w[m.minute]+w[m.minute+1])/2);return `<circle cx="${cx}" cy="${cy}" r="9" fill="${m.swing<0?'#ff5d6e':'#3ed492'}"/><text x="${cx}" y="${cy+3.5}" text-anchor="middle" style="fill:#07080c;font-weight:800">${j+1}</text>`;}).join('');
+ const em=end&&end.minute!=null?`<line x1="${X1(end.minute)}" x2="${X1(end.minute)}" y1="6" y2="${H-18}" stroke="#ff5d6e" stroke-dasharray="4 3"/><text x="${X1(end.minute)+4}" y="16" style="fill:#ff5d6e">end of review</text>`:'';
+ return `<svg class="wpsvg" viewBox="0 0 ${W} ${H}"><line x1="24" x2="${W-10}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="#272b38"/><text x="0" y="${Y(.5)+3}">50%</text><text x="0" y="${Y(1)+8}">100</text><text x="6" y="${Y(0)}">0</text>
+ <path d="${d}" fill="none" stroke="#b8f29a" stroke-width="2.4"/>${em}${mk}${ticks}</svg>`;}
+function tags(){try{return JSON.parse(localStorage.getItem('zyhub-tags')||'{}')}catch(e){return {}}}
+function takeaway(){try{return JSON.parse(localStorage.getItem('zyhub-takeaway')||'null')}catch(e){return null}}
+function extra(g){if(!X)return '<div class="note">Loading the win-chance and moments…</div>';const E=X.games[g.id];if(!E)return '';const T=tags(),TK=takeaway();
+ const st=E.stats||{},em=X.elite_median||{};
+ const row=(l,v,e,f,good)=>{let cls='';if(v!=null&&e==null&&/vs their/.test(l)){cls=v>=0?'pos':'neg';e=null}if(v!=null&&e!=null){if(good==='hi')cls=v>=e?'pos':'neg';else cls=v<=e?'pos':'neg';}return `<tr><td>${l}</td><td class="${cls}">${f(v)}</td><td>${f(e)}</td></tr>`;};
+ const n0=x=>x==null?'—':Math.round(x).toLocaleString(),sg=x=>x==null?'—':(x>0?'+':'')+Math.round(x).toLocaleString(),pp=x=>x==null?'—':Math.round(x)+'%',mm=x=>x==null?'—':`${Math.floor(x)}:${String(Math.round(x%1*60)).padStart(2,'0')}`;
+ const P=st.pings||{},EP=X.elite_pings||{},WP=X.your_win_pings||{};
+ const PK=[['onMyWayPings','On my way'],['enemyMissingPings','Enemy missing'],['assistMePings','Assist me'],['allInPings','All in'],['getBackPings','Get back'],['retreatPings','Retreat'],['commandPings','Command (target)'],['enemyVisionPings','Enemy vision'],['needVisionPings','Need vision'],['pushPings','Push']];
+ const I=E.items,best=I&&I.items.find(x=>x.best_into_comp);
+ const mom=E.moments.map((m,j)=>{const mi=m.micro||{},ma=m.macro||{},ev=m.enemy_view||{},key=g.id+'@'+m.minute,tg=T[key];
+  const dealt=mi.dealt&&Object.keys(mi.dealt).length?Object.entries(mi.dealt).map(([k,v])=>`${esc(k)} ${v}`).join(' · '):null,taken=mi.taken_from&&Object.keys(mi.taken_from).length?Object.entries(mi.taken_from).map(([k,v])=>`${esc(k)} ${v}`).join(' · '):null;
+  return `<div class="mo" id="mo${j}"><h4>${j+1} · ${m.minute}:00–${m.minute+1}:00<span class="${m.swing<0?'neg':'pos'}">${m.swing>0?'+':''}${m.swing}% win chance</span></h4>
+  <div>${m.events.length?m.events.map(esc).join('<br>'):'No kills or objectives: map movement.'}</div>
+  <div class="lbl">Micro</div><ul>${mi.died_at?`<li>You died at ${mi.died_at} to ${esc(mi.killer)}${mi.enemies>1?` (${mi.enemies} enemies hit you)`:''}</li>`:''}<li>HP at ${m.minute}:00: ${mi.hp_before??'—'}% · level ${mi.level??'—'}${mi.killer_level?` vs ${mi.killer_level}`:''}</li>${dealt?`<li>Your damage in that fight: ${dealt}</li>`:''}${taken?`<li>Damage taken from: ${taken}</li>`:''}</ul>
+  <div class="lbl">Macro</div><ul><li>You: ${esc(ma.you)}${ma.action&&ma.action.length?` · action: ${esc([...new Set(ma.action)].join(', '))}`:''}${ma.dist!=null?` · ${ma.dist.toLocaleString()} units away`:''}</li></ul>
+  <div class="lbl">Enemy view</div><ul>${ev.killer?`<li>${esc(ev.killer)}: level ${ev.killer_level??'?'}, ${ev.killer_items} items, ${ev.killer_hp??'?'}% HP · you: level ${ev.your_level??'?'}, ${ev.your_items} items</li>`:''}${ev.their_jungler?`<li>Their jungler: ${esc(ev.their_jungler)}</li>`:''}</ul>
+  <div class="lbl">Next 28 seconds</div><div>${m.next28.length?m.next28.map(esc).join('<br>'):'Nothing big happened.'}</div>
+  <div class="root"><small>Surface:</small> ${esc(m.surface)}<br><small>Root:</small> <b>${esc(m.root)}</b></div>
+  ${CL.includes(g.id+'_'+m.minute+'.mp4')?`<div style="margin-top:8px"><a href="../local_clips/${g.id}_${m.minute}.mp4" target="_blank" style="color:var(--you);font-weight:700">▶ watch replay clip</a></div>`:''}
+  <div class="tg">${['tilted','confused','fine'].map(t=>`<button data-k="${key}" data-t="${t}" class="${tg===t?'on':''}">${t}</button>`).join('')}<button data-take="${esc(m.root.replace(' (likely, check the replay)',''))}">Make this my takeaway</button></div></div>`;}).join('');
+ return `<div class="grid" style="margin-bottom:14px">
+ <div class="card full" id="cWin"><h3>Win chance · your team</h3>${chart(E.wp,E.moments,E.end)}
+  <div class="endm ${E.end.minute==null?'ok':''}"><b>${E.end.minute==null?'ON PLAN':'END OF REVIEW'}</b>${esc(E.end.text)}${E.end.flags.length>1?` <small style="color:var(--dim)">· also: ${esc(E.end.flags.slice(1).join(' · '))}</small>`:''}</div>
+  <div class="n">Coaches' rule: start the review where your plan broke. Win chance comes from a model trained on ${X.wp_games?X.wp_games.toLocaleString():'1,400+'} ranked games (gold, XP, kills, towers, dragons each minute); it never saw this game while learning.</div></div>
+ <div class="card full" id="cMom"><h3>3 moments · micro → macro → enemy view</h3>${TK?`<div class="tk"><b>YOUR TAKEAWAY</b>${esc(TK.text)} <small style="color:var(--dim)">(set ${esc(TK.date)})</small></div>`:''}<div class="mom">${mom||'<i>No big swings.</i>'}</div>
+  <div class="n">${esc(X.notes.moments)} Tag how each one felt: the coaches use feelings to pick what to review.</div></div>
+ <div class="card" id="cStats"><h3>Pro stats · vs elite supports</h3><table><tr><th></th><th>You</th><th>Elite support median</th></tr>
+  ${row('Gold vs their support @15',st.gd15,null,sg,'hi')}${row('XP vs their support @15',st.xpd15,null,sg,'hi')}
+  ${row('Kill participation',st.kp,em.kp,pp,'hi')}${row('Damage share',st.dmg_share,em.dmg_share,pp,'hi')}
+  ${row('Vision score / min',st.vpm,em.vpm,x=>x==null?'—':(+x).toFixed(2),'hi')}${row('Wards placed / min',st.wpm,em.wpm,x=>x==null?'—':(+x).toFixed(2),'hi')}${row('Control wards',st.cw,em.cw,n0,'hi')}${row('Wards cleared',st.wk,em.wk,n0,'hi')}
+  ${row('Level 2 at',st.lvl2,em.lvl2,mm,'lo')}${row('Deaths to their jungler',st.deaths_to_jg,em.deaths_to_jg,n0,'lo')}${row('Isolated deaths',st.isolated_deaths,em.isolated_deaths,n0,'lo')}</table>
+  <div class="n">Gold and XP vs their support: green = ahead, red = behind (elite supports are even with each other on average). ${esc(X.notes.isolated)}</div></div>
+ <div class="card" id="cPings"><h3>Pings</h3><table><tr><th></th><th>This game</th><th>Your wins avg</th><th>Elite support avg</th></tr>
+  ${PK.map(([k,l])=>`<tr><td>${l}</td><td class="${P[k]!=null&&EP[k]&&P[k]<EP[k]*.5?'neg':''}">${P[k]??'—'}</td><td>${WP[k]??'—'}</td><td>${EP[k]??'—'}</td></tr>`).join('')}</table>
+  <div class="n">Totals only: Riot doesn't record when or where each ping happened. Red = under half the elite support average.</div></div>
+ </div>`;}
+function momentSteps(g){const E=X&&X.games[g.id];if(!E)return [];const out=[];
+ if(E.end&&E.end.minute!=null)out.push({doc:'route',t:'#cWin',tag:'END OF REVIEW',say:`Your plan broke here: ${E.end.text}. Start there.`});
+ E.moments.forEach((m,j)=>out.push({doc:'route',t:'#mo'+j,tag:'MOMENT '+(j+1),say:`Minute ${m.minute}. ${m.swing>0?'Up':'Down'} ${Math.abs(m.swing)} percent. ${m.surface}. ${m.root.replace(' (likely, check the replay)','')}.`}));
+ return out;}
+let TM=null;
+// ---- scaling path (Shadow, 2026-12-06): your gold/XP minute by minute vs the elite Yi path,
+// with every turning point marked. Tap a marker = Wuju's line for it.
+let SCM='gap';
+const PVC={kill:['#4fd394','⚔'],assist:['#4fd394','✚'],death:['#ff5a64','✖'],fight:['#ffb35c','⚡'],obj:['#d9a441','◆'],objx:['#b388ff','◆'],item:['#e8eef4','■'],lvl:['#5aa9e6','▲']};
+function scaleCard(g){if(!g.curve||!g.curve.el||!g.curve.el.g)return'';
+ return `<div class="card" id="cScale"><h3>Scaling path · you vs ${esc(g.bench?g.bench.label:"elite")}</h3>
+  <div class="scb">${[['gap','Gold gap'],['g','Gold'],['x','XP']].map(([k,t])=>`<button data-m="${k}" class="${SCM===k?'on':''}">${t}</button>`).join('')}</div>
+  <svg id="scSvg" viewBox="0 0 640 260" preserveAspectRatio="none"></svg>
+  <div class="scSay" id="scSay">Tap a marker. Above the line = ahead of the elite path, below = behind.</div>
+  <div class="scKey">${Object.entries({kill:'Kill / assist',death:'Death',fight:'Fight',obj:'Your objective',objx:'Their objective',item:'Item done',lvl:'Level 6/11/16'}).map(([k,t])=>`<span><i style="color:${PVC[k][0]}">${PVC[k][1]}</i>${t}</span>`).join('')}</div>
+  <div class="n">Elite path = median of ${g.bench?g.bench.n:'the'} ${esc(g.bench?g.bench.label:'elite')} games, minute by minute (band = middle half). The numbers say what the gap did in the 2 minutes after each moment, not that the moment alone caused it.</div></div>`}
+function scaleWire(g){const sv=document.getElementById('scSvg');if(!sv)return;
+ document.querySelectorAll('#cScale .scb button').forEach(b=>b.onclick=()=>{SCM=b.dataset.m;document.querySelectorAll('#cScale .scb button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ function draw(){const key=SCM==='x'?'x':'g',me=g.curve.me[key],el=g.curve.el[key],E={};el.forEach(r=>E[r[0]]=r);
+  const pts=me.filter(r=>E[r[0]]).map(r=>({m:r[0],y:SCM==='gap'?r[1]-E[r[0]][2]:r[1],lo:SCM==='gap'?E[r[0]][1]-E[r[0]][2]:E[r[0]][1],md:SCM==='gap'?0:E[r[0]][2],hi:SCM==='gap'?E[r[0]][3]-E[r[0]][2]:E[r[0]][3]}));
+  if(pts.length<2){sv.innerHTML='';return}
+  const W=Math.max(320,Math.round(sv.clientWidth||640)),H=260,L=46,R=10,T=12,Bm=26;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const m0=pts[0].m,m1=pts[pts.length-1].m;
+  let y0=Math.min(...pts.map(p=>Math.min(p.y,p.lo))),y1=Math.max(...pts.map(p=>Math.max(p.y,p.hi)));const pad=(y1-y0)*.08||100;y0-=pad;y1+=pad;
+  const X=m=>L+(m-m0)/(m1-m0||1)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-Bm);
+  const line=a=>pts.map((p,i)=>(i?'L':'M')+X(p.m).toFixed(1)+','+Y(a(p)).toFixed(1)).join('');
+  let h=`<path d="${line(p=>p.hi)}${pts.slice().reverse().map(p=>'L'+X(p.m).toFixed(1)+','+Y(p.lo).toFixed(1)).join('')}Z" fill="#d9a441" fill-opacity=".10"/>`;
+  // shade ahead (green) / behind (red) of the elite median
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],up=(a.y-a.md)+(b.y-b.md)>=0;
+   h+=`<path d="M${X(a.m)},${Y(a.md)}L${X(a.m)},${Y(a.y)}L${X(b.m)},${Y(b.y)}L${X(b.m)},${Y(b.md)}Z" fill="${up?'#4fd394':'#ff5a64'}" fill-opacity=".16"/>`}
+  const step=(y1-y0)>4000?2000:(y1-y0)>1500?500:200;for(let v=Math.ceil(y0/step)*step;v<=y1;v+=step)h+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff" stroke-opacity="${v===0?.35:.06}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#8c9dab">${SCM==='gap'&&v>0?'+':''}${Math.abs(v)>=1000?(v/1000).toFixed(v%1000?1:0)+'k':v}</text>`;
+  for(let m=Math.ceil(m0/5)*5;m<=m1;m+=5)h+=`<text x="${X(m)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#8c9dab">${m}:00</text>`;
+  h+=`<path d="${line(p=>p.md)}" fill="none" stroke="#d9a441" stroke-width="2" stroke-dasharray="6 4"/><path d="${line(p=>p.y)}" fill="none" stroke="#b8f29a" stroke-width="3"/>`;
+  const yAt=t=>{const m=t/60;let i=pts.findIndex(p=>p.m>=m);if(i<=0)return pts[Math.max(0,i)].y;const a=pts[i-1],b=pts[i];return a.y+(b.y-a.y)*(m-a.m)/(b.m-a.m)};
+  (g.pivots||[]).forEach((p,i)=>{if(p.t/60<m0||p.t/60>m1)return;const c=PVC[p.kind]||PVC.obj,x=X(p.t/60),y=Y(yAt(p.t));
+   h+=`<g class="pv" data-i="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="11" fill="transparent"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="${p.kind==='lvl'?10:14}" fill="${c[0]}" stroke="#0a0f15" stroke-width="3" paint-order="stroke">${c[1]}</text></g>`});
+  h+=`<text x="${W-R}" y="${T+10}" text-anchor="end" font-size="11" fill="#b8f29a">— you</text><text x="${W-R}" y="${T+24}" text-anchor="end" font-size="11" fill="#d9a441">- - ${esc(g.bench?g.bench.label:'elite')}</text>`;
+  sv.innerHTML=h;
+  sv.querySelectorAll('.pv').forEach(n=>n.onclick=()=>{const p=g.pivots[+n.dataset.i],c=PVC[p.kind]||PVC.obj;sv.querySelectorAll('.pv text').forEach(t=>t.setAttribute('font-size',t.parentNode===n?20:t.getAttribute('font-size')==20?14:t.getAttribute('font-size')));
+   document.getElementById('scSay').innerHTML=`<b style="color:${c[0]}">${c[1]}</b> <span class="wjq">SPRIG</span> ${esc(p.say)}`});}
+ draw();}
+function wire(g){document.querySelectorAll('.mo .tg [data-t]').forEach(b=>b.onclick=()=>{const T=tags();if(T[b.dataset.k]===b.dataset.t)delete T[b.dataset.k];else T[b.dataset.k]=b.dataset.t;try{localStorage.setItem('zyhub-tags',JSON.stringify(T))}catch(e){}show(cur);});
+ document.querySelectorAll('.mo [data-take]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('zyhub-takeaway',JSON.stringify({text:b.dataset.take,date:new Date().toLocaleDateString(),game:g.id}))}catch(e){}show(cur);});
+ const t=$('tmr');if(!t)return;if(TM)t.classList.add('run');
+ t.onclick=()=>{if(TM){clearInterval(TM.i);TM=null;t.textContent='⏱ 5-min review';t.classList.remove('run');return;}
+  TM={end:Date.now()+300000};TM.i=setInterval(()=>{const L=Math.max(0,TM.end-Date.now()),e=$('tmr');if(!e)return;e.textContent=L?`⏱ ${Math.floor(L/60000)}:${String(Math.floor(L%60000/1000)).padStart(2,'0')}`:'⏱ Done: go play';e.classList.add('run');if(!L){clearInterval(TM.i);TM=null;}},500);};}
+function show(i){cur=i;games();window.scrollTo(0,0);spEnd();const g=G.games[i],B=g.bench||{},S=g.skills,cp=g.comp,V=g.vision||{},lab=esc(B.label||'elite');
+ const seq=S.seq.split('').map((s,j)=>`<div class="${s} ${S.r_late.includes(j+1)?'late':''}">${s}<small>${j+1}</small></div>`).join('');
+ const pm=v=>(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v)).toLocaleString();
+ $('body').innerHTML=`
+ <div class="head" id="gHead"><div><h2>${esc(g.champ)}${g.opp?' <span class="m">vs</span> '+esc(g.opp):''} · <span class="${g.win?'w':'l'}">${g.win?'Win':'Loss'}</span></h2>
+  <div class="m">${esc(g.date)} · ${esc(g.queue||'')} · ${g.kda.join(' / ')} · ${Math.round(g.min)} min · patch ${esc(g.patch)}</div></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="tmr" id="tmr" title="Coaches rule: stop each review at 5 minutes">⏱ 5-min review</button><button class="wj" id="spGo">▶ Sprig: run down this game</button><button class="wj" style="border-color:#f04fc0;color:#ff9be0" onclick="(window.top||window).location.hash='deaths'">🗺 Death map</button></div></div>
+ ${extra(g)}
+ <div class="grid">
+  <div class="card find" id="gFind"><h3>Sprig's findings</h3>${g.findings.length?`<ol>${g.findings.map(f=>`<li class="sz${f[0]}"><b>${esc(f[1])}</b>${esc(f[2])}</li>`).join('')}</ol>`:'<p>Nothing big to fix in this one by the numbers.</p>'}
+   ${g.good.length?`<div id="gGood" class="good"><h3 style="margin-top:14px">What went right</h3><ul>${g.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<div id="gGood"></div>'}</div>
+  <div class="card" id="cVision"><h3>Vision</h3>
+   ${bar('Score / min',V.vpm,B.vpm,f2)}${bar('Wards / min',V.wpm,B.wpm,f2)}${bar('Control wards',V.cw,B.cw,x=>x==null?'—':Math.round(x))}${bar('Wards cleared',V.wk,B.wk,x=>x==null?'—':Math.round(x))}
+   <div class="n">Bar = you, pink line = ${lab} median (${B.n||0} games). Vision score ${V.vs??'—'} this game. Red = 28%+ under them.</div></div>
+  <div class="card" id="cSkills"><h3>Skill order</h3><div class="lv">${seq||'<i>No level-ups recorded</i>'}</div>
+   <div class="n">First three: <b>${S.first3||'—'}</b>${B.first3?` (${lab}: ${B.first3})`:''} · Max order: <b>${S.max||'—'}</b>${B.max?` (${lab}: ${B.max})`:''}${S.r_late.length?` · <span class="neg">R skipped at level ${S.r_late.join(', ')}</span>`:' · R on time'}</div></div>
+  <div class="card" id="cCasts"><h3>Ability use · casts per minute</h3>
+   ${bar('Q',g.casts.q,B.q,f2)}${bar('W',g.casts.w,B.w,f2)}${bar('E',g.casts.e,B.e,f2)}${bar('R',g.casts.r,B.r,f2)}
+   <div class="n">${B.same?(()=>{const low=['q','w','e','r'].filter(x=>B[x]&&g.casts[x]<B[x]*.72);return low.length?`<b style="color:#ff6b6e">Red = you cast it 28%+ less than ${lab}: ${low.map(x=>x.toUpperCase()).join(', ')}.</b> `:`<b style="color:#7be0a6">You used every spell about as often as ${lab} players.</b> `})():'Not enough elite games on this champion to compare casts. '}Bar = you, pink line = ${lab} median. Counts only: the order you cast spells in a fight isn't in Riot's data.</div></div>
+  <div class="card" id="cBuild"><h3>Build</h3><div class="items">${g.build.map(([n,t])=>`<div>${esc(n)}<small>${f1(t)}m</small></div>`).join('')||'<i>No finished items</i>'}</div>
+   <div class="tags">${cp.tanky.length?`<span>Tanky: ${esc(cp.tanky.join(', '))}</span>`:''}${cp.ap.length?`<span>AP: ${esc(cp.ap.join(', '))}</span>`:''}${cp.healers.length?`<span>Healing: ${esc(cp.healers.join(', '))}</span>`:''}${cp.click_cc.length?`<span>Point-and-click CC: ${esc(cp.click_cc.join(', '))}</span>`:''}</div>
+   <div class="n">${g.quest!=null?`Support item finished at <b>${f1(g.quest)} min</b>${B.quest?` (${lab} ${f1(B.quest)})`:''}. `:'Support item not finished this game. '}${B.item1?`${lab} finish their first item at ${f1(B.item1)} min, second at ${f1(B.item2)}.`:''}${cp.healers.length?` They had healing (${esc(cp.healers.join(', '))}): anti-heal is worth a look.`:''}</div></div>
+  <div class="card" id="cEcon"><h3>Gold · CS · XP</h3><table><tr><th></th><th>You @10</th><th>${lab} @10</th><th>You @15</th><th>${lab} @15</th></tr>
+   ${['gold','cs','xp'].map(s=>{const a=g.at['10']||{},b=g.at['15']||{};const c=(y,e)=>e==null||y==null?'':(y<e*.92?'neg':y>e*1.05?'pos':'');return `<tr><td>${s.toUpperCase()}</td><td class="${c(a[s],B[s+'10'])}">${k(a[s])}</td><td>${k(B[s+'10'])}</td><td class="${c(b[s],B[s+'15'])}">${k(b[s])}</td><td>${k(B[s+'15'])}</td></tr>`}).join('')}
+   <tr><td>Level 6</td><td colspan="2" class="${B.lvl6&&g.lvl6&&g.lvl6-B.lvl6>=1?'neg':''}">${f1(g.lvl6)} min</td><td colspan="2">${lab} ${f1(B.lvl6)} min</td></tr></table>${(()=>{const L=g.lead15;if(!L)return'';
+   return `<div class="ld"><b>Lead over their support at 15: ${pm(L.lead)}</b><span>farm & support item ${pm(L.from.farm)} · kill gold ${pm(L.from.kills)} · assists ~${pm(L.from.assists)}</span>${L.me.deaths?`<span class="bad">Your ${L.me.deaths} death${L.me.deaths>1?'s':''} before 15 handed them ${L.me.given.toLocaleString()} gold and cost you ~${L.me.lost.toLocaleString()} of income.</span>`:'<span class="ok">No deaths before 15: nothing handed over.</span>'}</div>`})()}</div>
+  ${scaleCard(g)}
+  <div class="card" id="cDeaths"><h3>Deaths before 15</h3><p style="margin:0">${g.deaths15.length?g.deaths15.map(x=>`<b>${Math.floor(x)}:${String(Math.round(x%1*60)).padStart(2,'0')}</b>`).join(' · '):'None.'}</p>
+   <div class="n">${g.deaths15.length} before 15 · ${g.kda[1]} all game. Goals: 2 or fewer before 15, 4 or fewer all game. <a href="#" class="wjlink" style="color:#b8f29a" onclick="event.preventDefault();(window.top||window).location.hash='deaths'">See them on the death map →</a></div></div>
+ </div>`;
+ wire(g);scaleWire(g);$('spGo').onclick=()=>spRun(g);
+}
+// ---- Sprig: run down this game (his lines from zyra_review.py + the 3 moments), inside this page
+let SP=null;
+function spSteps(g){const out=(g.sprig||[]).slice();const E=X&&X.games[g.id];
+ if(E){if(E.end&&E.end.minute!=null)out.splice(1,0,{t:'#cWin',tag:'END OF REVIEW',say:`Your plan broke here: ${E.end.text}. Start there.`});
+  E.moments.forEach((m,j)=>out.push({t:'#mo'+j,tag:'MOMENT '+(j+1),say:`Minute ${m.minute}. ${m.swing>0?'Up':'Down'} ${Math.abs(m.swing)}% win chance. ${m.surface}. ${m.root.replace(' (likely, check the replay)','')}.`}));}
+ return out;}
+function spRun(g){const st=spSteps(g);if(!st.length)return;SP={st,i:0};let b=$('spBox');
+ if(!b){b=document.createElement('div');b.id='spBox';b.innerHTML='<img alt="Sprig"><div class="b"><em></em><div class="t"></div><div class="c"><button data-d="-1">◀</button><button data-d="1">▶</button><button data-d="x">✕</button><span style="margin-left:auto;color:var(--dim);font-size:12px" class="n2"></span></div></div>';document.body.appendChild(b);
+  b.onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.d==='x')spEnd();else spGo(SP.i+(+x.dataset.d));};
+  addEventListener('keydown',e=>{if(!SP)return;if(e.key==='Escape')spEnd();else if(e.key==='ArrowRight')spGo(SP.i+1);else if(e.key==='ArrowLeft')spGo(SP.i-1);});}
+ b.classList.add('on');spGo(0);}
+function spGo(i){if(!SP)return;SP.i=Math.max(0,Math.min(SP.st.length-1,i));const s=SP.st[SP.i],b=$('spBox');
+ document.querySelectorAll('.spot').forEach(x=>x.classList.remove('spot'));const el=document.querySelector(s.t);if(el){el.classList.add('spot');const r=el.getBoundingClientRect();b.style.top=Math.max(0,r.top+scrollY+Math.min(r.height,260)+10)+'px';setTimeout(()=>{try{b.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},30);}
+ b.querySelector('img').src='../assets/sprig/'+(SP.i===SP.st.length-1?'thumbs':SP.i?'point':'wave')+'.png';
+ b.querySelector('em').textContent='SPRIG · '+s.tag;b.querySelector('.t').textContent=s.say;b.querySelector('.n2').textContent=(SP.i+1)+' / '+SP.st.length;}
+function spEnd(){SP=null;const b=$('spBox');if(b)b.classList.remove('on');document.querySelectorAll('.spot').forEach(x=>x.classList.remove('spot'));}
+
+// tell the hub how tall this page is (the hub shows it in a frame)
+setInterval(()=>{try{parent.postMessage({zyGrH:document.documentElement.scrollHeight},'*')}catch(e){}},700);
+</script>
+</body></html>

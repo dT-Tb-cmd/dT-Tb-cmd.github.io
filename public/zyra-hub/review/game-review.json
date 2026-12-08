@@ -1,0 +1,7062 @@
+{
+"built": "2026-12-07 19:40",
+"games": [
+{
+"id": "NA1_5682495604",
+"ts": 1795058009433,
+"date": "Nov 18",
+"champ": "Nautilus",
+"opp": "Lux",
+"win": 1,
+"kda": [
+4,
+10,
+26
+],
+"min": 43.3,
+"patch": "26.23",
+"queue": "Normal draft",
+"skills": {
+"seq": "QWEQQRQWQWRWWEERE",
+"first3": "QWE",
+"max": "QWE",
+"r_late": []
+},
+"casts": {
+"q": 1.36,
+"w": 1.2,
+"e": 1.18,
+"r": 0.37
+},
+"lvl6": 7.8,
+"build": [
+[
+"Locket of the Iron Solari",
+12.6
+],
+[
+"Knight's Vow",
+18.4
+],
+[
+"Mercury's Treads",
+22.4
+],
+[
+"Bandlepipes",
+30.4
+],
+[
+"Randuin's Omen",
+36.1
+]
+],
+"quest": null,
+"comp": {
+"champs": [
+"Volibear",
+"Ekko",
+"Katarina",
+"Ashe",
+"Lux"
+],
+"tanky": [
+"Volibear"
+],
+"ap": [
+"Ekko",
+"Katarina",
+"Lux"
+],
+"healers": [
+"Volibear"
+],
+"click_cc": []
+},
+"deaths15": [
+5.5,
+12.5
+],
+"vision": {
+"vpm": 1.18,
+"wpm": 0.32,
+"wk": 5,
+"cw": 0,
+"vs": 51
+},
+"kp": 45,
+"at": {
+"10": {
+"gold": 2330,
+"xp": 2878,
+"level": 6,
+"cs": 14
+},
+"15": {
+"gold": 3965,
+"xp": 4424,
+"level": 8,
+"cs": 20
+}
+},
+"bench": {
+"q": 1.54,
+"w": 1.4,
+"e": 1.08,
+"r": 0.27,
+"gold10": 2763.5,
+"gold15": 4159.5,
+"cs10": 15.0,
+"cs15": 20.5,
+"xp10": 2508.0,
+"xp15": 4040.5,
+"lvl6": 9.65,
+"item1": 13.45,
+"item2": 22.4,
+"quest": 14.9,
+"vpm": 2.83,
+"wpm": 1.18,
+"wk": 7.0,
+"cw": 9.5,
+"kp": 56.39,
+"d15": 3.0,
+"n": 72,
+"label": "elite Nautilus",
+"same": true,
+"max": "QWE",
+"first3": "QWE"
+},
+"lead15": {
+"me": {
+"gold": 3965,
+"kills": 330,
+"assists": 320,
+"farm": 2815,
+"deaths": 2,
+"given": 514,
+"lost": 194
+},
+"him": {
+"gold": 3680,
+"kills": 300,
+"assists": 182,
+"farm": 2698,
+"deaths": 1,
+"given": 310,
+"lost": 105
+},
+"lead": 285,
+"from": {
+"farm": 117,
+"kills": 30,
+"assists": 138
+}
+},
+"findings": [
+[
+3,
+"vision",
+"Vision score 1.18 a minute. Elite nautilus get 2.83 a minute."
+],
+[
+2,
+"vision",
+"No control ward this game. Elite nautilus buy about 10 a game."
+],
+[
+2,
+"deaths",
+"10 deaths this game, over your 4-death win rule."
+]
+],
+"good": [
+"R ranked on time at 6/11/16."
+],
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+665
+],
+[
+3,
+915
+],
+[
+4,
+1160
+],
+[
+5,
+1355
+],
+[
+6,
+1545
+],
+[
+7,
+1721
+],
+[
+8,
+1927
+],
+[
+9,
+2121
+],
+[
+10,
+2330
+],
+[
+11,
+2503
+],
+[
+12,
+2698
+],
+[
+13,
+2913
+],
+[
+14,
+3778
+],
+[
+15,
+3965
+],
+[
+16,
+4197
+],
+[
+17,
+4547
+],
+[
+18,
+4994
+],
+[
+19,
+5224
+],
+[
+20,
+5463
+],
+[
+21,
+6008
+],
+[
+22,
+6185
+],
+[
+23,
+6496
+],
+[
+24,
+7170
+],
+[
+25,
+7346
+],
+[
+26,
+7546
+],
+[
+27,
+7943
+],
+[
+28,
+8120
+],
+[
+29,
+8619
+],
+[
+30,
+8939
+],
+[
+31,
+9140
+],
+[
+32,
+9828
+],
+[
+33,
+10190
+],
+[
+34,
+10366
+],
+[
+35,
+10607
+],
+[
+36,
+11204
+],
+[
+37,
+11380
+],
+[
+38,
+11556
+],
+[
+39,
+11838
+],
+[
+40,
+12029
+],
+[
+41,
+12243
+],
+[
+42,
+12584
+],
+[
+43,
+12925
+],
+[
+44,
+13075
+]
+],
+"x": [
+[
+1,
+0
+],
+[
+2,
+322
+],
+[
+3,
+693
+],
+[
+4,
+1125
+],
+[
+5,
+1528
+],
+[
+6,
+1759
+],
+[
+7,
+2144
+],
+[
+8,
+2507
+],
+[
+9,
+2688
+],
+[
+10,
+2878
+],
+[
+11,
+3122
+],
+[
+12,
+3544
+],
+[
+13,
+3725
+],
+[
+14,
+4242
+],
+[
+15,
+4424
+],
+[
+16,
+4546
+],
+[
+17,
+5037
+],
+[
+18,
+5614
+],
+[
+19,
+5862
+],
+[
+20,
+6468
+],
+[
+21,
+7459
+],
+[
+22,
+7607
+],
+[
+23,
+7814
+],
+[
+24,
+8344
+],
+[
+25,
+8344
+],
+[
+26,
+8850
+],
+[
+27,
+9469
+],
+[
+28,
+9469
+],
+[
+29,
+10348
+],
+[
+30,
+11238
+],
+[
+31,
+11323
+],
+[
+32,
+12184
+],
+[
+33,
+12782
+],
+[
+34,
+12836
+],
+[
+35,
+13035
+],
+[
+36,
+13546
+],
+[
+37,
+13546
+],
+[
+38,
+13613
+],
+[
+39,
+14339
+],
+[
+40,
+14439
+],
+[
+41,
+14964
+],
+[
+42,
+15844
+],
+[
+43,
+16765
+],
+[
+44,
+16765
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+500.0,
+510
+],
+[
+2,
+665,
+683.0,
+693
+],
+[
+3,
+872,
+899.0,
+1024
+],
+[
+4,
+1074,
+1186.0,
+1375
+],
+[
+5,
+1316,
+1453.5,
+1681
+],
+[
+6,
+1543,
+1716.5,
+1915
+],
+[
+7,
+1755,
+1947.5,
+2226
+],
+[
+8,
+2053,
+2188.5,
+2507
+],
+[
+9,
+2290,
+2438.0,
+2742
+],
+[
+10,
+2510,
+2763.5,
+2988
+],
+[
+11,
+2819,
+3029.5,
+3278
+],
+[
+12,
+3086,
+3321.0,
+3685
+],
+[
+13,
+3310,
+3663.5,
+3941
+],
+[
+14,
+3579,
+3916.5,
+4279
+],
+[
+15,
+3853,
+4159.5,
+4542
+],
+[
+16,
+4194,
+4458.5,
+4849
+],
+[
+17,
+4421,
+4762,
+5180
+],
+[
+18,
+4766,
+5098,
+5441
+],
+[
+19,
+5040,
+5411,
+5762
+],
+[
+20,
+5268,
+5664,
+6147
+],
+[
+21,
+5520,
+5950,
+6467
+],
+[
+22,
+5731,
+6241,
+6864
+],
+[
+23,
+5981,
+6521.5,
+7248
+],
+[
+24,
+6305,
+6834,
+7440
+],
+[
+25,
+6561,
+7235,
+7860
+],
+[
+26,
+6811,
+7293,
+7914
+],
+[
+27,
+6988,
+7462.0,
+8519
+],
+[
+28,
+7263,
+7684,
+8765
+],
+[
+29,
+7615,
+8125.5,
+8956
+],
+[
+30,
+7965,
+8383.5,
+9224
+],
+[
+31,
+8272,
+8787.0,
+9609
+],
+[
+32,
+8712,
+8987.0,
+9801
+],
+[
+33,
+9062,
+9664.0,
+10007
+],
+[
+34,
+9507,
+9879.0,
+10229
+]
+],
+"x": [
+[
+1,
+0,
+0.0,
+0
+],
+[
+2,
+302,
+362.0,
+362
+],
+[
+3,
+598,
+733.0,
+774
+],
+[
+4,
+789,
+912.5,
+1048
+],
+[
+5,
+1015,
+1197.5,
+1431
+],
+[
+6,
+1220,
+1462.0,
+1689
+],
+[
+7,
+1499,
+1687.5,
+1979
+],
+[
+8,
+1683,
+1957.5,
+2234
+],
+[
+9,
+1984,
+2255.5,
+2588
+],
+[
+10,
+2165,
+2508.0,
+2819
+],
+[
+11,
+2514,
+2757.5,
+3087
+],
+[
+12,
+2752,
+3035.0,
+3483
+],
+[
+13,
+3044,
+3433.0,
+3793
+],
+[
+14,
+3233,
+3793.5,
+4067
+],
+[
+15,
+3669,
+4040.5,
+4478
+],
+[
+16,
+4028,
+4466.0,
+4802
+],
+[
+17,
+4288,
+4844,
+5186
+],
+[
+18,
+4758,
+5158,
+5560
+],
+[
+19,
+5050,
+5531,
+5969
+],
+[
+20,
+5249,
+5939,
+6507
+],
+[
+21,
+5603,
+6269,
+6715
+],
+[
+22,
+5933,
+6678,
+7354
+],
+[
+23,
+6205,
+7103.0,
+7811
+],
+[
+24,
+6762,
+7505,
+8111
+],
+[
+25,
+7215,
+7962,
+8797
+],
+[
+26,
+7459,
+8586,
+9098
+],
+[
+27,
+7804,
+8755.0,
+9681
+],
+[
+28,
+8735,
+9138,
+10255
+],
+[
+29,
+9061,
+10039.5,
+10537
+],
+[
+30,
+10346,
+10685.5,
+11653
+],
+[
+31,
+10439,
+10878.5,
+12177
+],
+[
+32,
+11297,
+11687.0,
+12278
+],
+[
+33,
+12015,
+12391.0,
+12776
+],
+[
+34,
+12050,
+12695.0,
+13191
+]
+]
+}
+},
+"pivots": [
+{
+"t": 327,
+"kind": "death",
+"what": "You died to Lux",
+"before": -98,
+"after": -226,
+"delta": -128,
+"say": "5:27: You died to Lux. You were 98 under the elite Nautilus gold path, two minutes later 226 under. The gap held, so it didn't cost much."
+},
+{
+"t": 465,
+"kind": "lvl",
+"what": "Level 6",
+"before": -226,
+"after": -317,
+"delta": -91,
+"say": "7:45: Level 6. Gap 226 under before, 317 under after."
+},
+{
+"t": 591,
+"kind": "objx",
+"what": "They took a grub",
+"before": -317,
+"after": -526,
+"delta": -209,
+"say": "9:51: They took a grub. Gap 317 under before, 526 under after. You weren't there for it."
+},
+{
+"t": 752,
+"kind": "death",
+"what": "You died to Ashe",
+"before": -623,
+"after": -138,
+"delta": 485,
+"say": "12:32: You died to Ashe. You were 623 under the elite Nautilus gold path, two minutes later 138 under. The gap held, so it didn't cost much."
+},
+{
+"t": 756,
+"kind": "item",
+"what": "Locket of the Iron Solari done",
+"before": -623,
+"after": -138,
+"delta": 485,
+"say": "12:36: Locket of the Iron Solari done. Your gold path was 623 under elite Nautilus when it landed."
+},
+{
+"t": 813,
+"kind": "kill",
+"what": "You got a kill on Katarina; You got an assist on Ekko; You got an assist on Lux",
+"before": -750,
+"after": -194,
+"delta": 556,
+"say": "13:33: You got a kill on Katarina; You got an assist on Ekko; You got an assist on Lux. Gap went from 750 under to 194 under. A play that bent the curve up."
+},
+{
+"t": 901,
+"kind": "fight",
+"what": "You died to Katarina; You got an assist on Katarina",
+"before": -194,
+"after": -215,
+"delta": -21,
+"say": "15:01: a fight. You died to Katarina; You got an assist on Katarina. Gap 194 under before, 215 under after. Even trade."
+},
+{
+"t": 966,
+"kind": "assist",
+"what": "Your team took drake; You got an assist on Lux",
+"before": -262,
+"after": -104,
+"delta": 158,
+"say": "16:06: Your team took drake; You got an assist on Lux. Gap went from 262 under to 104 under. A play that bent the curve up."
+},
+{
+"t": 1063,
+"kind": "assist",
+"what": "You got an assist on Ashe; They took herald",
+"before": -215,
+"after": -201,
+"delta": 14,
+"say": "17:43: You got an assist on Ashe; They took herald. Gap went from 215 under to 201 under. Gold-wise it barely moved you."
+},
+{
+"t": 1104,
+"kind": "item",
+"what": "Knight's Vow done",
+"before": -104,
+"after": -201,
+"delta": -97,
+"say": "18:24: Knight's Vow done. Your gold path was 104 under elite Nautilus when it landed."
+},
+{
+"t": 1164,
+"kind": "assist",
+"what": "You got an assist on Katarina",
+"before": -187,
+"after": 58,
+"delta": 245,
+"say": "19:24: You got an assist on Katarina. Gap went from 187 under to 58 over. A play that bent the curve up."
+},
+{
+"t": 1232,
+"kind": "assist",
+"what": "You got an assist on Ashe; You got an assist on Lux",
+"before": -201,
+"after": -56,
+"delta": 145,
+"say": "20:32: You got an assist on Ashe; You got an assist on Lux. Gap went from 201 under to 56 under. Gold-wise it barely moved you."
+},
+{
+"t": 1247,
+"kind": "lvl",
+"what": "Level 11",
+"before": -201,
+"after": -56,
+"delta": 145,
+"say": "20:47: Level 11. Gap 201 under before, 56 under after."
+},
+{
+"t": 1288,
+"kind": "assist",
+"what": "Your team took drake; You got an assist on Katarina",
+"before": 58,
+"after": 336,
+"delta": 278,
+"say": "21:28: Your team took drake; You got an assist on Katarina. Gap went from 58 over to 336 over. A play that bent the curve up."
+},
+{
+"t": 1339,
+"kind": "death",
+"what": "You died to Ekko",
+"before": -56,
+"after": 336,
+"delta": 392,
+"say": "22:19: You died to Ekko. You were 56 under the elite Nautilus gold path, two minutes later 336 over. The gap held, so it didn't cost much."
+},
+{
+"t": 1395,
+"kind": "fight",
+"what": "You got a kill on Ekko; You died to Volibear; You got an assist on Volibear",
+"before": -26,
+"after": 111,
+"delta": 137,
+"say": "23:15: a fight. You got a kill on Ekko; You died to Volibear; You got an assist on Volibear. Gap 26 under before, 111 over after. Even trade."
+},
+{
+"t": 1507,
+"kind": "assist",
+"what": "You got an assist on Katarina",
+"before": 111,
+"after": 481,
+"delta": 370,
+"say": "25:07: You got an assist on Katarina. Gap went from 111 over to 481 over. A play that bent the curve up."
+},
+{
+"t": 1584,
+"kind": "fight",
+"what": "You got an assist on Ashe; You got an assist on Katarina; You got an assist on Volibear; You died to Ekko",
+"before": 253,
+"after": 436,
+"delta": 183,
+"say": "26:24: a fight. You got an assist on Ashe; You got an assist on Katarina; You got an assist on Volibear; You died to Ekko. Gap 253 over before, 436 over after. You won the trade."
+},
+{
+"t": 1642,
+"kind": "objx",
+"what": "They took drake",
+"before": 481,
+"after": 494,
+"delta": 13,
+"say": "27:22: They took drake. Gap 481 over before, 494 over after."
+},
+{
+"t": 1693,
+"kind": "assist",
+"what": "You got an assist on Volibear; You got an assist on Ekko; You got an assist on Lux",
+"before": 436,
+"after": 556,
+"delta": 120,
+"say": "28:13: You got an assist on Volibear; You got an assist on Ekko; You got an assist on Lux. Gap went from 436 over to 556 over. Gold-wise it barely moved you."
+},
+{
+"t": 1766,
+"kind": "assist",
+"what": "You got an assist on Katarina; You got an assist on Volibear; You got an assist on Ekko",
+"before": 494,
+"after": 353,
+"delta": -141,
+"say": "29:26: You got an assist on Katarina; You got an assist on Volibear; You got an assist on Ekko. Gap went from 494 over to 353 over. Gold-wise it barely moved you."
+}
+],
+"habits": {
+"d15": true,
+"deaths4": false,
+"vision": false,
+"control": false,
+"r_on_time": true,
+"lead15": true,
+"quest": false,
+"kp": false
+},
+"sprig": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"say": "Nov 18, Nautilus versus Lux, a win, 4/10/26 in 43 minutes. Here's what the numbers say."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "Vision score 1.18 a minute. Elite nautilus get 2.83 a minute."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "No control ward this game. Elite nautilus buy about 10 a game."
+},
+{
+"t": "#cDeaths",
+"tag": "DEATHS",
+"say": "10 deaths this game, over your 4-death win rule."
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Biggest drop: 9:51: They took a grub. Gap 317 under before, 526 under after. You weren't there for it. Biggest gain: 13:33: You got a kill on Katarina; You got an assist on Ekko; You got an assist on Lux. Gap went from 750 under to 194 under. A play that bent the curve up."
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: R ranked on time at 6/11/16."
+}
+]
+},
+{
+"id": "NA1_5655758487",
+"ts": 1791344651189,
+"date": "Oct 06",
+"champ": "Braum",
+"opp": "Teemo",
+"win": 0,
+"kda": [
+3,
+7,
+9
+],
+"min": 38.6,
+"patch": "26.19",
+"queue": "Flex",
+"skills": {
+"seq": "QWEQQRQWQWRWWEER",
+"first3": "QWE",
+"max": "QWE",
+"r_late": []
+},
+"casts": {
+"q": 0.83,
+"w": 0.7,
+"e": 0.65,
+"r": 0.13
+},
+"lvl6": 8.4,
+"build": [
+[
+"Locket of the Iron Solari",
+9.8
+],
+[
+"Boots of Swiftness",
+12.3
+],
+[
+"Knight's Vow",
+23.0
+],
+[
+"Frozen Heart",
+32.1
+]
+],
+"quest": null,
+"comp": {
+"champs": [
+"Irelia",
+"Qiyana",
+"Vel'Koz",
+"Sivir",
+"Teemo"
+],
+"tanky": [
+"Irelia"
+],
+"ap": [
+"Vel'Koz"
+],
+"healers": [],
+"click_cc": []
+},
+"deaths15": [
+6.3,
+9.4
+],
+"vision": {
+"vpm": 0.96,
+"wpm": 0.36,
+"wk": 2,
+"cw": 0,
+"vs": 37
+},
+"kp": 33,
+"at": {
+"10": {
+"gold": 2679,
+"xp": 2854,
+"level": 6,
+"cs": 18
+},
+"15": {
+"gold": 4414,
+"xp": 4929,
+"level": 8,
+"cs": 30
+}
+},
+"bench": {
+"q": 2.56,
+"w": 0.95,
+"e": 0.95,
+"r": 0.24,
+"gold10": 2601.5,
+"gold15": 4082.5,
+"cs10": 13.5,
+"cs15": 19.5,
+"xp10": 2641.0,
+"xp15": 4115.0,
+"lvl6": 8.8,
+"item1": 13.25,
+"item2": 24.0,
+"quest": 13.4,
+"vpm": 2.85,
+"wpm": 1.15,
+"wk": 6.0,
+"cw": 8.0,
+"kp": 57.91,
+"d15": 3.0,
+"n": 14,
+"label": "elite Braum",
+"same": true,
+"max": "QEW",
+"first3": "QEW"
+},
+"lead15": {
+"me": {
+"gold": 4414,
+"kills": 620,
+"assists": 396,
+"farm": 2898,
+"deaths": 2,
+"given": 600,
+"lost": 187
+},
+"him": {
+"gold": 4009,
+"kills": 0,
+"assists": 305,
+"farm": 3204,
+"deaths": 2,
+"given": 613,
+"lost": 235
+},
+"lead": 405,
+"from": {
+"farm": -306,
+"kills": 620,
+"assists": 91
+}
+},
+"findings": [
+[
+3,
+"casts",
+"Q: 0.83 casts a minute, elite Braum players use it 2.56 a minute (68% less)."
+],
+[
+3,
+"casts",
+"R: 0.13 casts a minute, elite Braum players use it 0.24 a minute (46% less)."
+],
+[
+3,
+"vision",
+"Vision score 0.96 a minute. Elite braum get 2.85 a minute."
+],
+[
+2,
+"skills",
+"You maxed Q first (QWE). 93% of elite Braum players max Q first (QEW)."
+],
+[
+2,
+"casts",
+"E: 0.65 casts a minute, elite Braum players use it 0.95 a minute (32% less)."
+],
+[
+2,
+"vision",
+"No control ward this game. Elite braum buy about 8 a game."
+],
+[
+2,
+"deaths",
+"7 deaths this game, over your 4-death win rule."
+],
+[
+2,
+"fights",
+"Kill participation 33%. Elite braum are in 58% of their team's kills."
+]
+],
+"good": [
+"+405 gold over their support at 15.",
+"R ranked on time at 6/11/16."
+],
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+683
+],
+[
+3,
+842
+],
+[
+4,
+1000
+],
+[
+5,
+1213
+],
+[
+6,
+1353
+],
+[
+7,
+1543
+],
+[
+8,
+1784
+],
+[
+9,
+1995
+],
+[
+10,
+2679
+],
+[
+11,
+2895
+],
+[
+12,
+3647
+],
+[
+13,
+3799
+],
+[
+14,
+4065
+],
+[
+15,
+4414
+],
+[
+16,
+4644
+],
+[
+17,
+4953
+],
+[
+18,
+5179
+],
+[
+19,
+5356
+],
+[
+20,
+5567
+],
+[
+21,
+5863
+],
+[
+22,
+6105
+],
+[
+23,
+6330
+],
+[
+24,
+6597
+],
+[
+25,
+6999
+],
+[
+26,
+7175
+],
+[
+27,
+7353
+],
+[
+28,
+7616
+],
+[
+29,
+7813
+],
+[
+30,
+8107
+],
+[
+31,
+8283
+],
+[
+32,
+9071
+],
+[
+33,
+9248
+],
+[
+34,
+9424
+],
+[
+35,
+9646
+],
+[
+36,
+9832
+],
+[
+37,
+10008
+],
+[
+38,
+10320
+],
+[
+39,
+10480
+]
+],
+"x": [
+[
+1,
+0
+],
+[
+2,
+362
+],
+[
+3,
+774
+],
+[
+4,
+955
+],
+[
+5,
+1277
+],
+[
+6,
+1689
+],
+[
+7,
+1840
+],
+[
+8,
+2339
+],
+[
+9,
+2710
+],
+[
+10,
+2854
+],
+[
+11,
+3177
+],
+[
+12,
+3857
+],
+[
+13,
+3919
+],
+[
+14,
+4282
+],
+[
+15,
+4929
+],
+[
+16,
+5050
+],
+[
+17,
+5618
+],
+[
+18,
+5698
+],
+[
+19,
+5937
+],
+[
+20,
+6208
+],
+[
+21,
+6604
+],
+[
+22,
+6723
+],
+[
+23,
+7057
+],
+[
+24,
+7678
+],
+[
+25,
+9338
+],
+[
+26,
+9338
+],
+[
+27,
+9865
+],
+[
+28,
+10363
+],
+[
+29,
+10854
+],
+[
+30,
+11255
+],
+[
+31,
+11474
+],
+[
+32,
+12433
+],
+[
+33,
+12433
+],
+[
+34,
+12453
+],
+[
+35,
+13026
+],
+[
+36,
+13026
+],
+[
+37,
+13898
+],
+[
+38,
+14731
+],
+[
+39,
+15007
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+502.5,
+515
+],
+[
+2,
+683,
+695.5,
+765
+],
+[
+3,
+885,
+975.5,
+1010
+],
+[
+4,
+1136,
+1208.5,
+1232
+],
+[
+5,
+1399,
+1423.5,
+1458
+],
+[
+6,
+1580,
+1631.5,
+1698
+],
+[
+7,
+1824,
+1874.5,
+1982
+],
+[
+8,
+2037,
+2086.5,
+2151
+],
+[
+9,
+2287,
+2345.0,
+2459
+],
+[
+10,
+2495,
+2601.5,
+2737
+],
+[
+11,
+2813,
+2896.5,
+2984
+],
+[
+12,
+3061,
+3245.5,
+3365
+],
+[
+13,
+3369,
+3629.0,
+3702
+],
+[
+14,
+3690,
+3886.0,
+4038
+],
+[
+15,
+3946,
+4082.5,
+4240
+],
+[
+16,
+4171,
+4375.0,
+4478
+],
+[
+17,
+4540,
+4644.5,
+4854
+],
+[
+18,
+4841,
+4948.5,
+5175
+],
+[
+19,
+5058,
+5198.5,
+5397
+],
+[
+20,
+5323,
+5479.0,
+5773
+],
+[
+21,
+5528,
+5808.0,
+6140
+],
+[
+22,
+5918,
+6015,
+6416
+],
+[
+23,
+6127,
+6485,
+6747
+],
+[
+24,
+6433,
+6753.5,
+7298
+]
+],
+"x": [
+[
+1,
+0,
+0.0,
+0
+],
+[
+2,
+342,
+369.0,
+402
+],
+[
+3,
+612,
+696.5,
+774
+],
+[
+4,
+731,
+986.0,
+1056
+],
+[
+5,
+994,
+1249.5,
+1376
+],
+[
+6,
+1195,
+1582.0,
+1724
+],
+[
+7,
+1503,
+1910.0,
+2086
+],
+[
+8,
+1644,
+2134.5,
+2368
+],
+[
+9,
+2070,
+2517.5,
+2639
+],
+[
+10,
+2252,
+2641.0,
+2906
+],
+[
+11,
+2438,
+2824.5,
+3099
+],
+[
+12,
+2964,
+3147.0,
+3549
+],
+[
+13,
+3325,
+3546.0,
+3706
+],
+[
+14,
+3629,
+3839.5,
+4130
+],
+[
+15,
+3937,
+4115.0,
+4413
+],
+[
+16,
+4152,
+4482.0,
+4806
+],
+[
+17,
+4543,
+4921.0,
+5083
+],
+[
+18,
+4926,
+5254.5,
+5553
+],
+[
+19,
+5002,
+5481.5,
+5710
+],
+[
+20,
+5538,
+5707.0,
+6012
+],
+[
+21,
+5699,
+5938.5,
+6761
+],
+[
+22,
+5865,
+6474,
+7488
+],
+[
+23,
+6338,
+6968,
+8333
+],
+[
+24,
+6940,
+7629.5,
+8661
+]
+]
+}
+},
+"pivots": [
+{
+"t": 380,
+"kind": "death",
+"what": "You died to Sivir",
+"before": -278,
+"after": -302,
+"delta": -24,
+"say": "6:20: You died to Sivir. You were 278 under the elite Braum gold path, two minutes later 302 under. The gap held, so it didn't cost much."
+},
+{
+"t": 427,
+"kind": "objx",
+"what": "They took drake",
+"before": -332,
+"after": -350,
+"delta": -18,
+"say": "7:07: They took drake. Gap 332 under before, 350 under after."
+},
+{
+"t": 503,
+"kind": "lvl",
+"what": "Level 6",
+"before": -302,
+"after": 78,
+"delta": 380,
+"say": "8:23: Level 6. Gap 302 under before, 78 over after."
+},
+{
+"t": 555,
+"kind": "fight",
+"what": "You got a kill on Teemo; You got an assist on Sivir; You died to ?",
+"before": -350,
+"after": -2,
+"delta": 348,
+"say": "9:15: a fight. You got a kill on Teemo; You got an assist on Sivir; You died to ?. Gap 350 under before, 2 under after. You won the trade."
+},
+{
+"t": 588,
+"kind": "item",
+"what": "Locket of the Iron Solari done",
+"before": -350,
+"after": -2,
+"delta": 348,
+"say": "9:48: Locket of the Iron Solari done. Your gold path was 350 under elite Braum when it landed."
+},
+{
+"t": 630,
+"kind": "obj",
+"what": "Your team took a grub",
+"before": 78,
+"after": 402,
+"delta": 324,
+"say": "10:30: Your team took a grub. Gap 78 over before, 402 over after."
+},
+{
+"t": 712,
+"kind": "kill",
+"what": "You got an assist on Teemo; You got a kill on Sivir",
+"before": -2,
+"after": 170,
+"delta": 172,
+"say": "11:52: You got an assist on Teemo; You got a kill on Sivir. Gap went from 2 under to 170 over. A play that bent the curve up."
+},
+{
+"t": 863,
+"kind": "assist",
+"what": "They took drake; You got an assist on Vel'Koz",
+"before": 179,
+"after": 269,
+"delta": 90,
+"say": "14:23: They took drake; You got an assist on Vel'Koz. Gap went from 179 over to 269 over. Gold-wise it barely moved you."
+},
+{
+"t": 1015,
+"kind": "assist",
+"what": "You got an assist on Vel'Koz; Your team took herald",
+"before": 269,
+"after": 158,
+"delta": -111,
+"say": "16:55: You got an assist on Vel'Koz; Your team took herald. Gap went from 269 over to 158 over. Gold-wise it barely moved you."
+},
+{
+"t": 1181,
+"kind": "objx",
+"what": "They took drake",
+"before": 158,
+"after": 55,
+"delta": -103,
+"say": "19:41: They took drake. Gap 158 over before, 55 over after."
+},
+{
+"t": 1356,
+"kind": "fight",
+"what": "You died to Irelia; You got an assist on Qiyana",
+"before": 90,
+"after": -156,
+"delta": -246,
+"say": "22:36: a fight. You died to Irelia; You got an assist on Qiyana. Gap 90 over before, 156 under after. You lost the trade."
+},
+{
+"t": 1380,
+"kind": "item",
+"what": "Knight's Vow done",
+"before": -155,
+"after": null,
+"say": "23:00: Knight's Vow done."
+},
+{
+"t": 1419,
+"kind": "lvl",
+"what": "Level 11",
+"before": -155,
+"after": null,
+"say": "23:39: Level 11."
+},
+{
+"t": 1460,
+"kind": "fight",
+"what": "Your team took baron; You died to Sivir; You got an assist on Sivir",
+"before": -156.5,
+"after": null,
+"say": "24:20: Your team took baron; You died to Sivir; You got an assist on Sivir."
+},
+{
+"t": 1507,
+"kind": "obj",
+"what": "Your team took drake",
+"before": null,
+"after": null,
+"say": "25:07: Your team took drake."
+},
+{
+"t": 1766,
+"kind": "assist",
+"what": "You got an assist on Sivir",
+"before": null,
+"after": null,
+"say": "29:26: You got an assist on Sivir."
+}
+],
+"habits": {
+"d15": true,
+"deaths4": false,
+"vision": false,
+"control": false,
+"r_on_time": true,
+"lead15": true,
+"quest": false,
+"kp": false
+},
+"sprig": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"say": "Oct 06, Braum versus Teemo, a loss, 3/7/9 in 39 minutes. Here's what the numbers say."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "Q: 0.83 casts a minute, elite Braum players use it 2.56 a minute (68% less)."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "R: 0.13 casts a minute, elite Braum players use it 0.24 a minute (46% less)."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "Vision score 0.96 a minute. Elite braum get 2.85 a minute."
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Biggest drop: 22:36: a fight. You died to Irelia; You got an assist on Qiyana. Gap 90 over before, 156 under after. You lost the trade. Biggest gain: 9:15: a fight. You got a kill on Teemo; You got an assist on Sivir; You died to ?. Gap 350 under before, 2 under after. You won the trade."
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: +405 gold over their support at 15. R ranked on time at 6/11/16."
+}
+]
+},
+{
+"id": "NA1_5655750763",
+"ts": 1791343134153,
+"date": "Oct 06",
+"champ": "Seraphine",
+"opp": "Blitzcrank",
+"win": 0,
+"kda": [
+0,
+2,
+3
+],
+"min": 17.0,
+"patch": "26.19",
+"queue": "Normal draft",
+"skills": {
+"seq": "QEWQQRQEQ",
+"first3": "QEW",
+"max": "QEW",
+"r_late": []
+},
+"casts": {
+"q": 1.18,
+"w": 0.76,
+"e": 1.18,
+"r": 0.0
+},
+"lvl6": 8.3,
+"build": [
+[
+"Blackfire Torch",
+15.6
+]
+],
+"quest": null,
+"comp": {
+"champs": [
+"Yone",
+"Qiyana",
+"Galio",
+"Miss Fortune",
+"Blitzcrank"
+],
+"tanky": [
+"Yone",
+"Galio",
+"Blitzcrank"
+],
+"ap": [],
+"healers": [],
+"click_cc": [
+"Galio"
+]
+},
+"deaths15": [
+7.4
+],
+"vision": {
+"vpm": 0.65,
+"wpm": 0.35,
+"wk": 0,
+"cw": 0,
+"vs": 11
+},
+"kp": 38,
+"at": {
+"10": {
+"gold": 1989,
+"xp": 3052,
+"level": 6,
+"cs": 7
+},
+"15": {
+"gold": 3263,
+"xp": 4945,
+"level": 8,
+"cs": 17
+}
+},
+"bench": {
+"q": 2.92,
+"w": 1.53,
+"e": 2.28,
+"r": 0.24,
+"gold10": 2936,
+"gold15": 4566,
+"cs10": 14,
+"cs15": 22,
+"xp10": 2747,
+"xp15": 4381,
+"lvl6": 8.9,
+"item1": 13.0,
+"item2": 21.0,
+"quest": null,
+"vpm": 3.07,
+"wpm": 1.32,
+"wk": 9,
+"cw": 8,
+"kp": 65.85,
+"d15": 2,
+"n": 13,
+"label": "elite Seraphine",
+"same": true,
+"max": "WEQ",
+"first3": "QEW"
+},
+"lead15": {
+"me": {
+"gold": 3263,
+"kills": 0,
+"assists": 162,
+"farm": 2600,
+"deaths": 1,
+"given": 300,
+"lost": 84
+},
+"him": {
+"gold": 4064,
+"kills": 0,
+"assists": 823,
+"farm": 2741,
+"deaths": 2,
+"given": 645,
+"lost": 213
+},
+"lead": -801,
+"from": {
+"farm": -141,
+"kills": 0,
+"assists": -661
+}
+},
+"findings": [
+[
+3,
+"casts",
+"Q: 1.18 casts a minute, elite Seraphine players use it 2.92 a minute (60% less)."
+],
+[
+3,
+"casts",
+"W: 0.76 casts a minute, elite Seraphine players use it 1.53 a minute (50% less)."
+],
+[
+3,
+"casts",
+"E: 1.18 casts a minute, elite Seraphine players use it 2.28 a minute (48% less)."
+],
+[
+3,
+"casts",
+"R: 0.00 casts a minute, elite Seraphine players use it 0.24 a minute (100% less)."
+],
+[
+3,
+"vision",
+"Vision score 0.65 a minute. Elite seraphine get 3.07 a minute."
+],
+[
+2,
+"skills",
+"You maxed Q first (QEW). 31% of elite Seraphine players max W first (WEQ)."
+],
+[
+2,
+"vision",
+"No control ward this game. Elite seraphine buy about 8 a game."
+],
+[
+2,
+"lane",
+"-801 gold vs their Blitzcrank at 15."
+],
+[
+2,
+"build",
+"First item (Blackfire Torch) done at 15.6 min. Elite seraphine finish theirs at 13.0."
+],
+[
+2,
+"fights",
+"Kill participation 38%. Elite seraphine are in 66% of their team's kills."
+]
+],
+"good": [],
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+685
+],
+[
+3,
+826
+],
+[
+4,
+984
+],
+[
+5,
+1197
+],
+[
+6,
+1355
+],
+[
+7,
+1495
+],
+[
+8,
+1654
+],
+[
+9,
+1812
+],
+[
+10,
+1989
+],
+[
+11,
+2185
+],
+[
+12,
+2563
+],
+[
+13,
+2736
+],
+[
+14,
+2924
+],
+[
+15,
+3263
+],
+[
+16,
+3493
+],
+[
+17,
+3975
+],
+[
+18,
+3978
+]
+],
+"x": [
+[
+1,
+0
+],
+[
+2,
+302
+],
+[
+3,
+774
+],
+[
+4,
+1185
+],
+[
+5,
+1548
+],
+[
+6,
+1919
+],
+[
+7,
+2109
+],
+[
+8,
+2350
+],
+[
+9,
+2681
+],
+[
+10,
+3052
+],
+[
+11,
+3355
+],
+[
+12,
+3979
+],
+[
+13,
+4077
+],
+[
+14,
+4371
+],
+[
+15,
+4945
+],
+[
+16,
+5077
+],
+[
+17,
+5774
+],
+[
+18,
+5774
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+505,
+505
+],
+[
+2,
+683,
+688,
+703
+],
+[
+3,
+878,
+898,
+953
+],
+[
+4,
+1078,
+1186,
+1328
+],
+[
+5,
+1311,
+1424,
+1599
+],
+[
+6,
+1628,
+1666,
+1739
+],
+[
+7,
+1806,
+1856,
+2271
+],
+[
+8,
+2015,
+2038,
+2520
+],
+[
+9,
+2230,
+2562,
+2757
+],
+[
+10,
+2506,
+2936,
+3092
+],
+[
+11,
+2853,
+3202,
+3687
+],
+[
+12,
+3072,
+3468,
+3976
+],
+[
+13,
+3389,
+3917,
+4448
+],
+[
+14,
+3781,
+4194,
+4718
+],
+[
+15,
+4109,
+4566,
+4992
+],
+[
+16,
+4463,
+5008,
+5311
+],
+[
+17,
+4799,
+5226,
+5492
+],
+[
+18,
+5080,
+5668,
+5851
+],
+[
+19,
+5256,
+5915,
+6114
+],
+[
+20,
+5505,
+6209,
+6484
+],
+[
+21,
+5755,
+6623,
+6911
+],
+[
+22,
+6028,
+6829,
+7194
+],
+[
+23,
+6309,
+6910.0,
+7374
+],
+[
+24,
+6563,
+7184.0,
+7670
+],
+[
+25,
+6745,
+7239,
+8082
+],
+[
+26,
+6921,
+7550,
+8836
+],
+[
+27,
+7415,
+7836.0,
+8596
+]
+],
+"x": [
+[
+1,
+0,
+0,
+0
+],
+[
+2,
+356,
+362,
+402
+],
+[
+3,
+633,
+713,
+781
+],
+[
+4,
+956,
+999,
+1165
+],
+[
+5,
+1115,
+1278,
+1424
+],
+[
+6,
+1498,
+1580,
+1789
+],
+[
+7,
+1786,
+1857,
+1992
+],
+[
+8,
+1947,
+2177,
+2345
+],
+[
+9,
+2135,
+2464,
+2740
+],
+[
+10,
+2688,
+2747,
+2853
+],
+[
+11,
+2996,
+3105,
+3191
+],
+[
+12,
+3100,
+3381,
+3551
+],
+[
+13,
+3457,
+3623,
+3826
+],
+[
+14,
+3845,
+4098,
+4136
+],
+[
+15,
+4196,
+4381,
+4570
+],
+[
+16,
+4374,
+4703,
+4919
+],
+[
+17,
+4809,
+5101,
+5600
+],
+[
+18,
+5267,
+5715,
+5823
+],
+[
+19,
+5600,
+5963,
+6272
+],
+[
+20,
+6079,
+6238,
+6509
+],
+[
+21,
+6560,
+6716,
+7303
+],
+[
+22,
+6860,
+7119,
+7653
+],
+[
+23,
+7088,
+7347.0,
+7893
+],
+[
+24,
+7291,
+7560.0,
+8979
+],
+[
+25,
+7773,
+8362,
+9710
+],
+[
+26,
+8172,
+8634,
+10195
+],
+[
+27,
+8522,
+8948.5,
+10699
+]
+]
+}
+},
+"pivots": [
+{
+"t": 381,
+"kind": "objx",
+"what": "They took drake",
+"before": -311,
+"after": -384,
+"delta": -73,
+"say": "6:21: They took drake. Gap 311 under before, 384 under after."
+},
+{
+"t": 444,
+"kind": "death",
+"what": "You died to Miss Fortune",
+"before": -361,
+"after": -750,
+"delta": -389,
+"say": "7:24: You died to Miss Fortune. You were 361 under the elite Seraphine gold path, two minutes later 750 under. About 389 gold of tempo went with it."
+},
+{
+"t": 500,
+"kind": "lvl",
+"what": "Level 6",
+"before": -384,
+"after": -947,
+"delta": -563,
+"say": "8:20: Level 6. Gap 384 under before, 947 under after."
+},
+{
+"t": 661,
+"kind": "objx",
+"what": "They took a grub; Your team took drake",
+"before": -1017,
+"after": -1181,
+"delta": -164,
+"say": "11:01: They took a grub; Your team took drake. Gap 1,017 under before, 1,181 under after. You weren't there for it."
+},
+{
+"t": 707,
+"kind": "assist",
+"what": "You got an assist on Blitzcrank; You got an assist on Galio",
+"before": -1017,
+"after": -1181,
+"delta": -164,
+"say": "11:47: You got an assist on Blitzcrank; You got an assist on Galio. Gap went from 1,017 under to 1,181 under. Gold-wise it barely moved you."
+},
+{
+"t": 921,
+"kind": "death",
+"what": "You died to Miss Fortune",
+"before": -1303,
+"after": -1251,
+"delta": 52,
+"say": "15:21: You died to Miss Fortune. You were 1,303 under the elite Seraphine gold path, two minutes later 1,251 under. The gap held, so it didn't cost much."
+},
+{
+"t": 936,
+"kind": "item",
+"what": "Blackfire Torch done",
+"before": -1303,
+"after": -1251,
+"delta": 52,
+"say": "15:36: Blackfire Torch done. Your gold path was 1,303 under elite Seraphine when it landed."
+},
+{
+"t": 960,
+"kind": "assist",
+"what": "They took herald; You got an assist on Qiyana",
+"before": -1515,
+"after": -1690,
+"delta": -175,
+"say": "16:00: They took herald; You got an assist on Qiyana. Gap went from 1,515 under to 1,690 under. Gold-wise it barely moved you."
+}
+],
+"habits": {
+"d15": true,
+"deaths4": true,
+"vision": false,
+"control": false,
+"r_on_time": null,
+"lead15": false,
+"quest": null,
+"kp": false
+},
+"sprig": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"say": "Oct 06, Seraphine versus Blitzcrank, a loss, 0/2/3 in 17 minutes. Here's what the numbers say."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "Q: 1.18 casts a minute, elite Seraphine players use it 2.92 a minute (60% less)."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "W: 0.76 casts a minute, elite Seraphine players use it 1.53 a minute (50% less)."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "E: 1.18 casts a minute, elite Seraphine players use it 2.28 a minute (48% less)."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "Vision: 0.65 score a minute (elite Seraphine 3.07), 0.35 wards a minute, 0 control wards, 0 cleared."
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Biggest drop: 7:24: You died to Miss Fortune. You were 361 under the elite Seraphine gold path, two minutes later 750 under. About 389 gold of tempo went with it."
+}
+]
+},
+{
+"id": "NA1_5655716601",
+"ts": 1791341458355,
+"date": "Oct 06",
+"champ": "Seraphine",
+"opp": "Teemo",
+"win": 1,
+"kda": [
+1,
+0,
+8
+],
+"min": 23.1,
+"patch": "26.19",
+"queue": "Normal draft",
+"skills": {
+"seq": "QEWQQRQEQE",
+"first3": "QEW",
+"max": "QEW",
+"r_late": []
+},
+"casts": {
+"q": 1.56,
+"w": 1.26,
+"e": 1.0,
+"r": 0.04
+},
+"lvl6": 9.7,
+"build": [
+[
+"Blackfire Torch",
+13.3
+],
+[
+"Ionian Boots of Lucidity",
+17.9
+]
+],
+"quest": null,
+"comp": {
+"champs": [
+"Pantheon",
+"Vi",
+"Sylas",
+"Lux",
+"Teemo"
+],
+"tanky": [
+"Pantheon",
+"Vi"
+],
+"ap": [
+"Sylas",
+"Lux"
+],
+"healers": [
+"Sylas"
+],
+"click_cc": [
+"Pantheon",
+"Vi"
+]
+},
+"deaths15": [],
+"vision": {
+"vpm": 0.74,
+"wpm": 0.35,
+"wk": 0,
+"cw": 0,
+"vs": 17
+},
+"kp": 43,
+"at": {
+"10": {
+"gold": 2854,
+"xp": 2608,
+"level": 6,
+"cs": 5
+},
+"15": {
+"gold": 3982,
+"xp": 4052,
+"level": 7,
+"cs": 10
+}
+},
+"bench": {
+"q": 2.92,
+"w": 1.53,
+"e": 2.28,
+"r": 0.24,
+"gold10": 2936,
+"gold15": 4566,
+"cs10": 14,
+"cs15": 22,
+"xp10": 2747,
+"xp15": 4381,
+"lvl6": 8.9,
+"item1": 13.0,
+"item2": 21.0,
+"quest": null,
+"vpm": 3.07,
+"wpm": 1.32,
+"wk": 9,
+"cw": 8,
+"kp": 65.85,
+"d15": 2,
+"n": 13,
+"label": "elite Seraphine",
+"same": true,
+"max": "WEQ",
+"first3": "QEW"
+},
+"lead15": {
+"me": {
+"gold": 3982,
+"kills": 310,
+"assists": 428,
+"farm": 2744,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"him": {
+"gold": 3977,
+"kills": 333,
+"assists": 0,
+"farm": 3144,
+"deaths": 3,
+"given": 704,
+"lost": 311
+},
+"lead": 5,
+"from": {
+"farm": -400,
+"kills": -23,
+"assists": 428
+}
+},
+"findings": [
+[
+3,
+"casts",
+"Q: 1.56 casts a minute, elite Seraphine players use it 2.92 a minute (47% less)."
+],
+[
+3,
+"casts",
+"E: 1.00 casts a minute, elite Seraphine players use it 2.28 a minute (56% less)."
+],
+[
+3,
+"casts",
+"R: 0.04 casts a minute, elite Seraphine players use it 0.24 a minute (83% less)."
+],
+[
+3,
+"vision",
+"Vision score 0.74 a minute. Elite seraphine get 3.07 a minute."
+],
+[
+2,
+"skills",
+"You maxed Q first (QEW). 31% of elite Seraphine players max W first (WEQ)."
+],
+[
+2,
+"vision",
+"No control ward this game. Elite seraphine buy about 8 a game."
+],
+[
+2,
+"fights",
+"Kill participation 43%. Elite seraphine are in 66% of their team's kills."
+]
+],
+"good": [
+"No deaths before 15."
+],
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+683
+],
+[
+3,
+878
+],
+[
+4,
+1136
+],
+[
+5,
+1295
+],
+[
+6,
+1564
+],
+[
+7,
+1704
+],
+[
+8,
+1899
+],
+[
+9,
+2501
+],
+[
+10,
+2854
+],
+[
+11,
+3174
+],
+[
+12,
+3326
+],
+[
+13,
+3656
+],
+[
+14,
+3808
+],
+[
+15,
+3982
+],
+[
+16,
+4358
+],
+[
+17,
+4579
+],
+[
+18,
+4756
+],
+[
+19,
+5016
+],
+[
+20,
+5337
+],
+[
+21,
+5527
+],
+[
+22,
+5772
+],
+[
+23,
+6119
+],
+[
+24,
+6138
+]
+],
+"x": [
+[
+1,
+0
+],
+[
+2,
+302
+],
+[
+3,
+774
+],
+[
+4,
+846
+],
+[
+5,
+1168
+],
+[
+6,
+1558
+],
+[
+7,
+1762
+],
+[
+8,
+1943
+],
+[
+9,
+2225
+],
+[
+10,
+2608
+],
+[
+11,
+3058
+],
+[
+12,
+3315
+],
+[
+13,
+3721
+],
+[
+14,
+3721
+],
+[
+15,
+4052
+],
+[
+16,
+4450
+],
+[
+17,
+4843
+],
+[
+18,
+4903
+],
+[
+19,
+5326
+],
+[
+20,
+5912
+],
+[
+21,
+6334
+],
+[
+22,
+6748
+],
+[
+23,
+7011
+],
+[
+24,
+7011
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+505,
+505
+],
+[
+2,
+683,
+688,
+703
+],
+[
+3,
+878,
+898,
+953
+],
+[
+4,
+1078,
+1186,
+1328
+],
+[
+5,
+1311,
+1424,
+1599
+],
+[
+6,
+1628,
+1666,
+1739
+],
+[
+7,
+1806,
+1856,
+2271
+],
+[
+8,
+2015,
+2038,
+2520
+],
+[
+9,
+2230,
+2562,
+2757
+],
+[
+10,
+2506,
+2936,
+3092
+],
+[
+11,
+2853,
+3202,
+3687
+],
+[
+12,
+3072,
+3468,
+3976
+],
+[
+13,
+3389,
+3917,
+4448
+],
+[
+14,
+3781,
+4194,
+4718
+],
+[
+15,
+4109,
+4566,
+4992
+],
+[
+16,
+4463,
+5008,
+5311
+],
+[
+17,
+4799,
+5226,
+5492
+],
+[
+18,
+5080,
+5668,
+5851
+],
+[
+19,
+5256,
+5915,
+6114
+],
+[
+20,
+5505,
+6209,
+6484
+],
+[
+21,
+5755,
+6623,
+6911
+],
+[
+22,
+6028,
+6829,
+7194
+],
+[
+23,
+6309,
+6910.0,
+7374
+],
+[
+24,
+6563,
+7184.0,
+7670
+],
+[
+25,
+6745,
+7239,
+8082
+],
+[
+26,
+6921,
+7550,
+8836
+],
+[
+27,
+7415,
+7836.0,
+8596
+]
+],
+"x": [
+[
+1,
+0,
+0,
+0
+],
+[
+2,
+356,
+362,
+402
+],
+[
+3,
+633,
+713,
+781
+],
+[
+4,
+956,
+999,
+1165
+],
+[
+5,
+1115,
+1278,
+1424
+],
+[
+6,
+1498,
+1580,
+1789
+],
+[
+7,
+1786,
+1857,
+1992
+],
+[
+8,
+1947,
+2177,
+2345
+],
+[
+9,
+2135,
+2464,
+2740
+],
+[
+10,
+2688,
+2747,
+2853
+],
+[
+11,
+2996,
+3105,
+3191
+],
+[
+12,
+3100,
+3381,
+3551
+],
+[
+13,
+3457,
+3623,
+3826
+],
+[
+14,
+3845,
+4098,
+4136
+],
+[
+15,
+4196,
+4381,
+4570
+],
+[
+16,
+4374,
+4703,
+4919
+],
+[
+17,
+4809,
+5101,
+5600
+],
+[
+18,
+5267,
+5715,
+5823
+],
+[
+19,
+5600,
+5963,
+6272
+],
+[
+20,
+6079,
+6238,
+6509
+],
+[
+21,
+6560,
+6716,
+7303
+],
+[
+22,
+6860,
+7119,
+7653
+],
+[
+23,
+7088,
+7347.0,
+7893
+],
+[
+24,
+7291,
+7560.0,
+8979
+],
+[
+25,
+7773,
+8362,
+9710
+],
+[
+26,
+8172,
+8634,
+10195
+],
+[
+27,
+8522,
+8948.5,
+10699
+]
+]
+}
+},
+"pivots": [
+{
+"t": 190,
+"kind": "assist",
+"what": "You got an assist on Teemo",
+"before": -20,
+"after": -129,
+"delta": -109,
+"say": "3:10: You got an assist on Teemo. Gap went from 20 under to 129 under. Gold-wise it barely moved you."
+},
+{
+"t": 354,
+"kind": "assist",
+"what": "You got an assist on Lux; Your team took drake",
+"before": -129,
+"after": -139,
+"delta": -10,
+"say": "5:54: You got an assist on Lux; Your team took drake. Gap went from 129 under to 139 under. Gold-wise it barely moved you."
+},
+{
+"t": 504,
+"kind": "kill",
+"what": "Your team took a grub; You got a kill on Vi; You got an assist on Sylas",
+"before": -139,
+"after": -82,
+"delta": 57,
+"say": "8:24: Your team took a grub; You got a kill on Vi; You got an assist on Sylas. Gap went from 139 under to 82 under. Gold-wise it barely moved you."
+},
+{
+"t": 582,
+"kind": "lvl",
+"what": "Level 6",
+"before": -61,
+"after": -28,
+"delta": 33,
+"say": "9:42: Level 6. Gap 61 under before, 28 under after."
+},
+{
+"t": 596,
+"kind": "assist",
+"what": "You got an assist on Vi; You got an assist on Teemo",
+"before": -61,
+"after": -142,
+"delta": -81,
+"say": "9:56: You got an assist on Vi; You got an assist on Teemo. Gap went from 61 under to 142 under. Gold-wise it barely moved you."
+},
+{
+"t": 720,
+"kind": "obj",
+"what": "Your team took drake",
+"before": -142,
+"after": -386,
+"delta": -244,
+"say": "12:00: Your team took drake. Gap 142 under before, 386 under after."
+},
+{
+"t": 798,
+"kind": "item",
+"what": "Blackfire Torch done",
+"before": -261,
+"after": -584,
+"delta": -323,
+"say": "13:18: Blackfire Torch done. Your gold path was 261 under elite Seraphine when it landed."
+},
+{
+"t": 911,
+"kind": "assist",
+"what": "You got an assist on Lux",
+"before": -584,
+"after": -647,
+"delta": -63,
+"say": "15:11: You got an assist on Lux. Gap went from 584 under to 647 under. Gold-wise it barely moved you."
+},
+{
+"t": 981,
+"kind": "obj",
+"what": "Your team took herald",
+"before": -650,
+"after": -912,
+"delta": -262,
+"say": "16:21: Your team took herald. Gap 650 under before, 912 under after."
+},
+{
+"t": 1045,
+"kind": "obj",
+"what": "Your team took drake",
+"before": -647,
+"after": -899,
+"delta": -252,
+"say": "17:25: Your team took drake. Gap 647 under before, 899 under after."
+},
+{
+"t": 1316,
+"kind": "assist",
+"what": "You got an assist on Sylas; You got an assist on Lux; Your team took drake",
+"before": -1096,
+"after": -1046,
+"delta": 50,
+"say": "21:56: You got an assist on Sylas; You got an assist on Lux; Your team took drake. Gap went from 1,096 under to 1,046 under. Gold-wise it barely moved you."
+}
+],
+"habits": {
+"d15": true,
+"deaths4": true,
+"vision": false,
+"control": false,
+"r_on_time": null,
+"lead15": true,
+"quest": null,
+"kp": false
+},
+"sprig": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"say": "Oct 06, Seraphine versus Teemo, a win, 1/0/8 in 23 minutes. Here's what the numbers say."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "Q: 1.56 casts a minute, elite Seraphine players use it 2.92 a minute (47% less)."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "E: 1.00 casts a minute, elite Seraphine players use it 2.28 a minute (56% less)."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "R: 0.04 casts a minute, elite Seraphine players use it 0.24 a minute (83% less)."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "Vision: 0.74 score a minute (elite Seraphine 3.07), 0.35 wards a minute, 0 control wards, 0 cleared."
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: No deaths before 15."
+}
+]
+},
+{
+"id": "NA1_5577752196",
+"ts": 1780964135018,
+"date": "Jun 08",
+"champ": "Blitzcrank",
+"opp": "Poppy",
+"win": 0,
+"kda": [
+3,
+11,
+19
+],
+"min": 48.5,
+"patch": "26.11",
+"queue": "Ranked solo",
+"skills": {
+"seq": "QEWQQRQEQWREEEWRWW",
+"first3": "QEW",
+"max": "QEW",
+"r_late": []
+},
+"casts": {
+"q": 0.66,
+"w": 1.09,
+"e": 0.99,
+"r": 0.56
+},
+"lvl6": 7.8,
+"build": [
+[
+"Boots of Swiftness",
+8.1
+],
+[
+"Frozen Heart",
+15.4
+],
+[
+"Solstice Sleigh",
+15.5
+],
+[
+"Zeke's Convergence",
+26.0
+],
+[
+"Thornmail",
+37.8
+],
+[
+"Shurelya's Battlesong",
+44.6
+]
+],
+"quest": 15.5,
+"comp": {
+"champs": [
+"Tryndamere",
+"Trundle",
+"Lux",
+"Twitch",
+"Poppy"
+],
+"tanky": [
+"Tryndamere",
+"Trundle",
+"Poppy"
+],
+"ap": [
+"Lux"
+],
+"healers": [],
+"click_cc": [
+"Poppy"
+]
+},
+"deaths15": [
+2.1,
+10.4,
+14.9
+],
+"vision": {
+"vpm": 2.04,
+"wpm": 0.76,
+"wk": 7,
+"cw": 2,
+"vs": 99
+},
+"kp": 34,
+"at": {
+"10": {
+"gold": 2333,
+"xp": 3160,
+"level": 6,
+"cs": 13
+},
+"15": {
+"gold": 3976,
+"xp": 5243,
+"level": 9,
+"cs": 20
+}
+},
+"bench": {
+"q": 1.02,
+"w": 1.24,
+"e": 1.06,
+"r": 0.34,
+"gold10": 2679,
+"gold15": 4244,
+"cs10": 13,
+"cs15": 18,
+"xp10": 2431,
+"xp15": 4049,
+"lvl6": 9.4,
+"item1": 13.9,
+"item2": 22.5,
+"quest": 16.9,
+"vpm": 2.94,
+"wpm": 1.37,
+"wk": 7,
+"cw": 10,
+"kp": 50.0,
+"d15": 3,
+"n": 25,
+"label": "elite Blitzcrank",
+"same": true,
+"max": "QEW",
+"first3": "QEW"
+},
+"lead15": {
+"me": {
+"gold": 3976,
+"kills": 350,
+"assists": 373,
+"farm": 2753,
+"deaths": 3,
+"given": 991,
+"lost": 294
+},
+"him": {
+"gold": 4686,
+"kills": 881,
+"assists": 355,
+"farm": 2950,
+"deaths": 0,
+"given": 0,
+"lost": 0
+},
+"lead": -710,
+"from": {
+"farm": -197,
+"kills": -531,
+"assists": 18
+}
+},
+"findings": [
+[
+3,
+"deaths",
+"3 deaths before 15 minutes (at 2, 10, 15 min). Your goal is 2 or fewer."
+],
+[
+2,
+"casts",
+"Q: 0.66 casts a minute, elite Blitzcrank players use it 1.02 a minute (35% less)."
+],
+[
+2,
+"vision",
+"Vision score 2.04 a minute. Elite blitzcrank get 2.94 a minute."
+],
+[
+2,
+"lane",
+"-710 gold vs their Poppy at 15."
+],
+[
+2,
+"fights",
+"Kill participation 34%. Elite blitzcrank are in 50% of their team's kills."
+],
+[
+1,
+"vision",
+"2 control wards. Elite blitzcrank buy about 10."
+]
+],
+"good": [
+"R ranked on time at 6/11/16."
+],
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+673
+],
+[
+3,
+866
+],
+[
+4,
+1076
+],
+[
+5,
+1291
+],
+[
+6,
+1506
+],
+[
+7,
+1676
+],
+[
+8,
+2008
+],
+[
+9,
+2161
+],
+[
+10,
+2333
+],
+[
+11,
+2572
+],
+[
+12,
+2744
+],
+[
+13,
+2957
+],
+[
+14,
+3342
+],
+[
+15,
+3976
+],
+[
+16,
+4141
+],
+[
+17,
+4317
+],
+[
+18,
+4493
+],
+[
+19,
+4731
+],
+[
+20,
+4995
+],
+[
+21,
+5282
+],
+[
+22,
+5657
+],
+[
+23,
+5863
+],
+[
+24,
+6095
+],
+[
+25,
+6294
+],
+[
+26,
+6470
+],
+[
+27,
+6734
+],
+[
+28,
+7120
+],
+[
+29,
+7302
+],
+[
+30,
+7530
+],
+[
+31,
+7805
+],
+[
+32,
+7981
+],
+[
+33,
+8172
+],
+[
+34,
+8348
+],
+[
+35,
+8622
+],
+[
+36,
+8903
+],
+[
+37,
+9272
+],
+[
+38,
+9921
+],
+[
+39,
+10151
+],
+[
+40,
+10478
+],
+[
+41,
+10728
+],
+[
+42,
+11093
+],
+[
+43,
+11270
+],
+[
+44,
+11860
+],
+[
+45,
+12051
+],
+[
+46,
+12367
+],
+[
+47,
+12543
+],
+[
+48,
+12971
+],
+[
+49,
+13055
+]
+],
+"x": [
+[
+1,
+0
+],
+[
+2,
+322
+],
+[
+3,
+612
+],
+[
+4,
+1060
+],
+[
+5,
+1463
+],
+[
+6,
+1675
+],
+[
+7,
+2086
+],
+[
+8,
+2527
+],
+[
+9,
+2688
+],
+[
+10,
+3160
+],
+[
+11,
+3321
+],
+[
+12,
+3798
+],
+[
+13,
+4190
+],
+[
+14,
+4714
+],
+[
+15,
+5243
+],
+[
+16,
+5283
+],
+[
+17,
+5614
+],
+[
+18,
+6166
+],
+[
+19,
+6356
+],
+[
+20,
+6578
+],
+[
+21,
+7322
+],
+[
+22,
+8083
+],
+[
+23,
+8239
+],
+[
+24,
+8708
+],
+[
+25,
+9059
+],
+[
+26,
+9139
+],
+[
+27,
+9532
+],
+[
+28,
+10410
+],
+[
+29,
+10513
+],
+[
+30,
+10553
+],
+[
+31,
+11540
+],
+[
+32,
+11876
+],
+[
+33,
+11989
+],
+[
+34,
+12132
+],
+[
+35,
+12947
+],
+[
+36,
+13426
+],
+[
+37,
+14681
+],
+[
+38,
+15373
+],
+[
+39,
+15574
+],
+[
+40,
+16016
+],
+[
+41,
+16447
+],
+[
+42,
+17381
+],
+[
+43,
+17506
+],
+[
+44,
+18223
+],
+[
+45,
+18223
+],
+[
+46,
+18576
+],
+[
+47,
+18689
+],
+[
+48,
+19986
+],
+[
+49,
+19986
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+500,
+505
+],
+[
+2,
+657,
+671,
+832
+],
+[
+3,
+860,
+924,
+1194
+],
+[
+4,
+1093,
+1261,
+1420
+],
+[
+5,
+1295,
+1520,
+1673
+],
+[
+6,
+1477,
+1755,
+1869
+],
+[
+7,
+1673,
+1980,
+2249
+],
+[
+8,
+1891,
+2132,
+2446
+],
+[
+9,
+2169,
+2469,
+2641
+],
+[
+10,
+2382,
+2679,
+2993
+],
+[
+11,
+2633,
+3042,
+3320
+],
+[
+12,
+2894,
+3359,
+3603
+],
+[
+13,
+3300,
+3653,
+4067
+],
+[
+14,
+3677,
+3903,
+4423
+],
+[
+15,
+3860,
+4244,
+4708
+],
+[
+16,
+4111,
+4500,
+5033
+],
+[
+17,
+4521,
+4782,
+5387
+],
+[
+18,
+4729,
+5105,
+5614
+],
+[
+19,
+4951,
+5360,
+5925
+],
+[
+20,
+5317,
+5622,
+6206
+],
+[
+21,
+5544,
+5943,
+6408
+],
+[
+22,
+5718,
+6185,
+6786
+],
+[
+23,
+6067,
+6509.5,
+6982
+],
+[
+24,
+6385,
+6735.0,
+7305
+],
+[
+25,
+6676,
+7063,
+7482
+],
+[
+26,
+6907,
+7255,
+7597
+],
+[
+27,
+7209,
+7550.5,
+8305
+],
+[
+28,
+7261,
+7840,
+8535
+],
+[
+29,
+8027,
+8541,
+8880
+],
+[
+30,
+8282,
+8711.5,
+9589
+]
+],
+"x": [
+[
+1,
+0,
+0,
+0
+],
+[
+2,
+261,
+322,
+382
+],
+[
+3,
+572,
+733,
+774
+],
+[
+4,
+840,
+970,
+1069
+],
+[
+5,
+1108,
+1252,
+1350
+],
+[
+6,
+1324,
+1447,
+1593
+],
+[
+7,
+1491,
+1673,
+1899
+],
+[
+8,
+1822,
+1943,
+2145
+],
+[
+9,
+2003,
+2220,
+2494
+],
+[
+10,
+2124,
+2431,
+2915
+],
+[
+11,
+2307,
+2837,
+3051
+],
+[
+12,
+2599,
+3108,
+3295
+],
+[
+13,
+2932,
+3356,
+3816
+],
+[
+14,
+3176,
+3800,
+4057
+],
+[
+15,
+3498,
+4049,
+4320
+],
+[
+16,
+3823,
+4288,
+4579
+],
+[
+17,
+4132,
+4716,
+4900
+],
+[
+18,
+4480,
+5032,
+5296
+],
+[
+19,
+4791,
+5149,
+5839
+],
+[
+20,
+5021,
+5779,
+6271
+],
+[
+21,
+5422,
+6115,
+6451
+],
+[
+22,
+5739,
+6628,
+6967
+],
+[
+23,
+6204,
+7099.5,
+7391
+],
+[
+24,
+6970,
+7366.5,
+8387
+],
+[
+25,
+7076,
+8034,
+8837
+],
+[
+26,
+7181,
+8342,
+8961
+],
+[
+27,
+7479,
+9045.5,
+9968
+],
+[
+28,
+7899,
+9498,
+10233
+],
+[
+29,
+8932,
+10249,
+10981
+],
+[
+30,
+9326,
+10557.5,
+11661
+]
+]
+}
+},
+"pivots": [
+{
+"t": 126,
+"kind": "death",
+"what": "You died to Twitch",
+"before": 2,
+"after": -185,
+"delta": -187,
+"say": "2:06: You died to Twitch. You were 2 over the elite Blitzcrank gold path, two minutes later 185 under. About 187 gold of tempo went with it."
+},
+{
+"t": 306,
+"kind": "assist",
+"what": "You got an assist on Twitch",
+"before": -229,
+"after": -304,
+"delta": -75,
+"say": "5:06: You got an assist on Twitch. Gap went from 229 under to 304 under. Gold-wise it barely moved you."
+},
+{
+"t": 466,
+"kind": "assist",
+"what": "You got an assist on Twitch",
+"before": -304,
+"after": -308,
+"delta": -4,
+"say": "7:46: You got an assist on Twitch. Gap went from 304 under to 308 under. Gold-wise it barely moved you."
+},
+{
+"t": 466,
+"kind": "lvl",
+"what": "Level 6",
+"before": -304,
+"after": -308,
+"delta": -4,
+"say": "7:46: Level 6. Gap 304 under before, 308 under after."
+},
+{
+"t": 515,
+"kind": "objx",
+"what": "They took drake",
+"before": -124,
+"after": -346,
+"delta": -222,
+"say": "8:35: They took drake. Gap 124 under before, 346 under after. You weren't there for it."
+},
+{
+"t": 577,
+"kind": "objx",
+"what": "They took a grub",
+"before": -308,
+"after": -470,
+"delta": -162,
+"say": "9:37: They took a grub. Gap 308 under before, 470 under after. You weren't there for it."
+},
+{
+"t": 624,
+"kind": "death",
+"what": "You died to Poppy",
+"before": -346,
+"after": -615,
+"delta": -269,
+"say": "10:24: You died to Poppy. You were 346 under the elite Blitzcrank gold path, two minutes later 615 under. About 269 gold of tempo went with it."
+},
+{
+"t": 836,
+"kind": "kill",
+"what": "You got an assist on Twitch; You got a kill on Lux; Your team took drake",
+"before": -696,
+"after": -359,
+"delta": 337,
+"say": "13:56: You got an assist on Twitch; You got a kill on Lux; Your team took drake. Gap went from 696 under to 359 under. A play that bent the curve up."
+},
+{
+"t": 896,
+"kind": "death",
+"what": "You died to Twitch; They took herald",
+"before": -561,
+"after": -465,
+"delta": 96,
+"say": "14:56: You died to Twitch; They took herald. You were 561 under the elite Blitzcrank gold path, two minutes later 465 under. The gap held, so it didn't cost much."
+},
+{
+"t": 924,
+"kind": "item",
+"what": "Frozen Heart done",
+"before": -268,
+"after": -465,
+"delta": -197,
+"say": "15:24: Frozen Heart done. Your gold path was 268 under elite Blitzcrank when it landed."
+},
+{
+"t": 930,
+"kind": "item",
+"what": "Solstice Sleigh done",
+"before": -268,
+"after": -465,
+"delta": -197,
+"say": "15:30: Solstice Sleigh done. Your gold path was 268 under elite Blitzcrank when it landed."
+},
+{
+"t": 1123,
+"kind": "death",
+"what": "You died to Twitch",
+"before": -612,
+"after": -627,
+"delta": -15,
+"say": "18:43: You died to Twitch. You were 612 under the elite Blitzcrank gold path, two minutes later 627 under. The gap held, so it didn't cost much."
+},
+{
+"t": 1194,
+"kind": "assist",
+"what": "You got an assist on Trundle; Your team took drake",
+"before": -629,
+"after": -528,
+"delta": 101,
+"say": "19:54: You got an assist on Trundle; Your team took drake. Gap went from 629 under to 528 under. Gold-wise it barely moved you."
+},
+{
+"t": 1259,
+"kind": "lvl",
+"what": "Level 11",
+"before": -627,
+"after": -528,
+"delta": 99,
+"say": "20:59: Level 11. Gap 627 under before, 528 under after."
+},
+{
+"t": 1265,
+"kind": "assist",
+"what": "You got an assist on Tryndamere",
+"before": -661,
+"after": -646,
+"delta": 15,
+"say": "21:05: You got an assist on Tryndamere. Gap went from 661 under to 646 under. Gold-wise it barely moved you."
+},
+{
+"t": 1351,
+"kind": "fight",
+"what": "You died to Lux; You got an assist on Trundle",
+"before": -528,
+"after": -640,
+"delta": -112,
+"say": "22:31: a fight. You died to Lux; You got an assist on Trundle. Gap 528 under before, 640 under after. Even trade."
+},
+{
+"t": 1475,
+"kind": "assist",
+"what": "You got an assist on Trundle; Your team took drake",
+"before": -640,
+"after": -816,
+"delta": -176,
+"say": "24:35: You got an assist on Trundle; Your team took drake. Gap went from 640 under to 816 under. Gold-wise it barely moved you."
+},
+{
+"t": 1560,
+"kind": "item",
+"what": "Zeke's Convergence done",
+"before": -785,
+"after": -720,
+"delta": 65,
+"say": "26:00: Zeke's Convergence done. Your gold path was 785 under elite Blitzcrank when it landed."
+},
+{
+"t": 1599,
+"kind": "fight",
+"what": "You got an assist on Trundle; You died to Twitch; You got an assist on Tryndamere; Your team took baron",
+"before": -785,
+"after": -1239,
+"delta": -454,
+"say": "26:39: a fight. You got an assist on Trundle; You died to Twitch; You got an assist on Tryndamere; Your team took baron. Gap 785 under before, 1,239 under after. You lost the trade."
+},
+{
+"t": 1750,
+"kind": "death",
+"what": "You died to Lux",
+"before": -1239,
+"after": null,
+"say": "29:10: You died to Lux."
+}
+],
+"habits": {
+"d15": false,
+"deaths4": false,
+"vision": false,
+"control": true,
+"r_on_time": true,
+"lead15": false,
+"quest": true,
+"kp": false
+},
+"sprig": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"say": "Jun 08, Blitzcrank versus Poppy, a loss, 3/11/19 in 48 minutes. Here's what the numbers say."
+},
+{
+"t": "#cDeaths",
+"tag": "DEATHS",
+"say": "3 deaths before 15 minutes (at 2, 10, 15 min). Your goal is 2 or fewer."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "Q: 0.66 casts a minute, elite Blitzcrank players use it 1.02 a minute (35% less)."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "Vision score 2.04 a minute. Elite blitzcrank get 2.94 a minute."
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Biggest drop: 26:39: a fight. You got an assist on Trundle; You died to Twitch; You got an assist on Tryndamere; Your team took baron. Gap 785 under before, 1,239 under after. You lost the trade. Biggest gain: 13:56: You got an assist on Twitch; You got a kill on Lux; Your team took drake. Gap went from 696 under to 359 under. A play that bent the curve up."
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: R ranked on time at 6/11/16."
+}
+]
+},
+{
+"id": "NA1_5425026156",
+"ts": 1764533048644,
+"date": "Nov 30",
+"champ": "Bard",
+"opp": "Nami",
+"win": 1,
+"kda": [
+0,
+7,
+5
+],
+"min": 23.5,
+"patch": "25.23",
+"queue": "Ranked solo",
+"skills": {
+"seq": "QWEQQRQWQWR",
+"first3": "QWE",
+"max": "QWE",
+"r_late": []
+},
+"casts": {
+"q": 1.32,
+"w": 2.3,
+"e": 0.38,
+"r": 0.17
+},
+"lvl6": 11.2,
+"build": [
+[
+"Boots of Swiftness",
+7.5
+]
+],
+"quest": null,
+"comp": {
+"champs": [
+"Vayne",
+"Kayn",
+"Hwei",
+"Ashe",
+"Nami"
+],
+"tanky": [
+"Kayn"
+],
+"ap": [
+"Hwei",
+"Nami"
+],
+"healers": [
+"Kayn",
+"Nami"
+],
+"click_cc": []
+},
+"deaths15": [
+3.5,
+7.4,
+9.4,
+12.0,
+13.8
+],
+"vision": {
+"vpm": 1.19,
+"wpm": 0.43,
+"wk": 5,
+"cw": 0,
+"vs": 28
+},
+"kp": 31,
+"at": {
+"10": {
+"gold": 2034,
+"xp": 2203,
+"level": 5,
+"cs": 5
+},
+"15": {
+"gold": 3146,
+"xp": 3614,
+"level": 7,
+"cs": 7
+}
+},
+"bench": {
+"q": 1.74,
+"w": 1.97,
+"e": 0.84,
+"r": 0.26,
+"gold10": 2892,
+"gold15": 4548,
+"cs10": 9,
+"cs15": 14,
+"xp10": 2570,
+"xp15": 4320,
+"lvl6": 9.6,
+"item1": 12.9,
+"item2": 22.0,
+"quest": null,
+"vpm": 3.17,
+"wpm": 1.12,
+"wk": 9,
+"cw": 6,
+"kp": 62.5,
+"d15": 2,
+"n": 17,
+"label": "elite Bard",
+"same": true,
+"max": "QWE",
+"first3": "QWE"
+},
+"lead15": {
+"me": {
+"gold": 3146,
+"kills": 0,
+"assists": 75,
+"farm": 2571,
+"deaths": 5,
+"given": 895,
+"lost": 403
+},
+"him": {
+"gold": 4312,
+"kills": 300,
+"assists": 900,
+"farm": 2612,
+"deaths": 1,
+"given": 353,
+"lost": 73
+},
+"lead": -1166,
+"from": {
+"farm": -41,
+"kills": -300,
+"assists": -825
+}
+},
+"findings": [
+[
+3,
+"casts",
+"E: 0.38 casts a minute, elite Bard players use it 0.84 a minute (55% less)."
+],
+[
+3,
+"vision",
+"Vision score 1.19 a minute. Elite bard get 3.17 a minute."
+],
+[
+3,
+"deaths",
+"5 deaths before 15 minutes (at 4, 7, 9, 12, 14 min). Your goal is 2 or fewer."
+],
+[
+2,
+"casts",
+"R: 0.17 casts a minute, elite Bard players use it 0.26 a minute (35% less)."
+],
+[
+2,
+"vision",
+"No control ward this game. Elite bard buy about 6 a game."
+],
+[
+2,
+"lane",
+"-1,166 gold vs their Nami at 15."
+],
+[
+2,
+"tempo",
+"Level 6 at 11.2 min. Elite bard hit it at 9.6."
+],
+[
+2,
+"fights",
+"Kill participation 31%. Elite bard are in 62% of their team's kills."
+]
+],
+"good": [],
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+562
+],
+[
+3,
+753
+],
+[
+4,
+933
+],
+[
+5,
+1079
+],
+[
+6,
+1279
+],
+[
+7,
+1419
+],
+[
+8,
+1620
+],
+[
+9,
+1837
+],
+[
+10,
+2034
+],
+[
+11,
+2252
+],
+[
+12,
+2476
+],
+[
+13,
+2770
+],
+[
+14,
+2944
+],
+[
+15,
+3146
+],
+[
+16,
+3363
+],
+[
+17,
+3553
+],
+[
+18,
+3706
+],
+[
+19,
+3908
+],
+[
+20,
+4090
+],
+[
+21,
+4293
+],
+[
+22,
+4495
+],
+[
+23,
+4890
+],
+[
+24,
+5183
+]
+],
+"x": [
+[
+1,
+40
+],
+[
+2,
+220
+],
+[
+3,
+561
+],
+[
+4,
+782
+],
+[
+5,
+1064
+],
+[
+6,
+1539
+],
+[
+7,
+1654
+],
+[
+8,
+1700
+],
+[
+9,
+2099
+],
+[
+10,
+2203
+],
+[
+11,
+2260
+],
+[
+12,
+2666
+],
+[
+13,
+3014
+],
+[
+14,
+3309
+],
+[
+15,
+3614
+],
+[
+16,
+4543
+],
+[
+17,
+4816
+],
+[
+18,
+4888
+],
+[
+19,
+5095
+],
+[
+20,
+5613
+],
+[
+21,
+6112
+],
+[
+22,
+7420
+],
+[
+23,
+8083
+],
+[
+24,
+8428
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+500,
+500
+],
+[
+2,
+671,
+683,
+882
+],
+[
+3,
+878,
+1042,
+1263
+],
+[
+4,
+1174,
+1364,
+1632
+],
+[
+5,
+1381,
+1582,
+1832
+],
+[
+6,
+1624,
+1797,
+2008
+],
+[
+7,
+1850,
+2118,
+2202
+],
+[
+8,
+2169,
+2308,
+2557
+],
+[
+9,
+2389,
+2642,
+2968
+],
+[
+10,
+2600,
+2892,
+3176
+],
+[
+11,
+2830,
+3183,
+3479
+],
+[
+12,
+3088,
+3415,
+3842
+],
+[
+13,
+3312,
+3921,
+4083
+],
+[
+14,
+3829,
+4308,
+4594
+],
+[
+15,
+4041,
+4548,
+4816
+],
+[
+16,
+4330,
+5016,
+5326
+],
+[
+17,
+4523,
+5253.5,
+5860
+],
+[
+18,
+4983,
+5516.0,
+6136
+],
+[
+19,
+5252,
+5763.0,
+6918
+],
+[
+20,
+5629,
+6096.0,
+7094
+],
+[
+21,
+6051,
+6475.0,
+7351
+],
+[
+22,
+6361,
+6851.0,
+7625
+],
+[
+23,
+6877,
+7169,
+7900
+],
+[
+24,
+7119,
+7418.0,
+8242
+],
+[
+25,
+7307,
+7958.5,
+8528
+],
+[
+26,
+7553,
+8260.5,
+8700
+]
+],
+"x": [
+[
+1,
+40,
+40,
+40
+],
+[
+2,
+342,
+382,
+436
+],
+[
+3,
+661,
+779,
+829
+],
+[
+4,
+867,
+1024,
+1151
+],
+[
+5,
+1043,
+1239,
+1421
+],
+[
+6,
+1309,
+1493,
+1664
+],
+[
+7,
+1527,
+1632,
+1929
+],
+[
+8,
+1784,
+1974,
+2110
+],
+[
+9,
+2180,
+2292,
+2451
+],
+[
+10,
+2369,
+2570,
+2752
+],
+[
+11,
+2646,
+2829,
+2979
+],
+[
+12,
+3007,
+3167,
+3406
+],
+[
+13,
+3215,
+3490,
+4002
+],
+[
+14,
+3491,
+4037,
+4302
+],
+[
+15,
+3890,
+4320,
+4633
+],
+[
+16,
+4615,
+4779,
+4880
+],
+[
+17,
+4880,
+5145.5,
+5524
+],
+[
+18,
+4999,
+5371.5,
+6054
+],
+[
+19,
+5341,
+5774.5,
+6555
+],
+[
+20,
+5898,
+6247.5,
+6731
+],
+[
+21,
+6104,
+6720.5,
+7300
+],
+[
+22,
+6740,
+7080.5,
+8073
+],
+[
+23,
+6851,
+7874,
+8513
+],
+[
+24,
+7047,
+8679.5,
+9343
+],
+[
+25,
+8134,
+8996.0,
+10138
+],
+[
+26,
+8600,
+9517.0,
+10457
+]
+]
+}
+},
+"pivots": [
+{
+"t": 209,
+"kind": "death",
+"what": "You died to Ashe",
+"before": -289,
+"after": -503,
+"delta": -214,
+"say": "3:29: You died to Ashe. You were 289 under the elite Bard gold path, two minutes later 503 under. About 214 gold of tempo went with it."
+},
+{
+"t": 392,
+"kind": "obj",
+"what": "Your team took drake",
+"before": -518,
+"after": -688,
+"delta": -170,
+"say": "6:32: Your team took drake. Gap 518 under before, 688 under after."
+},
+{
+"t": 443,
+"kind": "death",
+"what": "You died to Ashe",
+"before": -699,
+"after": -805,
+"delta": -106,
+"say": "7:23: You died to Ashe. You were 699 under the elite Bard gold path, two minutes later 805 under. The gap held, so it didn't cost much."
+},
+{
+"t": 542,
+"kind": "death",
+"what": "Your team took a grub; You died to Ashe",
+"before": -805,
+"after": -931,
+"delta": -126,
+"say": "9:02: Your team took a grub; You died to Ashe. You were 805 under the elite Bard gold path, two minutes later 931 under. The gap held, so it didn't cost much."
+},
+{
+"t": 673,
+"kind": "lvl",
+"what": "Level 6",
+"before": -931,
+"after": -1151,
+"delta": -220,
+"say": "11:13: Level 6. Gap 931 under before, 1,151 under after."
+},
+{
+"t": 714,
+"kind": "death",
+"what": "Your team took drake; You died to Ashe",
+"before": -931,
+"after": -1364,
+"delta": -433,
+"say": "11:54: Your team took drake; You died to Ashe. You were 931 under the elite Bard gold path, two minutes later 1,364 under. About 433 gold of tempo went with it."
+},
+{
+"t": 775,
+"kind": "assist",
+"what": "You got an assist on Hwei",
+"before": -939,
+"after": -1364,
+"delta": -425,
+"say": "12:55: You got an assist on Hwei. Gap went from 939 under to 1,364 under. Gold-wise it barely moved you."
+},
+{
+"t": 830,
+"kind": "death",
+"what": "You died to Ashe",
+"before": -1151,
+"after": -1402,
+"delta": -251,
+"say": "13:50: You died to Ashe. You were 1,151 under the elite Bard gold path, two minutes later 1,402 under. About 251 gold of tempo went with it."
+},
+{
+"t": 945,
+"kind": "obj",
+"what": "Your team took herald",
+"before": -1402,
+"after": -1700,
+"delta": -298,
+"say": "15:45: Your team took herald. Gap 1,402 under before, 1,700 under after."
+},
+{
+"t": 1035,
+"kind": "death",
+"what": "You died to Hwei",
+"before": -1700,
+"after": -1855,
+"delta": -155,
+"say": "17:15: You died to Hwei. You were 1,700 under the elite Bard gold path, two minutes later 1,855 under. About 155 gold of tempo went with it."
+},
+{
+"t": 1140,
+"kind": "obj",
+"what": "Your team took drake",
+"before": -1855,
+"after": -2182,
+"delta": -327,
+"say": "19:00: Your team took drake. Gap 1,855 under before, 2,182 under after."
+},
+{
+"t": 1243,
+"kind": "death",
+"what": "You died to Vayne; Your team took Atakhan",
+"before": -2006,
+"after": -2279,
+"delta": -273,
+"say": "20:43: You died to Vayne; Your team took Atakhan. You were 2,006 under the elite Bard gold path, two minutes later 2,279 under. About 273 gold of tempo went with it."
+},
+{
+"t": 1319,
+"kind": "lvl",
+"what": "Level 11",
+"before": -2182,
+"after": -2279,
+"delta": -97,
+"say": "21:59: Level 11. Gap 2,182 under before, 2,279 under after."
+},
+{
+"t": 1376,
+"kind": "assist",
+"what": "You got an assist on Kayn; You got an assist on Nami; You got an assist on Ashe; You got an assist on Hwei",
+"before": -2356,
+"after": -2235,
+"delta": 121,
+"say": "22:56: You got an assist on Kayn; You got an assist on Nami; You got an assist on Ashe; You got an assist on Hwei. Gap went from 2,356 under to 2,235 under. Gold-wise it barely moved you."
+}
+],
+"habits": {
+"d15": false,
+"deaths4": false,
+"vision": false,
+"control": false,
+"r_on_time": true,
+"lead15": false,
+"quest": null,
+"kp": false
+},
+"sprig": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"say": "Nov 30, Bard versus Nami, a win, 0/7/5 in 24 minutes. Here's what the numbers say."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "E: 0.38 casts a minute, elite Bard players use it 0.84 a minute (55% less)."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "Vision score 1.19 a minute. Elite bard get 3.17 a minute."
+},
+{
+"t": "#cDeaths",
+"tag": "DEATHS",
+"say": "5 deaths before 15 minutes (at 4, 7, 9, 12, 14 min). Your goal is 2 or fewer."
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Biggest drop: 11:54: Your team took drake; You died to Ashe. You were 931 under the elite Bard gold path, two minutes later 1,364 under. About 433 gold of tempo went with it."
+}
+]
+},
+{
+"id": "NA1_5423846434",
+"ts": 1764387529862,
+"date": "Nov 28",
+"champ": "Bard",
+"opp": "Brand",
+"win": 1,
+"kda": [
+4,
+6,
+11
+],
+"min": 31.1,
+"patch": "25.23",
+"queue": "Ranked solo",
+"skills": {
+"seq": "QWEQQRQWQWRWW",
+"first3": "QWE",
+"max": "QWE",
+"r_late": []
+},
+"casts": {
+"q": 1.06,
+"w": 1.41,
+"e": 0.39,
+"r": 0.13
+},
+"lvl6": 8.5,
+"build": [
+[
+"Boots of Swiftness",
+4.2
+],
+[
+"Wit's End",
+15.7
+],
+[
+"Bloodsong",
+15.7
+],
+[
+"Liandry's Torment",
+28.1
+]
+],
+"quest": 15.7,
+"comp": {
+"champs": [
+"Teemo",
+"Rammus",
+"Aurora",
+"Yunara",
+"Brand"
+],
+"tanky": [
+"Rammus"
+],
+"ap": [
+"Aurora",
+"Brand"
+],
+"healers": [],
+"click_cc": [
+"Rammus"
+]
+},
+"deaths15": [
+10.8,
+13.1,
+14.4
+],
+"vision": {
+"vpm": 0.87,
+"wpm": 0.29,
+"wk": 2,
+"cw": 1,
+"vs": 27
+},
+"kp": 60,
+"at": {
+"10": {
+"gold": 2896,
+"xp": 2712,
+"level": 6,
+"cs": 6
+},
+"15": {
+"gold": 4027,
+"xp": 3906,
+"level": 7,
+"cs": 8
+}
+},
+"bench": {
+"q": 1.74,
+"w": 1.97,
+"e": 0.84,
+"r": 0.26,
+"gold10": 2892,
+"gold15": 4548,
+"cs10": 9,
+"cs15": 14,
+"xp10": 2570,
+"xp15": 4320,
+"lvl6": 9.6,
+"item1": 12.9,
+"item2": 22.0,
+"quest": null,
+"vpm": 3.17,
+"wpm": 1.12,
+"wk": 9,
+"cw": 6,
+"kp": 62.5,
+"d15": 2,
+"n": 17,
+"label": "elite Bard",
+"same": true,
+"max": "QWE",
+"first3": "QWE"
+},
+"lead15": {
+"me": {
+"gold": 4027,
+"kills": 861,
+"assists": 124,
+"farm": 2542,
+"deaths": 3,
+"given": 1064,
+"lost": 285
+},
+"him": {
+"gold": 3905,
+"kills": 638,
+"assists": 0,
+"farm": 2767,
+"deaths": 3,
+"given": 807,
+"lost": 280
+},
+"lead": 122,
+"from": {
+"farm": -225,
+"kills": 223,
+"assists": 124
+}
+},
+"findings": [
+[
+3,
+"casts",
+"E: 0.39 casts a minute, elite Bard players use it 0.84 a minute (54% less)."
+],
+[
+3,
+"casts",
+"R: 0.13 casts a minute, elite Bard players use it 0.26 a minute (50% less)."
+],
+[
+3,
+"vision",
+"Vision score 0.87 a minute. Elite bard get 3.17 a minute."
+],
+[
+3,
+"deaths",
+"3 deaths before 15 minutes (at 11, 13, 14 min). Your goal is 2 or fewer."
+],
+[
+2,
+"casts",
+"Q: 1.06 casts a minute, elite Bard players use it 1.74 a minute (39% less)."
+],
+[
+2,
+"casts",
+"W: 1.41 casts a minute, elite Bard players use it 1.97 a minute (28% less)."
+],
+[
+2,
+"build",
+"First item (Wit's End) done at 15.7 min. Elite bard finish theirs at 12.9."
+],
+[
+1,
+"vision",
+"1 control wards. Elite bard buy about 6."
+]
+],
+"good": [],
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+562
+],
+[
+3,
+763
+],
+[
+4,
+1543
+],
+[
+5,
+1684
+],
+[
+6,
+1904
+],
+[
+7,
+2044
+],
+[
+8,
+2507
+],
+[
+9,
+2704
+],
+[
+10,
+2896
+],
+[
+11,
+3257
+],
+[
+12,
+3453
+],
+[
+13,
+3606
+],
+[
+14,
+3824
+],
+[
+15,
+4027
+],
+[
+16,
+4537
+],
+[
+17,
+4717
+],
+[
+18,
+5012
+],
+[
+19,
+5457
+],
+[
+20,
+5675
+],
+[
+21,
+5877
+],
+[
+22,
+6051
+],
+[
+23,
+6217
+],
+[
+24,
+6369
+],
+[
+25,
+6695
+],
+[
+26,
+6894
+],
+[
+27,
+7293
+],
+[
+28,
+7560
+],
+[
+29,
+7804
+],
+[
+30,
+8095
+],
+[
+31,
+8453
+],
+[
+32,
+8475
+]
+],
+"x": [
+[
+1,
+40
+],
+[
+2,
+240
+],
+[
+3,
+581
+],
+[
+4,
+1180
+],
+[
+5,
+1322
+],
+[
+6,
+1742
+],
+[
+7,
+1931
+],
+[
+8,
+1999
+],
+[
+9,
+2423
+],
+[
+10,
+2712
+],
+[
+11,
+3141
+],
+[
+12,
+3454
+],
+[
+13,
+3799
+],
+[
+14,
+3828
+],
+[
+15,
+3906
+],
+[
+16,
+4365
+],
+[
+17,
+4727
+],
+[
+18,
+5494
+],
+[
+19,
+6133
+],
+[
+20,
+6816
+],
+[
+21,
+7671
+],
+[
+22,
+7747
+],
+[
+23,
+7982
+],
+[
+24,
+8071
+],
+[
+25,
+8260
+],
+[
+26,
+8487
+],
+[
+27,
+9194
+],
+[
+28,
+9461
+],
+[
+29,
+9754
+],
+[
+30,
+10126
+],
+[
+31,
+11055
+],
+[
+32,
+11055
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+500,
+500
+],
+[
+2,
+671,
+683,
+882
+],
+[
+3,
+878,
+1042,
+1263
+],
+[
+4,
+1174,
+1364,
+1632
+],
+[
+5,
+1381,
+1582,
+1832
+],
+[
+6,
+1624,
+1797,
+2008
+],
+[
+7,
+1850,
+2118,
+2202
+],
+[
+8,
+2169,
+2308,
+2557
+],
+[
+9,
+2389,
+2642,
+2968
+],
+[
+10,
+2600,
+2892,
+3176
+],
+[
+11,
+2830,
+3183,
+3479
+],
+[
+12,
+3088,
+3415,
+3842
+],
+[
+13,
+3312,
+3921,
+4083
+],
+[
+14,
+3829,
+4308,
+4594
+],
+[
+15,
+4041,
+4548,
+4816
+],
+[
+16,
+4330,
+5016,
+5326
+],
+[
+17,
+4523,
+5253.5,
+5860
+],
+[
+18,
+4983,
+5516.0,
+6136
+],
+[
+19,
+5252,
+5763.0,
+6918
+],
+[
+20,
+5629,
+6096.0,
+7094
+],
+[
+21,
+6051,
+6475.0,
+7351
+],
+[
+22,
+6361,
+6851.0,
+7625
+],
+[
+23,
+6877,
+7169,
+7900
+],
+[
+24,
+7119,
+7418.0,
+8242
+],
+[
+25,
+7307,
+7958.5,
+8528
+],
+[
+26,
+7553,
+8260.5,
+8700
+]
+],
+"x": [
+[
+1,
+40,
+40,
+40
+],
+[
+2,
+342,
+382,
+436
+],
+[
+3,
+661,
+779,
+829
+],
+[
+4,
+867,
+1024,
+1151
+],
+[
+5,
+1043,
+1239,
+1421
+],
+[
+6,
+1309,
+1493,
+1664
+],
+[
+7,
+1527,
+1632,
+1929
+],
+[
+8,
+1784,
+1974,
+2110
+],
+[
+9,
+2180,
+2292,
+2451
+],
+[
+10,
+2369,
+2570,
+2752
+],
+[
+11,
+2646,
+2829,
+2979
+],
+[
+12,
+3007,
+3167,
+3406
+],
+[
+13,
+3215,
+3490,
+4002
+],
+[
+14,
+3491,
+4037,
+4302
+],
+[
+15,
+3890,
+4320,
+4633
+],
+[
+16,
+4615,
+4779,
+4880
+],
+[
+17,
+4880,
+5145.5,
+5524
+],
+[
+18,
+4999,
+5371.5,
+6054
+],
+[
+19,
+5341,
+5774.5,
+6555
+],
+[
+20,
+5898,
+6247.5,
+6731
+],
+[
+21,
+6104,
+6720.5,
+7300
+],
+[
+22,
+6740,
+7080.5,
+8073
+],
+[
+23,
+6851,
+7874,
+8513
+],
+[
+24,
+7047,
+8679.5,
+9343
+],
+[
+25,
+8134,
+8996.0,
+10138
+],
+[
+26,
+8600,
+9517.0,
+10457
+]
+]
+}
+},
+"pivots": [
+{
+"t": 211,
+"kind": "kill",
+"what": "You got a kill on Brand; You got a kill on Yunara",
+"before": -279,
+"after": 102,
+"delta": 381,
+"say": "3:31: You got a kill on Brand; You got a kill on Yunara. Gap went from 279 under to 102 over. A play that bent the curve up."
+},
+{
+"t": 467,
+"kind": "kill",
+"what": "You got a kill on Yunara",
+"before": -74,
+"after": 62,
+"delta": 136,
+"say": "7:47: You got a kill on Yunara. Gap went from 74 under to 62 over. Gold-wise it barely moved you."
+},
+{
+"t": 507,
+"kind": "lvl",
+"what": "Level 6",
+"before": 199,
+"after": 4,
+"delta": -195,
+"say": "8:27: Level 6. Gap 199 over before, 4 over after."
+},
+{
+"t": 589,
+"kind": "obj",
+"what": "Your team took drake; They took a grub",
+"before": 62,
+"after": 74,
+"delta": 12,
+"say": "9:49: Your team took drake; They took a grub. Gap 62 over before, 74 over after."
+},
+{
+"t": 638,
+"kind": "fight",
+"what": "You got an assist on Brand; You died to Aurora",
+"before": 4,
+"after": 38,
+"delta": 34,
+"say": "10:38: a fight. You got an assist on Brand; You died to Aurora. Gap 4 over before, 38 over after. Even trade."
+},
+{
+"t": 784,
+"kind": "death",
+"what": "You died to Yunara",
+"before": -315,
+"after": -521,
+"delta": -206,
+"say": "13:04: You died to Yunara. You were 315 under the elite Bard gold path, two minutes later 521 under. About 206 gold of tempo went with it."
+},
+{
+"t": 865,
+"kind": "death",
+"what": "You died to Brand",
+"before": -484,
+"after": -479,
+"delta": 5,
+"say": "14:25: You died to Brand. You were 484 under the elite Bard gold path, two minutes later 479 under. The gap held, so it didn't cost much."
+},
+{
+"t": 926,
+"kind": "fight",
+"what": "You died to Brand; You got a kill on Brand; They took herald",
+"before": -521,
+"after": -536,
+"delta": -15,
+"say": "15:26: a fight. You died to Brand; You got a kill on Brand; They took herald. Gap 521 under before, 536 under after. Even trade."
+},
+{
+"t": 942,
+"kind": "item",
+"what": "Wit's End done",
+"before": -521,
+"after": -536,
+"delta": -15,
+"say": "15:42: Wit's End done. Your gold path was 521 under elite Bard when it landed."
+},
+{
+"t": 942,
+"kind": "item",
+"what": "Bloodsong done",
+"before": -521,
+"after": -536,
+"delta": -15,
+"say": "15:42: Bloodsong done. Your gold path was 521 under elite Bard when it landed."
+},
+{
+"t": 1075,
+"kind": "assist",
+"what": "You got an assist on Brand; You got an assist on Yunara; Your team took drake",
+"before": -536,
+"after": -421,
+"delta": 115,
+"say": "17:55: You got an assist on Brand; You got an assist on Yunara; Your team took drake. Gap went from 536 under to 421 under. Gold-wise it barely moved you."
+},
+{
+"t": 1193,
+"kind": "assist",
+"what": "You got an assist on Brand; Your team took Atakhan",
+"before": -306,
+"after": -800,
+"delta": -494,
+"say": "19:53: You got an assist on Brand; Your team took Atakhan. Gap went from 306 under to 800 under. Gold-wise it barely moved you."
+},
+{
+"t": 1229,
+"kind": "lvl",
+"what": "Level 11",
+"before": -421,
+"after": -800,
+"delta": -379,
+"say": "20:29: Level 11. Gap 421 under before, 800 under after."
+},
+{
+"t": 1377,
+"kind": "death",
+"what": "You died to Aurora",
+"before": -800,
+"after": -1049,
+"delta": -249,
+"say": "22:57: You died to Aurora. You were 800 under the elite Bard gold path, two minutes later 1,049 under. About 249 gold of tempo went with it."
+},
+{
+"t": 1507,
+"kind": "obj",
+"what": "Your team took drake",
+"before": -1263.5,
+"after": null,
+"say": "25:07: Your team took drake."
+},
+{
+"t": 1620,
+"kind": "assist",
+"what": "You got an assist on Brand",
+"before": null,
+"after": null,
+"say": "27:00: You got an assist on Brand."
+},
+{
+"t": 1686,
+"kind": "item",
+"what": "Liandry's Torment done",
+"before": null,
+"after": null,
+"say": "28:06: Liandry's Torment done."
+},
+{
+"t": 1770,
+"kind": "assist",
+"what": "You got an assist on Yunara; You got an assist on Brand",
+"before": null,
+"after": null,
+"say": "29:30: You got an assist on Yunara; You got an assist on Brand."
+}
+],
+"habits": {
+"d15": false,
+"deaths4": false,
+"vision": false,
+"control": true,
+"r_on_time": true,
+"lead15": true,
+"quest": null,
+"kp": true
+},
+"sprig": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"say": "Nov 28, Bard versus Brand, a win, 4/6/11 in 31 minutes. Here's what the numbers say."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "E: 0.39 casts a minute, elite Bard players use it 0.84 a minute (54% less)."
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "R: 0.13 casts a minute, elite Bard players use it 0.26 a minute (50% less)."
+},
+{
+"t": "#cVision",
+"tag": "VISION",
+"say": "Vision score 0.87 a minute. Elite bard get 3.17 a minute."
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Biggest drop: 19:53: You got an assist on Brand; Your team took Atakhan. Gap went from 306 under to 800 under. Gold-wise it barely moved you. Biggest gain: 3:31: You got a kill on Brand; You got a kill on Yunara. Gap went from 279 under to 102 over. A play that bent the curve up."
+}
+]
+}
+],
+"bench": {
+"Nautilus": {
+"q": 1.54,
+"w": 1.4,
+"e": 1.08,
+"r": 0.27,
+"vpm": 2.83,
+"wpm": 1.18,
+"wk": 7.0,
+"cw": 9.5,
+"kp": 56.39,
+"gold10": 2763.5,
+"cs10": 15.0,
+"xp10": 2508.0,
+"gold15": 4159.5,
+"cs15": 20.5,
+"xp15": 4040.5,
+"lvl6": 9.65,
+"item1": 13.45,
+"item2": 22.4,
+"d15": 3.0,
+"quest": 14.9,
+"n": 72,
+"same": true,
+"label": "elite Nautilus",
+"max_order": [
+[
+"QWE",
+65
+],
+[
+"EWQ",
+3
+],
+[
+"EQW",
+2
+]
+],
+"first3": [
+[
+"QWE",
+57
+],
+[
+"WQE",
+14
+],
+[
+"QEW",
+1
+]
+]
+},
+"Braum": {
+"q": 2.56,
+"w": 0.95,
+"e": 0.95,
+"r": 0.24,
+"vpm": 2.85,
+"wpm": 1.15,
+"wk": 6.0,
+"cw": 8.0,
+"kp": 57.91,
+"gold10": 2601.5,
+"cs10": 13.5,
+"xp10": 2641.0,
+"gold15": 4082.5,
+"cs15": 19.5,
+"xp15": 4115.0,
+"lvl6": 8.8,
+"item1": 13.25,
+"item2": 24.0,
+"d15": 3.0,
+"quest": 13.4,
+"n": 14,
+"same": true,
+"label": "elite Braum",
+"max_order": [
+[
+"QEW",
+13
+],
+[
+"EQW",
+1
+]
+],
+"first3": [
+[
+"QEW",
+13
+],
+[
+"QWE",
+1
+]
+]
+},
+"Seraphine": {
+"q": 2.92,
+"w": 1.53,
+"e": 2.28,
+"r": 0.24,
+"vpm": 3.07,
+"wpm": 1.32,
+"wk": 9,
+"cw": 8,
+"kp": 65.85,
+"gold10": 2936,
+"cs10": 14,
+"xp10": 2747,
+"gold15": 4566,
+"cs15": 22,
+"xp15": 4381,
+"lvl6": 8.9,
+"item1": 13.0,
+"item2": 21.0,
+"d15": 2,
+"n": 13,
+"same": true,
+"label": "elite Seraphine",
+"max_order": [
+[
+"WEQ",
+4
+],
+[
+"WQE",
+3
+],
+[
+"EWQ",
+3
+]
+],
+"first3": [
+[
+"QEW",
+9
+],
+[
+"EQW",
+3
+],
+[
+"WEQ",
+1
+]
+]
+},
+"Blitzcrank": {
+"q": 1.02,
+"w": 1.24,
+"e": 1.06,
+"r": 0.34,
+"vpm": 2.94,
+"wpm": 1.37,
+"wk": 7,
+"cw": 10,
+"kp": 50.0,
+"gold10": 2679,
+"cs10": 13,
+"xp10": 2431,
+"gold15": 4244,
+"cs15": 18,
+"xp15": 4049,
+"lvl6": 9.4,
+"item1": 13.9,
+"item2": 22.5,
+"d15": 3,
+"quest": 16.9,
+"n": 25,
+"same": true,
+"label": "elite Blitzcrank",
+"max_order": [
+[
+"QEW",
+18
+],
+[
+"QWE",
+6
+],
+[
+"WQE",
+1
+]
+],
+"first3": [
+[
+"QEW",
+25
+]
+]
+},
+"Bard": {
+"q": 1.74,
+"w": 1.97,
+"e": 0.84,
+"r": 0.26,
+"vpm": 3.17,
+"wpm": 1.12,
+"wk": 9,
+"cw": 6,
+"kp": 62.5,
+"gold10": 2892,
+"cs10": 9,
+"xp10": 2570,
+"gold15": 4548,
+"cs15": 14,
+"xp15": 4320,
+"lvl6": 9.6,
+"item1": 12.9,
+"item2": 22.0,
+"d15": 2,
+"n": 17,
+"same": true,
+"label": "elite Bard",
+"max_order": [
+[
+"QWE",
+17
+]
+],
+"first3": [
+[
+"QWE",
+16
+],
+[
+"QEW",
+1
+]
+]
+}
+},
+"note": "Casts are per minute over the whole game. Spell order inside a fight isn't in Riot's data, so it is never judged here. Elite = Master, Grandmaster and Challenger supports."
+}
