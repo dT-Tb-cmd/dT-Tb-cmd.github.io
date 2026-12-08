@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- ============================================================================
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\duo-protocol.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-08 by Shadow (new; the Zyra Hub's "Duo protocol", from Yi's side)
+  What it does: The duo protocol with a Zyra support, top to bottom, written
+                for the Yi. Same numbers as the Zyra Hub's page (439 Yi jungle
+                games: yi_duo.json, yi_support.json). Local only: the menu
+                link only shows on the PC, never on the phone site.
+============================================================================= -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Duo protocol</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yport.css?v=1208a">
+<style>.st{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start}.st .n{font:800 34px/1 var(--disp);color:var(--gold);text-align:center;border:2px solid var(--gold);border-radius:12px;padding:6px 0}
+.st h3{margin:0;font:700 20px var(--disp);letter-spacing:.5px}.st .big{font:700 19px/1.3 "Barlow",sans-serif;color:#fff;margin:4px 0}.st ul{margin:6px 0 0;padding-left:18px;color:#c9d3dd}.st.dont .n{color:var(--stop);border-color:var(--stop)}</style>
+</head><body><div class="wrap">
+<h1>Duo <b>protocol</b></h1><div class="sub">Yi + Zyra, top to bottom, every game. Your side of it. Numbers from 439 Master Yi jungle games, every player.</div>
+<div class="card st"><div class="n">1</div><div><h3>LANE · HER LANE IS YOUR LANE</h3><p class="big">Path toward bot early. Help her win lane.</p><ul><li>When the support is ahead at 15, Yi wins <b id="s1">74%</b>. When not, <b id="s2">50%</b></li><li>With a mage support (Zyra, Brand, Zilean…) Yi wins 63%, the best of any support type</li></ul></div></div>
+<div class="card st"><div class="n">2</div><div><h3>2:00 · READ HER SEED</h3><p class="big">She drops a W seed where your call sheet says their jungler goes next.</p><ul><li>The seed lasts 60 s and watches the 2:00–3:00 window, when he picks his next move</li><li>When she pings it, you know where he is: go there with her, or take the other side of the map</li></ul></div></div>
+<div class="card st"><div class="n">3</div><div><h3>FIGHTS · WAIT FOR THE LOCK</h3><p class="big">Her E, then her R, then you.</p><ul><li>The E root (1–2 s) and the R knock-up (1 s) are free hits for your Q and resets</li><li>With an engage support who wins lane, Yi wins 82%. Her E and R are that engage</li></ul></div></div>
+<div class="card st"><div class="n">4</div><div><h3>OBJECTIVES · FIRST DRAKE</h3><p class="big">Take it together. Her plants hold the pit.</p><ul><li>First drake is in both win conditions, yours and hers</li><li>Your games: 38–15 when you take the first drake</li></ul></div></div>
+<div class="card st"><div class="n">5</div><div><h3>AHEAD AT 15 · END IT</h3><p class="big">Mid outer → mid inner. Be at 2+ towers.</p><ul><li>Yi games with 0 deaths from 15 to 25 when ahead: 100% wins, over by about 23 min</li><li>The loop: she seeds their jungle entrances while you farm their camps → next objective → back to mid</li></ul></div></div>
+<div class="card st dont"><div class="n">!</div><div><h3>DON'T</h3><p class="big">Don't Q in before her E lands. Don't leave her alone when their jungler is missing.</p><ul><li>In one of your games, Wukong caught her alone 4 times. You got him back 3 of them, but she paid the death timer every time</li><li>Fight where her seeds are. Drag the fight away and she loses her plants</li></ul></div></div>
+</div><script>
+fetch('yi_duo.json?t='+Date.now()).then(r=>r.json()).then(D=>{const u=D.roles&&D.roles.UTILITY;if(u){document.getElementById('s1').textContent=u.ahead[1]+'%';document.getElementById('s2').textContent=u.not_ahead[1]+'%'}}).catch(()=>{});
+</script></body></html>

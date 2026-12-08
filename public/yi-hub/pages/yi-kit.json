@@ -1,0 +1,80 @@
+{
+ "patch": "16.23.1",
+ "champ": "Master Yi",
+ "title": "the Wuju Bladesman",
+ "stats": {
+  "hp": 640,
+  "hpperlevel": 105,
+  "mp": 251,
+  "mpperlevel": 42,
+  "movespeed": 355,
+  "armor": 33,
+  "armorperlevel": 5,
+  "spellblock": 32,
+  "spellblockperlevel": 2.05,
+  "attackrange": 175,
+  "hpregen": 7.5,
+  "hpregenperlevel": 0.65,
+  "mpregen": 7.25,
+  "mpregenperlevel": 0.45,
+  "crit": 0,
+  "critperlevel": 0,
+  "attackdamage": 65,
+  "attackdamageperlevel": 0,
+  "attackspeedperlevel": 2.5,
+  "attackspeed": 0.679
+ },
+ "spells": [
+  {
+   "key": "P",
+   "name": "Double Strike",
+   "desc": "Every few consecutive basic attack, Master Yi strikes twice.",
+   "icon": "yi-kit/P.png",
+   "why": "Every 4th attack hits twice. Pre-stack it on a minion before a fight so the double hit lands on the champion, and Navori procs on the second hit (tested)."
+  },
+  {
+   "key": "Q",
+   "name": "Alpha Strike",
+   "desc": "Master Yi teleports across the battlefield with blinding speed, dealing physical damage to multiple units in his path, while simultaneously becoming untargetable. Alpha Strike can critically strike and deals bonus physical damage to monsters. Basic attacks reduce Alpha Strike's cooldown.",
+   "icon": "yi-kit/Q.png",
+   "why": "You are untargetable for the whole dash: it dodges skillshots, most ults and Thornmail/Jax E, and it is not a basic attack. It needs a visible target (no stealth, no Akali shroud).",
+   "cd": "20/19.5/19/18.5/18",
+   "cost": "50/55/60/65/70",
+   "range": "600",
+   "maxrank": 5
+  },
+  {
+   "key": "W",
+   "name": "Meditate",
+   "desc": "Master Yi rejuvenates his body by focus of mind, restoring Health and taking reduced damage for a short time. In addition, Master Yi will gain stacks of Double Strike and pause the remaining duration on Wuju Style and Highlander for each second he channels.",
+   "icon": "yi-kit/W.png",
+   "why": "Meditate channels big damage reduction and heals. Taking it third (Q > E > W) is what almost every elite Yi does: it wins early trades and saves you from burst.",
+   "cd": "10",
+   "cost": "40",
+   "range": "20",
+   "maxrank": 5
+  },
+  {
+   "key": "E",
+   "name": "Wuju Style",
+   "desc": "Grants bonus true damage on basic attacks.",
+   "icon": "yi-kit/E.png",
+   "why": "Bonus true damage on every hit. Your main damage while you auto; keep it up during the reset chain.",
+   "cd": "14",
+   "cost": "0",
+   "range": "20",
+   "maxrank": 5
+  },
+  {
+   "key": "R",
+   "name": "Highlander",
+   "desc": "Master Yi moves with unparalleled agility, temporarily increasing his Move Speed and Attack Speed as well as making him immune to all slowing effects. While active, Champion kills or assists extend Highlander's duration. Passively reduces cooldown for his other abilities on a kill or assist.",
+   "icon": "yi-kit/R.png",
+   "why": "Attack speed, move speed, ghosting and immunity to slows. It does NOT stop stuns, roots, taunts or knockups, so hard CC still stops you mid-chase.",
+   "cd": "85",
+   "cost": "100",
+   "range": "1",
+   "maxrank": 3
+  }
+ ]
+}

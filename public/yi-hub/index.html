@@ -78,9 +78,14 @@ button,input,select{font:inherit;color:inherit}
  <div class="grp">Before the game</div>
  <a class="nv" href="#draft">Draft check</a>
  <a class="nv" href="#call-sheet">Call sheet <em>new</em></a>
+<a class="nv" id="duoLink" href="#duo-protocol" hidden>Duo protocol</a>
  <a class="nv" href="#build-lab">Build Lab <em>16.23</em></a>
  <a class="nv" href="#item-impact">Item impact <em>WPA</em></a>
- <div class="grp">Know the matchup</div>
+ <div class="grp">Know your champion</div>
+<a class="nv" href="#yi-kit">Yi kit <em>16.23</em></a>
+<a class="nv" href="#why-yi">Why Yi</a>
+<a class="nv" href="#onetricks">Elite one-tricks</a>
+<div class="grp">Know the matchup</div>
  <a class="nv" href="#matchup-lab">Jungle Matchup Lab</a>
  <a class="nv" href="#playbooks">Jungler playbooks <em>80</em></a>
  <a class="nv" href="#jg-tracking">JG tracking <em>80</em></a>
@@ -94,10 +99,11 @@ button,input,select{font:inherit;color:inherit}
  <a class="nv" href="#wuju-show">🎙 Wuju's breakdown <em>new</em></a>
  <a class="nv" href="#camera">📷 Camera review <em>new</em></a>
  <a class="nv" href="#game-review">Game review</a>
+<a class="nv" href="#deaths">Death map</a>
  <a class="nv" href="#pathing-review">Pathing review</a>
  <a class="nv" href="#wall">Graffiti wall</a>
  <a class="nv" id="zyLink" href="http://localhost:8812/" target="_blank" rel="noopener" hidden>Zyra Hub ↗</a>
- <script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.getElementById("zyLink").hidden=false</script>
+ <script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.getElementById("zyLink").hidden=false,document.getElementById("duoLink").hidden=false</script>
 </nav>
 
 <main class="main" id="main">
@@ -893,7 +899,7 @@ CDD.addEventListener('mousedown',e=>{e.preventDefault();const o=e.target.closest
 slots();aslots();verdict();
 
 // routing
-const EMB={'shorts':'pages/shorts.html','call-sheet':'pages/scout.html','vision-clock':'pages/vision-clock.html?v=yi','camera':'pages/camera-intelligence.html','wuju-show':'pages/wuju-show.html','highlights':'pages/highlights.html','game-review':'pages/game-review.html','item-impact':'pages/item-impact.html','pathing-review':'pages/pathing-review.html','wall':'pages/wall.html','matchup-lab':'pages/training-suite/matchup.html','playbooks':'pages/playbooks/index.html','jg-tracking':'pages/jg-tracking.html','invade-protocol':'pages/invade-protocol.html','training':'pages/training-suite/index.html','clear-trainer':'pages/training-suite/clear.html','first-clear':'pages/training-suite/firstclear.html','dodge-trainer':'pages/training-suite/dodge.html','build-lab':'pages/items/index.html','items':'pages/items/index.html','mechanics':'pages/hidden-mechanics.html','delta2':'pages/delta2-draft-read.html'};
+const EMB={'shorts':'pages/shorts.html','yi-kit':'pages/yi-kit.html','why-yi':'pages/why-yi.html','onetricks':'pages/onetricks.html','duo-protocol':'pages/duo-protocol.html','call-sheet':'pages/scout.html','vision-clock':'pages/vision-clock.html?v=yi','camera':'pages/camera-intelligence.html','wuju-show':'pages/wuju-show.html','highlights':'pages/highlights.html','game-review':'pages/game-review.html','item-impact':'pages/item-impact.html','pathing-review':'pages/pathing-review.html','wall':'pages/wall.html','matchup-lab':'pages/training-suite/matchup.html','playbooks':'pages/playbooks/index.html','jg-tracking':'pages/jg-tracking.html','invade-protocol':'pages/invade-protocol.html','training':'pages/training-suite/index.html','clear-trainer':'pages/training-suite/clear.html','first-clear':'pages/training-suite/firstclear.html','dodge-trainer':'pages/training-suite/dodge.html','build-lab':'pages/items/index.html','items':'pages/items/index.html','mechanics':'pages/hidden-mechanics.html','delta2':'pages/delta2-draft-read.html'};
 const fr=document.getElementById('frame'),main=document.getElementById('main');
 /* Signature stats: TJ (30 Yi games to Nov 12) vs Plat II Yis (170 games) vs top Yi one-tricks (197 games, 14 players). From farm_check.json (Nov 12). lower=true means smaller is better. */
 {window.SGBASE=[
@@ -952,11 +958,12 @@ const fr=document.getElementById('frame'),main=document.getElementById('main');
  const c=document.getElementById('tmRules');if(c)c.innerHTML=TM.map(t=>`<div><span>${t[0]}</span><b>${t[1]}</b></div>`).join('');}
 function go(){let h=(location.hash||'#profile').slice(1);if(h==='home')h='profile';let r=h,url=EMB[h];
  const m=h.match(/^(playbooks|jg-tracking|build-lab)-([A-Za-z0-9]+)$/);
- if(['clear-trainer','first-clear','dodge-trainer'].includes(h))r='training';if(h==='items'||h==='builds')r='build-lab';if(h==='rules'||h==='jungle-pool'){r='profile';}if(h==='game-plan'||/^game-plan-/.test(h)){r='draft';}if(h==='counter-cards'){h='playbooks';r='playbooks';url=EMB['playbooks'];}if(h==='builds'){url=EMB['build-lab'];}if(m){r=m[1];url=EMB[r]+'#'+m[2];}
+ if(['clear-trainer','first-clear','dodge-trainer'].includes(h))r='training';if(h==='items'||h==='builds')r='build-lab';if(h==='rules'||h==='jungle-pool'){r='profile';}if(h==='deaths'){r='profile';}if(h==='game-plan'||/^game-plan-/.test(h)){r='draft';}if(h==='counter-cards'){h='playbooks';r='playbooks';url=EMB['playbooks'];}if(h==='builds'){url=EMB['build-lab'];}if(m){r=m[1];url=EMB[r]+'#'+m[2];}
  if(!url&&!document.getElementById('v-'+r))r='profile';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));
  document.querySelectorAll('.rail a.nv').forEach(a=>a.getAttribute('href')==='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelector('.rail .brand').classList.toggle('on',r==='profile');
  if(url){if(fr.getAttribute('src')!==url)fr.setAttribute('src',url);fr.style.display='block';main.style.overflow='hidden'}else{fr.style.display='none';main.style.overflow='';main.scrollTop=0}
+ if(h==='deaths')setTimeout(()=>{const d=document.getElementById('dmBox');d&&d.scrollIntoView({block:'start',behavior:'smooth'})},250);
  const cur=document.querySelector('.rail a[aria-current]');if(cur&&innerWidth<=860)cur.scrollIntoView({inline:'center',block:'nearest'})}
 addEventListener('hashchange',go);go();
 }

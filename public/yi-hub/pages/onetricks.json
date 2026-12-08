@@ -1,0 +1,98 @@
+{
+ "n": {
+  "you": 77,
+  "all": 211,
+  "elite": 196
+ },
+ "elite_players": 10,
+ "stats": [
+  {
+   "key": "win",
+   "label": "Win rate",
+   "fmt": "pct",
+   "you": 0.61,
+   "all": 0.512,
+   "elite": 0.587
+  },
+  {
+   "key": "deaths",
+   "label": "Deaths / game",
+   "fmt": "f1",
+   "you": 4.909,
+   "all": 6.924,
+   "elite": 4.832
+  },
+  {
+   "key": "le3",
+   "label": "Games with 3 or fewer deaths",
+   "fmt": "pct",
+   "you": 0.299,
+   "all": 0.137,
+   "elite": 0.357
+  },
+  {
+   "key": "d15",
+   "label": "Deaths before 15:00",
+   "fmt": "f1",
+   "you": 1.649,
+   "all": 2.526,
+   "elite": 2.015
+  },
+  {
+   "key": "fd",
+   "label": "Team takes first drake",
+   "fmt": "pct",
+   "you": 0.584,
+   "all": 0.474,
+   "elite": 0.469
+  },
+  {
+   "key": "kp",
+   "label": "Kill participation",
+   "fmt": "pct",
+   "you": 0.502,
+   "all": 0.46,
+   "elite": 0.565
+  },
+  {
+   "key": "gd10",
+   "label": "Gold vs their jungler at 10",
+   "fmt": "sgn",
+   "you": 217.468,
+   "all": 97.479,
+   "elite": 211.311
+  },
+  {
+   "key": "gd15",
+   "label": "Gold vs their jungler at 15",
+   "fmt": "sgn",
+   "you": 503.935,
+   "all": 179.995,
+   "elite": 469.791
+  },
+  {
+   "key": "cs10",
+   "label": "CS at 10",
+   "fmt": "f0",
+   "you": 71.896,
+   "all": 65.991,
+   "elite": 73.98
+  },
+  {
+   "key": "lvl6",
+   "label": "Level 6 (first minute frame at 6+)",
+   "fmt": "f1",
+   "you": 7.364,
+   "all": 7.564,
+   "elite": 7.107
+  },
+  {
+   "key": "vpm",
+   "label": "Vision score / min",
+   "fmt": "f2",
+   "you": 1.032,
+   "all": 0.907,
+   "elite": 0.975
+  }
+ ]
+}

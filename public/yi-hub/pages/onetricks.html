@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- ============================================================================
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\onetricks.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-08 by Shadow (new; the Zyra Hub's "Elite one-tricks", built for Yi)
+  What it does: TJ's ranked Yi jungle games next to every other Yi jungler in
+                the data and the elite Yi one-tricks, stat by stat, with the
+                gap to the elite column marked.
+  Data:         onetricks.json (Claude outputs\hub_build\port\yi_onetricks.py).
+============================================================================= -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elite one-tricks</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yport.css?v=1208a"></head><body><div class="wrap">
+<h1>Elite <b>one-tricks</b></h1><div class="sub" id="sub">Loading…</div>
+<div class="card"><table id="t"></table><p class="note">Green = you're at or past the elite one-tricks, red = behind them. Averages per game. Level 6 is read from minute frames, so it's rounded up to the next whole minute.</p></div>
+</div><script>
+const LOWER={deaths:1,d15:1,lvl6:1},F={pct:v=>Math.round(v*100)+'%',f1:v=>v.toFixed(1),f0:v=>Math.round(v),f2:v=>v.toFixed(2),sgn:v=>(v>=0?'+':'')+Math.round(v)};
+fetch('onetricks.json?t='+Date.now()).then(r=>r.json()).then(D=>{
+ document.getElementById('sub').textContent=`Your ${D.n.you} ranked Master Yi jungle games, next to ${D.n.all} games from other Yi junglers in the data and ${D.n.elite} games from ${D.elite_players} elite Yi one-tricks.`;
+ document.getElementById('t').innerHTML=`<tr><th>Stat</th><th class="you">You (${D.n.you})</th><th>Yi players (${D.n.all})</th><th>One-tricks (${D.n.elite})</th></tr>`+D.stats.map(s=>{const f=F[s.fmt],y=s.you,e=s.elite,good=y==null||e==null?null:(LOWER[s.key]?y<=e:y>=e);
+  return `<tr><td>${s.label}</td><td class="${good==null?'':good?'up':'dn'}"><b>${y==null?'–':f(y)}</b></td><td>${s.all==null?'–':f(s.all)}</td><td>${e==null?'–':f(e)}</td></tr>`}).join('');
+});
+</script></body></html>

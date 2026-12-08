@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- ============================================================================
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\why-yi.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-08 by Shadow (new; the Zyra Hub's "Why Zyra", built for Yi)
+  What it does: What makes Master Yi win, from 439 Yi jungle games (every
+                player, ranked solo): which lane being ahead lifts Yi most,
+                Yi with each kind of support, Yi against each kind of enemy
+                comp, and the teammates Yi does best with.
+  Data:         yi_duo.json, yi_support.json, yi_vs_comp.json (same folder).
+============================================================================= -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why Yi</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yport.css?v=1208a"></head><body><div class="wrap">
+<h1>Why <b>Yi</b></h1><div class="sub" id="sub">Loading…</div>
+<h2>Which lane carries Yi</h2><div class="card"><table id="roles"></table><p class="note">"Ahead" = that lane has more gold than their opponent at 15:00. Same 439 games.</p></div>
+<h2>Yi with each kind of support</h2><div class="card"><table id="sup"></table><p class="note">Safe floor = the worst-case win rate for that group (lower edge of a 90% range), so small groups can't look better than they are.</p></div>
+<h2>Yi against their comp</h2><div class="card"><table id="comp"></table><p class="note">Number of that kind of champion on the enemy team. Groups under 20 games are greyed out: too small to trust.</p></div>
+<h2>Teammates Yi does best with</h2><div class="card"><table id="mates"></table><p class="note">Lift = Yi's win rate with them minus their own usual win rate. Most of these are under 20 games: treat them as leads, not proof.</p></div>
+</div><script>
+const $=s=>document.querySelector(s),RN={TOP:'Top',MIDDLE:'Mid',BOTTOM:'Bot',UTILITY:'Support'},TN={mage:'Mage (Zyra, Brand, Zilean…)',engage:'Engage (Leona, Rakan…)',enchanter:'Enchanter (Nami, Lulu…)',catcher:'Catcher (Thresh, Pyke…)',other:'Other'};
+const J=u=>fetch(u+'?t='+Date.now()).then(r=>r.json());
+Promise.all([J('yi_duo.json'),J('yi_support.json'),J('yi_vs_comp.json')]).then(([D,S,C])=>{
+ $('#sub').textContent=`${D.yi_games} Master Yi jungle games, every player, ranked solo. Yi won ${D.yi_win}% of them. Here is what moves that number.`;
+ $('#roles').innerHTML='<tr><th>Lane</th><th>Lane ahead at 15</th><th>Lane not ahead</th><th>Swing</th></tr>'+Object.entries(D.roles).map(([r,v])=>`<tr><td>${RN[r]||r}</td><td class="up"><b>${v.ahead[1]}%</b> <small>(${v.ahead[0]})</small></td><td class="dn">${v.not_ahead[1]}% <small>(${v.not_ahead[0]})</small></td><td><b>+${v.ahead[1]-v.not_ahead[1]}</b></td></tr>`).join('');
+ $('#sup').innerHTML='<tr><th>Support type</th><th>Yi wins</th><th>Safe floor</th><th>Support ahead at 15</th><th>Support not ahead</th><th>Games</th></tr>'+Object.entries(S.types).sort((a,b)=>b[1].yi_win-a[1].yi_win).map(([t,v])=>`<tr><td>${TN[t]||t}</td><td><b>${v.yi_win}%</b></td><td>${v.floor}%</td><td class="up">${v.sup_ahead[1]}%</td><td class="dn">${v.sup_not_ahead[1]}%</td><td>${v.n}</td></tr>`).join('');
+ const ks=Object.keys(C).filter(k=>k!=='n');$('#comp').innerHTML='<tr><th>Their team has…</th><th>0</th><th>1</th><th>2</th><th>3+</th></tr>'+ks.map(k=>`<tr><td>${k}</td>${['0','1','2','3+'].map(b=>{const v=C[k][b];return v?`<td style="${v[0]<20?'opacity:.4':''}"><b>${v[1]}%</b> <small>(${v[0]})</small></td>`:'<td>–</td>'}).join('')}</tr>`).join('');
+ $('#mates').innerHTML='<tr><th>Teammate</th><th>Role</th><th>Yi wins</th><th>Their usual</th><th>Lift</th><th>Games</th></tr>'+D.champs.filter(c=>c.n>=8).slice(0,12).map(c=>`<tr><td>${c.champ}</td><td>${RN[c.role]||c.role}</td><td><b>${c.yi_win}%</b></td><td>${c.champ_win}%</td><td class="up">+${c.lift}</td><td>${c.n}</td></tr>`).join('');
+});
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- ============================================================================
+  Project:      digital me > Shadow LoL coach app > Yi Hub
+  File:         yi-hub\pages\yi-kit.html
+  Made by:      Shadow (Claude), for TJ
+  Last edited:  2026-12-08 by Shadow (new; the Zyra Hub's "Zyra kit", built for Yi)
+  What it does: Master Yi's kit on one page: every ability with Riot's own
+                numbers (cooldown, cost, range) and why it matters, plus base
+                stats. Data: yi-kit.json (port\yi_kit.py, from Data Dragon).
+============================================================================= -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yi kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yport.css?v=1208a"></head><body><div class="wrap">
+<h1>Yi <b>kit</b></h1><div class="sub" id="sub">Loading…</div>
+<div id="ab"></div>
+<h2>Base stats</h2><div class="card"><table id="st"></table></div>
+</div><script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('yi-kit.json?t='+Date.now()).then(r=>r.json()).then(K=>{
+ $('#sub').textContent=`${K.champ}, ${K.title}. Numbers from Riot's Data Dragon, patch ${K.patch}. "Why it matters" = Shadow's notes, tested in the Practice Tool.`;
+ $('#ab').innerHTML=K.spells.map(s=>`<div class="card ab"><img src="${s.icon}" alt=""><div><h3>${s.key==='P'?'Passive':s.key} · ${esc(s.name)}${s.cd?`<small>cooldown ${esc(s.cd)} s${s.cost&&s.cost!=='0'?' · cost '+esc(s.cost):''}${s.range&&!/^25000/.test(s.range)?' · range '+esc(s.range):''}</small>`:''}</h3><p class="v">${esc(s.desc)}</p><p class="w"><b>Why it matters:</b> ${esc(s.why)}</p></div></div>`).join('');
+ const S=K.stats,R=[['Health',S.hp,S.hpperlevel],['Armor',S.armor,S.armorperlevel],['Magic resist',S.spellblock,S.spellblockperlevel],['Attack damage',S.attackdamage,S.attackdamageperlevel],['Attack speed',S.attackspeed,S.attackspeedperlevel+'%'],['Move speed',S.movespeed,'–'],['Attack range',S.attackrange,'–']];
+ $('#st').innerHTML='<tr><th>Stat</th><th>Level 1</th><th>Per level</th></tr>'+R.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('');
+});
+</script></body></html>
