@@ -613,6 +613,20 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
    <p class="lwn"><span class="wjq">SPRIG</span> Biggest lever: <b>${esc(best.name.toLowerCase())}</b>. ${esc(F.note)} From these four numbers alone it calls ${Math.round(F.accuracy*100)}% of games right. ${F.zyra_games?'':'None of your games are on Zyra yet, so this is your support play in general.'}</p>`;}
  function go(){if(!location.hash||location.hash==='#profile'){leadWhy();fcast()}}
  addEventListener('load',()=>setTimeout(go,300));addEventListener('hashchange',()=>setTimeout(go,300));})();
+
+/* ---- Death map -> full game review (Shadow, 2026-12-07, ported from the Yi Hub's deathfeed.js):
+   "Game N on <champ>" in the death replay panel gets a "▶ full game review" link that opens
+   Game review on that game. Matched by champion, deaths and win/loss (profile games vs the review list). */
+(function(){
+ function pick(g){const L=[...document.querySelectorAll('.gi')];return L.find(b=>{const t=b.textContent;return t.includes((g.w?'Win':'Loss')+' · '+g.c)&&new RegExp('\\d+/'+g.deaths+'/\\d+').test(t)})}
+ new MutationObserver(()=>{const box=document.getElementById('dmFc');if(!box)return;
+  box.querySelectorAll('small').forEach(sm=>{const m=(sm.textContent||'').match(/^Game (\d+) on/);if(!m||sm.querySelector('.df-gr'))return;
+   const P=window.DMLAST,g=P&&P.rp&&(P.rp.games||[])[+m[1]-1];if(!g||!pick(g))return;
+   const a=document.createElement('a');a.className='df-gr';a.href='#game-review';a.textContent=' · ▶ full game review';
+   a.style.cssText='color:#b8f29a;font-weight:700;text-decoration:none;cursor:pointer';
+   a.onclick=e=>{e.stopPropagation();setTimeout(()=>{const b=pick(g);if(b){b.click();b.scrollIntoView({block:'nearest'})}},250)};
+   sm.appendChild(a)})}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 <script>
 {let POOLC=[['Zyra','Main','#b8f29a','Your main from here on: the mage support your Yi wins most with.']];
