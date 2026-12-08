@@ -214,7 +214,7 @@
   function build() {
     const el = $('ztBuild'); if (!el) return; const g = B[BG], base = g.win;
     const pages = BG === 'elite' ? B.elite_full_pages : [];
-    el.innerHTML = `<h1>Build Lab <small style="font-size:14px;color:#93a79a">patch ${esc(Z.patch)}</small></h1><p class="sub">What Zyra players actually build, from ranked games. Win rate pills compare each choice with that group's average (${base}%): green is better, red is worse. Small counts are shown, not hidden.</p>
+    el.innerHTML = `<h1>What Zyras actually build <small style="font-size:14px;color:#93a79a">patch ${esc(Z.patch)} · ranked games</small></h1><p class="sub">What Zyra players actually build, from ranked games. Win rate pills compare each choice with that group's average (${base}%): green is better, red is worse. Small counts are shown, not hidden.</p>
      <div class="tabs">${['elite', 'plat', 'elo'].map(k => `<button data-g="${k}" class="${k === BG ? 'on' : ''}">${esc(B[k].label)} · ${B[k].n} games</button>`).join('')}<button data-g="mine" class="${BG === 'mine' ? 'on' : ''}">Your builds · ${B.mine.length} games</button></div>
      ${BG === 'mine' ? mine() : `<div class="grid b2">
       <div class="card"><h3>Rune page<small>keystone · main tree · second tree</small></h3>${pages.length ? pages.map(p => `<div class="row rpr"><div class="rp">${p.icons.map((ic, i) => `<img class="${i ? '' : 'ks'}" src="${RI(ic)}" alt="" onerror="this.style.visibility='hidden'">`).join('')}</div><div class="nm"><span>${esc(p.keystone)}<small>${esc(p.minors.join(' · '))} | ${esc(p.secondary.join(' · '))} · ${p.n} games</small></span>${wp(p.win, base)}</div></div>`).join('') + '<p class="znote">Exact full pages from the elite games. Other keystones below.</p>' : ''}

@@ -1,0 +1,156 @@
+<!doctype html>
+<!--
+  Project:      digital me > Shadow LoL coach app > Zyra Hub
+  File:         duo\zyra-hub\buildlab\index.html
+  Made by:      Shadow (Claude), for TJ and WardTaxEvasion
+  Last edited:  2026-12-07 by Shadow (v1: the Yi Hub's Build Lab, Zyra version)
+  What it does: Build Lab for Zyra, laid out like the Yi Hub's: every Summoner's
+                Rift item on patch 16.23 (Riot Data Dragon, items.json) with search,
+                category and stat filters, a "Elite Zyras buy it" filter and sort,
+                each item's full text and build path; Zyra's kit (passive, Q, W, E,
+                R) with the items that change each ability; "Which build?" for
+                common enemy comps; and a Runes tab with every tree and how often
+                elite Zyras take each keystone. Elite numbers come from the hub's
+                own data (parent window ZT, from duo\zyra_tools.py). Which items
+                touch which ability is read from each item's Riot text; anything
+                about plants that the wiki doesn't settle is sent to the
+                Hidden mechanics lab to test.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Lab · Zyra Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b09;--card:#0f1712;--card2:#152019;--line:#22302a;--txt:#e6efe2;--dim:#93a79a;--g:#b8f29a;--t:#5fd6c8;--pk:#f04fc0;--red:#ff6b70;--ok:#3ed492;--gold:#ffd76a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1400px;margin:auto;padding:22px 22px 50px}
+h1{margin:0;font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--g);text-shadow:0 0 18px #b8f29a44}h1 span{color:var(--dim);font-weight:700}
+.sub{color:var(--dim);font-size:13px;margin-top:6px;max-width:980px}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{border:1.5px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:8px 18px;font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.04em;cursor:pointer}
+.tabs button.on{background:var(--g);color:#07110a;border-color:var(--g);box-shadow:0 0 12px #b8f29a55}
+.box{position:relative;border:2px solid #b8f29a55;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--g) 6%,#10151c),#0e1319);box-shadow:0 0 0 1px #b8f29a1f,0 8px 26px #b8f29a14;padding:14px 16px;margin:0 0 16px}
+.box h2{margin:0 0 4px;font:800 22px "Barlow Condensed",sans-serif;color:var(--g);letter-spacing:.03em}.box h2 small{font:500 13px Inter,sans-serif;color:var(--dim);margin-left:6px}
+.rs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rs img{width:34px;height:34px}.rs img.ks{width:46px;height:46px;filter:drop-shadow(0 0 8px #b8f29a66)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;border:1.5px solid var(--k,var(--g));color:var(--k,var(--g));background:color-mix(in srgb,var(--k,var(--g)) 13%,transparent);font:800 12px Inter,sans-serif;white-space:nowrap}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}
+.ab{border:1.5px solid var(--line);border-radius:14px;background:#0b120e;padding:12px;cursor:pointer;transition:.15s}.ab:hover,.ab.on{border-color:var(--g);box-shadow:0 0 14px #b8f29a33}
+.ab .hd{display:flex;align-items:center;gap:10px}.ab .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif;color:#07110a;background:var(--g);box-shadow:0 0 12px #b8f29a55}
+.ab .ic.P{background:#c9a7ff}.ab .ic.Q{background:#5fb3ff}.ab .ic.E{background:#ffb35c}.ab .ic.R{background:var(--pk)}
+.ab b{font:800 18px "Barlow Condensed",sans-serif}.ab .cd{font-size:12px;color:var(--dim)}
+.ab ul{margin:8px 0 4px;padding-left:18px;font-size:13px}.ab li{margin:2px 0}.ab .n{font:700 12.5px Inter;color:var(--g)}
+.src{font:800 10px Inter;letter-spacing:.08em;padding:0 5px;border-radius:4px;margin-right:5px;vertical-align:1px}.src.wiki{background:#1d3324;color:var(--g)}.src.test{background:#3a2a07;color:#ffd166}.src.riot{background:#13263a;color:#8fc8ff}
+.wb{width:100%;border-collapse:separate;border-spacing:0 5px}.wb td{padding:8px 10px;background:#ffffff06}.wb td:first-child{border-radius:10px 0 0 10px;border-left:3px solid var(--g)}.wb td:last-child{border-radius:0 10px 10px 0;text-align:right}
+.wb .bn{font:800 16px "Barlow Condensed",sans-serif;color:var(--g)}.wb small{display:block;color:var(--dim)}
+.btn{border:1.5px solid var(--g);background:transparent;color:var(--g);border-radius:9px;padding:6px 12px;font:800 13px Inter;cursor:pointer}.btn:hover{background:var(--g);color:#07110a}
+.bar{position:sticky;top:0;z-index:4;background:linear-gradient(180deg,#070b09 80%,#070b0900);padding:8px 0 12px;display:flex;flex-direction:column;gap:8px}
+.bar input,.bar select{background:#0b1015;border:1.5px solid #2b4033;border-radius:10px;color:var(--txt);padding:8px 12px;font:600 14px Inter}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chip{border:1.5px solid var(--line);background:var(--card2);color:var(--dim);border-radius:999px;padding:3px 11px;font:700 12.5px Inter;cursor:pointer}
+.chip.on{border-color:var(--g);color:#fff;background:color-mix(in srgb,var(--g) 18%,#0b1016);box-shadow:0 0 8px #b8f29a44}.chip.zy.on{background:var(--g);color:#07110a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.it{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;cursor:pointer}
+.it:hover{border-color:var(--g)}.it.zy{border-color:#b8f29a66;box-shadow:0 0 10px #b8f29a22}.it.hl{border-color:var(--pk);box-shadow:0 0 14px #f04fc066}
+.it img{width:42px;height:42px;border-radius:8px;border:1px solid #2b4033}.it .tx{flex:1;min-width:0}.it .tx b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .tx small{color:var(--dim)}
+.it .ab2{display:flex;gap:3px;margin-top:2px}.it .ab2 i{font:800 10px Inter;font-style:normal;padding:0 5px;border-radius:4px;background:#1d3324;color:var(--g)}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;z-index:20;padding:40px 14px;overflow:auto}.modal.on{display:flex}
+.md{max-width:640px;width:100%;border:2px solid var(--g);border-radius:18px;background:#0e1319;padding:18px;box-shadow:0 0 30px #b8f29a33}
+.md .hd{display:flex;gap:12px;align-items:center}.md .hd img{width:60px;height:60px;border-radius:10px}.md h3{margin:0;font:800 26px "Barlow Condensed",sans-serif}
+.md .st{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.md .st span{background:#152019;border-radius:8px;padding:2px 9px;font-size:13px}
+.md .bt{font-size:13.5px;line-height:1.55}.md .bt b{color:var(--gold)}.md .bt .mag{color:#8fc8ff}
+.md .zn{margin:12px 0;padding:10px 12px;border:1.5px solid var(--g);border-radius:12px;background:#0d1a12;font-size:13.5px}.md .zn li{margin:3px 0}
+.path{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.path img{width:34px;height:34px;border-radius:7px;cursor:pointer;border:1px solid #2b4033}
+.x{margin-left:auto;border:0;background:none;color:var(--dim);font-size:22px;cursor:pointer}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tr{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:12px}.tr h4{margin:0 0 8px;display:flex;align-items:center;gap:8px;font:800 18px "Barlow Condensed",sans-serif}.tr h4 img{width:28px}
+.rn{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #1c2a21}.rn img{width:30px;height:30px;flex:0 0 30px}.rn.ks img{width:40px;height:40px;flex-basis:40px}.rn b{font-size:13.5px}.rn small{display:block;color:var(--dim);font-size:12px}
+.rn.zy{background:#b8f29a0d;border-radius:8px}
+.note{color:var(--dim);font-size:12.5px;margin-top:8px}
+</style></head><body><div class="wrap">
+<h1>Build Lab <span>· patch <span id="ver">16.23</span></span></h1>
+<div class="sub" id="sub">Every Summoner's Rift item and rune on the current patch, read for Zyra. Click any item for its full text and build path.</div>
+<div class="tabs"><button class="on" data-t="items">Items</button><button data-t="runes">Runes</button></div>
+<div id="tItems">
+ <div class="box" id="rbox"></div>
+ <div class="box" id="kitBox"><h2>Zyra · how items work with her kit <small>click an ability to see the items that change it</small></h2><div class="kit" id="kit"></div>
+  <div class="note"><span class="src wiki">WIKI</span> from the LoL Wiki's Zyra page · <span class="src riot">RIOT</span> read from the item's own text · <span class="src test">TEST</span> not settled: it's a card in the Hidden mechanics lab.</div></div>
+ <div class="box" id="wbBox"><h2>Which build? <small>find their team, load the build</small></h2><table class="wb" id="wb"></table>
+  <div class="note">Rows marked <span class="pill" style="--k:var(--ok)">elite data</span> come from the elite Zyra games; the others are standard item answers (what the item does), not win rates.</div></div>
+ <div class="bar"><input id="q" placeholder="Search items (name or effect)…">
+  <div class="row" id="cats"></div><div class="row" id="stats"></div>
+  <div class="row"><span class="chip zy" id="zyOnly">★ Elite Zyras buy it</span><select id="sort"><option value="zy">Sort: elite Zyra picks</option><option value="g">Sort: gold</option><option value="n">Sort: name</option><option value="w">Sort: elite win %</option></select><span class="note" id="cnt" style="margin:0"></span></div></div>
+ <div class="grid" id="grid"></div>
+</div>
+<div id="tRunes" hidden><div class="box"><h2>Runes <small>every tree on this patch · green = keystones elite Zyras take, with games and win %</small></h2><div class="tree" id="trees"></div></div></div>
+</div>
+<div class="modal" id="modal"><div class="md" id="md"></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DD='https://ddragon.leagueoflegends.com/cdn/16.23.1/img/',II=id=>DD+'item/'+id+'.png';
+const RIP=p=>{const f=String(p).split('perk-images_')[1]||'';return 'https://ddragon.leagueoflegends.com/cdn/img/perk-images/'+(/^Styles_\d+_/.test(f)?f.replace(/^Styles_/,'Styles/'):(x=>x.length<=3?x.join('/'):x.slice(0,3).join('/')+'/'+x.slice(3).join('_'))(f.split('_')))};
+const RI=p=>'https://ddragon.leagueoflegends.com/cdn/img/'+p;
+const ZT=(()=>{try{return parent.ZT||null}catch(e){return null}})(),EB=ZT&&ZT.build&&ZT.build.elite;
+const tone=(w,b)=>w==null?'#93a79a':w>=b+5?'var(--g)':w>=b-3?'var(--t)':'var(--red)';
+const KIT=[
+ {k:'P',n:'Garden of Thorns',d:'Seeds drop around you on a timer. Q or E on a seed grows a plant.',f:[['wiki','1–2 seeds every ~13.6 s at level 1, ~9 s at 18; 8 seeds max, 30 s each.'],['wiki','Plants last 8 s and hit for 15–75 (+20% AP).'],['wiki','Only the first plant on a target does full damage; the rest do 50%.'],['wiki','Plants keep the AP they were born with.'],['wiki','+50–100 bonus damage to normal jungle monsters.']]},
+ {k:'Q',n:'Deadly Spines',cd:'',d:'Thorns burst in an area after a short delay. On a seed: Thorn Spitter.',f:[['wiki','60/100/140/180/220 (+65% AP), 0.625 s delay.'],['wiki','A seed it hits grows a Thorn Spitter (ranged plant, 8 s).']]},
+ {k:'W',n:'Rampant Growth',cd:'18/16/14/12/10 s per charge',d:'Plant a seed (2 charges). Seeds give a short flash of vision.',f:[['wiki','2 charges, 850 range, W seeds last 60 s.'],['wiki','Kills refill 35% of a charge; big monsters and champion takedowns 100%.'],['wiki','An enemy who stomps a W seed is revealed for 2 s.']]},
+ {k:'E',n:'Grasping Roots',d:'Vines that root the first enemy hit. On a seed: Vine Lasher.',f:[['wiki','60/95/130/165/200 (+60% AP); root 1–2 s.'],['wiki','Vine Lashers slow 30% for 2 s, stacking to 60%.'],['wiki','Each lash gives 2 Conqueror stacks (1 Electrocute / Phase Rush).']]},
+ {k:'R',n:'Stranglethorns',cd:'110/100/90 s',d:'A thicket that knocks up and powers up plants inside it.',f:[['wiki','Plants inside get +50% health, 25% bigger, and fire 2-shot bursts (75% each).']]}];
+// which items touch which ability, read from the item's Riot text
+function links(it){const t=(it.b||'').replace(/<[^>]+>/g,' '),L=new Set(),N=[];
+ if(/Damaging Abilit|Ability damage|Landing Abilities|with abilities/i.test(t)){['Q','E','R'].forEach(x=>L.add(x));N.push(['riot','Your Q, E and R trigger it.'])}
+ if(/passives/i.test(t)){L.add('P');N.push(['test','Says "abilities or passives": plants are your passive, so they may count. Test it in the lab.'])}
+ else if(L.has('Q')&&/burn|Slow|Echo|explosion/i.test(t)){L.add('P');N.push(['test','Whether plant hits trigger it too isn\'t settled: lab card 15.'])}
+ if(/Ultimate/i.test(t)){L.add('R');N.push(['riot','Works with Stranglethorns (your ultimate).'])}
+ if(/Immobiliz/i.test(t)){L.add('E');N.push(['riot','Grasping Roots is your immobilize, so E sets it off.'])}
+ if(/Slowing or Immobilizing/i.test(t)){L.add('W');N.push(['test','Vine Lasher slows might count as well: test it.'])}
+ if(/magic damage to champions|magic or true damage to champions/i.test(t)){['Q','E','R'].forEach(x=>L.add(x));N.push(['riot','Any magic damage you deal to champions counts.'])}
+ if(/total Ability Power/i.test(t)){['P','Q','E','R'].forEach(x=>L.add(x));N.push(['wiki','More AP for everything; plants keep the AP they spawned with, so buy it before the fight.'])}
+ if(/Critically Strike enemies below/i.test(t)){['Q','E','R'].forEach(x=>L.add(x));N.push(['riot','Your magic damage crits low-health targets.'])}
+ if(/Spellblade|On-Hit/i.test(t)&&!L.size){N.push(['riot','Built around basic attacks: not a Zyra item.'])}
+ return {L:[...L],N};}
+let IT=[],RU=[],CAT='all',STS=new Set(),ZY=false,HL=new Set(),FOC=null;
+const EL={};if(EB)(EB.items||[]).forEach(r=>EL[r.id]=r);
+fetch('items.json').then(r=>r.json()).then(d=>{$('ver').textContent=d.ver.replace(/\.1$/,'');IT=d.items.map(i=>Object.assign(i,{z:links(i),e:EL[i.id]||EL[+i.id]}));
+ $('sub').textContent=`${IT.length} Summoner's Rift items from Riot Data Dragon ${d.ver}${EB?`, next to what ${EB.n} elite Zyra games actually bought`:''}. Click any item for its full text and build path.`;kit();wb();bar();grid();});
+fetch('runes.json').then(r=>r.json()).then(d=>{RU=d;trees()});
+function kit(){$('kit').innerHTML=KIT.map(a=>{const n=IT.filter(i=>i.z.L.includes(a.k)&&['legendary','boots','support'].includes(i.c)).length;
+ return `<div class="ab ${FOC===a.k?'on':''}" data-k="${a.k}"><div class="hd"><span class="ic ${a.k}">${a.k}</span><div><b>${a.n}</b><div class="cd">${a.k==='P'?'Passive':a.cd?'Cooldown '+a.cd:''}</div></div></div><div style="font-size:13px;margin-top:6px">${a.d}</div>
+ <ul>${a.f.map(([s,t])=>`<li><span class="src ${s}">${s.toUpperCase()}</span>${t}</li>`).join('')}</ul><div class="n">${n} items change this →</div></div>`}).join('');
+ $('kit').querySelectorAll('.ab').forEach(e=>e.onclick=()=>{FOC=FOC===e.dataset.k?null:e.dataset.k;kit();grid();$('grid').scrollIntoView({behavior:'smooth',block:'start'})});}
+function wb(){const nm=n=>IT.find(i=>i.n===n),path=EB&&(EB.paths||[]).find(p=>p.k.map(x=>x.name).join()==="Liandry's Torment,Void Staff"),f0=EB&&(EB.first||[])[0];
+ const R=[['Two or more tanks or bruisers',"Liandry's Torment → Void Staff",path?`${path.n} elite games won ${path.win}%`:'% max-health burn + magic pen',["Liandry's Torment",'Void Staff'],!!path],
+  ['Healers or heavy self-heal (Soraka, Aatrox, Vladimir…)','Morellonomicon','Grievous Wounds on your magic damage',['Morellonomicon'],false],
+  ['Burst assassins or dive (Zed, Kha\'Zix, Rengar…)',"Zhonya's Hourglass",'2.5 s stasis to dodge the all-in',["Zhonya's Hourglass"],false],
+  ['Heavy AP with a big pick spell (Morgana Q, Lux E…)',"Banshee's Veil",'Spell shield blocks the next ability',["Banshee's Veil"],false],
+  ['Lots of slow, kitable enemies',"Rylai's Crystal Scepter",'Your Q, E and R slow 30% for 1 s',["Rylai's Crystal Scepter"],false],
+  ['None of the above',f0?f0.k.name:"Liandry's Torment",f0?`${f0.n} of ${EB.n} elite games open it, ${f0.win}% win`:'the default',[f0?f0.k.name:"Liandry's Torment"],!!f0]];
+ $('wb').innerHTML=R.map((r,i)=>`<tr><td>${esc(r[0])}</td><td><span class="bn">${esc(r[1])}</span><small>${esc(r[2])}${r[4]?' <span class="pill" style="--k:var(--ok)">elite data</span>':''}</small></td><td><button class="btn" data-i="${i}">Load build</button></td></tr>`).join('');
+ $('wb').querySelectorAll('button').forEach(b=>b.onclick=()=>{HL=new Set(R[+b.dataset.i][3].map(n=>(nm(n)||{}).id).filter(Boolean));CAT='all';ZY=false;STS.clear();$('q').value='';FOC=null;bar();kit();grid();$('grid').scrollIntoView({behavior:'smooth',block:'start'})});
+ const p0=ZT&&ZT.build&&(ZT.build.elite_full_pages||[])[0];
+ $('rbox').innerHTML=`<h2>Runes <small>the page elite Zyras run most</small></h2>${p0?`<div class="rs">${p0.icons.map((ic,i)=>`<img class="${i?'':'ks'}" src="${RI(ic)}" alt="" onerror="this.style.visibility='hidden'">`).join('')}<div><b>${esc(p0.keystone)}</b> · ${esc(p0.minors.join(' · '))} | ${esc(p0.secondary.join(' · '))}<div class="note" style="margin:2px 0 0">${p0.n} elite games · <span class="pill" style="--k:${tone(p0.win,EB.win)}">${p0.win}% win</span> · the Runes tab has every tree</div></div></div>`:'<div class="note">Open this inside the Zyra Hub to see the elite rune page.</div>'}`;}
+const CATS=[['all','All'],['legendary','Legendary'],['boots','Boots'],['support','Support'],['epic','Epic'],['basic','Basic'],['starter','Starter']];
+const STATS=[['SpellDamage','Ability Power'],['AbilityHaste','Ability Haste'],['Health','Health'],['Mana','Mana'],['MagicPenetration','Magic Pen'],['Armor','Armor'],['SpellBlock','Magic Resist'],['Slow','Slow'],['NonbootsMovement','Move Speed'],['Active','Active']];
+function bar(){$('cats').innerHTML=CATS.map(([k,l])=>`<span class="chip ${CAT===k?'on':''}" data-c="${k}">${l}</span>`).join('');
+ $('stats').innerHTML=STATS.map(([k,l])=>`<span class="chip ${STS.has(k)?'on':''}" data-s="${k}">${l}</span>`).join('')+(HL.size?' <span class="chip on" id="hlx">Loaded build ✕</span>':'')+(FOC?` <span class="chip on" id="fcx">${FOC} items ✕</span>`:'');
+ $('cats').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{CAT=e.dataset.c;bar();grid()});
+ $('stats').querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{STS.has(e.dataset.s)?STS.delete(e.dataset.s):STS.add(e.dataset.s);bar();grid()});
+ if($('hlx'))$('hlx').onclick=()=>{HL.clear();bar();grid()};if($('fcx'))$('fcx').onclick=()=>{FOC=null;kit();bar();grid()};
+ $('zyOnly').classList.toggle('on',ZY);}
+$('zyOnly').onclick=()=>{ZY=!ZY;bar();grid()};$('q').oninput=grid;$('sort').onchange=grid;
+function grid(){if(!IT.length)return;const q=$('q').value.trim().toLowerCase(),so=$('sort').value;
+ let L=IT.filter(i=>(CAT==='all'||i.c===CAT)&&[...STS].every(s=>i.t.includes(s))&&(!ZY||i.e)&&(!q||(i.n+' '+(i.b||'')+' '+(i.p||'')).toLowerCase().includes(q))&&(!FOC||(i.z.L.includes(FOC)&&['legendary','boots','support'].includes(i.c)))&&(!HL.size||HL.has(i.id)));
+ L.sort((a,b)=>so==='g'?b.g-a.g:so==='n'?a.n.localeCompare(b.n):so==='w'?((b.e||{}).win??-1)-((a.e||{}).win??-1):((b.e||{}).n||0)-((a.e||{}).n||0)||b.g-a.g);
+ $('cnt').textContent=L.length+' items';if(FOC)$('stats').querySelector('#fcx')||bar();
+ $('grid').innerHTML=L.map(i=>`<div class="it ${i.e?'zy':''} ${HL.has(i.id)?'hl':''}" data-id="${i.id}"><img src="${II(i.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="tx"><b>${esc(i.n)}</b><small>${i.g.toLocaleString()} g${i.e?` · <span style="color:${tone(i.e.win,EB.win)};font-weight:800">${i.e.n} elite · ${i.e.win}%</span>`:''}</small>${i.z.L.length?`<div class="ab2">${['P','Q','W','E','R'].filter(x=>i.z.L.includes(x)).map(x=>`<i>${x}</i>`).join('')}</div>`:''}</div></div>`).join('')||'<div class="note">No items match.</div>';
+ $('grid').querySelectorAll('.it').forEach(e=>e.onclick=()=>show(e.dataset.id));}
+function show(id){const i=IT.find(x=>x.id===id);if(!i)return;const ic=x=>{const j=IT.find(y=>y.id===x);return j?`<img src="${II(x)}" title="${esc(j.n)} (${j.g} g)" data-id="${x}" onerror="this.style.visibility='hidden'">`:''};
+ $('md').innerHTML=`<div class="hd"><img src="${II(i.id)}" alt=""><div><h3>${esc(i.n)}</h3><div class="note" style="margin:0">${i.g.toLocaleString()} gold · ${esc(i.c)}${i.e?` · <b style="color:var(--g)">${i.e.n} elite Zyra games, ${i.e.win}% win, done at ${i.e.minute} min</b>`:''}</div></div><button class="x" id="mx">✕</button></div>
+ <div class="st">${(i.s||[]).map(s=>`<span>${esc(s[0])} ${esc(s[1])}</span>`).join('')}</div><div class="bt">${i.b||esc(i.p||'')}</div>
+ ${i.z.N.length?`<div class="zn"><b style="color:var(--g)">On Zyra</b><ul>${i.z.N.map(([s,t])=>`<li><span class="src ${s}">${s.toUpperCase()}</span>${esc(t)}</li>`).join('')}</ul></div>`:''}
+ ${(i.f||[]).length?`<div class="note">Built from</div><div class="path">${i.f.map(ic).join('')}</div>`:''}${(i.into||[]).length?`<div class="note">Builds into</div><div class="path">${i.into.map(ic).join('')}</div>`:''}`;
+ $('modal').classList.add('on');$('mx').onclick=()=>$('modal').classList.remove('on');$('md').querySelectorAll('.path img').forEach(e=>e.onclick=()=>show(e.dataset.id));}
+$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('on')};addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('on')});
+function trees(){const KP={};if(EB)(EB.pages||[]).forEach(p=>{const k=KP[p.keystone]=KP[p.keystone]||{n:0,w:0};k.n+=p.n;k.w+=p.win*p.n});
+ $('trees').innerHTML=RU.map(t=>`<div class="tr"><h4><img src="${RIP(t.i)}" alt="" onerror="this.style.visibility='hidden'">${esc(t.n)}</h4>${t.s.map((row,ri)=>row.map(p=>{const k=KP[p.n];return `<div class="rn ${ri?'':'ks'} ${k?'zy':''}"><img src="${RIP(p.i)}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(p.n)}</b>${k?` <span class="pill" style="--k:${tone(Math.round(k.w/k.n),EB.win)}">${k.n} elite · ${Math.round(k.w/k.n)}%</span>`:''}<small>${esc(p.d)}</small></div></div>`}).join('')).join('')}</div>`).join('');}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('tItems').hidden=b.dataset.t!=='items';$('tRunes').hidden=b.dataset.t!=='runes'});
+setInterval(()=>{try{parent.postMessage({zyBlH:document.documentElement.scrollHeight},'*')}catch(e){}},700);
+</script></body></html>
