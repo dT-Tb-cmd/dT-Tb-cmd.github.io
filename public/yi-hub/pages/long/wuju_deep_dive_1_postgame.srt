@@ -1,0 +1,167 @@
+1
+00:00:00,600 --> 00:00:09,000
+This is one game. Thirteen, four, seven on Master Yi. A win. And by the end of this video, you'll know exactly what to fix from it.
+
+2
+00:00:10,920 --> 00:00:22,470
+Welcome to the Wuju Deep Dive. I'm Wuju. Today, the post game section of the hub. Every card, what it measures, how to read it, and what to do with it. Grab a drink. This one goes deep.
+
+3
+00:00:25,870 --> 00:00:37,820
+Game review. Every ranked game you play lands here a few minutes after it ends. The header tells you the matchup. December third, Yi versus Nocturne, thirteen four seven, twenty nine and a half minutes.
+
+4
+00:00:38,070 --> 00:00:50,620
+Everything below gets compared to one group: elite Master Yi one-tricks. One hundred ninety eight of their games, on this patch window. So when I say elite, that's who I mean. Not a guess. Their actual numbers.
+
+5
+00:00:51,420 --> 00:01:01,445
+First, the habit tracker. It takes your last ten games and compares them to the twenty before. A habit becomes locked in when you hit it in nine of the last ten.
+
+6
+00:01:01,695 --> 00:01:19,720
+Three are locked in. R on time at six, eleven, sixteen. Meditate used like elite. And dodging like elite, since December seventh. Two say work on it. One death or fewer before fifteen: zero of your last five. Three deaths or fewer all game: also zero of five. Remember those two. They come back.
+
+7
+00:01:20,520 --> 00:01:33,095
+The findings card is the short version. It only shows what actually crossed a line. This game, one thing. Four deaths. Your own data says you win way more at three or fewer, so four is over the rule.
+
+8
+00:01:33,345 --> 00:01:43,195
+Under it, what went right. You used Highlander more than elite players. R ranked on time. And you dodged more skillshots than elite. That's the good list. Keep it.
+
+9
+00:01:43,995 --> 00:01:55,120
+Skill order. You maxed Q, then E, then W. Same as elite. Elite go Q E W too. Nothing to fix here, and that's worth knowing. Don't change what's already right.
+
+10
+00:01:55,920 --> 00:02:08,245
+Ability use, per minute. This is where it gets interesting. Alpha Strike: you three point one five, elite two point eight. You're pressing Q more than the best Yis. Good. Q is your dodge and your damage.
+
+11
+00:02:08,495 --> 00:02:26,520
+Meditate: two point three seven, elite two point five. Close. Wuju Style: two point three seven, elite two point one. Highlander: point three seven, elite point three. Smite: point six one, elite point six. Read it like this. If you're far under elite on a button, you're leaving value on the table. You're not. This game, your hands were fine.
+
+12
+00:02:27,320 --> 00:02:41,470
+Dodging. The hub watches every enemy skillshot fired at you and checks if it missed because you moved. Three point six two dodges a minute. One hundred seven dodged this game. Fifteen of those were close calls, under half a second.
+
+13
+00:02:41,720 --> 00:02:50,770
+Why it matters: every dodged Varus arrow or Ezreal Q is health you keep for the next fight. This one is locked in. Keep doing what you're doing.
+
+14
+00:02:51,570 --> 00:03:05,295
+Damage sources. Where your damage to champions actually came from. Wuju Style true damage: thirty one percent. Items and runes: thirty percent. Auto attacks: twenty. Alpha Strike: ten. Double Strike: eight.
+
+15
+00:03:05,545 --> 00:03:16,620
+The lesson. Almost a third of your damage is E. True damage. Armor does nothing to it. So against three tanks, E is your best friend. Have it up before every fight, not halfway through.
+
+16
+00:03:17,420 --> 00:03:33,295
+The build card. What you bought and when. Blade of the Ruined King at ten point three minutes. Elite get their first item at nine. So you're about a minute and a bit behind. Rageblade at fifteen point seven, elite second item at fifteen point four. Basically on time.
+
+17
+00:03:33,545 --> 00:03:45,720
+Then the recommendation. The hub reads the enemy comp. Riven, Nocturne, Tahm Kench. Three tanky picks. So it says Last Stand Sustain. Ruined King first. Which is what you did. Good read.
+
+18
+00:03:46,520 --> 00:03:58,895
+Economy at ten and fifteen. At ten minutes: four thousand eighteen gold, elite four thousand two thirty four. Seventy four creeps, elite seventy six. Experience slightly ahead.
+
+19
+00:03:59,145 --> 00:04:13,245
+At fifteen: six thousand eight seventy one, elite six nine twenty one. One hundred thirteen creeps, elite one eighteen. You're within about fifty gold of the best Yis while also getting kills. That's a clean early game on paper.
+
+20
+00:04:14,045 --> 00:04:28,995
+Deaths before fifteen. Two. At ten point three, and eleven point nine. And this is the habit that says work on it. Zero of your last five games had one death or fewer before fifteen. That's the pattern. Hold it in your head for the death map.
+
+21
+00:04:29,795 --> 00:04:39,720
+Win chance. The line is your team's chance to win, minute by minute, built from thousands of games at this rank. Above the middle, you're favored. Below, you're not.
+
+22
+00:04:39,970 --> 00:04:48,170
+Read the slope, not the height. When the line jumps, something you did mattered. When it drops, something went wrong. This game it mostly climbs.
+
+23
+00:04:48,970 --> 00:05:04,145
+Which is why the moments card exists. It picks the three biggest swings and tells you when. Six minutes: plus fourteen percent, a dragon. Thirteen minutes: plus fourteen, a tower. Twenty one: plus fifteen, you killed Nocturne, then Baron.
+
+24
+00:05:04,395 --> 00:05:15,745
+Every moment links to the replay at that second. Watch those three. Ask what set it up. The dragon at six didn't happen by accident. Your pathing put you there. That's the thing to repeat.
+
+25
+00:05:16,545 --> 00:05:32,670
+Counter items. The hub watches what the enemy buys against you. They built five items that counter Yi. Right after your Ruined King, Nocturne bought Plated Steelcaps, at twelve point six minutes. Tahm Kench: Bramble Vest at sixteen and a half, Warden's Mail at twenty one.
+
+26
+00:05:32,920 --> 00:05:45,145
+So when they stack armor, your answer is percent damage and armor pen. Ruined King, and Lord Dominik's. That's not a rule I made up. It's what the card tells you, every game, based on what they actually bought.
+
+27
+00:05:45,945 --> 00:05:56,995
+The lead breakdown. At fifteen you were two hundred twenty eight gold up on Nocturne. Where did it come from? Farm: fifty two. Kills: forty six. Assists: one hundred thirty.
+
+28
+00:05:57,245 --> 00:06:07,420
+Most of your lead was assists. You were helping lanes win. That's jungle done right. A Yi that farms and also shows up for fights. Not just farming in a corner.
+
+29
+00:06:08,220 --> 00:06:22,145
+Scaling path. Your gold curve against elite, and the turning points. One forty six: a kill on Ezreal, zero to two ninety one up. Five twenty two: a kill on Riven, plus an assist. The gap jumps two sixty.
+
+30
+00:06:22,395 --> 00:06:30,920
+Each turning point is a play that bent the curve. Early kills that snowball. Find them in your games and ask, can I set that up again?
+
+31
+00:06:33,920 --> 00:06:42,395
+Now, the death map. This isn't one game. It's every death across ninety three games. One hundred fifty deaths, split by time and place.
+
+32
+00:06:42,645 --> 00:06:53,770
+Your worst window: twelve to fifteen minutes, in your own jungle. Games where you die there, you win eighteen percent. Games you don't: sixty two. Mostly you took the fight and lost it.
+
+33
+00:06:54,370 --> 00:07:10,870
+Second worst: eight to twelve, in the river. Forty four percent versus sixty. There, you got caught. They saw you first. So the rule writes itself. In your jungle before fifteen: count them. Two or more, or behind on levels, back off and farm. In river: ward it or sweep it first.
+
+34
+00:07:11,120 --> 00:07:20,945
+And notice. That lines up with the habit tracker. Deaths before fifteen. Same problem, two different cards. When two cards agree, that's your number one fix.
+
+35
+00:07:21,745 --> 00:07:33,670
+Pathing review. This compares your route to elite at three, five, eight and ten minutes. At three minutes you had twenty jungle creeps. Elite: twenty four. So your first clear is a little slow.
+
+36
+00:07:33,920 --> 00:07:47,995
+And your first lane visit came at six point eight minutes. Elite show up at four. That's nearly three minutes later. The ward timer calls, when should you sweep, hit sixty nine percent. So the timing reads are good. The route is what to tighten.
+
+37
+00:07:48,795 --> 00:08:03,295
+Camera review. This one grades how you use your screen. Where you look, how often you check the map. The pipeline is built. But it won't give you a grade until it has full game recordings to compare. No fake numbers. When it has the data, it'll grade.
+
+38
+00:08:04,095 --> 00:08:16,745
+Last card. Elite one-tricks. Seventy seven of your games, side by side with the best Yis. Win rate: sixty one, elite fifty nine. You're ahead. Deaths: four point nine, elite four point eight. Even.
+
+39
+00:08:16,995 --> 00:08:31,445
+First drake: you get it fifty eight percent of the time, elite forty seven. You're ahead there too. Kill participation: fifty, elite fifty six. That one's behind. And three deaths or fewer: thirty percent of your games, elite thirty six.
+
+40
+00:08:32,345 --> 00:08:46,695
+So what does the whole section say? Your hands are elite. Your objectives are elite. Your early economy is elite. The gap is deaths before fifteen, especially in your own jungle at twelve to fifteen. Fix that one thing, and the win rate goes up.
+
+41
+00:08:47,895 --> 00:08:56,120
+That's post game. Play your game. Open the review. Read the findings. Watch the three moments. Then check the death map once a week.
+
+42
+00:08:56,370 --> 00:09:00,745
+Next deep dive: coaching. Subscribe so you don't miss it. Wuju out.
