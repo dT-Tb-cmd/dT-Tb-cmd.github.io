@@ -1,5 +1,5 @@
 {
-"built": "2026-12-07 19:40",
+"built": "2026-12-07 21:20",
 "games": [
 {
 "id": "NA1_5682495604",
@@ -156,12 +156,12 @@
 [
 3,
 "vision",
-"Vision score 1.18 a minute. Elite nautilus get 2.83 a minute."
+"Vision score 1.18 a minute. Elite Nautilus get 2.83 a minute."
 ],
 [
 2,
 "vision",
-"No control ward this game. Elite nautilus buy about 10 a game."
+"No control ward this game. Elite Nautilus buy about 10 a game."
 ],
 [
 2,
@@ -1156,12 +1156,12 @@
 {
 "t": "#cVision",
 "tag": "VISION",
-"say": "Vision score 1.18 a minute. Elite nautilus get 2.83 a minute."
+"say": "Vision score 1.18 a minute. Elite Nautilus get 2.83 a minute."
 },
 {
 "t": "#cVision",
 "tag": "VISION",
-"say": "No control ward this game. Elite nautilus buy about 10 a game."
+"say": "No control ward this game. Elite Nautilus buy about 10 a game."
 },
 {
 "t": "#cDeaths",
@@ -1337,7 +1337,7 @@
 [
 3,
 "vision",
-"Vision score 0.96 a minute. Elite braum get 2.85 a minute."
+"Vision score 0.96 a minute. Elite Braum get 2.85 a minute."
 ],
 [
 2,
@@ -1352,7 +1352,7 @@
 [
 2,
 "vision",
-"No control ward this game. Elite braum buy about 8 a game."
+"No control ward this game. Elite Braum buy about 8 a game."
 ],
 [
 2,
@@ -1362,7 +1362,7 @@
 [
 2,
 "fights",
-"Kill participation 33%. Elite braum are in 58% of their team's kills."
+"Kill participation 33%. Elite Braum are in 58% of their team's kills."
 ]
 ],
 "good": [
@@ -2153,7 +2153,7 @@
 {
 "t": "#cVision",
 "tag": "VISION",
-"say": "Vision score 0.96 a minute. Elite braum get 2.85 a minute."
+"say": "Vision score 0.96 a minute. Elite Braum get 2.85 a minute."
 },
 {
 "t": "#cScale",
@@ -2323,7 +2323,7 @@
 [
 3,
 "vision",
-"Vision score 0.65 a minute. Elite seraphine get 3.07 a minute."
+"Vision score 0.65 a minute. Elite Seraphine get 3.07 a minute."
 ],
 [
 2,
@@ -2333,7 +2333,7 @@
 [
 2,
 "vision",
-"No control ward this game. Elite seraphine buy about 8 a game."
+"No control ward this game. Elite Seraphine buy about 8 a game."
 ],
 [
 2,
@@ -2343,12 +2343,12 @@
 [
 2,
 "build",
-"First item (Blackfire Torch) done at 15.6 min. Elite seraphine finish theirs at 13.0."
+"First item (Blackfire Torch) done at 15.6 min. Elite Seraphine finish theirs at 13.0."
 ],
 [
 2,
 "fights",
-"Kill participation 38%. Elite seraphine are in 66% of their team's kills."
+"Kill participation 38%. Elite Seraphine are in 66% of their team's kills."
 ]
 ],
 "good": [],
@@ -3109,7 +3109,7 @@
 [
 3,
 "vision",
-"Vision score 0.74 a minute. Elite seraphine get 3.07 a minute."
+"Vision score 0.74 a minute. Elite Seraphine get 3.07 a minute."
 ],
 [
 2,
@@ -3119,12 +3119,12 @@
 [
 2,
 "vision",
-"No control ward this game. Elite seraphine buy about 8 a game."
+"No control ward this game. Elite Seraphine buy about 8 a game."
 ],
 [
 2,
 "fights",
-"Kill participation 43%. Elite seraphine are in 66% of their team's kills."
+"Kill participation 43%. Elite Seraphine are in 66% of their team's kills."
 ]
 ],
 "good": [
@@ -3974,7 +3974,7 @@
 [
 2,
 "vision",
-"Vision score 2.04 a minute. Elite blitzcrank get 2.94 a minute."
+"Vision score 2.04 a minute. Elite Blitzcrank get 2.94 a minute."
 ],
 [
 2,
@@ -3984,12 +3984,12 @@
 [
 2,
 "fights",
-"Kill participation 34%. Elite blitzcrank are in 50% of their team's kills."
+"Kill participation 34%. Elite Blitzcrank are in 50% of their team's kills."
 ],
 [
 1,
 "vision",
-"2 control wards. Elite blitzcrank buy about 10."
+"2 control wards. Elite Blitzcrank buy about 10."
 ]
 ],
 "good": [
@@ -4971,7 +4971,7 @@
 {
 "t": "#cVision",
 "tag": "VISION",
-"say": "Vision score 2.04 a minute. Elite blitzcrank get 2.94 a minute."
+"say": "Vision score 2.04 a minute. Elite Blitzcrank get 2.94 a minute."
 },
 {
 "t": "#cScale",
@@ -5132,7 +5132,7 @@
 [
 3,
 "vision",
-"Vision score 1.19 a minute. Elite bard get 3.17 a minute."
+"Vision score 1.19 a minute. Elite Bard get 3.17 a minute."
 ],
 [
 3,
@@ -5147,7 +5147,7 @@
 [
 2,
 "vision",
-"No control ward this game. Elite bard buy about 6 a game."
+"No control ward this game. Elite Bard buy about 6 a game."
 ],
 [
 2,
@@ -5157,12 +5157,12 @@
 [
 2,
 "tempo",
-"Level 6 at 11.2 min. Elite bard hit it at 9.6."
+"Level 6 at 11.2 min. Elite Bard hit it at 9.6."
 ],
 [
 2,
 "fights",
-"Kill participation 31%. Elite bard are in 62% of their team's kills."
+"Kill participation 31%. Elite Bard are in 62% of their team's kills."
 ]
 ],
 "good": [],
@@ -5836,7 +5836,7 @@
 {
 "t": "#cVision",
 "tag": "VISION",
-"say": "Vision score 1.19 a minute. Elite bard get 3.17 a minute."
+"say": "Vision score 1.19 a minute. Elite Bard get 3.17 a minute."
 },
 {
 "t": "#cDeaths",
@@ -6011,7 +6011,7 @@
 [
 3,
 "vision",
-"Vision score 0.87 a minute. Elite bard get 3.17 a minute."
+"Vision score 0.87 a minute. Elite Bard get 3.17 a minute."
 ],
 [
 3,
@@ -6031,12 +6031,12 @@
 [
 2,
 "build",
-"First item (Wit's End) done at 15.7 min. Elite bard finish theirs at 12.9."
+"First item (Wit's End) done at 15.7 min. Elite Bard finish theirs at 12.9."
 ],
 [
 1,
 "vision",
-"1 control wards. Elite bard buy about 6."
+"1 control wards. Elite Bard buy about 6."
 ]
 ],
 "good": [],
@@ -6811,7 +6811,7 @@
 {
 "t": "#cVision",
 "tag": "VISION",
-"say": "Vision score 0.87 a minute. Elite bard get 3.17 a minute."
+"say": "Vision score 0.87 a minute. Elite Bard get 3.17 a minute."
 },
 {
 "t": "#cScale",

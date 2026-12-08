@@ -3,7 +3,7 @@
   Project:      digital me > Shadow LoL coach app > Zyra Hub
   File:         duo\zyra-hub\review\game-review.html
   Made by:      Shadow (Claude), for TJ
-  Last edited:  2026-12-07 by Shadow (v1: the Yi Hub's Game review, support version)
+  Last edited:  2026-12-07 by Shadow (+ gr-style.js: profile card look) | (v1: the Yi Hub's Game review, support version)
   What it does: Game review for WardTaxEvasion's support games, laid out like the
                 Yi Hub's: habits (last 10 vs the 20 before), pick a game, win-chance
                 line with the end-of-review marker, the 3 biggest swings (micro /
@@ -262,4 +262,5 @@ function spEnd(){SP=null;const b=$('spBox');if(b)b.classList.remove('on');docume
 // tell the hub how tall this page is (the hub shows it in a frame)
 setInterval(()=>{try{parent.postMessage({zyGrH:document.documentElement.scrollHeight},'*')}catch(e){}},700);
 </script>
+<script src="gr-style.js?v=1207a"></script>
 </body></html>
