@@ -1,0 +1,139 @@
+1
+00:00:00,600 --> 00:00:11,950
+This is one game of yours, where you went thirteen and four on Master Yi, and won. By the end of this video, you'll know exactly what won it, what almost lost it, and what to fix next game.
+
+2
+00:00:12,850 --> 00:00:22,425
+Welcome to the Wuju Deep Dive. I'm Wuju. Today: the post game review, card by card. And we start where every game really starts. Champ select.
+
+3
+00:00:25,825 --> 00:00:37,025
+You're on red side, top right of the map. Singed top, you in the jungle, Ekko mid, Jhin and Shen bot. Across from you: Riven, Nocturne, Ezreal, Varus, and Tahm Kench.
+
+4
+00:00:37,725 --> 00:00:50,275
+Read their team like a coach would. Riven, Nocturne, Tahm Kench. Three tanky picks. That's why the draft check called Last Stand Sustain: Ruined King first, because percent health damage eats tanks.
+
+5
+00:00:51,075 --> 00:01:06,925
+Your runes: Lethal Tempo, which did eight hundred seventy bonus damage this game. Triumph, twelve hundred sixty health back and four hundred bonus gold. And Coup de Grace, over eighteen hundred bonus damage on low health targets. Those numbers come straight from Riot.
+
+6
+00:01:07,725 --> 00:01:26,150
+Now the most important part of champ select. Who is their jungler, and what does he want? Nocturne. From his games in your lab: he starts on his blue buff side more than half the time. At six minutes he's on the dragon side seventy three percent of the time. He's strong at level six. So the plan writes itself. Start away from him, take the objective on the other side, and play safe after his six.
+
+7
+00:01:29,250 --> 00:01:41,450
+The game starts at fifty percent. This line is your team's chance to win, minute by minute. Green dots are the swings that won it. Red dots are the ones that hurt. Let's call them like a caster.
+
+8
+00:01:42,150 --> 00:01:56,425
+Minute six. Bot river. Ekko picks off Nocturne. Shen takes down Ezreal. Varus tries to hang on, and Ekko finishes him, with you right there for the assist. Three down, none of yours, and your team walks onto the dragon. Plus fourteen.
+
+9
+00:01:57,125 --> 00:02:12,425
+Then minute seven. Nocturne catches your Singed top. Varus catches Jhin bot. Two of yours, picked off alone, one at a time. Minus ten. The fix isn't mechanics. After a win, group and reset together. Ping retreat when you see someone walking off alone.
+
+10
+00:02:13,125 --> 00:02:28,775
+Minutes seventeen and eighteen. Same story, twice. You smite the dragon, and then Shen, Jhin, and Ekko all die one by one, in their jungle and the river. Seven, then nine percent, gone. Winning a fight and then handing kills back is how a lead disappears.
+
+11
+00:02:29,475 --> 00:02:42,950
+And minute twenty one. Shen finishes Ezreal. You take down Varus. You take down Tahm Kench. Alpha Strike, and Nocturne is gone. You smite the Baron. Four of theirs, none of yours. Plus fifteen, and the game is basically over.
+
+12
+00:02:43,750 --> 00:02:53,950
+Objectives, and the playbook. You smited ten of the eleven objectives in this game. That's jungle done right. Grubs, dragons, Herald, two Barons and Elder.
+
+13
+00:02:54,650 --> 00:03:11,125
+The playbook check. Opening: off plan. At two minutes you were on your red buff side, and Nocturne was on his blue buff side, the same half of the map. The playbook says start away from him. Objective swap at six minutes: on plan. Your team took the dragon, then you took all three grubs.
+
+14
+00:03:11,925 --> 00:03:20,000
+Habits. Each one climbs four steps. Untrained, learning, building, habit. You need nine of your last ten games to call it a habit.
+
+15
+00:03:20,250 --> 00:03:36,625
+R on time, your W, and dodging: all habits now. One death or fewer before fifteen: still learning, five of ten. And three deaths or fewer all game: learning, four of ten. This game you died four times, twice before fifteen. That's the habit we're building next.
+
+16
+00:03:39,625 --> 00:03:45,125
+Your hands. Skill order: Q, then E, then W. Same as the Master plus Yi mains.
+
+17
+00:03:47,035 --> 00:04:02,610
+Your buttons, per minute. Alpha Strike: three point one five, the best Yi mains are at two point eight. Your W: two point three seven, they're at two point five. Your W resets your auto attack, and one extra auto can decide a fight. You're right in their range. Keep it there.
+
+18
+00:04:03,310 --> 00:04:13,710
+Now Highlander. Pressing R more than the best Yis only matters if it gets you something. So I read the replay. Every time your ult went on cooldown, I checked what happened next.
+
+19
+00:04:13,960 --> 00:04:29,260
+Eight of your eleven ultimates led to a kill or an assist within twelve seconds. At twenty seven thirty seven, one R turned into three takedowns. Three Rs got nothing. That's a good ratio. The three empty ones are where to look in the replay.
+
+20
+00:04:29,860 --> 00:04:43,760
+Your deaths, and which ults got you. Eleven fifty six: Varus R hit you. Fifteen thirty three: Riven's R hit you. Both are skillshots. Alpha Strike makes you untargetable, so you can Q right through them. Watch for the cast, then Q.
+
+21
+00:04:44,560 --> 00:04:53,485
+Dodging. One hundred seven skillshots dodged this game, fifteen of them close calls. This is a habit now. You're training yourself to make them miss.
+
+22
+00:04:54,185 --> 00:05:06,385
+Damage sources. Almost a third of your damage was Wuju Style. True damage. Armor does nothing to it. Then items and runes, then autos. Against three tanks, have E up before every fight.
+
+23
+00:05:07,085 --> 00:05:20,660
+And the runes, by Riot's own numbers. Coup de Grace, eighteen hundred. Lethal Tempo, eight seventy. Triumph healed you twelve hundred sixty. Items don't get a number, because Riot doesn't split damage by item.
+
+24
+00:05:23,660 --> 00:05:35,410
+Items. Every trip back. Your first back at three nineteen: Vampiric Scepter, Dagger, and a control ward. The Master plus Yi mains go around three thirty and mostly buy a Long Sword.
+
+25
+00:05:35,660 --> 00:05:53,285
+Here's the money lesson. At nine minutes you had fourteen hundred gold sitting in your pocket. A Recurve Bow was already affordable. And at twenty one you had thirty four hundred, enough for the whole Kraken Slayer. You were busy taking Baron, so that one's fine. But gold in your pocket does nothing. Spend it to push the lead.
+
+26
+00:05:53,985 --> 00:06:13,610
+The back and forth. You finish Ruined King at ten, and the next big swing, plus fourteen at thirteen minutes, comes right after. Two minutes after your Ruined King, Nocturne answers with Plated Steelcaps. Then Tahm Kench buys Bramble Vest, Warden's Mail, and Frozen Heart. They're stacking armor and attack speed slows against you. Lord Dominik's or Black Cleaver is the reply to that.
+
+27
+00:06:14,310 --> 00:06:30,760
+Full build check. You went Ruined King, Rageblade, Kraken, Steelcaps, Death's Dance. The draft call wanted Gluttonous Greaves, Navori, and Endless Hunger in there too. And when you're full build in a long game, a quarter of the Master plus Yi mains sell their boots for a sixth item.
+
+28
+00:06:33,760 --> 00:06:47,560
+Scaling. This is your gold, minute by minute, against Yi junglers at every rank. At ten minutes you're ahead of Bronze and Plat two Yis, and just behind the Master plus Yi mains. At fifteen, your experience is ahead of all of them.
+
+29
+00:06:48,260 --> 00:07:00,560
+Your lead at fifteen was two hundred twenty eight gold on Nocturne. Most of it came from assists. That's what decides whether you just scale into the win, or speed it up with good plays and good habits.
+
+30
+00:07:03,560 --> 00:07:16,585
+Now the big picture. The death map isn't one game. It's every death across ninety three of your games, split by time and place. Lay them all on top of each other, and patterns show up that one game can't show you.
+
+31
+00:07:16,835 --> 00:07:31,960
+Your worst window: twelve to fifteen minutes, in your own jungle. Games where you die there, you win eighteen percent. Games you don't: sixty two. Mostly, you took a fight and lost it. That lines up with the habit tracker. When two cards agree, that's your number one fix.
+
+32
+00:07:32,660 --> 00:07:47,735
+Pathing review. Your route against the Master plus Yi mains. At three minutes you had twenty jungle creeps, they have twenty four. Your first lane visit came at six point eight minutes. They show up at four. The timing reads are good. The route is what to tighten.
+
+33
+00:07:48,435 --> 00:08:04,160
+Last card. Seventy seven of your games next to the best Yi mains. Win rate: sixty one percent, theirs fifty nine. First drake: fifty eight, theirs forty seven. You're ahead on both. Three deaths or fewer: thirty percent of your games, theirs thirty six. That's the gap.
+
+34
+00:08:05,060 --> 00:08:18,710
+So here's the verdict. Your hands are at their level. Your objectives are at their level. Your early gold is close. The thing to fix is deaths before fifteen, and getting picked off after a win. Group up, ping, and spend your gold.
+
+35
+00:08:19,910 --> 00:08:24,285
+Next deep dive: coaching. Subscribe so you don't miss it. Wuju out.

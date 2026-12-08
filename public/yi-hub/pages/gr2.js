@@ -148,7 +148,7 @@
       <div class="n">"Left" = gold still unspent right after you shopped (worked out from Riot's minute snapshots, so it's close, not exact).</div></div>`;
   }
   const ARMOR = /Steelcaps|Bramble|Thornmail|Randuin|Frozen Heart|Warden|Dead Man|Iceborn|Sunfire|Jak'Sho|Fimbulwinter/i;
-  const PEN = /Ruined King|Dominik|Black Cleaver|Serylda|Terminus|Mortal Reminder|Kraken/i;
+  const PEN = /Ruined King|Dominik|Black Cleaver|Serylda|Terminus|Mortal Reminder/i;
   function tradeCard(g, D) {
     const yours = g.build.map(([n, t]) => ({ t, side: 'me', n })), theirs = (g.counters || []).map(([c, n, t, why]) => ({ t, side: 'them', n: `${c}: ${n}`, why, armor: ARMOR.test(n) }));
     const all = [...yours, ...theirs].sort((a, b) => a.t - b.t);

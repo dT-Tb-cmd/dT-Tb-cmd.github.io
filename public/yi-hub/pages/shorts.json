@@ -36,12 +36,12 @@
    "kind": "long",
    "cat": "deepdive",
    "title": "Wuju Deep Dive #1: Every Post-Game Stat, Explained (Master Yi Jungle)",
-   "file": "long/wuju_deep_dive_1_postgame.mp4",
-   "upload": "../local_clips/upload/wuju_deep_dive_1_postgame.mp4",
-   "poster": "long/wuju_deep_dive_1_postgame.jpg",
-   "length": "9:02",
+   "file": "long/wuju_deep_dive_1_postgame_v2.mp4",
+   "upload": "../local_clips/upload/wuju_deep_dive_1_postgame_v2.mp4",
+   "poster": "long/wuju_deep_dive_1_postgame_v2.jpg",
+   "length": "8:25",
    "voice": "Kokoro stand-in (swap to Wuju Master when ElevenLabs credits are back)",
-   "desc": "Wuju walks through every post-game card in the Yi Hub with one real game (Yi vs Nocturne, 13/4/7): what each card measures, how to read it, and what to do with it. Compared against 198 games from elite Master Yi one-tricks.\n\n0:00 Intro\n0:25 Header + habit tracker\n1:20 Findings\n1:43 Skill order + ability use\n2:26 Dodging\n2:51 Damage sources\n3:17 Build\n3:46 Gold, CS, XP at 10 and 15\n4:29 Win chance + 3 moments\n5:16 Counter items\n5:45 Where your lead came from\n6:07 Scaling path\n6:33 Death map\n7:21 Pathing review\n7:48 Camera review\n8:03 Elite one-tricks\n8:32 The verdict\n\nSubtitles: turn on CC.\n#leagueoflegends #masteryi #jungle #coaching",
+   "desc": "Wuju walks through every post-game card in the Yi Hub, starting from champ select, with one real game (Yi vs Nocturne, 13/4/7): what each card measures, how to read it, what to do with it. Includes a replay check of every ultimate. Compared against Bronze, Plat II and Master+ Yi junglers.\n\n0:00 Intro\n0:23 Champ select\n1:26 Win chance + the swings\n2:43 Objectives + playbook\n3:11 Habits\n3:37 Your hands + replay check\n4:53 Damage + runes\n5:21 Items: backs, gold, back-and-forth\n6:31 Scaling vs every rank\n7:01 The big picture\n8:04 The verdict\n\nSubtitles: turn on CC.\n#leagueoflegends #masteryi #jungle #coaching",
    "tags": [
     "league of legends",
     "master yi",
@@ -52,10 +52,10 @@
     "league stats",
     "wuju"
    ],
-   "captions": "long/wuju_deep_dive_1_postgame.srt",
-   "captions_vtt": "long/wuju_deep_dive_1_postgame.vtt",
+   "captions": "long/wuju_deep_dive_1_postgame_v2.srt",
+   "captions_vtt": "long/wuju_deep_dive_1_postgame_v2.vtt",
    "status": "ready",
-   "note": "Deep Dive series, ep 1 of 6 (next: Coaching). Upload only after TJ says go."
+   "note": "Deep Dive series, ep 1 of 6, v2 (starts at champ select). Upload only after TJ says go."
   },
   {
    "id": "wuju_ep1",
