@@ -1,6 +1,1281 @@
 {
-"built": "2026-12-08 20:51",
+"built": "2026-12-09 07:57",
 "games": [
+{
+"id": "NA1_5694977520",
+"ts": 1796781620638,
+"date": "Dec 08",
+"champ": "Master Yi",
+"opp": "Jarvan IV",
+"win": 0,
+"kda": [
+10,
+10,
+2
+],
+"min": 30.0,
+"patch": "26.23",
+"skills": {
+"seq": "QEWQQRQEQEREEWW",
+"first3": "QEW",
+"max": "QEW",
+"r_late": []
+},
+"casts": {
+"q": 2.2,
+"w": 1.84,
+"e": 1.87,
+"r": 0.43,
+"smite": 0.47
+},
+"lvl6": 7.7,
+"build": [
+[
+"Kraken Slayer",
+11.7
+],
+[
+"Berserker's Greaves",
+16.4
+],
+[
+"Guinsoo's Rageblade",
+20.8
+],
+[
+"Blade of The Ruined King",
+25.8
+],
+[
+"Navori Flickerblade",
+26.4
+],
+[
+"Experimental Hexplate",
+29.4
+]
+],
+"comp": {
+"champs": [
+"Sylas",
+"Jarvan IV",
+"Akshan",
+"Caitlyn",
+"Lux"
+],
+"tanky": [
+"Jarvan IV"
+],
+"ap": [
+"Sylas",
+"Lux"
+],
+"healers": [
+"Sylas"
+],
+"as_punish": [],
+"click_cc": []
+},
+"rec_build": "Reset Chain + R",
+"rec_why": "a normal comp",
+"smited": {},
+"deaths15": [
+1.3,
+6.3
+],
+"at": {
+"10": {
+"gold": 3552,
+"xp": 3657,
+"level": 7,
+"cs": 63
+},
+"15": {
+"gold": 5492,
+"xp": 5914,
+"level": 9,
+"cs": 95
+}
+},
+"bench": {
+"q": 2.8,
+"w": 2.5,
+"e": 2.1,
+"r": 0.3,
+"smite": 0.6,
+"gold10": 4234.0,
+"gold15": 6921.0,
+"cs10": 76.0,
+"cs15": 118.0,
+"xp10": 4155.0,
+"xp15": 7124.0,
+"lvl6": 6.6,
+"item1": 9.0,
+"item2": 15.4,
+"n": 198,
+"max": "QEW",
+"first3": "QEW"
+},
+"dodge": {
+"dodge": 0.53,
+"dodge_close": 0.0,
+"abil": 6.34,
+"lowhp": 0,
+"dodged": 16,
+"dodged_close": 0
+},
+"findings": [
+[
+2,
+"tempo",
+"Level 6 at 7.7 min. Elite players hit it at 6.6."
+],
+[
+2,
+"farm",
+"13 CS behind elite at 10 minutes (63 vs 76)."
+],
+[
+2,
+"build",
+"First item (Kraken Slayer) done at 11.7 min. Elite players finish theirs at 9.0."
+],
+[
+2,
+"deaths",
+"10 deaths this game, over your 3-death win rule."
+],
+[
+1,
+"build",
+"No anti-heal into Sylas."
+]
+],
+"good": [
+"You used Highlander more than elite players do."
+],
+"dmgsrc": {
+"n": 12,
+"total": 12372,
+"src": [
+[
+"Items & runes (unnamed)",
+3685,
+30
+],
+[
+"E · Wuju Style (true dmg)",
+3435,
+28
+],
+[
+"Auto attacks",
+2343,
+19
+],
+[
+"Q · Alpha Strike",
+1205,
+10
+],
+[
+"Double Strike (passive)",
+1136,
+9
+],
+[
+"Auto attacks (crit)",
+368,
+3
+],
+[
+"Smite",
+200,
+2
+]
+]
+},
+"itemlog": [
+{
+"item": "Kraken Slayer",
+"t": 11.7,
+"gap": -786,
+"had": [],
+"answer": [
+[
+"Jarvan IV",
+"Plated Steelcaps",
+15.5,
+"blocks auto damage"
+]
+]
+},
+{
+"item": "Guinsoo's Rageblade",
+"t": 20.8,
+"gap": -2932,
+"had": [
+[
+"Jarvan IV",
+"Plated Steelcaps",
+15.5,
+"blocks auto damage"
+],
+[
+"Sylas",
+"Plated Steelcaps",
+18.5,
+"blocks auto damage"
+]
+],
+"answer": []
+},
+{
+"item": "Blade of The Ruined King",
+"t": 25.8,
+"gap": -2366,
+"had": [
+[
+"Jarvan IV",
+"Plated Steelcaps",
+15.5,
+"blocks auto damage"
+],
+[
+"Sylas",
+"Plated Steelcaps",
+18.5,
+"blocks auto damage"
+]
+],
+"answer": []
+},
+{
+"item": "Navori Flickerblade",
+"t": 26.4,
+"gap": -2166,
+"had": [
+[
+"Jarvan IV",
+"Plated Steelcaps",
+15.5,
+"blocks auto damage"
+],
+[
+"Sylas",
+"Plated Steelcaps",
+18.5,
+"blocks auto damage"
+]
+],
+"answer": []
+},
+{
+"item": "Experimental Hexplate",
+"t": 29.4,
+"gap": -2006,
+"had": [
+[
+"Jarvan IV",
+"Plated Steelcaps",
+15.5,
+"blocks auto damage"
+],
+[
+"Sylas",
+"Plated Steelcaps",
+18.5,
+"blocks auto damage"
+]
+],
+"answer": []
+}
+],
+"counters": [
+[
+"Jarvan IV",
+"Plated Steelcaps",
+15.5,
+"blocks auto damage"
+],
+[
+"Sylas",
+"Plated Steelcaps",
+18.5,
+"blocks auto damage"
+]
+],
+"lead15": {
+"me": {
+"gold": 5492,
+"kills": 581,
+"assists": 126,
+"farm": 4284,
+"deaths": 2,
+"given": 700,
+"lost": 248
+},
+"him": {
+"gold": 5906,
+"kills": 900,
+"assists": 388,
+"farm": 4118,
+"deaths": 1,
+"given": 697,
+"lost": 183
+},
+"lead": -414,
+"from": {
+"farm": 166,
+"kills": -319,
+"assists": -262
+}
+},
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+613
+],
+[
+3,
+934
+],
+[
+4,
+1387
+],
+[
+5,
+1634
+],
+[
+6,
+2117
+],
+[
+7,
+2240
+],
+[
+8,
+2696
+],
+[
+9,
+3004
+],
+[
+10,
+3552
+],
+[
+11,
+3854
+],
+[
+12,
+4160
+],
+[
+13,
+4487
+],
+[
+14,
+5110
+],
+[
+15,
+5492
+],
+[
+16,
+5919
+],
+[
+17,
+6047
+],
+[
+18,
+6219
+],
+[
+19,
+6690
+],
+[
+20,
+6923
+],
+[
+21,
+7868
+],
+[
+22,
+8100
+],
+[
+23,
+9142
+],
+[
+24,
+9264
+],
+[
+25,
+10547
+],
+[
+26,
+11213
+],
+[
+27,
+11537
+],
+[
+28,
+11877
+],
+[
+29,
+12903
+],
+[
+30,
+13020
+]
+],
+"x": [
+[
+1,
+0
+],
+[
+2,
+0
+],
+[
+3,
+605
+],
+[
+4,
+1207
+],
+[
+5,
+1417
+],
+[
+6,
+1693
+],
+[
+7,
+1773
+],
+[
+8,
+2484
+],
+[
+9,
+2887
+],
+[
+10,
+3657
+],
+[
+11,
+4034
+],
+[
+12,
+4562
+],
+[
+13,
+5042
+],
+[
+14,
+5681
+],
+[
+15,
+5914
+],
+[
+16,
+6790
+],
+[
+17,
+6826
+],
+[
+18,
+6826
+],
+[
+19,
+7590
+],
+[
+20,
+7874
+],
+[
+21,
+8603
+],
+[
+22,
+9003
+],
+[
+23,
+9534
+],
+[
+24,
+9534
+],
+[
+25,
+10643
+],
+[
+26,
+11628
+],
+[
+27,
+12040
+],
+[
+28,
+12636
+],
+[
+29,
+13765
+],
+[
+30,
+13765
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+500.0,
+500
+],
+[
+2,
+873,
+887.0,
+887
+],
+[
+3,
+1270,
+1284.0,
+1347
+],
+[
+4,
+1500,
+1692.5,
+1873
+],
+[
+5,
+1898,
+2118.5,
+2304
+],
+[
+6,
+2196,
+2486.5,
+2760
+],
+[
+7,
+2589,
+2876.5,
+3244
+],
+[
+8,
+2987,
+3312.5,
+3687
+],
+[
+9,
+3416,
+3775.5,
+4235
+],
+[
+10,
+3810,
+4234.0,
+4783
+],
+[
+11,
+4239,
+4640.5,
+5369
+],
+[
+12,
+4651,
+5293.5,
+5924
+],
+[
+13,
+5170,
+5821.5,
+6514
+],
+[
+14,
+5720,
+6315.5,
+7072
+],
+[
+15,
+6243,
+6921.0,
+7654
+],
+[
+16,
+6764,
+7436.0,
+8324
+],
+[
+17,
+7285,
+8066.5,
+9035
+],
+[
+18,
+7963,
+8779.5,
+9682
+],
+[
+19,
+8514,
+9255,
+10398
+],
+[
+20,
+8974,
+9855,
+10838
+],
+[
+21,
+9555,
+10521,
+11706
+],
+[
+22,
+10075,
+10987,
+12349
+],
+[
+23,
+10447,
+11733.0,
+13063
+],
+[
+24,
+10997,
+12169,
+13536
+],
+[
+25,
+11503,
+12913.0,
+14209
+],
+[
+26,
+12010,
+13378.5,
+14542
+],
+[
+27,
+12598,
+13893.0,
+15358
+],
+[
+28,
+13138,
+14371,
+15771
+],
+[
+29,
+13462,
+14909,
+16062
+],
+[
+30,
+14042,
+15125.0,
+16495
+],
+[
+31,
+14892,
+16209,
+17344
+],
+[
+32,
+15186,
+17165.0,
+18193
+],
+[
+33,
+15573,
+17640.0,
+19269
+],
+[
+34,
+16088,
+18120,
+19609
+],
+[
+35,
+17290,
+18636.5,
+19977
+]
+],
+"x": [
+[
+1,
+0,
+0.0,
+0
+],
+[
+2,
+526,
+676.0,
+676
+],
+[
+3,
+885,
+1211.0,
+1211
+],
+[
+4,
+1196,
+1362.5,
+1452
+],
+[
+5,
+1591,
+1804.0,
+1931
+],
+[
+6,
+1996,
+2217.5,
+2391
+],
+[
+7,
+2333,
+2600.0,
+2875
+],
+[
+8,
+2832,
+3137.0,
+3415
+],
+[
+9,
+3339,
+3645.0,
+3919
+],
+[
+10,
+3828,
+4155.0,
+4510
+],
+[
+11,
+4317,
+4756.5,
+5127
+],
+[
+12,
+4777,
+5238.5,
+5597
+],
+[
+13,
+5353,
+5829.5,
+6313
+],
+[
+14,
+5877,
+6471.0,
+7016
+],
+[
+15,
+6411,
+7124.0,
+7675
+],
+[
+16,
+7033,
+7757.5,
+8387
+],
+[
+17,
+7646,
+8388.5,
+9198
+],
+[
+18,
+8272,
+9029.0,
+9951
+],
+[
+19,
+8848,
+9741,
+10697
+],
+[
+20,
+9511,
+10387,
+11198
+],
+[
+21,
+10044,
+11097,
+12078
+],
+[
+22,
+10763,
+11803,
+12777
+],
+[
+23,
+11240,
+12397.0,
+13451
+],
+[
+24,
+11648,
+12948,
+14171
+],
+[
+25,
+12395,
+13713.5,
+14862
+],
+[
+26,
+12891,
+14089.5,
+15534
+],
+[
+27,
+13448,
+14736.0,
+15816
+],
+[
+28,
+13978,
+15226,
+16458
+],
+[
+29,
+14809,
+15894,
+17299
+],
+[
+30,
+14916,
+16447.5,
+18069
+],
+[
+31,
+15536,
+17029,
+18641
+],
+[
+32,
+16477,
+17774.0,
+19378
+],
+[
+33,
+17319,
+18299.5,
+20529
+],
+[
+34,
+17779,
+20022,
+21220
+],
+[
+35,
+18568,
+20652.0,
+22330
+]
+]
+}
+},
+"pivots": [
+{
+"t": 76,
+"kind": "death",
+"what": "You died to Lux",
+"before": 0,
+"after": -350,
+"delta": -350,
+"say": "1:16: You died to Lux. You were 0 over the elite gold path, two minutes later 350 under. About 350 gold of tempo went with it."
+},
+{
+"t": 353,
+"kind": "fight",
+"what": "You got a kill on Caitlyn; You died to Akshan; Your team took drake",
+"before": -484,
+"after": -616,
+"delta": -132,
+"say": "5:53: a fight. You got a kill on Caitlyn; You died to Akshan; Your team took drake. Gap 484 under before, 616 under after. Even trade."
+},
+{
+"t": 462,
+"kind": "lvl",
+"what": "Level 6",
+"before": -636,
+"after": -772,
+"delta": -136,
+"say": "7:42: Level 6, gap 636 under."
+},
+{
+"t": 513,
+"kind": "assist",
+"what": "They took a grub; You got an assist on Lux",
+"before": -616,
+"after": -786,
+"delta": -170,
+"say": "8:33: They took a grub; You got an assist on Lux. Gap went from 616 under to 786 under. Gold-wise it barely moved you."
+},
+{
+"t": 702,
+"kind": "item",
+"what": "Kraken Slayer done",
+"before": -786,
+"after": -1334,
+"delta": -548,
+"say": "11:42: Kraken Slayer done. Your gold path was 786 under elite when it landed."
+},
+{
+"t": 719,
+"kind": "objx",
+"what": "They took drake",
+"before": -786,
+"after": -1334,
+"delta": -548,
+"say": "11:59: They took drake. Gap 786 under before, 1,334 under after. You weren't there for it."
+},
+{
+"t": 786,
+"kind": "kill",
+"what": "You got a kill on Caitlyn",
+"before": -1334,
+"after": -1429,
+"delta": -95,
+"say": "13:06: You got a kill on Caitlyn. Gap went from 1,334 under to 1,429 under. Gold-wise it barely moved you."
+},
+{
+"t": 991,
+"kind": "death",
+"what": "They took herald; You died to Sylas",
+"before": -1517,
+"after": -2565,
+"delta": -1048,
+"say": "16:31: They took herald; You died to Sylas. You were 1,517 under the elite gold path, two minutes later 2,565 under. About 1,048 gold of tempo went with it."
+},
+{
+"t": 1065,
+"kind": "objx",
+"what": "They took drake",
+"before": -2020,
+"after": -2565,
+"delta": -545,
+"say": "17:45: They took drake. Gap 2,020 under before, 2,565 under after. You weren't there for it."
+},
+{
+"t": 1123,
+"kind": "lvl",
+"what": "Level 11",
+"before": -2560,
+"after": -2932,
+"delta": -372,
+"say": "18:43: Level 11, gap 2,560 under."
+},
+{
+"t": 1161,
+"kind": "death",
+"what": "You died to Caitlyn",
+"before": -2565,
+"after": -2653,
+"delta": -88,
+"say": "19:21: You died to Caitlyn. You were 2,565 under the elite gold path, two minutes later 2,653 under. The gap held, so it didn't cost you much."
+},
+{
+"t": 1216,
+"kind": "fight",
+"what": "You got a kill on Lux; You got a kill on Caitlyn; You died to Sylas",
+"before": -2932,
+"after": -2887,
+"delta": 45,
+"say": "20:16: a fight. You got a kill on Lux; You got a kill on Caitlyn; You died to Sylas. Gap 2,932 under before, 2,887 under after. Even trade."
+},
+{
+"t": 1248,
+"kind": "item",
+"what": "Guinsoo's Rageblade done",
+"before": -2932,
+"after": -2887,
+"delta": 45,
+"say": "20:48: Guinsoo's Rageblade done. Your gold path was 2,932 under elite when it landed."
+},
+{
+"t": 1323,
+"kind": "kill",
+"what": "You got a kill on Caitlyn",
+"before": -2887,
+"after": -2905,
+"delta": -18,
+"say": "22:03: You got a kill on Caitlyn. Gap went from 2,887 under to 2,905 under. Gold-wise it barely moved you."
+},
+{
+"t": 1378,
+"kind": "fight",
+"what": "You got a kill on Akshan; You died to Jarvan IV",
+"before": -2887,
+"after": -2366,
+"delta": 521,
+"say": "22:58: a fight. You got a kill on Akshan; You died to Jarvan IV. Gap 2,887 under before, 2,366 under after. You won the trade."
+},
+{
+"t": 1439,
+"kind": "fight",
+"what": "They took drake; You got a kill on Lux; You got a kill on Jarvan IV; You died to Akshan; You got an assist on Akshan",
+"before": -2591,
+"after": -2166,
+"delta": 425,
+"say": "23:59: a fight. They took drake; You got a kill on Lux; You got a kill on Jarvan IV; You died to Akshan; You got an assist on Akshan. Gap 2,591 under before, 2,166 under after. You won the trade."
+},
+{
+"t": 1495,
+"kind": "fight",
+"what": "They took baron; You got a kill on Caitlyn; You died to Jarvan IV",
+"before": -2905,
+"after": -2356,
+"delta": 549,
+"say": "24:55: a fight. They took baron; You got a kill on Caitlyn; You died to Jarvan IV. Gap 2,905 under before, 2,356 under after. You won the trade."
+},
+{
+"t": 1548,
+"kind": "item",
+"what": "Blade of The Ruined King done",
+"before": -2366,
+"after": -2356,
+"delta": 10,
+"say": "25:48: Blade of The Ruined King done. Your gold path was 2,366 under elite when it landed."
+},
+{
+"t": 1584,
+"kind": "item",
+"what": "Navori Flickerblade done",
+"before": -2166,
+"after": -2494,
+"delta": -328,
+"say": "26:24: Navori Flickerblade done. Your gold path was 2,166 under elite when it landed."
+},
+{
+"t": 1608,
+"kind": "death",
+"what": "You died to Jarvan IV",
+"before": -2166,
+"after": -2494,
+"delta": -328,
+"say": "26:48: You died to Jarvan IV. You were 2,166 under the elite gold path, two minutes later 2,494 under. About 328 gold of tempo went with it."
+},
+{
+"t": 1737,
+"kind": "fight",
+"what": "You got a kill on Akshan; You died to Jarvan IV; They took drake",
+"before": -2494,
+"after": null,
+"say": "28:57: You got a kill on Akshan; You died to Jarvan IV; They took drake."
+},
+{
+"t": 1764,
+"kind": "item",
+"what": "Experimental Hexplate done",
+"before": -2006,
+"after": null,
+"say": "29:24: Experimental Hexplate done."
+}
+],
+"habits": {
+"d15": false,
+"deaths3": false,
+"r_on_time": true,
+"w_use": true,
+"cs10": false,
+"lvl6": false,
+"item1": false,
+"dodge": true
+},
+"counter_say": "They built 2 items that counter Yi: Jarvan IV's Plated Steelcaps at 16 minutes, Sylas's Plated Steelcaps at 18 minutes. Right after your Kraken Slayer, Jarvan IV answered with Plated Steelcaps. When they stack armor, armor pen like Lord Dominik's Regards and Blade of the Ruined King's percent damage are the reply.",
+"wuju": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"move": "deadpan",
+"say": "Dec 08, Master Yi versus Jarvan IV, a loss, 10 10 2 in 30 minutes. Here's what the numbers say.",
+"id": "gr_2f3b96fd92"
+},
+{
+"t": "#cEcon",
+"tag": "TEMPO",
+"say": "Level 6 at 7.7 min. Elite players hit it at 6.6.",
+"spray": null,
+"id": "gr_9deaec265b"
+},
+{
+"t": "#cEcon",
+"tag": "FARM",
+"say": "13 CS behind elite at 10 minutes (63 vs 76).",
+"spray": null,
+"id": "gr_12c9a45662"
+},
+{
+"t": "#cBuild",
+"tag": "BUILD",
+"say": "First item (Kraken Slayer) done at 11.7 min. Elite players finish theirs at 9.0.",
+"spray": null,
+"id": "gr_91fec808d9"
+},
+{
+"t": "#cCasts",
+"tag": "ABILITY USE",
+"say": "Ability use, per minute: Alpha Strike 2.2, elite 2.8. Meditate 1.8, elite 2.5. Highlander 0.43, elite 0.30. Smite 0.47, elite 0.60.",
+"id": "gr_4c4dac71d6"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 16 skillshots dodged, 0.53 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_4e7b060eae"
+},
+{
+"t": "#cBuild",
+"tag": "COUNTER-BUILD",
+"say": "They built 2 items that counter Yi: Jarvan IV's Plated Steelcaps at 16 minutes, Sylas's Plated Steelcaps at 18 minutes. Right after your Kraken Slayer, Jarvan IV answered with Plated Steelcaps. When they stack armor, armor pen like Lord Dominik's Regards and Blade of the Ruined King's percent damage are the reply.",
+"id": "gr_e81d6ae6eb"
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Your scaling path: at fifteen you were 1,429 gold under elite Yi. Biggest drop: 16:31: They took herald; You died to Sylas. You were 1,517 under the elite gold path, two minutes later 2,565 under. About 1,048 gold of tempo went with it. Biggest gain: 24:55: a fight. They took baron; You got a kill on Caitlyn; You died to Jarvan IV. Gap 2,905 under before, 2,356 under after. You won the trade.",
+"id": "gr_93c307a38c"
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: You used Highlander more than elite players do.",
+"after": "thumbs",
+"id": "gr_d765039ccb"
+}
+]
+},
 {
 "id": "NA1_5694928394",
 "ts": 1796777675047,

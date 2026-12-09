@@ -18,8 +18,8 @@
 }
 ],
 "demoAt": 0.4,
-"say": "Death rundown. 153 deaths before fifteen minutes in your last 94 ranked jungle games. I'm going window by window, worst spot first.",
-"id": "dr_a53328a1ec"
+"say": "Death rundown. 155 deaths before fifteen minutes in your last 95 ranked jungle games. I'm going window by window, worst spot first.",
+"id": "dr_a5670ea148"
 },
 {
 "t": "#dmBox svg.dm-m",
@@ -34,8 +34,8 @@
 }
 ],
 "demoAt": 0.3,
-"say": "First clear, 0 to 4 minutes: 20 deaths. The worst spot is the river, 8 of them. 95% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 50%. Games where you didn't, 57%.",
-"id": "dr_5f48ab7a34"
+"say": "First clear, 0 to 4 minutes: 21 deaths. The worst spot is the river, 8 of them. 95% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 50%. Games where you didn't, 56%.",
+"id": "dr_bce5388d57"
 },
 {
 "t": "#dmBox .dm-g",
@@ -68,8 +68,8 @@
 }
 ],
 "demoAt": 0.3,
-"say": "First ganks, 4 to 8 minutes: 28 deaths. The worst spot is the river, 7 of them. 75% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 57%. Games where you didn't, 56%.",
-"id": "dr_89c6cb3c5b"
+"say": "First ganks, 4 to 8 minutes: 29 deaths. The worst spot is the river, 8 of them. 72% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 50%. Games where you didn't, 56%.",
+"id": "dr_bf2315667e"
 },
 {
 "t": "#dmBox .dm-g",
@@ -77,17 +77,17 @@
 "max": 1.0,
 "demo": [
 {
-"hover": ".dm-d[data-i=\"22\"]",
+"hover": ".dm-d[data-i=\"28\"]",
 "hold": 2600
 },
 {
-"hover": ".dm-d[data-i=\"20\"]",
+"hover": ".dm-d[data-i=\"22\"]",
 "hold": 2200
 }
 ],
 "demoAt": 0.6,
-"say": "Here's one: 5:47, Ekko got you, with three more. Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
-"id": "dr_614ab51c9d"
+"say": "Here's one: 6:17, Akshan got you, one on one. Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
+"id": "dr_27064de9e9"
 },
 {
 "t": "#dmBox svg.dm-m",
@@ -102,8 +102,8 @@
 }
 ],
 "demoAt": 0.3,
-"say": "Objectives, 8 to 12 minutes: 58 deaths. The worst spot is the river, 19 of them. 76% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 42%. Games where you didn't, 60%.",
-"id": "dr_b24a5064f6"
+"say": "Objectives, 8 to 12 minutes: 58 deaths. The worst spot is the river, 19 of them. 76% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 42%. Games where you didn't, 59%.",
+"id": "dr_77817cfeac"
 },
 {
 "t": "#dmBox .dm-g",

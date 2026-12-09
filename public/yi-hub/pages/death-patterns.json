@@ -1,6 +1,6 @@
 {
-"games": 94,
-"deaths": 153,
+"games": 95,
+"deaths": 155,
 "min_n": 8,
 "patterns": [
 {
@@ -9,7 +9,7 @@
 4
 ],
 "name": "first clear",
-"deaths": 20,
+"deaths": 21,
 "zone": "river",
 "zone_deaths": 8,
 "how": "fight",
@@ -17,10 +17,10 @@
 "multi_pct": 95,
 "wr_with": 50,
 "games_with": 8,
-"wr_without": 57,
-"games_without": 86,
+"wr_without": 56,
+"games_without": 87,
 "rule": "Mostly you took the fight and lost it. Before you go in here, count them. Two or more, or behind on levels? Back off and farm.",
-"score": 0.6,
+"score": 0.5,
 "xy": [
 0.605,
 0.636
@@ -32,20 +32,20 @@
 8
 ],
 "name": "first ganks",
-"deaths": 28,
+"deaths": 29,
 "zone": "river",
-"zone_deaths": 7,
+"zone_deaths": 8,
 "how": "hunted",
-"how_n": 4,
-"multi_pct": 75,
-"wr_with": 57,
-"games_with": 7,
+"how_n": 5,
+"multi_pct": 72,
+"wr_with": 50,
+"games_with": 8,
 "wr_without": 56,
 "games_without": 87,
 "rule": "Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
-"score": -0.1,
+"score": 0.5,
 "xy": [
-0.697,
+0.695,
 0.711
 ]
 },
@@ -63,10 +63,10 @@
 "multi_pct": 76,
 "wr_with": 42,
 "games_with": 19,
-"wr_without": 60,
-"games_without": 75,
+"wr_without": 59,
+"games_without": 76,
 "rule": "Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
-"score": 3.4,
+"score": 3.2,
 "xy": [
 0.481,
 0.494
@@ -87,7 +87,7 @@
 "wr_with": 18,
 "games_with": 11,
 "wr_without": 61,
-"games_without": 83,
+"games_without": 84,
 "rule": "Mostly you took the fight and lost it. Before you go in here, count them. Two or more, or behind on levels? Back off and farm.",
 "score": 4.7,
 "xy": [
@@ -111,7 +111,7 @@
 "wr_with": 18,
 "games_with": 11,
 "wr_without": 61,
-"games_without": 83,
+"games_without": 84,
 "rule": "Mostly you took the fight and lost it. Before you go in here, count them. Two or more, or behind on levels? Back off and farm.",
 "score": 4.7,
 "xy": [
@@ -186,7 +186,7 @@
 }
 },
 "last_game": {
-"t": 1796777675047,
+"t": 1796781620638,
 "repeat": false,
 "n": 0
 },
@@ -367,6 +367,9 @@
 "1796350156902": [],
 "1796777675047": [
 2
+],
+"1796781620638": [
+1
 ]
 },
 "game_ts": [
@@ -463,6 +466,7 @@
 1796333273819,
 1796336066509,
 1796350156902,
-1796777675047
+1796777675047,
+1796781620638
 ]
 }
