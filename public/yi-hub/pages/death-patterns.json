@@ -1,6 +1,6 @@
 {
-"games": 93,
-"deaths": 150,
+"games": 94,
+"deaths": 153,
 "min_n": 8,
 "patterns": [
 {
@@ -17,8 +17,8 @@
 "multi_pct": 95,
 "wr_with": 50,
 "games_with": 8,
-"wr_without": 58,
-"games_without": 85,
+"wr_without": 57,
+"games_without": 86,
 "rule": "Mostly you took the fight and lost it. Before you go in here, count them. Two or more, or behind on levels? Back off and farm.",
 "score": 0.6,
 "xy": [
@@ -32,18 +32,18 @@
 8
 ],
 "name": "first ganks",
-"deaths": 27,
+"deaths": 28,
 "zone": "river",
 "zone_deaths": 7,
 "how": "hunted",
 "how_n": 4,
-"multi_pct": 78,
+"multi_pct": 75,
 "wr_with": 57,
 "games_with": 7,
-"wr_without": 57,
-"games_without": 86,
+"wr_without": 56,
+"games_without": 87,
 "rule": "Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
-"score": 0.0,
+"score": -0.1,
 "xy": [
 0.697,
 0.711
@@ -55,21 +55,21 @@
 12
 ],
 "name": "objectives",
-"deaths": 56,
+"deaths": 58,
 "zone": "river",
-"zone_deaths": 18,
+"zone_deaths": 19,
 "how": "hunted",
-"how_n": 10,
-"multi_pct": 75,
-"wr_with": 44,
-"games_with": 18,
+"how_n": 11,
+"multi_pct": 76,
+"wr_with": 42,
+"games_with": 19,
 "wr_without": 60,
 "games_without": 75,
 "rule": "Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
-"score": 2.9,
+"score": 3.4,
 "xy": [
-0.488,
-0.505
+0.481,
+0.494
 ]
 },
 {
@@ -86,10 +86,10 @@
 "multi_pct": 74,
 "wr_with": 18,
 "games_with": 11,
-"wr_without": 62,
-"games_without": 82,
+"wr_without": 61,
+"games_without": 83,
 "rule": "Mostly you took the fight and lost it. Before you go in here, count them. Two or more, or behind on levels? Back off and farm.",
-"score": 4.8,
+"score": 4.7,
 "xy": [
 0.452,
 0.664
@@ -110,10 +110,10 @@
 "multi_pct": 74,
 "wr_with": 18,
 "games_with": 11,
-"wr_without": 62,
-"games_without": 82,
+"wr_without": 61,
+"games_without": 83,
 "rule": "Mostly you took the fight and lost it. Before you go in here, count them. Two or more, or behind on levels? Back off and farm.",
-"score": 4.8,
+"score": 4.7,
 "xy": [
 0.452,
 0.664
@@ -175,10 +175,18 @@
 "how_txt": "in fights you took",
 "avg_min": 10.1,
 "tip": "don't take the fight unless you're ahead"
+},
+"Vi": {
+"n": 4,
+"zone": "mid lane",
+"how": "caught",
+"how_txt": "by catching you",
+"avg_min": 9.2,
+"tip": "they find you first: ward before you path near them"
 }
 },
 "last_game": {
-"t": 1796350156902,
+"t": 1796777675047,
 "repeat": false,
 "n": 0
 },
@@ -356,7 +364,10 @@
 "1796336066509": [
 2
 ],
-"1796350156902": []
+"1796350156902": [],
+"1796777675047": [
+2
+]
 },
 "game_ts": [
 1782067066970,
@@ -451,6 +462,7 @@
 1793977808240,
 1796333273819,
 1796336066509,
-1796350156902
+1796350156902,
+1796777675047
 ]
 }

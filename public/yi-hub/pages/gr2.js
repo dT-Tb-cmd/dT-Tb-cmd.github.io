@@ -108,7 +108,7 @@
     const C = R2.rc && R2.rc[g.id];
     if (!C) return `<div class="card" id="cReplay"><h3>Replay check</h3><p style="margin:0;color:var(--dim)">Not run for this game yet. It needs the replay file, and replays only open on the patch they were played on.</p></div>`;
     const chip = m => m.paid ? `<span class="pos">✓ ${m.takedowns.map(x => `${x.kind} on ${esc(x.who)} +${x.dt}s`).join(', ')}</span>` : m.died != null ? `<span class="neg">✗ you died ${m.died}s later</span>` : `<span style="color:var(--dim)">no takedown within 12s</span>`;
-    const DQ = { Varus: 'his R is a skillshot: Q goes untargetable through it', Riven: 'her R2 is a skillshot: Q goes untargetable through it', Ezreal: 'his R is a skillshot: Q through it', Jhin: 'his R shots are skillshots: Q through them' };
+    const DQ = { Varus: 'his R is a skillshot: Q goes untargetable through it', Riven: 'her R2 is a skillshot: Q goes untargetable through it', Ezreal: 'his R is a skillshot: Q through it', Jhin: 'his R shots are skillshots: Q through them', Lucian: 'his R is a line of skillshots: Q through it or step sideways', Teemo: 'his R is a mushroom trap: sweep with your red trinket' };
     return `<div class="card full" id="cReplay"><h3>Replay check · your Highlander</h3>
       <div style="font:700 28px var(--display)">${C.r_paid} of ${C.r_total} <span style="font-size:16px;color:var(--dim)">ultimates led to a takedown within 12 seconds</span></div>
       <table style="margin-top:6px"><tr><th>R at</th><th>What followed</th></tr>${C.r.map(m => `<tr><td>${mmss(m.t / 60)}</td><td style="text-align:left">${chip(m)}${m.paid && m.died != null ? ` <span class="neg">· died ${m.died}s later</span>` : ''}</td></tr>`).join('')}</table>

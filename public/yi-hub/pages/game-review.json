@@ -1,6 +1,1334 @@
 {
-"built": "2026-12-08 20:33",
+"built": "2026-12-08 20:51",
 "games": [
+{
+"id": "NA1_5694928394",
+"ts": 1796777675047,
+"date": "Dec 08",
+"champ": "Master Yi",
+"opp": "Vi",
+"win": 0,
+"kda": [
+9,
+7,
+5
+],
+"min": 35.8,
+"patch": "26.23",
+"skills": {
+"seq": "QEWQQRQEQEREEWWRW",
+"first3": "QEW",
+"max": "QEW",
+"r_late": []
+},
+"casts": {
+"q": 2.43,
+"w": 2.04,
+"e": 2.07,
+"r": 0.34,
+"smite": 0.42
+},
+"lvl6": 7.7,
+"build": [
+[
+"Blade of The Ruined King",
+11.9
+],
+[
+"Guinsoo's Rageblade",
+18.3
+],
+[
+"Navori Flickerblade",
+27.4
+],
+[
+"Death's Dance",
+32.6
+]
+],
+"comp": {
+"champs": [
+"Teemo",
+"Vi",
+"Yasuo",
+"Lucian",
+"Zilean"
+],
+"tanky": [
+"Vi",
+"Yasuo"
+],
+"ap": [
+"Zilean"
+],
+"healers": [],
+"as_punish": [],
+"click_cc": [
+"Vi"
+]
+},
+"rec_build": "Last-Stand Sustain",
+"rec_why": "they had 2 tanky picks (Vi, Yasuo)",
+"smited": {
+"DRAGON": 1,
+"RIFTHERALD": 1
+},
+"deaths15": [
+6.7,
+8.8,
+10.7
+],
+"at": {
+"10": {
+"gold": 3293,
+"xp": 2934,
+"level": 6,
+"cs": 49
+},
+"15": {
+"gold": 5340,
+"xp": 5499,
+"level": 9,
+"cs": 82
+}
+},
+"bench": {
+"q": 2.8,
+"w": 2.5,
+"e": 2.1,
+"r": 0.3,
+"smite": 0.6,
+"gold10": 4234.0,
+"gold15": 6921.0,
+"cs10": 76.0,
+"cs15": 118.0,
+"xp10": 4155.0,
+"xp15": 7124.0,
+"lvl6": 6.6,
+"item1": 9.0,
+"item2": 15.4,
+"n": 198,
+"max": "QEW",
+"first3": "QEW"
+},
+"dodge": {
+"dodge": 0.39,
+"dodge_close": 0.0,
+"abil": 6.88,
+"lowhp": 0,
+"dodged": 14,
+"dodged_close": 0
+},
+"smite_note": "1 dragons, 1 Herald",
+"findings": [
+[
+3,
+"farm",
+"27 CS behind elite at 10 minutes (49 vs 76)."
+],
+[
+3,
+"deaths",
+"3 deaths before 15 minutes (at 7, 9, 11 min). Your win rule is 3 or fewer for the whole game, and you hit it by minute 11."
+],
+[
+2,
+"casts",
+"Smite: 0.42 casts a minute, elite players use it 0.60 a minute (30% less)."
+],
+[
+2,
+"tempo",
+"Level 6 at 7.7 min. Elite players hit it at 6.6."
+],
+[
+2,
+"build",
+"First item (Blade of The Ruined King) done at 11.9 min. Elite players finish theirs at 9.0."
+],
+[
+2,
+"dodging",
+"You dodged 0.39 skillshots a minute (14 total). Elite Yis dodge 0.70 a minute. Riot counts a dodge when a skillshot passes close and misses, so Q timing and side-stepping both count."
+]
+],
+"good": [
+"You used Highlander more than elite players do.",
+"R ranked on time at 6/11/16."
+],
+"dmgsrc": {
+"n": 15,
+"total": 12910,
+"src": [
+[
+"E · Wuju Style (true dmg)",
+3549,
+27
+],
+[
+"Items & runes (unnamed)",
+3497,
+27
+],
+[
+"Q · Alpha Strike",
+1784,
+14
+],
+[
+"Auto attacks",
+1653,
+13
+],
+[
+"Double Strike (passive)",
+1025,
+8
+],
+[
+"Auto attacks (crit)",
+648,
+5
+],
+[
+"heraldspinattack",
+460,
+4
+],
+[
+"sru_riftheraldbasicattack",
+214,
+2
+]
+]
+},
+"itemlog": [
+{
+"item": "Blade of The Ruined King",
+"t": 11.9,
+"gap": -1020,
+"had": [
+[
+"Teemo",
+"Plated Steelcaps",
+9.8,
+"blocks auto damage"
+]
+],
+"answer": [
+[
+"Vi",
+"Plated Steelcaps",
+16.1,
+"blocks auto damage"
+]
+]
+},
+{
+"item": "Guinsoo's Rageblade",
+"t": 18.3,
+"gap": -2000,
+"had": [
+[
+"Teemo",
+"Plated Steelcaps",
+9.8,
+"blocks auto damage"
+],
+[
+"Vi",
+"Plated Steelcaps",
+16.1,
+"blocks auto damage"
+]
+],
+"answer": []
+},
+{
+"item": "Navori Flickerblade",
+"t": 27.4,
+"gap": -2191,
+"had": [
+[
+"Teemo",
+"Plated Steelcaps",
+9.8,
+"blocks auto damage"
+],
+[
+"Vi",
+"Plated Steelcaps",
+16.1,
+"blocks auto damage"
+]
+],
+"answer": [
+[
+"Teemo",
+"Zhonya's Hourglass",
+28.5,
+"untargetable vs your all-in"
+]
+]
+},
+{
+"item": "Death's Dance",
+"t": 32.6,
+"gap": -2633,
+"had": [
+[
+"Teemo",
+"Plated Steelcaps",
+9.8,
+"blocks auto damage"
+],
+[
+"Vi",
+"Plated Steelcaps",
+16.1,
+"blocks auto damage"
+],
+[
+"Teemo",
+"Zhonya's Hourglass",
+28.5,
+"untargetable vs your all-in"
+]
+],
+"answer": [
+[
+"Zilean",
+"Zhonya's Hourglass",
+34.5,
+"untargetable vs your all-in"
+]
+]
+}
+],
+"counters": [
+[
+"Teemo",
+"Plated Steelcaps",
+9.8,
+"blocks auto damage"
+],
+[
+"Vi",
+"Plated Steelcaps",
+16.1,
+"blocks auto damage"
+],
+[
+"Teemo",
+"Zhonya's Hourglass",
+28.5,
+"untargetable vs your all-in"
+],
+[
+"Zilean",
+"Zhonya's Hourglass",
+34.5,
+"untargetable vs your all-in"
+]
+],
+"lead15": {
+"me": {
+"gold": 5340,
+"kills": 930,
+"assists": 160,
+"farm": 3750,
+"deaths": 3,
+"given": 905,
+"lost": 379
+},
+"him": {
+"gold": 5922,
+"kills": 955,
+"assists": 160,
+"farm": 4307,
+"deaths": 2,
+"given": 669,
+"lost": 297
+},
+"lead": -582,
+"from": {
+"farm": -557,
+"kills": -25,
+"assists": 0
+}
+},
+"curve": {
+"me": {
+"g": [
+[
+1,
+500
+],
+[
+2,
+887
+],
+[
+3,
+1123
+],
+[
+4,
+1421
+],
+[
+5,
+1747
+],
+[
+6,
+1964
+],
+[
+7,
+2272
+],
+[
+8,
+2913
+],
+[
+9,
+3041
+],
+[
+10,
+3293
+],
+[
+11,
+3620
+],
+[
+12,
+3967
+],
+[
+13,
+4229
+],
+[
+14,
+4537
+],
+[
+15,
+5340
+],
+[
+16,
+5672
+],
+[
+17,
+6352
+],
+[
+18,
+6780
+],
+[
+19,
+8853
+],
+[
+20,
+9152
+],
+[
+21,
+9379
+],
+[
+22,
+9719
+],
+[
+23,
+10096
+],
+[
+24,
+10650
+],
+[
+25,
+10773
+],
+[
+26,
+11227
+],
+[
+27,
+11702
+],
+[
+28,
+12008
+],
+[
+29,
+12630
+],
+[
+30,
+13050
+],
+[
+31,
+13640
+],
+[
+32,
+14532
+],
+[
+33,
+14990
+],
+[
+34,
+15156
+],
+[
+35,
+15833
+],
+[
+36,
+15929
+]
+],
+"x": [
+[
+1,
+0
+],
+[
+2,
+690
+],
+[
+3,
+1002
+],
+[
+4,
+1337
+],
+[
+5,
+1788
+],
+[
+6,
+1948
+],
+[
+7,
+2378
+],
+[
+8,
+2655
+],
+[
+9,
+2655
+],
+[
+10,
+2934
+],
+[
+11,
+3537
+],
+[
+12,
+4092
+],
+[
+13,
+4351
+],
+[
+14,
+4811
+],
+[
+15,
+5499
+],
+[
+16,
+6093
+],
+[
+17,
+6545
+],
+[
+18,
+7499
+],
+[
+19,
+8526
+],
+[
+20,
+8816
+],
+[
+21,
+9011
+],
+[
+22,
+9602
+],
+[
+23,
+10082
+],
+[
+24,
+10249
+],
+[
+25,
+10494
+],
+[
+26,
+11399
+],
+[
+27,
+12031
+],
+[
+28,
+12682
+],
+[
+29,
+13352
+],
+[
+30,
+14306
+],
+[
+31,
+15222
+],
+[
+32,
+15755
+],
+[
+33,
+16673
+],
+[
+34,
+16894
+],
+[
+35,
+18040
+],
+[
+36,
+18061
+]
+]
+},
+"el": {
+"g": [
+[
+1,
+500,
+500.0,
+500
+],
+[
+2,
+873,
+887.0,
+887
+],
+[
+3,
+1270,
+1284.0,
+1347
+],
+[
+4,
+1500,
+1692.5,
+1873
+],
+[
+5,
+1898,
+2118.5,
+2304
+],
+[
+6,
+2196,
+2486.5,
+2760
+],
+[
+7,
+2589,
+2876.5,
+3244
+],
+[
+8,
+2987,
+3312.5,
+3687
+],
+[
+9,
+3416,
+3775.5,
+4235
+],
+[
+10,
+3810,
+4234.0,
+4783
+],
+[
+11,
+4239,
+4640.5,
+5369
+],
+[
+12,
+4651,
+5293.5,
+5924
+],
+[
+13,
+5170,
+5821.5,
+6514
+],
+[
+14,
+5720,
+6315.5,
+7072
+],
+[
+15,
+6243,
+6921.0,
+7654
+],
+[
+16,
+6764,
+7436.0,
+8324
+],
+[
+17,
+7285,
+8066.5,
+9035
+],
+[
+18,
+7963,
+8779.5,
+9682
+],
+[
+19,
+8514,
+9255,
+10398
+],
+[
+20,
+8974,
+9855,
+10838
+],
+[
+21,
+9555,
+10521,
+11706
+],
+[
+22,
+10075,
+10987,
+12349
+],
+[
+23,
+10447,
+11733.0,
+13063
+],
+[
+24,
+10997,
+12169,
+13536
+],
+[
+25,
+11503,
+12913.0,
+14209
+],
+[
+26,
+12010,
+13378.5,
+14542
+],
+[
+27,
+12598,
+13893.0,
+15358
+],
+[
+28,
+13138,
+14371,
+15771
+],
+[
+29,
+13462,
+14909,
+16062
+],
+[
+30,
+14042,
+15125.0,
+16495
+],
+[
+31,
+14892,
+16209,
+17344
+],
+[
+32,
+15186,
+17165.0,
+18193
+],
+[
+33,
+15573,
+17640.0,
+19269
+],
+[
+34,
+16088,
+18120,
+19609
+],
+[
+35,
+17290,
+18636.5,
+19977
+]
+],
+"x": [
+[
+1,
+0,
+0.0,
+0
+],
+[
+2,
+526,
+676.0,
+676
+],
+[
+3,
+885,
+1211.0,
+1211
+],
+[
+4,
+1196,
+1362.5,
+1452
+],
+[
+5,
+1591,
+1804.0,
+1931
+],
+[
+6,
+1996,
+2217.5,
+2391
+],
+[
+7,
+2333,
+2600.0,
+2875
+],
+[
+8,
+2832,
+3137.0,
+3415
+],
+[
+9,
+3339,
+3645.0,
+3919
+],
+[
+10,
+3828,
+4155.0,
+4510
+],
+[
+11,
+4317,
+4756.5,
+5127
+],
+[
+12,
+4777,
+5238.5,
+5597
+],
+[
+13,
+5353,
+5829.5,
+6313
+],
+[
+14,
+5877,
+6471.0,
+7016
+],
+[
+15,
+6411,
+7124.0,
+7675
+],
+[
+16,
+7033,
+7757.5,
+8387
+],
+[
+17,
+7646,
+8388.5,
+9198
+],
+[
+18,
+8272,
+9029.0,
+9951
+],
+[
+19,
+8848,
+9741,
+10697
+],
+[
+20,
+9511,
+10387,
+11198
+],
+[
+21,
+10044,
+11097,
+12078
+],
+[
+22,
+10763,
+11803,
+12777
+],
+[
+23,
+11240,
+12397.0,
+13451
+],
+[
+24,
+11648,
+12948,
+14171
+],
+[
+25,
+12395,
+13713.5,
+14862
+],
+[
+26,
+12891,
+14089.5,
+15534
+],
+[
+27,
+13448,
+14736.0,
+15816
+],
+[
+28,
+13978,
+15226,
+16458
+],
+[
+29,
+14809,
+15894,
+17299
+],
+[
+30,
+14916,
+16447.5,
+18069
+],
+[
+31,
+15536,
+17029,
+18641
+],
+[
+32,
+16477,
+17774.0,
+19378
+],
+[
+33,
+17319,
+18299.5,
+20529
+],
+[
+34,
+17779,
+20022,
+21220
+],
+[
+35,
+18568,
+20652.0,
+22330
+]
+]
+}
+},
+"pivots": [
+{
+"t": 332,
+"kind": "obj",
+"what": "Your team took drake",
+"before": -372,
+"after": -604,
+"delta": -232,
+"say": "5:32: Your team took drake. Gap 372 under before, 604 under after."
+},
+{
+"t": 400,
+"kind": "death",
+"what": "You died to Vi",
+"before": -522,
+"after": -400,
+"delta": 122,
+"say": "6:40: You died to Vi. You were 522 under the elite gold path, two minutes later 400 under. The gap held, so it didn't cost you much."
+},
+{
+"t": 462,
+"kind": "lvl",
+"what": "Level 6",
+"before": -604,
+"after": -734,
+"delta": -130,
+"say": "7:42: Level 6, gap 604 under."
+},
+{
+"t": 463,
+"kind": "kill",
+"what": "You got an assist on Yasuo; You got a kill on Vi",
+"before": -604,
+"after": -734,
+"delta": -130,
+"say": "7:43: You got an assist on Yasuo; You got a kill on Vi. Gap went from 604 under to 734 under. Gold-wise it barely moved you."
+},
+{
+"t": 526,
+"kind": "death",
+"what": "You died to Yasuo",
+"before": -400,
+"after": -941,
+"delta": -541,
+"say": "8:46: You died to Yasuo. You were 400 under the elite gold path, two minutes later 941 under. About 541 gold of tempo went with it."
+},
+{
+"t": 582,
+"kind": "objx",
+"what": "They took a grub",
+"before": -734,
+"after": -1020,
+"delta": -286,
+"say": "9:42: They took a grub. Gap 734 under before, 1,020 under after. You weren't there for it."
+},
+{
+"t": 643,
+"kind": "death",
+"what": "You died to Vi; They took drake",
+"before": -941,
+"after": -1592,
+"delta": -651,
+"say": "10:43: You died to Vi; They took drake. You were 941 under the elite gold path, two minutes later 1,592 under. About 651 gold of tempo went with it."
+},
+{
+"t": 714,
+"kind": "item",
+"what": "Blade of The Ruined King done",
+"before": -1020,
+"after": -1592,
+"delta": -572,
+"say": "11:54: Blade of The Ruined King done. Your gold path was 1,020 under elite when it landed."
+},
+{
+"t": 898,
+"kind": "kill",
+"what": "You got a kill on Teemo",
+"before": -1778,
+"after": -1764,
+"delta": 14,
+"say": "14:58: You got a kill on Teemo. Gap went from 1,778 under to 1,764 under. Gold-wise it barely moved you."
+},
+{
+"t": 993,
+"kind": "objx",
+"what": "They took drake; Your team took herald",
+"before": -1764,
+"after": -2000,
+"delta": -236,
+"say": "16:33: They took drake; Your team took herald. Gap 1,764 under before, 2,000 under after. You weren't there for it."
+},
+{
+"t": 1057,
+"kind": "assist",
+"what": "You got an assist on Teemo",
+"before": -1714,
+"after": -402,
+"delta": 1312,
+"say": "17:37: You got an assist on Teemo. Gap went from 1,714 under to 402 under. That's a good play bending the curve up."
+},
+{
+"t": 1078,
+"kind": "lvl",
+"what": "Level 11",
+"before": -1714,
+"after": -402,
+"delta": 1312,
+"say": "17:58: Level 11, gap 1,714 under."
+},
+{
+"t": 1098,
+"kind": "item",
+"what": "Guinsoo's Rageblade done",
+"before": -2000,
+"after": -703,
+"delta": 1297,
+"say": "18:18: Guinsoo's Rageblade done. Your gold path was 2,000 under elite when it landed."
+},
+{
+"t": 1116,
+"kind": "kill",
+"what": "You got a kill on Vi; You got a kill on Zilean; You got a kill on Lucian",
+"before": -2000,
+"after": -703,
+"delta": 1297,
+"say": "18:36: You got a kill on Vi; You got a kill on Zilean; You got a kill on Lucian. Gap went from 2,000 under to 703 under. That's a good play bending the curve up."
+},
+{
+"t": 1232,
+"kind": "death",
+"what": "You died to Lucian",
+"before": -703,
+"after": -1268,
+"delta": -565,
+"say": "20:32: You died to Lucian. You were 703 under the elite gold path, two minutes later 1,268 under. About 565 gold of tempo went with it."
+},
+{
+"t": 1310,
+"kind": "objx",
+"what": "They took drake",
+"before": -1142,
+"after": -1637,
+"delta": -495,
+"say": "21:50: They took drake. Gap 1,142 under before, 1,637 under after. You weren't there for it."
+},
+{
+"t": 1404,
+"kind": "fight",
+"what": "You got a kill on Lucian; You died to Vi",
+"before": -1637,
+"after": -2152,
+"delta": -515,
+"say": "23:24: a fight. You got a kill on Lucian; You died to Vi. Gap 1,637 under before, 2,152 under after. You lost the trade."
+},
+{
+"t": 1621,
+"kind": "objx",
+"what": "They took drake",
+"before": -2191,
+"after": -2279,
+"delta": -88,
+"say": "27:01: They took drake. Gap 2,191 under before, 2,279 under after."
+},
+{
+"t": 1644,
+"kind": "item",
+"what": "Navori Flickerblade done",
+"before": -2191,
+"after": -2279,
+"delta": -88,
+"say": "27:24: Navori Flickerblade done. Your gold path was 2,191 under elite when it landed."
+},
+{
+"t": 1657,
+"kind": "assist",
+"what": "They took baron; You got an assist on Yasuo",
+"before": -2191,
+"after": -2279,
+"delta": -88,
+"say": "27:37: They took baron; You got an assist on Yasuo. Gap went from 2,191 under to 2,279 under. Gold-wise it barely moved you."
+}
+],
+"habits": {
+"d15": false,
+"deaths3": false,
+"r_on_time": true,
+"w_use": true,
+"cs10": false,
+"lvl6": false,
+"item1": false,
+"dodge": false
+},
+"counter_say": "They built 4 items that counter Yi: Teemo's Plated Steelcaps at 10 minutes, Vi's Plated Steelcaps at 16 minutes, Teemo's Zhonya's Hourglass at 28 minutes. Right after your Blade of The Ruined King, Vi answered with Plated Steelcaps. When they stack armor, armor pen like Lord Dominik's Regards and Blade of the Ruined King's percent damage are the reply.",
+"wuju": [
+{
+"t": "#gHead",
+"tag": "GAME REVIEW",
+"move": "deadpan",
+"say": "Dec 08, Master Yi versus Vi, a loss, 9 7 5 in 36 minutes. Here's what the numbers say.",
+"id": "gr_222986fb12"
+},
+{
+"t": "#cEcon",
+"tag": "FARM",
+"say": "27 CS behind elite at 10 minutes (49 vs 76).",
+"spray": "FIX",
+"id": "gr_11b5e780a5"
+},
+{
+"t": "#cDeaths",
+"tag": "DEATHS",
+"say": "3 deaths before 15 minutes (at 7, 9, 11 min). Your win rule is 3 or fewer for the whole game, and you hit it by minute 11.",
+"spray": "FIX",
+"id": "gr_48e4d5b5aa"
+},
+{
+"t": "#cCasts",
+"tag": "CASTS",
+"say": "Smite: 0.42 casts a minute, elite players use it 0.60 a minute (30% less).",
+"spray": null,
+"id": "gr_c66f057def"
+},
+{
+"t": "#cDodge",
+"tag": "DODGING",
+"say": "Dodging: 14 skillshots dodged, 0.39 a minute. Elite Yis dodge 0.70. 0 of yours were close calls.",
+"id": "gr_5311c8b567"
+},
+{
+"t": "#cBuild",
+"tag": "COUNTER-BUILD",
+"say": "They built 4 items that counter Yi: Teemo's Plated Steelcaps at 10 minutes, Vi's Plated Steelcaps at 16 minutes, Teemo's Zhonya's Hourglass at 28 minutes. Right after your Blade of The Ruined King, Vi answered with Plated Steelcaps. When they stack armor, armor pen like Lord Dominik's Regards and Blade of the Ruined King's percent damage are the reply.",
+"id": "gr_523f7de7ed"
+},
+{
+"t": "#cScale",
+"tag": "SCALING",
+"say": "Your scaling path: at fifteen you were 1,581 gold under elite Yi. Biggest drop: 10:43: You died to Vi; They took drake. You were 941 under the elite gold path, two minutes later 1,592 under. About 651 gold of tempo went with it. Biggest gain: 17:37: You got an assist on Teemo. Gap went from 1,714 under to 402 under. That's a good play bending the curve up.",
+"id": "gr_bcd6434043"
+},
+{
+"t": "#gGood",
+"tag": "GOOD",
+"say": "What went right: You used Highlander more than elite players do. R ranked on time at 6/11/16.",
+"after": "thumbs",
+"id": "gr_8e0facb6ee"
+}
+]
+},
 {
 "id": "NA1_5691422755",
 "ts": 1796350156902,

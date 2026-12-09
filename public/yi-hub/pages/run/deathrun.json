@@ -18,8 +18,8 @@
 }
 ],
 "demoAt": 0.4,
-"say": "Death rundown. 150 deaths before fifteen minutes in your last 93 ranked jungle games. I'm going window by window, worst spot first.",
-"id": "dr_d2506016ca"
+"say": "Death rundown. 153 deaths before fifteen minutes in your last 94 ranked jungle games. I'm going window by window, worst spot first.",
+"id": "dr_a53328a1ec"
 },
 {
 "t": "#dmBox svg.dm-m",
@@ -34,8 +34,8 @@
 }
 ],
 "demoAt": 0.3,
-"say": "First clear, 0 to 4 minutes: 20 deaths. The worst spot is the river, 8 of them. 95% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 50%. Games where you didn't, 58%.",
-"id": "dr_58dc6b7bde"
+"say": "First clear, 0 to 4 minutes: 20 deaths. The worst spot is the river, 8 of them. 95% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 50%. Games where you didn't, 57%.",
+"id": "dr_5f48ab7a34"
 },
 {
 "t": "#dmBox .dm-g",
@@ -68,8 +68,8 @@
 }
 ],
 "demoAt": 0.3,
-"say": "First ganks, 4 to 8 minutes: 27 deaths. The worst spot is the river, 7 of them. 78% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 57%. Games where you didn't, 57%.",
-"id": "dr_88a63700df"
+"say": "First ganks, 4 to 8 minutes: 28 deaths. The worst spot is the river, 7 of them. 75% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 57%. Games where you didn't, 56%.",
+"id": "dr_89c6cb3c5b"
 },
 {
 "t": "#dmBox .dm-g",
@@ -102,8 +102,8 @@
 }
 ],
 "demoAt": 0.3,
-"say": "Objectives, 8 to 12 minutes: 56 deaths. The worst spot is the river, 18 of them. 75% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 44%. Games where you didn't, 60%.",
-"id": "dr_8e8f6649e9"
+"say": "Objectives, 8 to 12 minutes: 58 deaths. The worst spot is the river, 19 of them. 76% of all deaths in this window had two or more enemies in them. Games where you died in the river here, you won 42%. Games where you didn't, 60%.",
+"id": "dr_b24a5064f6"
 },
 {
 "t": "#dmBox .dm-g",
@@ -111,17 +111,17 @@
 "max": 1.0,
 "demo": [
 {
-"hover": ".dm-d[data-i=\"46\"]",
+"hover": ".dm-d[data-i=\"56\"]",
 "hold": 2600
 },
 {
-"hover": ".dm-d[data-i=\"45\"]",
+"hover": ".dm-d[data-i=\"46\"]",
 "hold": 2200
 }
 ],
 "demoAt": 0.6,
-"say": "Here's one: 8:48, Graves got you, with two more. Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
-"id": "dr_4275e48707"
+"say": "Here's one: 8:48, Yasuo got you, with one more. Mostly you got caught here: they saw you first and walked to you. Before you path through the river, ward it or sweep it, and only go when their jungler shows on the other side.",
+"id": "dr_b946af8edc"
 },
 {
 "t": "#dmBox svg.dm-m",
@@ -136,8 +136,8 @@
 }
 ],
 "demoAt": 0.3,
-"say": "Pre-15, 12 to 15 minutes: 47 deaths. The worst spot is your jungle, 12 of them. 74% of all deaths in this window had two or more enemies in them. Games where you died in your jungle here, you won 18%. Games where you didn't, 62%.",
-"id": "dr_e5bfadba82"
+"say": "Pre-15, 12 to 15 minutes: 47 deaths. The worst spot is your jungle, 12 of them. 74% of all deaths in this window had two or more enemies in them. Games where you died in your jungle here, you won 18%. Games where you didn't, 61%.",
+"id": "dr_1ecf1a7dfb"
 },
 {
 "t": "#dmBox .dm-g",
@@ -174,14 +174,14 @@
 }
 ],
 "demoAt": 0.2,
-"say": "If you fix one thing: pre-15, your jungle. You won 18% of the games where you died there, 62% when you didn't. That's the one that costs you games.",
+"say": "If you fix one thing: pre-15, your jungle. You won 18% of the games where you died there, 61% when you didn't. That's the one that costs you games.",
 "undo": [
 {
 "click": ".dm-pre button[data-a=\"0\"][data-b=\"4\"]"
 }
 ],
 "after": "thumbs",
-"id": "dr_bff09f169a"
+"id": "dr_afeaabae21"
 }
 ]
 }
