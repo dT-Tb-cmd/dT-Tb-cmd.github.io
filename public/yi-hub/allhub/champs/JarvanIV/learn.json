@@ -1,0 +1,611 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "JarvanIV",
+"name": "Jarvan IV",
+"title": "the Exemplar of Demacia",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.16-26.23",
+"games": 67,
+"tiers": {
+"Plat II": 34,
+"Master+": 21,
+"TJ/duo games": 7,
+"Bronze": 5
+},
+"yi_games": 514,
+"matchup_games": 16,
+"built": "2026-12-10",
+"icon": "../assets/champ/JarvanIV.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Jarvan IV",
+"title": "the Exemplar of Demacia",
+"spells": [
+{
+"slot": "Q",
+"name": "Dragon Strike",
+"cd": [
+10.0,
+9.0,
+8.0,
+7.0,
+6.0
+],
+"dd_cd": [
+10,
+9,
+8,
+7,
+6
+],
+"charges": null,
+"recharge": null,
+"cost": [
+50.0,
+55.0,
+60.0,
+65.0,
+70.0
+],
+"cost_type": "Mana",
+"range": [
+770.0,
+770.0,
+770.0,
+770.0,
+770.0
+],
+"text": "Jarvan IV extends his lance, dealing physical damage and lowering the Armor of enemies in its path. Additionally, this will pull Jarvan to his Demacian Standard, knocking up enemies in his path.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+90.0,
+130.0,
+170.0,
+210.0,
+250.0
+]
+},
+{
+"name": "BaseARShred",
+"ranks": [
+0.1,
+0.14,
+0.18,
+0.22,
+0.26
+]
+}
+],
+"stops": true,
+"stop_types": [
+"knock-up / knock-back",
+"pull"
+],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jarvaniv.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Golden Aegis",
+"cd": [
+9.0,
+9.0,
+9.0,
+9.0,
+9.0
+],
+"dd_cd": [
+9,
+9,
+9,
+9,
+9
+],
+"charges": null,
+"recharge": null,
+"cost": [
+30.0,
+30.0,
+30.0,
+30.0,
+30.0
+],
+"cost_type": "Mana",
+"range": [
+625.0,
+625.0,
+625.0,
+625.0,
+625.0
+],
+"text": "Jarvan IV calls upon the ancient kings of Demacia to shield him from harm and slow surrounding enemies.",
+"values": [
+{
+"name": "BaseSlowAmount",
+"ranks": [
+0.15,
+0.2,
+0.25,
+0.3,
+0.35
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "BaseSlowAmount",
+"ranks": [
+0.15,
+0.2,
+0.25,
+0.3,
+0.35
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (jarvaniv.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Demacian Standard",
+"cd": [
+12.0,
+11.5,
+11.0,
+10.5,
+10.0
+],
+"dd_cd": [
+12,
+11.5,
+11,
+10.5,
+10
+],
+"charges": null,
+"recharge": null,
+"cost": [
+55.0,
+55.0,
+55.0,
+55.0,
+55.0
+],
+"cost_type": "Mana",
+"range": null,
+"text": "Jarvan IV carries the pride of Demacia, passively granting him bonus Attack Speed. Activating Demacian Standard allows Jarvan IV to place a Demacian flag that deals magic damage on impact and grants Attack Speed to nearby allied champions.",
+"values": [
+{
+"name": "EDashSpeed",
+"ranks": [
+1400.0,
+1400.0,
+1400.0,
+1400.0,
+1400.0
+]
+},
+{
+"name": "EBehindJarvanCheck",
+"ranks": [
+400.0,
+400.0,
+400.0,
+400.0,
+400.0
+]
+},
+{
+"name": "EKnockUpAoE",
+"ranks": [
+180.0,
+180.0,
+180.0,
+180.0,
+180.0
+]
+},
+{
+"name": "PermanentAttackSpeed",
+"ranks": [
+0.2,
+0.225,
+0.25,
+0.275,
+0.3
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.8,
+0.8,
+0.8,
+0.8,
+0.8
+]
+},
+{
+"name": "BaseAuraAS",
+"ranks": [
+0.2,
+0.225,
+0.25,
+0.275,
+0.3
+]
+}
+],
+"stops": true,
+"stop_types": [
+"knock-up / knock-back"
+],
+"stop_vals": [
+{
+"name": "EKnockUpAoE",
+"ranks": [
+180.0,
+180.0,
+180.0,
+180.0,
+180.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "files",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jarvaniv.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Cataclysm",
+"cd": [
+120.0,
+105.0,
+90.0
+],
+"dd_cd": [
+120,
+105,
+90
+],
+"charges": null,
+"recharge": null,
+"cost": [
+100.0,
+100.0,
+100.0
+],
+"cost_type": "Mana",
+"range": [
+650.0,
+650.0,
+650.0
+],
+"text": "Jarvan IV heroically leaps into battle at a target with such force that he terraforms the surrounding area to create an arena around them. Nearby enemies are damaged at the moment of impact.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+200.0,
+325.0,
+450.0
+]
+},
+{
+"name": "WallDuration",
+"ranks": [
+3.5,
+3.5,
+3.5
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jarvaniv.bin) + Data Dragon 16.24.1"
+}
+],
+"passive": {
+"name": "Martial Cadence",
+"text": "Jarvan's first basic attack on an enemy deals bonus physical damage based on their current Health. This effect cannot occur again on the same enemy for a few seconds.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 640,
+"hpperlevel": 104,
+"armor": 36,
+"armorperlevel": 4.6,
+"attackdamage": 64,
+"attackdamageperlevel": 0,
+"attackspeed": 0.658,
+"movespeed": 340,
+"attackrange": 175
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 6698,
+"name": "Profane Hydra",
+"k": 39,
+"of": 67,
+"win": 46,
+"few": false
+},
+{
+"id": 6692,
+"name": "Eclipse",
+"k": 15,
+"of": 67,
+"win": 27,
+"few": false
+}
+],
+"core3": [],
+"keystone": [
+{
+"id": 8010,
+"name": "Conqueror",
+"k": 64,
+"of": 67,
+"win": 39,
+"few": false
+}
+],
+"trees": [
+{
+"id": [
+8000,
+8300
+],
+"name": "Precision + Inspiration",
+"k": 56,
+"of": 67,
+"win": 36,
+"few": false
+},
+{
+"id": [
+8000,
+8100
+],
+"name": "Precision + Domination",
+"k": 8,
+"of": 67,
+"win": 50,
+"few": true
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 67,
+"of": 67,
+"win": 39,
+"few": false
+}
+],
+"skills": [
+{
+"id": "Q>E",
+"name": "Q>E",
+"k": 51,
+"of": 51,
+"win": 41,
+"few": false
+}
+],
+"build_src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"clear": {
+"first_clear": [
+{
+"route": [
+"red",
+"wolves"
+],
+"name": "red > wolves",
+"k": 5,
+"of": 54,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"raptors"
+],
+"name": "blue > raptors",
+"k": 4,
+"of": 54,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"route": [
+"red",
+"raptors",
+"blue"
+],
+"name": "red > raptors > blue",
+"k": 4,
+"of": 54,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+}
+],
+"start": [
+{
+"side": "R",
+"k": 41,
+"of": 65,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 20,
+"of": 65,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"side": "X",
+"k": 4,
+"of": 65,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+}
+],
+"back": {
+"v": 3.94,
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "dragon",
+"k": 31,
+"of": 67
+},
+{
+"obj": "void grubs",
+"k": 22,
+"of": 67
+}
+],
+"first_obj_t": 8.35,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+},
+"spikes": {
+"by_length": [
+{
+"label": "under 25",
+"v": 44,
+"n": 18,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "25-30",
+"v": 35,
+"n": 20,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "30-35",
+"v": 47,
+"n": 19,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "35+",
+"v": 20,
+"n": 10,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "ahead 500+",
+"v": 71,
+"n": 21,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+},
+{
+"label": "within 500",
+"v": 35,
+"n": 20,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+},
+{
+"label": "behind 500+",
+"v": 15,
+"n": 26,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+}
+],
+"by_item1": [
+{
+"label": "first item before 10.2 min",
+"v": 41,
+"n": 34,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "first item after 10.2 min",
+"v": 36,
+"n": 33,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+}
+],
+"l6": {
+"v": 6.96,
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 10.16,
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"item1_name": "Profane Hydra",
+"overall": {
+"v": 39,
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

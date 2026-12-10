@@ -1,0 +1,352 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Pantheon",
+"name": "Pantheon",
+"title": "the Unbreakable Spear",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.16-26.23",
+"games": 27,
+"tiers": {
+"Plat II": 4,
+"Master+": 19,
+"TJ/duo games": 3,
+"Bronze": 1
+},
+"yi_games": 514,
+"matchup_games": 4,
+"built": "2026-12-10",
+"icon": "../assets/champ/Pantheon.png"
+},
+"yi_vs": {
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "W",
+"name": "Shield Vault",
+"cd": [
+13.0,
+12.0,
+11.0,
+10.0,
+9.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"stun"
+],
+"stop_basis": "text+files",
+"slow_basis": null,
+"stop_vals": [
+{
+"name": "StunDuration",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (pantheon.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+},
+{
+"slot": "R",
+"name": "Grand Starfall",
+"cd": [
+180.0,
+165.0,
+150.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SpearSlow",
+"ranks": [
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "SpearSlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (pantheon.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "R",
+"k": 18,
+"of": 26,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 7,
+"of": 26,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"red",
+"krugs"
+],
+"name": "red > krugs",
+"k": 4,
+"of": 25,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"gromp"
+],
+"name": "blue > gromp",
+"k": 3,
+"of": 25,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "R",
+"k": 3,
+"of": 27,
+"few": false
+}
+],
+"min": 7,
+"n": 5,
+"games": 27,
+"few": false,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+},
+"invade_lvl1": {
+"v": 22,
+"n": 27,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 59,
+"n": 27,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 12,
+"of": 27,
+"alt": [
+"lane-M",
+9
+]
+},
+{
+"min": 3,
+"zone": "river-B",
+"n": 9,
+"of": 27,
+"alt": [
+"own-B",
+9
+]
+},
+{
+"min": 4,
+"zone": "own-R",
+"n": 9,
+"of": 27,
+"alt": [
+"own-B",
+6
+]
+},
+{
+"min": 5,
+"zone": "own-R",
+"n": 10,
+"of": 27,
+"alt": [
+"own-B",
+9
+]
+},
+{
+"min": 6,
+"zone": "own-B",
+"n": 8,
+"of": 27,
+"alt": [
+"own-R",
+7
+]
+},
+{
+"min": 7,
+"zone": "own-R",
+"n": 15,
+"of": 27,
+"alt": [
+"river-B",
+4
+]
+},
+{
+"min": 8,
+"zone": "own-B",
+"n": 10,
+"of": 27,
+"alt": [
+"own-R",
+5
+]
+},
+{
+"min": 9,
+"zone": "own-B",
+"n": 10,
+"of": 27,
+"alt": [
+"river-B",
+6
+]
+},
+{
+"min": 10,
+"zone": "own-R",
+"n": 8,
+"of": 27,
+"alt": [
+"own-B",
+7
+]
+}
+],
+"n": 27,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Pantheon",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 6.75,
+"n": 27,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 9.96,
+"n": 27,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Voltaic Cyclosword",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 6.75,
+"first": "even"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 9.96,
+"first": "even"
+}
+],
+"phases": []
+},
+"yi_build": null,
+"how_yi_wins": [
+{
+"t": "Invade call: he starts on his red-buff side in 69% of games, so the camps on his blue-buff side are the ones to take.",
+"n": 26,
+"few": false,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 44% of games (median 8.7 min). Be on the other one, or there first.",
+"n": 27,
+"few": false,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+},
+{
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 36%.",
+"n": 11,
+"few": true,
+"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

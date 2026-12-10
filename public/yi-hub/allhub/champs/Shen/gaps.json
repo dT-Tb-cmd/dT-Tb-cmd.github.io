@@ -1,0 +1,162 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Shen",
+"gaps": [
+{
+"what": "Yi win rate vs Shen",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Shen",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Shen",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Shen",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Shen",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Protoplasm Harness",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "first item: Heartsteel",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "first item: Titanic Hydra",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "first item: Dusk and Dawn",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "first 3 items: Protoplasm Harness > Dead Man's Plate > Spirit Visage",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Unending Despair > Iceborn Gauntlet",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "keystone: Guardian",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "keystone: Stormraider's Surge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "rune trees: Resolve + Sorcery",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "rune trees: Sorcery + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "rune trees: Resolve + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "Shen win rate, games under 25 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "Shen win rate, games 25-30 min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "Shen win rate, games 30-35 min",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "Shen win rate, games 35+ min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "Shen win rate when ahead 500+ at 15",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Shen win rate when within 500 at 15",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Shen win rate when behind 500+ at 15",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Shen win rate, first item before 10.1 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+},
+{
+"what": "Shen win rate, first item after 10.1 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+}
+]
+}

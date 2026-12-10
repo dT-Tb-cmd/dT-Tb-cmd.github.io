@@ -1,0 +1,482 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Zac",
+"name": "Zac",
+"title": "the Secret Weapon",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.10-26.23",
+"games": 31,
+"tiers": {
+"Plat II": 13,
+"TJ/duo games": 7,
+"Master+": 9,
+"Bronze": 2
+},
+"yi_games": 514,
+"matchup_games": 8,
+"built": "2026-12-10",
+"icon": "../assets/champ/Zac.png"
+},
+"yi_vs": {
+"win": {
+"v": 62,
+"n": 8,
+"src": "warehouse.db: Master Yi jungle vs Zac jungle, patches 26.10-26.23",
+"few": true,
+"unit": "%"
+},
+"gd6": {
+"v": 246,
+"n": 8,
+"src": "warehouse.db: Master Yi jungle vs Zac jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd10": {
+"v": 169,
+"n": 8,
+"src": "warehouse.db: Master Yi jungle vs Zac jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd15": {
+"v": 64,
+"n": 8,
+"src": "warehouse.db: Master Yi jungle vs Zac jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+}
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "Q",
+"name": "Stretching Strikes",
+"cd": [
+14.0,
+12.5,
+11.0,
+9.5,
+8.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+-0.4,
+-0.4,
+-0.4,
+-0.4,
+-0.4
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (zac.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+},
+{
+"slot": "E",
+"name": "Elastic Slingshot",
+"cd": [
+22.0,
+19.0,
+16.0,
+13.0,
+10.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up / knock-back",
+"stun"
+],
+"stop_basis": "files",
+"slow_basis": null,
+"stop_vals": [
+{
+"name": "MinimumStun",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "KnockupRadius",
+"ranks": [
+265.0,
+265.0,
+265.0,
+265.0,
+265.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (zac.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+},
+{
+"slot": "R",
+"name": "Let's Bounce!",
+"cd": [
+120.0,
+105.0,
+90.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up / knock-back"
+],
+"stop_basis": "text+files",
+"slow_basis": "text+files",
+"stop_vals": [
+{
+"name": "KnockupDuration",
+"ranks": [
+1.0,
+1.0,
+1.0
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+0.2,
+0.2,
+0.2
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.0,
+1.0,
+1.0
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (zac.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "B",
+"k": 16,
+"of": 30,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "R",
+"k": 14,
+"of": 30,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 6,
+"of": 27,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "M",
+"k": 8,
+"of": 31,
+"few": false
+}
+],
+"min": 5.0,
+"n": 12,
+"games": 31,
+"few": false,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23"
+},
+"invade_lvl1": {
+"v": 16,
+"n": 31,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 29,
+"n": 31,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 12,
+"of": 31,
+"alt": [
+"own-B",
+11
+]
+},
+{
+"min": 3,
+"zone": "own-R",
+"n": 11,
+"of": 31,
+"alt": [
+"own-B",
+9
+]
+},
+{
+"min": 4,
+"zone": "own-B",
+"n": 10,
+"of": 31,
+"alt": [
+"own-R",
+8
+]
+},
+{
+"min": 5,
+"zone": "own-B",
+"n": 13,
+"of": 31,
+"alt": [
+"own-R",
+5
+]
+},
+{
+"min": 6,
+"zone": "own-B",
+"n": 10,
+"of": 31,
+"alt": [
+"river-B",
+5
+]
+},
+{
+"min": 7,
+"zone": "own-R",
+"n": 12,
+"of": 31,
+"alt": [
+"own-B",
+7
+]
+},
+{
+"min": 8,
+"zone": "own-R",
+"n": 8,
+"of": 31,
+"alt": [
+"own-B",
+5
+]
+},
+{
+"min": 9,
+"zone": "own-R",
+"n": 9,
+"of": 31,
+"alt": [
+"river-R",
+7
+]
+},
+{
+"min": 10,
+"zone": "own-R",
+"n": 9,
+"of": 31,
+"alt": [
+"own-B",
+8
+]
+}
+],
+"n": 31,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Zac",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 7.32,
+"n": 31,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 11.38,
+"n": 30,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Sunfire Aegis",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 7.32,
+"first": "Yi"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 11.38,
+"first": "Yi"
+}
+],
+"phases": [
+{
+"t0": 0,
+"t1": 6,
+"v": 246,
+"n": 8,
+"few": true,
+"who": "Yi",
+"src": "warehouse.db: Master Yi jungle vs Zac jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 6,
+"t1": 10,
+"v": 169,
+"n": 8,
+"few": true,
+"who": "Yi",
+"src": "warehouse.db: Master Yi jungle vs Zac jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 10,
+"t1": 15,
+"v": 64,
+"n": 8,
+"few": true,
+"who": "even",
+"src": "warehouse.db: Master Yi jungle vs Zac jungle, patches 26.10-26.23 (median, Yi minus him)"
+}
+]
+},
+"yi_build": {
+"first_item": [],
+"keystone": [],
+"n": 8,
+"few": true,
+"src": "warehouse.db: Master Yi jungle vs Zac jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+"how_yi_wins": [
+{
+"t": "His weak spot: he wins 33% of games that last under 25 min (his best: 40%).",
+"n": 9,
+"few": true,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi hits level 6 first (6.8 vs his 7.3 min): fight in that gap.",
+"n": 31,
+"few": false,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 11.4 min): fight in that gap.",
+"n": 30,
+"few": false,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 45% of games (median 8.3 min). Be on the other one, or there first.",
+"n": 31,
+"few": false,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23"
+},
+{
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 17%.",
+"n": 18,
+"few": false,
+"src": "warehouse.db: 31 Zac jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

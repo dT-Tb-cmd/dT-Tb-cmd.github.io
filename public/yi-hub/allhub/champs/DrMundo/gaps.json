@@ -1,0 +1,114 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "DrMundo",
+"gaps": [
+{
+"what": "Yi win rate vs Dr. Mundo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Dr. Mundo jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Dr. Mundo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Dr. Mundo jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Dr. Mundo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Dr. Mundo jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Dr. Mundo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Dr. Mundo jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Dr. Mundo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Dr. Mundo jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Warmog's Armor",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Dead Man's Plate > Randuin's Omen",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Warmog's Armor > Dead Man's Plate",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Titanic Hydra > Dead Man's Plate",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Spirit Visage > Randuin's Omen",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "keystone: Grasp of the Undying",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "rune trees: Resolve + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "Dr. Mundo win rate, games under 25 min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "Dr. Mundo win rate, games 35+ min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"what": "Dr. Mundo win rate when within 500 at 15",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Dr. Mundo win rate when behind 500+ at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23 (gold vs the enemy jungler at 15:00)"
+}
+]
+}

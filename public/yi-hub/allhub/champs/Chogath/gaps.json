@@ -1,0 +1,108 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Chogath",
+"gaps": [
+{
+"what": "Yi's first item vs Cho'Gath: Blade of The Ruined King",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Cho'Gath: Yun Tal Wildarrows",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Cho'Gath: Hail of Blades",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Dead Man's Plate",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "first item: Riftmaker",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Dead Man's Plate > Unending Despair",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Dead Man's Plate > Jak'Sho, The Protean",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Dead Man's Plate > Jak'Sho, The Protean",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Riftmaker > Dead Man's Plate",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "keystone: Grasp of the Undying",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "keystone: Conqueror",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "keystone: Stormraider's Surge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "rune trees: Resolve + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "rune trees: Precision + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "rune trees: Domination + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+}
+]
+}

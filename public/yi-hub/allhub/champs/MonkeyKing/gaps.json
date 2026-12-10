@@ -1,0 +1,120 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "MonkeyKing",
+"gaps": [
+{
+"what": "Yi's first item vs Wukong: Blade of The Ruined King",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Wukong jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Wukong: The Collector",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Wukong jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Profane Hydra",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Eclipse",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Titanic Hydra",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Black Cleaver",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Black Cleaver > Maw of Malmortius",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Death's Dance > Black Cleaver",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Black Cleaver > Guardian Angel",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Sundered Sky > Black Cleaver",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Grasp of the Undying",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Stormraider's Surge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Inspiration + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 90 Wukong jungle games, patches 26.10-26.23"
+}
+]
+}

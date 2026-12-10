@@ -1,0 +1,60 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Lillia",
+"gaps": [
+{
+"what": "Yi's first item vs Lillia: Kraken Slayer",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Lillia jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Lillia: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Lillia jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Blackfire Torch",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Riftmaker > Rylai's Crystal Scepter",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Riftmaker > Rabadon's Deathcap",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Blackfire Torch > Rylai's Crystal Scepter",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Riftmaker > Bloodletter's Curse",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23"
+}
+]
+}

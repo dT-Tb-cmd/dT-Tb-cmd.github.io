@@ -1,0 +1,114 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Kayn",
+"gaps": [
+{
+"what": "Yi's first item vs Kayn: Blade of The Ruined King",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Kayn: Yun Tal Wildarrows",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Kayn: Hail of Blades",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Kayn: Lethal Tempo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Kayn: Conqueror",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Eclipse",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "first item: Axiom Arc",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "first item: Black Cleaver",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Axiom Arc > Serylda's Grudge",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Hubris > Voltaic Cyclosword > Axiom Arc",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Black Cleaver > Spirit Visage",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Hubris > Axiom Arc > Voltaic Cyclosword",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "keystone: Fleet Footwork",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "summoner spells: Exhaust + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+}
+]
+}

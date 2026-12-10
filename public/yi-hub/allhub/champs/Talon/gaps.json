@@ -1,0 +1,138 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Talon",
+"gaps": [
+{
+"what": "Yi's first item vs Talon: Blade of The Ruined King",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Talon: Hubris",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Talon: The Collector",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Talon: Lethal Tempo",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Youmuu's Ghostblade",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "first item: Hubris",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "first item: Voltaic Cyclosword",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "first 3 items: Umbral Glaive > Bastionbreaker > Voltaic Cyclosword",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Bastionbreaker",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Edge of Night",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Axiom Arc",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "first 3 items: Umbral Glaive > Bastionbreaker > Serpent's Fang",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "keystone: Conqueror",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "keystone: Electrocute",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "keystone: Guardian",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "rune trees: Inspiration + Domination",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "rune trees: Inspiration + Precision",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+},
+{
+"what": "Talon win rate, games 35+ min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+}
+]
+}

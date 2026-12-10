@@ -1,0 +1,66 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Khazix",
+"gaps": [
+{
+"what": "Yi's first item vs Kha'Zix: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Kha'Zix: Lethal Tempo",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Voltaic Cyclosword",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+},
+{
+"what": "first item: Youmuu's Ghostblade",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+},
+{
+"what": "first item: The Collector",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+},
+{
+"what": "first 3 items: Umbral Glaive > Bastionbreaker > Edge of Night",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+}
+]
+}

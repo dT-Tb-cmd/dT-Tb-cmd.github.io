@@ -1,0 +1,120 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Hecarim",
+"gaps": [
+{
+"what": "Yi's first item vs Hecarim: Blade of The Ruined King",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Hecarim jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Hecarim: Lethal Tempo",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Hecarim jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Black Cleaver",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Death's Dance",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Axiom Arc",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Black Cleaver > Death's Dance > Maw of Malmortius",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Spear of Shojin > Death's Dance > Endless Hunger",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Spear of Shojin > Black Cleaver > Death's Dance",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Hubris > Endless Hunger > Death's Dance",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Hubris > Spear of Shojin > Death's Dance",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Conqueror",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Deathfire Touch",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Fleet Footwork",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Hail of Blades",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "summoner spells: Flash + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+}
+]
+}

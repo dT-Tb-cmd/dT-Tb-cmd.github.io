@@ -1,0 +1,132 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Amumu",
+"gaps": [
+{
+"what": "Yi's first item vs Amumu: Kraken Slayer",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Amumu: Blade of The Ruined King",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Amumu: Lethal Tempo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Amumu: Hail of Blades",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Kaenic Rookern",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "first item: Hollow Radiance",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Abyssal Mask > Frozen Heart",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Abyssal Mask > Hollow Radiance",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Frozen Heart > Jak'Sho, The Protean",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Sunfire Aegis > Liandry's Torment > Frozen Heart",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "keystone: Aftershock",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "keystone: Press the Attack",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "keystone: Deathfire Touch",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "rune trees: Resolve + Domination",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "skill max order: E>W",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "Amumu win rate, games under 25 min",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+},
+{
+"what": "Amumu win rate, games 30-35 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+}
+]
+}

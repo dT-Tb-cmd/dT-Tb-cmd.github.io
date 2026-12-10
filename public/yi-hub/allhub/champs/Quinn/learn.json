@@ -1,0 +1,520 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Quinn",
+"name": "Quinn",
+"title": "Demacia's Wings",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.19-26.23",
+"games": 8,
+"tiers": {
+"Plat II": 3,
+"TJ/duo games": 1,
+"Master+": 1,
+"Bronze": 3
+},
+"yi_games": 514,
+"matchup_games": 0,
+"built": "2026-12-10",
+"icon": "../assets/champ/Quinn.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Quinn",
+"title": "Demacia's Wings",
+"spells": [
+{
+"slot": "Q",
+"name": "Blinding Assault",
+"cd": [
+11.0,
+10.5,
+10.0,
+9.5,
+9.0
+],
+"dd_cd": [
+11,
+10.5,
+10,
+9.5,
+9
+],
+"charges": null,
+"recharge": null,
+"cost": [
+55.0,
+60.0,
+65.0,
+70.0,
+75.0
+],
+"cost_type": "Mana",
+"range": [
+1050.0,
+1050.0,
+1050.0,
+1050.0,
+1050.0
+],
+"text": "Quinn calls Valor to mark an enemy and hinder its vision before damaging all enemies in the immediate area.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+65.0,
+100.0,
+135.0,
+170.0,
+205.0
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+0.8,
+0.85,
+0.9,
+0.95,
+1.0
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "VisionReductionRadius",
+"ranks": [
+-1000.0,
+-1000.0,
+-1000.0,
+-1000.0,
+-1000.0
+]
+},
+{
+"name": "VisionReductionDuration",
+"ranks": [
+1.75,
+1.75,
+1.75,
+1.75,
+1.75
+]
+},
+{
+"name": "BonusMonsterDmgMult",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (quinn.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Heightened Senses",
+"cd": [
+50.0,
+45.0,
+40.0,
+35.0,
+30.0
+],
+"dd_cd": [
+50,
+45,
+40,
+35,
+30
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Mana",
+"range": [
+2500.0,
+2500.0,
+2500.0,
+2500.0,
+2500.0
+],
+"text": "Passively grants Quinn Attack Speed and Move Speed after she attacks a Harrier target. Activate to have Valor reveal a large area nearby.",
+"values": [
+{
+"name": "AttackSpeedBonus",
+"ranks": [
+0.28,
+0.41,
+0.54,
+0.67,
+0.8
+]
+},
+{
+"name": "CherryBonusHaste",
+"ranks": [
+100.0,
+100.0,
+100.0,
+100.0,
+100.0
+]
+},
+{
+"name": "BuffDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "MovespeedAmount",
+"ranks": [
+0.2,
+0.25,
+0.3,
+0.35,
+0.4
+]
+},
+{
+"name": "VisionRadius",
+"ranks": [
+2100.0,
+2100.0,
+2100.0,
+2100.0,
+2100.0
+]
+},
+{
+"name": "VisionDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (quinn.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Vault",
+"cd": [
+12.0,
+11.0,
+10.0,
+9.0,
+8.0
+],
+"dd_cd": [
+12,
+11,
+10,
+9,
+8
+],
+"charges": null,
+"recharge": null,
+"cost": [
+50.0,
+50.0,
+50.0,
+50.0,
+50.0
+],
+"cost_type": "Mana",
+"range": [
+600.0,
+600.0,
+600.0,
+600.0,
+600.0
+],
+"text": "Quinn dashes to an enemy, dealing physical damage and slowing the target's Move Speed. Upon reaching the target, she leaps off the target, briefly interrupting it, and lands near her maximum Attack Range away from the target.",
+"values": [
+{
+"name": "SlowAmount",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+40.0,
+65.0,
+90.0,
+115.0,
+140.0
+]
+},
+{
+"name": "SlowDecayTime",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "SlowDecayTime",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (quinn.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Behind Enemy Lines",
+"cd": [
+3.0,
+3.0,
+3.0
+],
+"dd_cd": [
+3,
+3,
+3
+],
+"charges": null,
+"recharge": null,
+"cost": [
+25.0,
+0.0,
+0.0
+],
+"cost_type": "Mana",
+"range": [
+650.0,
+650.0,
+650.0
+],
+"text": "Quinn and Valor team up to fly around at great speed.  Ending the ability casts Skystrike, which deals damage to nearby enemies and marks champions with Harrier.",
+"values": [
+{
+"name": "MovementSpeedMod",
+"ranks": [
+0.7,
+1.0,
+1.3
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "HarrierCooldown",
+"ranks": [
+7.0,
+7.0,
+7.0
+]
+},
+{
+"name": "RHarrierMarkDuration",
+"ranks": [
+4.5,
+4.5,
+4.5
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+0.35,
+0.35,
+0.35
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+60.0,
+90.0,
+120.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowDuration",
+"ranks": [
+3.0,
+3.0,
+3.0
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "files",
+"src": "Riot game files 16.24.8469498 (quinn.bin) + Data Dragon 16.24.1"
+}
+],
+"passive": {
+"name": "Harrier",
+"text": "Valor, Quinn's Demacian eagle, periodically marks enemies with Harrier. Quinn's first basic attack against Harrier targets will deal bonus physical damage.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 565,
+"hpperlevel": 107,
+"armor": 28,
+"armorperlevel": 4.7,
+"attackdamage": 59,
+"attackdamageperlevel": 0,
+"attackspeed": 0.668,
+"movespeed": 330,
+"attackrange": 525
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [],
+"core3": [],
+"keystone": [],
+"trees": [],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 8,
+"of": 8,
+"win": 38,
+"few": true
+}
+],
+"skills": [],
+"build_src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
+"clear": {
+"first_clear": null,
+"start": [
+{
+"side": "R",
+"k": 4,
+"of": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
+"few": true
+},
+{
+"side": "B",
+"k": 4,
+"of": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
+"few": true
+}
+],
+"back": {
+"v": 4.19,
+"n": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
+"few": true,
+"unit": "min"
+},
+"first_obj": null,
+"first_obj_t": 9.6,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+"spikes": {
+"by_length": [],
+"by_gold15": [],
+"by_item1": [],
+"l6": {
+"v": 7.03,
+"n": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
+"few": true,
+"unit": "min"
+},
+"item1": {
+"v": 11.05,
+"n": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
+"few": true,
+"unit": "min"
+},
+"item1_name": "Profane Hydra",
+"overall": {
+"v": 38,
+"n": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
+"few": true,
+"unit": "%"
+}
+}
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!--
+  Project:     JungleLab / All-Jungler Hub
+  File:        yi-hub/allhub/index.html
+  What it does: One hub for every jungler. Pick a champion; the page loads
+               champs/<Key>/beat.json (tab 1, Beat him as Yi) and learn.json
+               (tab 2, Learn him). Every number shows its source and sample.
+               8-14 games = greyed "few games". Under 8 = left out (gaps.json).
+               The Master Yi entry opens the Yi Hub, which is not changed.
+               Picker (Phase 3): one "current champion" button opens a panel
+               of all junglers with search (name, nickname, title, or a CC
+               type such as "stun", or an ability name), filters by how much
+               Yi-vs data he has and by what his kit does to Yi, sorting, and
+               the last junglers opened. "/" jumps to search; arrows + Enter
+               pick; Esc closes. A one-champion copy (make_single.py) shows
+               no picker, only the champion and the Yi Hub link.
+  Made by:     Shadow
+  Last edited: 2026-12-10 by Shadow (Phase 3: picker, search, Yi Hub link;
+               phone app: same passcode lock as the Yi Hub, noindex)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script>window.WJ_LOCK_BASE='../'</script><script src="../pages/run/lock.js?v=1210a"></script>
+<title>Jungle Hub</title>
+<meta name="claude:search" content="A jungle champion hub for Master Yi players: how to beat one enemy jungler as Yi and how that champion plays. Two tabs of game-data cards with win rates, gold leads, ability numbers, pathing and builds, each showing its sample size and source. Dark League-style coaching page.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../assets/icons.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0a0f17;--bg2:#101824;--card:#141e2c;--line:#24344a;--ink:#e8e2d2;--mute:#9aa6b6;--gold:#c8aa6e;--gold2:#f0d79a;--teal:#2fc4b2;--red:#ff5b5b;--orange:#ff9b3d;--blue:#5aa9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em}
+a{color:var(--gold2)}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(#0a0f17,#0a0f17ee);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;color:var(--gold)}
+.tabs button,.side button,.cur,.chip{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:600 14px "IBM Plex Sans";cursor:pointer;display:flex;align-items:center;gap:6px}
+.tabs button.on,.side button.on,.chip.on{border-color:var(--gold);color:var(--gold2);background:#1b2533}
+.cur{font-size:15px;padding:6px 10px 6px 6px}#curtxt{display:flex;align-items:center;gap:6px}.cur img{width:26px;height:26px;border-radius:50%}.cur .car{color:var(--gold);font-size:12px;margin-left:2px}
+.cur[aria-expanded="true"]{border-color:var(--gold)}
+a.yib{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:600 14px "IBM Plex Sans";display:flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+a.yib img{width:22px;height:22px;border-radius:50%}
+.srch{flex:1 1 260px;min-width:0}
+.srch input{width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:15px "IBM Plex Sans"}
+.srch input:focus{outline:none;border-color:var(--gold)}
+.panel{flex:1 0 100%;max-height:min(70vh,640px);overflow:auto;border-top:1px solid var(--line);padding:10px 0 4px}
+.panel[hidden]{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.ctl .lab{color:var(--mute);font-size:12px;margin:0 2px 0 6px}.ctl .lab:first-child{margin-left:0}
+.chip{padding:4px 9px;font-size:13px;border-radius:999px}
+.ctl select{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:13px "IBM Plex Sans"}
+.recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.recent button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:3px 9px 3px 3px;font:13px "IBM Plex Sans";display:flex;gap:5px;align-items:center;cursor:pointer}
+.recent img{width:20px;height:20px;border-radius:50%}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.tile{display:flex;gap:8px;align-items:center;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 8px;color:var(--ink);cursor:pointer;text-decoration:none;font:14px "IBM Plex Sans"}
+.tile img{width:36px;height:36px;border-radius:8px;flex:none}
+.tile b{display:block;font-weight:600}.tile .m{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+.tile.on{border-color:var(--gold)}.tile.hi{outline:2px solid var(--gold2);outline-offset:-2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.dot.full{background:var(--teal)}.dot.few{background:#9aa6b6}.dot.out{background:transparent;border:1px solid #9aa6b6}
+.none{color:var(--mute);padding:8px 2px}
+@media(max-width:600px){header{gap:8px;padding:8px 10px}header h1{font-size:19px}.srch{flex-basis:100%;order:5}.panel{order:6}.tiles{grid-template-columns:1fr 1fr}.tile img{width:30px;height:30px}.tile{padding:6px}}
+main{max-width:1100px;margin:0 auto;padding:14px 16px 60px}
+.hero{display:flex;gap:14px;align-items:center;margin:6px 0 10px}
+.hero img{width:64px;height:64px;border-radius:12px;border:1px solid var(--line)}
+.hero h2{margin:0;font-size:30px}
+.hero .sub{color:var(--mute);font-size:13px}
+.patch{display:inline-block;background:#1b2533;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--gold2);margin-right:6px}
+.tabs{display:flex;gap:8px;margin:10px 0 4px}
+.tabs button{font-size:16px;padding:8px 14px}
+.side{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px;margin:8px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+section>h3{margin:0 0 10px;font-size:21px;color:var(--gold)}
+section>h3 .no{color:var(--mute);margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat .k{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font:700 28px "Barlow Condensed";margin:2px 0}
+.pos{color:var(--teal)}.neg{color:var(--red)}
+.src{color:var(--mute);font-size:11.5px;line-height:1.3}
+.few{opacity:.55}
+.tag{display:inline-block;font-size:11px;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.tag.few{background:#3a3f48;color:#c9ced6;opacity:1}
+.tag.ut{background:#4a3416;color:var(--orange)}
+.tag.cc{background:#4a1d22;color:#ff9a9a}
+.tag.slow{background:#18324a;color:#9fd0ff}
+.left{color:var(--mute);font-size:13px;border-left:3px solid var(--line);padding:4px 10px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase}
+td img{width:24px;height:24px;border-radius:5px;vertical-align:middle;margin-right:4px}
+.bar{height:8px;background:#0d141e;border-radius:4px;overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;background:var(--gold)}
+ol.lines{margin:0;padding-left:20px}ol.lines li{margin:6px 0}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.tl div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
+.tl b{font-family:"Barlow Condensed";font-size:17px;color:var(--gold2)}
+.spell{border-top:1px solid var(--line);padding:10px 0}
+.spell:first-of-type{border-top:0}
+.spell h4{margin:0 0 4px;font:700 18px "Barlow Condensed"}
+.vals{font-size:12.5px;color:var(--mute);columns:2;column-gap:20px}
+@media(max-width:600px){.vals{columns:1}.hero h2{font-size:24px}.stat .v{font-size:24px}section{padding:12px}}
+.err{color:var(--red)}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <h1>JUNGLE HUB</h1>
+  <button class="cur" id="cur" type="button" aria-expanded="false" aria-controls="panel"><span id="curtxt">Pick a jungler</span><span class="car">▼</span></button>
+  <div class="srch" id="srch"><input id="q" type="search" placeholder="Search a jungler, or a CC like &quot;stun&quot;  ( / )" autocomplete="off" spellcheck="false" aria-label="Search junglers"></div>
+  <a class="yib" id="yib" href="#"><img alt="">Yi Hub</a>
+  <div class="panel" id="panel" hidden>
+    <div class="ctl" id="ctl"></div>
+    <div class="recent" id="recent"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="src" id="pcount" style="margin-top:6px"></div>
+  </div>
+</header>
+<main id="main"><p class="src">Loading…</p></main>
+<script>
+// -------- helpers
+// HUB_CFG (set by make_single.py for a one-champion claude.ai page): where the icons live,
+// where the Yi Hub is, and that the playbook / JG tracking pages are in the Yi Hub, not beside this page.
+const CFG=window.HUB_CFG||{}, A=CFG.assets||'../assets/', YI=CFG.yi||'../index.html';
+const pbLink=(txt)=>CFG.yi&&/^https?:/.test(CFG.yi)?`<a href="${YI}">${txt} (in the Yi Hub: Playbooks / JG tracking) →</a>`:null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let IDX=null,KEY=null,TAB='beat',SIDE='blue',B=null,L=null,G=null;
+try{SIDE=localStorage.getItem('jhSide')||'blue'}catch(e){}
+const mm=v=>{const m=Math.floor(v),s=Math.round((v-m)*60);return m+':'+String(s===60?0:s).padStart(2,'0')};
+const sgn=v=>(v>0?'+':'')+v;
+function fmt(x){ if(x.unit==='%')return x.v+'%'; if(x.unit==='g')return sgn(x.v)+'g'; if(x.unit==='min')return mm(x.v); return x.v }
+function fewTag(f){return f?'<span class="tag few">few games</span>':''}
+function N(x,label){            // one number with its sample + source, or the "left out" line
+  if(!x)return `<div class="stat"><div class="k">${esc(label)}</div><div class="left">Left out: under 8 games. Listed in gaps.</div></div>`;
+  const cls=x.unit==='g'?(x.v>0?'pos':x.v<0?'neg':''):'';
+  return `<div class="stat ${x.few?'few':''}"><div class="k">${esc(label)}${fewTag(x.few)}</div><div class="v ${cls}">${fmt(x)}</div><div class="src">${x.n} games · ${esc(x.src)}</div></div>`}
+function gapsFor(what){const g=(G&&G.gaps||[]).find(g=>g.what===what);return g?`<div class="left">Left out: ${esc(what)} (${g.n} games, needs 8). Listed in gaps.</div>`:''}
+// B/R in the data = his blue-buff / red-buff side. On blue side his blue buff is the top half.
+function laneWord(l){ if(l==='M')return 'mid'; const top=(SIDE==='blue')===(l==='B'); return top?'top':'bot'}
+function sideWord(s){ if(s==='X')return 'invades level 1'; return (s==='B'?'blue-buff side':'red-buff side')+' ('+((SIDE==='blue')===(s==='B')?'top':'bot')+' half)'}
+function zoneWord(z){
+  if(z==='base')return 'his base';
+  let m=z.match(/^(own|enemy|lane|river)-(B|R|M)$/); if(!m)return z;
+  const h=m[2]==='M'?'mid':((SIDE==='blue')===(m[2]==='B')?'top':'bot');
+  return {own:'his jungle, '+h,enemy:'YOUR jungle, '+h,lane:(m[2]==='M'?'mid lane':h+' lane'),river:'river, '+h}[m[1]]}
+const itemImg=id=>`<img src="${A}item/${id}.png" alt="">`;
+const perkImg=p=>p?`<img src="${A}perk/${p.replace(/\.png$/,'').replace(/\//g,'_')}.png" alt="">`:'';
+function row(r,extra=''){return `<tr class="${r.few?'few':''}"><td>${extra}${esc(r.name)}${fewTag(r.few)}</td><td>${r.k} / ${r.of}<div class="bar"><i style="width:${Math.round(100*r.k/r.of)}%"></i></div></td><td>${r.win!=null?r.win+'%':''}</td></tr>`}
+function rows(R,src,img){ if(!R||!R.length)return '<div class="left">Left out: no option with 8+ games. Listed in gaps.</div>';
+  return `<table><tr><th>Choice</th><th>Games</th><th>Win</th></tr>${R.map(r=>row(r,img?img(r):'')).join('')}</table><div class="src">${esc(src)}</div>`}
+function sec(no,id,title,body){return `<section data-sec="${id}"><h3><span class="no">${no}</span>${esc(title)}</h3>${body}</section>`}
+
+// -------- tab 1: Beat him as Yi
+function beat(){
+  const m=B.meta, nm=esc(m.name), out=[];
+  // 1 matchup
+  const v=B.yi_vs;
+  out.push(sec(1,'yi_vs',`Yi vs ${m.name}`,`<div class="grid">${N(v.win,'Yi win rate')}${N(v.gd6,'Gold diff at 6:00')}${N(v.gd10,'Gold diff at 10:00')}${N(v.gd15,'Gold diff at 15:00')}</div>
+   <div class="src">Gold diff = Yi's gold minus ${nm}'s, median. ${m.matchup_games} games in the warehouse with Yi jungle against ${nm} jungle.</div>`));
+  // 2 kit vs Yi
+  const kr=B.kit_vs_yi.rows;
+  out.push(sec(2,'kit_vs_yi',`His kit against Yi (patch ${m.kit_patch})`, kr.length?`<table><tr><th>Ability</th><th>What it does to Yi</th><th>Cooldown</th></tr>${kr.map(r=>{
+     const cc=r.stops?`<span class="tag cc">${r.stop_types.length?esc(r.stop_types.join(', ')):'CC (type not named in Riot text)'}</span>`:'';
+     const sl=r.slows?`<span class="tag slow">slow${r.slow_basis==='files'?' (game files only; not in Riot text)':''}</span>`:'';
+     const vals=[...r.stop_vals,...r.slow_vals].map(x=>`${esc(x.name)}: ${x.ranks.join(' / ')}`).join('<br>');
+     const cd=(r.cd&&r.cd.some(x=>x>0)?r.cd.join(' / ')+' s':'no cooldown in the game files')+(r.charges?`<div class="src">${Math.max(...r.charges)} charges${r.recharge?' · recharge '+r.recharge.join(' / ')+' s':''}</div>`:'');
+     const sp=L&&L.kit?L.kit.spells.find(s=>s.slot===r.slot):null;
+     return `<tr><td><b>${r.slot}</b> ${esc(r.name)}</td><td>${cc}${sl}<div class="src">${vals}</div>${r.notes.map(n=>`<div class="src">${esc(n.t)}<span class="tag ut">untested</span></div>`).join('')}</td><td>${cd}${sp&&sp.cd_note?`<div class="src">${esc(sp.cd_note)}</div>`:''}</td></tr>`}).join('')}</table><div class="src">${esc(kr[0].src)}. Durations in seconds; slows as a share of move speed.</div>`
+     :`<div class="left">No ability in his game files roots, stuns, knocks up, fears or slows.</div><div class="src">Riot game files, patch ${m.kit_patch}</div>`));
+  // 3 where he goes
+  const w=B.where; let h='';
+  h+='<div class="grid">';
+  h+=`<div class="stat"><div class="k">Start side</div>${w.start?w.start.map(s=>`<div class="${s.few?'few':''}">${esc(sideWord(s.side))}: <b>${Math.round(100*s.k/s.of)}%</b> (${s.k}/${s.of})${fewTag(s.few)}</div>`).join(''):gapsFor('start side')}<div class="src">${esc(w.start?w.start[0].src:'')}</div></div>`;
+  h+=`<div class="stat"><div class="k">First clear (camps, minutes 1-4; routes seen 3+ times)</div>${w.first_clear&&w.first_clear.length?w.first_clear.map(c=>`<div class="${c.few?'few':''}">${esc(c.route.join(' → '))}: <b>${c.k}/${c.of}</b>${fewTag(c.few)}</div>`).join(''):'<div class="left">Left out: no route with 8+ games. Listed in gaps.</div>'}<div class="src">${esc(w.start?w.start[0].src:'')}</div></div>`;
+  h+=`<div class="stat"><div class="k">First gank (lane fight by 8:00; lanes seen 3+ times)</div>${w.first_gank&&w.first_gank.lanes.length?w.first_gank.lanes.map(l=>`<div class="${l.few?'few':''}">${laneWord(l.lane)}: <b>${l.k}</b> of ${l.of} games${fewTag(l.few)}</div>`).join('')+`<div>median ${mm(w.first_gank.min)}</div><div class="src">${w.first_gank.n} of ${w.first_gank.games} games had a lane gank by 8:00 · ${esc(w.first_gank.src)}</div>`:gapsFor('first gank lane')||'<div class="left">Left out: under 8 games. Listed in gaps.</div>'}</div>`;
+  h+='</div><div class="grid" style="margin-top:10px">'+N(w.invade_lvl1,'Goes into your jungle by 5:00')+N(w.scuttle,'At scuttle at 3-4 min')+'</div>';
+  h+=`<h4 class="cond" style="margin:12px 0 6px;font-size:17px">Minute by minute (where he is most often)</h4><div class="tl">${w.timeline.rows.map(r=>`<div><b>${r.min}:00</b><br>${esc(zoneWord(r.zone))} <span class="src">${r.n}/${r.of}</span>${r.alt?`<br><span class="src">or ${esc(zoneWord(r.alt[0]))} ${r.alt[1]}</span>`:''}</div>`).join('')}</div><div class="src">${esc(w.timeline.src)}</div>`;
+  h+=`<p style="margin:10px 0 0">${pbLink('His full playbook and JG tracking')||`<a href="../pages/playbooks/index.html#${KEY}">Open his full playbook →</a> · <a href="../pages/jg-tracking.html#${KEY}">JG tracking →</a>`}</p>`;
+  out.push(sec(3,'where','Where he goes',h));
+  // 4 fight windows
+  const f=B.windows; let fh='<div class="grid">'+N(f.yi_l6,'Yi level 6')+N(f.his_l6,`${m.name} level 6`)+N(f.yi_item1,'Yi first item')+N(f.his_item1,`${m.name} first item${f.his_item1_name?' ('+f.his_item1_name+')':''}`)+'</div>';
+  fh+=f.windows.map(x=>`<div style="margin-top:8px">${x.what==='level 6'?'Level 6':'First item'}: <b>${x.first==='even'?'even (under 10-20 s apart)':esc(x.first)+' first'}</b></div>`).join('');
+  fh+='<h4 class="cond" style="margin:12px 0 6px;font-size:17px">Who is ahead, by phase (Yi vs him, gold)</h4>';
+  fh+=f.phases.length?`<div class="grid">${f.phases.map(p=>`<div class="stat ${p.few?'few':''}"><div class="k">${p.t0}-${p.t1} min${fewTag(p.few)}</div><div class="v ${p.v>0?'pos':p.v<0?'neg':''}">${sgn(p.v)}g</div><div>${p.who==='even'?'Even':esc(p.who)+' stronger'}</div><div class="src">${p.n} games · ${esc(p.src)}</div></div>`).join('')}</div>`:gapsFor(`Yi gold difference at 6:00 vs ${m.name}`);
+  out.push(sec(4,'windows','Fight windows',fh));
+  // 5 how Yi wins
+  out.push(sec(5,'how_yi_wins','How Yi wins',B.how_yi_wins.length?`<ol class="lines">${B.how_yi_wins.map(l=>`<li class="${l.few?'few':''}">${esc(l.t)}${fewTag(l.few)}<div class="src">${l.n} games · ${esc(l.src)}</div></li>`).join('')}</ol><div class="src">${esc(B.gaps_note)}</div>`:'<div class="left">No line has enough games yet.</div>'));
+  // 6 Yi build vs him
+  const y=B.yi_build;
+  out.push(sec(6,'yi_build',`Yi's build and runes against ${m.name}`, y?`<div class="${y.few?'few':''}">${fewTag(y.few)}</div>
+    ${y.first_item.length?'':'<div class="left">Left out: no first item with 8+ games against him. Listed in gaps.</div>'}
+    <table${y.first_item.length?'':' hidden'}><tr><th>Yi's first item vs ${nm}</th><th>Games</th><th>Win</th><th>Yi in all games</th></tr>${y.first_item.map(r=>`<tr class="${r.few?'few':''}"><td>${itemImg(r.item)}${esc(r.name)}${fewTag(r.few)}</td><td>${r.k} / ${r.of}</td><td>${r.win}%</td><td>${r.all_share}%</td></tr>`).join('')}</table>
+    ${y.keystone.length?'':'<div class="left">Left out: no keystone with 8+ games against him. Listed in gaps.</div>'}
+    <table style="margin-top:8px"${y.keystone.length?'':' hidden'}><tr><th>Yi's keystone vs ${nm}</th><th>Games</th><th>Win</th><th>Yi in all games</th></tr>${y.keystone.map(r=>`<tr class="${r.few?'few':''}"><td>${perkImg(r.icon)}${esc(r.name)}${fewTag(r.few)}</td><td>${r.k} / ${r.of}</td><td>${r.win}%</td><td>${r.all_share}%</td></tr>`).join('')}</table>
+    <div class="src">${y.n} games · ${esc(y.src)}. Rows under 8 games are left out.</div>`:gapsFor(`Yi's build and runes vs ${m.name}`)));
+  return out.join('')}
+
+// -------- tab 2: Learn him
+function learn(){
+  const m=L.meta,K=L.kit,out=[];
+  let k=`<div class="spell"><h4>Passive · ${esc(K.passive.name)}</h4><div>${esc(K.passive.text)}</div><div class="src">${esc(K.passive.src)}</div></div>`;
+  k+=K.spells.map(s=>`<div class="spell"><h4>${s.slot} · ${esc(s.name)} ${s.stops?`<span class="tag cc">${s.stop_types.length?esc(s.stop_types.join(', ')):'CC'}</span>`:''}${s.slows?'<span class="tag slow">slow</span>':''}</h4>
+    <div>${esc(s.text)}</div>
+    <div style="margin:4px 0">Cooldown: <b>${s.cd&&s.cd.some(x=>x>0)?s.cd.join(' / ')+' s':'none in the game files'}</b>${s.charges?` · Charges: <b>${Math.max(...s.charges)}</b>${s.recharge?`, recharge <b>${s.recharge.join(' / ')} s</b>`:''}`:''}${s.cost&&s.cost.some(x=>x>0)?` · Cost: <b>${s.cost.join(' / ')}</b> ${esc(s.cost_type||'')}`:''}${s.range?` · Range: <b>${[...new Set(s.range)].join(' / ')}</b>`:''}</div>
+    ${s.cd_note?`<div class="src">${esc(s.cd_note)}</div>`:''}<div class="vals">${s.values.map(x=>`<div>${esc(x.name)}: ${x.ranks.join(' / ')}</div>`).join('')}</div><div class="src">${esc(s.src)}</div></div>`).join('');
+  out.push(sec(1,'kit',`Full kit (patch ${m.kit_patch})`,k));
+  const src=L.build_src;
+  out.push(sec(2,'builds','Builds, runes, item order',
+    `<h4 class="cond">First item</h4>${rows(L.first_item,src,r=>itemImg(r.id))}
+     <h4 class="cond">First three items, in order</h4>${rows(L.core3,src,r=>r.items.map(itemImg).join(''))}
+     <h4 class="cond">Keystone</h4>${rows(L.keystone,src,r=>perkImg((IDX.runes[r.id]||{}).icon))}
+     <h4 class="cond">Rune trees</h4>${rows(L.trees,src)}
+     <h4 class="cond">Summoner spells</h4>${rows(L.summs,src)}
+     <h4 class="cond">Skill max order</h4>${rows(L.skills,src)}`));
+  const c=L.clear;
+  out.push(sec(3,'clear','First clear and pathing',`<div class="grid">
+     <div class="stat"><div class="k">Start side</div>${c.start?c.start.map(s=>`<div class="${s.few?'few':''}">${esc(sideWord(s.side))}: <b>${Math.round(100*s.k/s.of)}%</b>${fewTag(s.few)}</div>`).join(''):gapsFor('start side')}</div>
+     <div class="stat"><div class="k">First clear</div>${c.first_clear&&c.first_clear.length?c.first_clear.map(r=>`<div class="${r.few?'few':''}">${esc(r.route.join(' → '))}: <b>${r.k}/${r.of}</b>${fewTag(r.few)}</div>`).join(''):'<div class="left">Left out: no route with 8+ games.</div>'}</div>
+     ${N(c.back,'First back')}
+     <div class="stat"><div class="k">First objective his team takes</div>${c.first_obj?c.first_obj.map(o=>`<div>${esc(o.obj)}: <b>${o.k}/${o.of}</b></div>`).join('')+`<div>median ${mm(c.first_obj_t)}</div>`:gapsFor('first objective')||'<div class="left">Left out: under 8 games.</div>'}</div>
+   </div><div class="src">${esc(c.src)}</div>
+   <p style="margin:10px 0 0">${pbLink('Full routes and gank snapshots')||`<a href="../pages/playbooks/index.html#${KEY}">Full routes and gank snapshots in his playbook →</a>`}</p>`));
+  const p=L.spikes;
+  const list=(R,t)=>R.length?`<div class="grid">${R.map(r=>N(r,t+' '+r.label)).join('')}</div>`:'<div class="left">Left out: under 8 games per group. Listed in gaps.</div>';
+  out.push(sec(4,'spikes','Power spikes and how he wins',`<div class="grid">${N(p.overall,'Win rate')}${N(p.l6,'Level 6')}${N(p.item1,'First item'+(p.item1_name?' ('+p.item1_name+')':''))}</div>
+    <h4 class="cond">By game length</h4>${list(p.by_length,'Games')}
+    <h4 class="cond">By his gold vs the enemy jungler at 15:00</h4>${list(p.by_gold15,'')}
+    <h4 class="cond">By first-item timing</h4>${list(p.by_item1,'')}`));
+  return out.join('')}
+
+// -------- page
+function render(){
+  const m=(TAB==='beat'?B:L).meta;
+  const tiers=Object.entries(m.tiers).map(([k,v])=>k+' '+v).join(', ');
+  $('#main').innerHTML=`<div class="hero"><img src="${A}champ/${KEY}.png" alt=""><div><h2>${esc(m.name)}</h2><div class="sub">${esc(m.title)}</div>
+     <div style="margin-top:4px"><span class="patch">Kit: patch ${m.kit_patch}</span><span class="patch">Games: patches ${m.data_patches}</span></div>
+     <div class="src">${m.games} jungle games (${esc(tiers)}) · built ${m.built}</div></div></div>
+   <div class="tabs"><button data-t="beat" class="${TAB==='beat'?'on':''}">Beat him as Yi</button><button data-t="learn" class="${TAB==='learn'?'on':''}">Learn him</button></div>
+   <div class="side">He is on: <button data-s="blue" class="${SIDE==='blue'?'on':''}">Blue side</button><button data-s="red" class="${SIDE==='red'?'on':''}">Red side</button></div>
+   <div id="tab" data-tab="${TAB}">${TAB==='beat'?beat():learn()}</div>`;
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;location.hash=KEY+'/'+TAB;render()});
+  document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{SIDE=b.dataset.s;try{localStorage.setItem('jhSide',SIDE)}catch(e){}render()});
+}
+async function load(key){
+  KEY=key;setCur();remember(key);
+  try{[B,L,G]=await Promise.all(['beat','learn','gaps'].map(f=>fetch(`champs/${key}/${f}.json`).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()})));render()}
+  catch(e){$('#main').innerHTML=`<p class="err">Could not load ${esc(key)}: ${esc(e.message)}</p>`}
+}
+// -------- picker + search
+// Search matches name, Riot key, title, a few nicknames, what his kit does to Yi
+// (CC type, "slow"), and the names of his abilities that stop Yi.
+const NICK={JarvanIV:'j4',Warwick:'ww',Khazix:'k6 khazix',MonkeyKing:'wu monkey',Nunu:'nunu willump',DrMundo:'mundo',XinZhao:'xin',Fiddlesticks:'fiddle fid',Belveth:'belveth',RekSai:'reksai',Chogath:'chogath cho',LeeSin:'lee',Nocturne:'noc',Mordekaiser:'morde',Volibear:'voli',Hecarim:'heca',Evelynn:'eve'};
+const STATUS={full:'Yi vs him: 15+ games',few:'Yi vs him: 8-14 games (greyed)',out:'Yi vs him: under 8 games (left out)'};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+let F={status:'all',cc:false,slow:false,sort:'az'},HI=0,LIST=[];
+try{Object.assign(F,JSON.parse(localStorage.getItem('jhPick')||'{}'))}catch(e){}
+function saveF(){try{localStorage.setItem('jhPick',JSON.stringify(F))}catch(e){}}
+function recentList(){try{return JSON.parse(localStorage.getItem('jhRecent')||'[]').filter(k=>IDX&&IDX.champs[k])}catch(e){return[]}}
+function remember(k){try{const r=[k,...recentList().filter(x=>x!==k)].slice(0,6);localStorage.setItem('jhRecent',JSON.stringify(r))}catch(e){}}
+function hay(k){const c=IDX.champs[k];return [c.name,k,c.title,NICK[k]||'',...(c.cc||[]),c.slows?'slow slows':'',...(c.cc_abilities||[]).map(a=>a.slice(2)),c.cc&&c.cc.length?'cc':''].map(norm)}
+function matches(k,q){const H=hay(k);return q.split(/\s+/).map(norm).filter(Boolean).every(t=>H.some(h=>h.includes(t)))}
+function single(){return Object.keys(IDX.champs).length===1}
+function setCur(){const c=IDX.champs[KEY];if(!c)return;$('#curtxt').innerHTML=`<img src="${A}champ/${KEY}.png" alt="">${esc(c.name)}`;$('#cur').style.display='flex'}
+function openP(on){if(single())return;$('#panel').hidden=!on;$('#cur').setAttribute('aria-expanded',on);if(on)drawP()}
+function drawP(){
+  const q=$('#q').value.trim();
+  const C=IDX.champs;let ks=Object.keys(C).filter(k=>(F.status==='all'||C[k].status===F.status)&&(!F.cc||(C[k].cc||[]).length)&&(!F.slow||C[k].slows)&&(!q||matches(k,q)));
+  const by={az:(a,b)=>C[a].name.localeCompare(C[b].name),games:(a,b)=>C[b].games-C[a].games||C[a].name.localeCompare(C[b].name),yi:(a,b)=>C[b].matchup-C[a].matchup||C[a].name.localeCompare(C[b].name)}[F.sort]||((a,b)=>0);
+  ks.sort(by);LIST=ks;HI=Math.min(HI,Math.max(ks.length-1,0));
+  const chip=(grp,val,txt)=>`<button type="button" class="chip ${F[grp]===val?'on':''}" data-g="${grp}" data-v="${val}">${txt}</button>`;
+  $('#ctl').innerHTML=`<span class="lab">Yi vs him:</span>${chip('status','all','All')}${chip('status','full','<span class="dot full"></span>15+ games')}${chip('status','few','<span class="dot few"></span>8-14')}${chip('status','out','<span class="dot out"></span>under 8')}
+    <span class="lab">His kit:</span>${chip('cc',true,'Stops Yi (CC)')}${chip('slow',true,'Slows Yi')}
+    <span class="lab">Sort:</span><select id="sort" aria-label="Sort"><option value="az">A-Z</option><option value="games">Most jungle games</option><option value="yi">Most Yi games vs him</option></select>`;
+  $('#sort').value=F.sort;
+  const rec=recentList().filter(k=>k!==KEY);
+  $('#recent').innerHTML=!q&&rec.length?`<span class="lab src">Recent:</span>`+rec.map(k=>`<button type="button" data-k="${k}"><img src="${A}champ/${k}.png" alt="">${esc(C[k].name)}</button>`).join(''):'';
+  const showYi=!q||matches2yi(q);
+  const yiTile=showYi&&F.status==='all'&&!F.cc&&!F.slow?`<a class="tile" href="${YI}"><img src="${A}champ/MasterYi.png" alt=""><span><b>Master Yi</b><span class="m">Opens the Yi Hub (his own hub)</span></span></a>`:'';
+  $('#tiles').innerHTML=yiTile+ks.map((k,i)=>{const c=C[k];return `<button type="button" class="tile ${k===KEY?'on':''} ${i===HI&&q?'hi':''}" data-k="${k}" title="${esc(STATUS[c.status])}"><img src="${A}champ/${k}.png" alt=""><span><b>${esc(c.name)}</b><span class="m"><span class="dot ${c.status}"></span>${c.games} games · Yi vs him ${c.matchup}</span>${(c.cc||[]).length||c.slows?`<span class="m">${esc([...(c.cc||[]),c.slows?'slow':''].filter(Boolean).join(' · '))}</span>`:''}</span></button>`}).join('')
+    +(ks.length||yiTile?'':`<div class="none">No jungler matches "${esc(q)}".</div>`);
+  $('#pcount').textContent=`${ks.length} of ${Object.keys(C).length} junglers`+(q?` match "${q}"`:'')+'. Dot: Yi-vs games (filled 15+, grey 8-14, ring under 8 = left out). CC and slow come from his game files.';
+  $('#ctl').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=b.dataset.g;F[g]=g==='status'?b.dataset.v:!F[g];saveF();drawP()});
+  $('#sort').onchange=e=>{F.sort=e.target.value;saveF();drawP()};
+  $('#panel').querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+}
+function matches2yi(q){return q.split(/\s+/).map(norm).filter(Boolean).every(t=>['masteryi','yi','yihub','wuju'].some(h=>h.includes(t)))}
+function pick(k){openP(false);$('#q').value='';TAB='beat';if(location.hash.slice(1)!==k)location.hash=k;load(k);window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('/');if(!IDX||!IDX.champs[h[0]])return;const t=h[1]==='learn'?'learn':'beat';
+  if(h[0]!==KEY){TAB=t;load(h[0])}else if(t!==TAB){TAB=t;render()}});
+document.addEventListener('keydown',e=>{
+  const inQ=document.activeElement===$('#q');
+  if(e.key==='/'&&!inQ&&!/input|select|textarea/i.test(document.activeElement.tagName)&&!single()){e.preventDefault();$('#q').focus();openP(true);return}
+  if(e.key==='Escape'&&!$('#panel').hidden){openP(false);$('#q').blur();return}
+  if(!inQ||$('#panel').hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();HI=Math.max(0,Math.min(LIST.length-1,HI+(e.key==='ArrowDown'?1:-1)));drawP();const t=$('.tile.hi');if(t)t.scrollIntoView({block:'nearest'})}
+  if(e.key==='Enter'){e.preventDefault();if(LIST[HI])pick(LIST[HI]);else if(matches2yi($('#q').value))location.href=YI}});
+// composedPath: a chip redraws the panel under the click, so e.target may already be detached
+document.addEventListener('click',e=>{if(!$('#panel').hidden&&!e.composedPath().includes($('#hdr')))openP(false)});
+fetch('champs/index.json').then(r=>r.json()).then(j=>{
+  IDX=j;const ks=Object.keys(j.champs).sort((a,b)=>j.champs[a].name.localeCompare(j.champs[b].name));
+  $('#yib').href=YI;$('#yib').querySelector('img').src=`${A}champ/MasterYi.png`;$('#yib').title='Master Yi: open the Yi Hub';
+  if(single()){$('#srch').remove();$('#cur').disabled=true;$('#cur').querySelector('.car').remove();$('#cur').style.cursor='default'}
+  else{$('#cur').onclick=()=>{openP($('#panel').hidden);if(!$('#panel').hidden&&matchMedia('(pointer:fine)').matches)$('#q').focus()};
+    $('#q').addEventListener('focus',()=>openP(true));$('#q').addEventListener('input',()=>{HI=0;openP(true)})}
+  const h=location.hash.slice(1).split('/');if(h[1]==='learn')TAB='learn';
+  load(j.champs[h[0]]?h[0]:ks[0]);
+}).catch(e=>{$('#main').innerHTML=`<p class="err">Could not load the champion list: ${esc(e.message)}</p>`});
+</script>
+</body>
+</html>

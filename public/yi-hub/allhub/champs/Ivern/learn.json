@@ -1,0 +1,710 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Ivern",
+"name": "Ivern",
+"title": "the Green Father",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.16-26.23",
+"games": 21,
+"tiers": {
+"Plat II": 6,
+"TJ/duo games": 9,
+"Master+": 3,
+"Bronze": 3
+},
+"yi_games": 514,
+"matchup_games": 4,
+"built": "2026-12-10",
+"icon": "../assets/champ/Ivern.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Ivern",
+"title": "the Green Father",
+"spells": [
+{
+"slot": "Q",
+"name": "Rootcaller",
+"cd": [
+14.0,
+13.0,
+12.0,
+11.0,
+10.0
+],
+"dd_cd": [
+14,
+13,
+12,
+11,
+10
+],
+"charges": null,
+"recharge": null,
+"cost": [
+60.0,
+60.0,
+60.0,
+60.0,
+60.0
+],
+"cost_type": "Mana",
+"range": [
+1150.0,
+1150.0,
+1150.0,
+1150.0,
+1150.0
+],
+"text": "Ivern conjures a vine, dealing damage and rooting enemy targets hit. Ivern's allies can dash to the rooted target.",
+"values": [
+{
+"name": "DashSpeed",
+"ranks": [
+1500.0,
+1500.0,
+1500.0,
+1500.0,
+1500.0
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+80.0,
+125.0,
+170.0,
+215.0,
+260.0
+]
+},
+{
+"name": "RootDuration",
+"ranks": [
+1.6,
+1.7,
+1.8,
+1.9,
+2.0
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.8,
+0.8,
+0.8,
+0.8,
+0.8
+]
+}
+],
+"stops": true,
+"stop_types": [
+"root"
+],
+"stop_vals": [
+{
+"name": "RootDuration",
+"ranks": [
+1.6,
+1.7,
+1.8,
+1.9,
+2.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text+files",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (ivern.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Brushmaker",
+"cd": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"dd_cd": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"charges": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+],
+"recharge": [
+20.0,
+20.0,
+20.0,
+20.0,
+20.0
+],
+"cost": [
+30.0,
+30.0,
+30.0,
+30.0,
+30.0
+],
+"cost_type": "Mana",
+"range": [
+1000.0,
+1000.0,
+1000.0,
+1000.0,
+1000.0
+],
+"text": "In brush, Ivern and his nearby allies attacks deal bonus magic damage. Ivern can activate this ability to create a patch of brush.",
+"values": [
+{
+"name": "BuffDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "AllyBuffDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+20.0,
+30.0,
+40.0,
+50.0,
+60.0
+]
+},
+{
+"name": "AllyBaseDamage",
+"ranks": [
+10.0,
+15.0,
+20.0,
+25.0,
+30.0
+]
+},
+{
+"name": "RevealDuration",
+"ranks": [
+8.0,
+8.0,
+8.0,
+8.0,
+8.0
+]
+},
+{
+"name": "MaxBrushDuration",
+"ranks": [
+45.0,
+45.0,
+45.0,
+45.0,
+45.0
+]
+},
+{
+"name": "BrushRadius",
+"ranks": [
+190.0,
+190.0,
+190.0,
+190.0,
+190.0
+]
+},
+{
+"name": "BrushSpacing",
+"ranks": [
+90.0,
+90.0,
+90.0,
+90.0,
+90.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (ivern.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Triggerseed",
+"cd": [
+11.0,
+10.0,
+9.0,
+8.0,
+7.0
+],
+"dd_cd": [
+11,
+10,
+9,
+8,
+7
+],
+"charges": null,
+"recharge": null,
+"cost": [
+70.0,
+70.0,
+70.0,
+70.0,
+70.0
+],
+"cost_type": "Mana",
+"range": [
+750.0,
+750.0,
+750.0,
+750.0,
+750.0
+],
+"text": "Ivern places a shield on an ally which explodes after a short duration slowing and damaging enemies. The shield refreshes if it hits no enemies.",
+"values": [
+{
+"name": "BaseShield",
+"ranks": [
+75.0,
+110.0,
+145.0,
+180.0,
+215.0
+]
+},
+{
+"name": "ShieldAPRatio",
+"ranks": [
+0.6,
+0.6,
+0.6,
+0.6,
+0.6
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+70.0,
+90.0,
+110.0,
+130.0,
+150.0
+]
+},
+{
+"name": "DamageAPRatio",
+"ranks": [
+0.8,
+0.8,
+0.8,
+0.8,
+0.8
+]
+},
+{
+"name": "SlowAmount",
+"ranks": [
+0.4,
+0.45,
+0.5,
+0.55,
+0.6
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "ShieldDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+0.4,
+0.45,
+0.5,
+0.55,
+0.6
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (ivern.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Daisy!",
+"cd": [
+140.0,
+130.0,
+120.0
+],
+"dd_cd": [
+140,
+130,
+120
+],
+"charges": null,
+"recharge": null,
+"cost": [
+100.0,
+100.0,
+100.0
+],
+"cost_type": "Mana",
+"range": null,
+"text": "Ivern summons his Sentinel friend Daisy to fight with him. Re-cast command Daisy to attack or move.",
+"values": [
+{
+"name": "SpawnBuffDuration",
+"ranks": [
+5.0,
+5.0,
+5.0
+]
+},
+{
+"name": "MSOnSpawn",
+"ranks": [
+40.0,
+40.0,
+40.0
+]
+},
+{
+"name": "DROnSpawn",
+"ranks": [
+25.0,
+25.0,
+25.0
+]
+},
+{
+"name": "DaisyAS",
+"ranks": [
+30.0,
+45.0,
+60.0
+]
+},
+{
+"name": "DaisyAD",
+"ranks": [
+70.0,
+100.0,
+130.0
+]
+},
+{
+"name": "DaisyAoeDR",
+"ranks": [
+25.0,
+25.0,
+25.0
+]
+},
+{
+"name": "DaisyDuration",
+"ranks": [
+45.0,
+45.0,
+45.0
+]
+},
+{
+"name": "ShockwaveBaseDamage",
+"ranks": [
+90.0,
+140.0,
+190.0
+]
+},
+{
+"name": "ShockwaveCCDuration",
+"ranks": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "ShockwaveCD",
+"ranks": [
+3.0,
+3.0,
+3.0
+]
+}
+],
+"stops": true,
+"stop_types": [],
+"stop_vals": [
+{
+"name": "ShockwaveCCDuration",
+"ranks": [
+1.0,
+1.0,
+1.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "files",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (ivern.bin) + Data Dragon 16.24.1"
+}
+],
+"passive": {
+"name": "Friend of the Forest",
+"text": "Ivern cannot attack or be attacked by non-epic monsters. Ivern can create magical groves on jungle camps which grow over time. When the grove is fully grown, Ivern may free the monsters to receive gold and experience.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 630,
+"hpperlevel": 99,
+"armor": 27,
+"armorperlevel": 4.7,
+"attackdamage": 50,
+"attackdamageperlevel": 0,
+"attackspeed": 0.644,
+"movespeed": 330,
+"attackrange": 475
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 3118,
+"name": "Malignance",
+"k": 8,
+"of": 11,
+"win": 62,
+"few": true
+}
+],
+"core3": [],
+"keystone": [
+{
+"id": 8214,
+"name": "Summon Aery",
+"k": 19,
+"of": 21,
+"win": 53,
+"few": false
+}
+],
+"trees": [
+{
+"id": [
+8200,
+8300
+],
+"name": "Sorcery + Inspiration",
+"k": 13,
+"of": 21,
+"win": 46,
+"few": true
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 19,
+"of": 21,
+"win": 53,
+"few": false
+}
+],
+"skills": [
+{
+"id": "E>Q",
+"name": "E>Q",
+"k": 12,
+"of": 12,
+"win": 58,
+"few": true
+}
+],
+"build_src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"clear": {
+"first_clear": [
+{
+"route": [
+"red",
+"krugs"
+],
+"name": "red > krugs",
+"k": 3,
+"of": 14,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": true
+},
+{
+"route": [
+"blue",
+"wolves"
+],
+"name": "blue > wolves",
+"k": 3,
+"of": 14,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": true
+}
+],
+"start": [
+{
+"side": "B",
+"k": 10,
+"of": 20,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"side": "R",
+"k": 8,
+"of": 20,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": false
+}
+],
+"back": {
+"v": 3.85,
+"n": 21,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "void grubs",
+"k": 9,
+"of": 21
+},
+{
+"obj": "dragon",
+"k": 9,
+"of": 21
+}
+],
+"first_obj_t": 8.97,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+"spikes": {
+"by_length": [
+{
+"label": "under 25",
+"v": 50,
+"n": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "behind 500+",
+"v": 33,
+"n": 9,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+}
+],
+"by_item1": [],
+"l6": {
+"v": 6.98,
+"n": 21,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 13.73,
+"n": 11,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": true,
+"unit": "min"
+},
+"item1_name": "Malignance",
+"overall": {
+"v": 57,
+"n": 21,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

@@ -1,0 +1,150 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Shaco",
+"gaps": [
+{
+"what": "Yi's first item vs Shaco: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Shaco: Lethal Tempo",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Shaco: Press the Attack",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Umbral Glaive",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Youmuu's Ghostblade",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Voltaic Cyclosword",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Liandry's Torment",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Liandry's Torment > Cryptbloom",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Lord Dominik's Regards",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Liandry's Torment > Shadowflame",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: The Collector > Lord Dominik's Regards > Infinity Edge",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Youmuu's Ghostblade > Voltaic Cyclosword > The Collector",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Deathfire Touch",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Inspiration + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Flash + Smite",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Smite + Teleport",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: E>W",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+}
+]
+}

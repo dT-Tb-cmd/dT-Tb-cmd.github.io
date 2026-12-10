@@ -1,0 +1,180 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Locke",
+"gaps": [
+{
+"what": "Yi win rate vs Locke",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Locke jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Locke",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Locke jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Locke",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Locke jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Locke",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Locke jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "first clear route",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "Yi's build and runes vs Locke",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Locke jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Lich Bane",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "first item: Shadowflame",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "first 3 items: Lich Bane > Shadowflame > Zhonya's Hourglass",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "first 3 items: Lich Bane > Stormsurge > Shadowflame",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "first 3 items: Lich Bane > Shadowflame > Rabadon's Deathcap",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "first 3 items: Shadowflame > Lich Bane > Rabadon's Deathcap",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "first 3 items: Lich Bane > Zhonya's Hourglass > Hextech Rocketbelt",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "keystone: Conqueror",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "rune trees: Precision + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "Locke win rate, games under 25 min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "Locke win rate, games 25-30 min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "Locke win rate, games 30-35 min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "Locke win rate, games 35+ min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "Locke win rate when ahead 500+ at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Locke win rate when within 500 at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Locke win rate when behind 500+ at 15",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Locke win rate, first item before 11.6 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+},
+{
+"what": "Locke win rate, first item after 11.6 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+}
+]
+}

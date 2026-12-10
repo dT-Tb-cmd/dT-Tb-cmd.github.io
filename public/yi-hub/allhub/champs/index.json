@@ -1,0 +1,1203 @@
+{
+"champs": {
+"Aatrox": {
+"name": "Aatrox",
+"title": "the Darkin Blade",
+"games": 17,
+"matchup": 3,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"fear",
+"knock-up / knock-back"
+],
+"slows": true,
+"cc_abilities": [
+"Q The Darkin Blade",
+"R World Ender"
+]
+},
+"Ambessa": {
+"name": "Ambessa",
+"title": "Matriarch of War",
+"games": 25,
+"matchup": 3,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"stun",
+"suppress"
+],
+"slows": true,
+"cc_abilities": [
+"R Public Execution"
+]
+},
+"Amumu": {
+"name": "Amumu",
+"title": "the Sad Mummy",
+"games": 37,
+"matchup": 8,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"pull",
+"stun"
+],
+"slows": false,
+"cc_abilities": [
+"Q Bandage Toss",
+"R Curse of the Sad Mummy"
+]
+},
+"Belveth": {
+"name": "Bel'Veth",
+"title": "the Empress of the Void",
+"games": 59,
+"matchup": 4,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back",
+"root"
+],
+"slows": true,
+"cc_abilities": [
+"W Above and Below",
+"E Royal Maelstrom"
+]
+},
+"Brand": {
+"name": "Brand",
+"title": "the Burning Vengeance",
+"games": 8,
+"matchup": 1,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"Q Sear"
+]
+},
+"Briar": {
+"name": "Briar",
+"title": "the Restrained Hunger",
+"games": 86,
+"matchup": 15,
+"patch": "26.24",
+"status": "full",
+"cc": [
+"fear",
+"knock-up / knock-back",
+"stun",
+"taunt"
+],
+"slows": true,
+"cc_abilities": [
+"Q Head Rush",
+"W Blood Frenzy / Snack Attack",
+"E Chilling Scream",
+"R Certain Death"
+]
+},
+"Chogath": {
+"name": "Cho'Gath",
+"title": "the Terror of the Void",
+"games": 66,
+"matchup": 15,
+"patch": "26.24",
+"status": "full",
+"cc": [
+"silence"
+],
+"slows": true,
+"cc_abilities": [
+"W Feral Scream"
+]
+},
+"Darius": {
+"name": "Darius",
+"title": "the Hand of Noxus",
+"games": 32,
+"matchup": 7,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"pull"
+],
+"slows": true,
+"cc_abilities": [
+"E Apprehend"
+]
+},
+"Diana": {
+"name": "Diana",
+"title": "Scorn of the Moon",
+"games": 36,
+"matchup": 6,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"pull"
+],
+"slows": true,
+"cc_abilities": [
+"R Moonfall"
+]
+},
+"DrMundo": {
+"name": "Dr. Mundo",
+"title": "the Madman of Zaun",
+"games": 20,
+"matchup": 5,
+"patch": "26.24",
+"status": "out",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Ekko": {
+"name": "Ekko",
+"title": "the Boy Who Shattered Time",
+"games": 42,
+"matchup": 10,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"W Parallel Convergence"
+]
+},
+"Elise": {
+"name": "Elise",
+"title": "the Spider Queen",
+"games": 41,
+"matchup": 7,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"stun"
+],
+"slows": false,
+"cc_abilities": [
+"E Cocoon / Rappel"
+]
+},
+"Evelynn": {
+"name": "Evelynn",
+"title": "Agony's Embrace",
+"games": 31,
+"matchup": 6,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"charm"
+],
+"slows": true,
+"cc_abilities": [
+"W Allure"
+]
+},
+"Fiddlesticks": {
+"name": "Fiddlesticks",
+"title": "the Ancient Fear",
+"games": 34,
+"matchup": 9,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"fear",
+"silence"
+],
+"slows": true,
+"cc_abilities": [
+"Q Terrify",
+"E Reap"
+]
+},
+"Graves": {
+"name": "Graves",
+"title": "the Outlaw",
+"games": 90,
+"matchup": 34,
+"patch": "26.24",
+"status": "full",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Gwen": {
+"name": "Gwen",
+"title": "The Hallowed Seamstress",
+"games": 21,
+"matchup": 4,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"pull"
+],
+"slows": true,
+"cc_abilities": [
+"W Hallowed Mist"
+]
+},
+"Hecarim": {
+"name": "Hecarim",
+"title": "the Shadow of War",
+"games": 53,
+"matchup": 12,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"fear",
+"knock-up / knock-back"
+],
+"slows": false,
+"cc_abilities": [
+"E Devastating Charge",
+"R Onslaught of Shadows"
+]
+},
+"Ivern": {
+"name": "Ivern",
+"title": "the Green Father",
+"games": 21,
+"matchup": 4,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"CC",
+"root"
+],
+"slows": true,
+"cc_abilities": [
+"Q Rootcaller",
+"R Daisy!"
+]
+},
+"JarvanIV": {
+"name": "Jarvan IV",
+"title": "the Exemplar of Demacia",
+"games": 67,
+"matchup": 16,
+"patch": "26.24",
+"status": "full",
+"cc": [
+"knock-up / knock-back",
+"pull"
+],
+"slows": true,
+"cc_abilities": [
+"Q Dragon Strike",
+"E Demacian Standard"
+]
+},
+"Jax": {
+"name": "Jax",
+"title": "Grandmaster at Arms",
+"games": 20,
+"matchup": 6,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"stun"
+],
+"slows": false,
+"cc_abilities": [
+"E Counter Strike"
+]
+},
+"Jayce": {
+"name": "Jayce",
+"title": "the Defender of Tomorrow",
+"games": 21,
+"matchup": 4,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back"
+],
+"slows": true,
+"cc_abilities": [
+"E Thundering Blow / Acceleration Gate"
+]
+},
+"Karthus": {
+"name": "Karthus",
+"title": "the Deathsinger",
+"games": 19,
+"matchup": 2,
+"patch": "26.24",
+"status": "out",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Kayn": {
+"name": "Kayn",
+"title": "the Shadow Reaper",
+"games": 100,
+"matchup": 13,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"knock-up / knock-back"
+],
+"slows": true,
+"cc_abilities": [
+"W Blade's Reach"
+]
+},
+"Khazix": {
+"name": "Kha'Zix",
+"title": "the Voidreaver",
+"games": 111,
+"matchup": 26,
+"patch": "26.24",
+"status": "full",
+"cc": [
+"fear"
+],
+"slows": true,
+"cc_abilities": [
+"Q Taste Their Fear"
+]
+},
+"Kindred": {
+"name": "Kindred",
+"title": "The Eternal Hunters",
+"games": 45,
+"matchup": 9,
+"patch": "26.24",
+"status": "few",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"LeeSin": {
+"name": "Lee Sin",
+"title": "the Blind Monk",
+"games": 78,
+"matchup": 15,
+"patch": "26.24",
+"status": "full",
+"cc": [
+"knock-up / knock-back"
+],
+"slows": true,
+"cc_abilities": [
+"R Dragon's Rage"
+]
+},
+"Lillia": {
+"name": "Lillia",
+"title": "the Bashful Bloom",
+"games": 63,
+"matchup": 8,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"sleep"
+],
+"slows": true,
+"cc_abilities": [
+"R Lilting Lullaby"
+]
+},
+"Locke": {
+"name": "Locke",
+"title": "the Ashen Exorcist",
+"games": 8,
+"matchup": 1,
+"patch": "26.24",
+"status": "out",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"MonkeyKing": {
+"name": "Wukong",
+"title": "the Monkey King",
+"games": 90,
+"matchup": 32,
+"patch": "26.24",
+"status": "full",
+"cc": [
+"knock-up / knock-back"
+],
+"slows": false,
+"cc_abilities": [
+"R Cyclone"
+]
+},
+"Mordekaiser": {
+"name": "Mordekaiser",
+"title": "the Iron Revenant",
+"games": 8,
+"matchup": 1,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back",
+"pull"
+],
+"slows": false,
+"cc_abilities": [
+"E Death's Grasp"
+]
+},
+"Naafiri": {
+"name": "Naafiri",
+"title": "the Hound of a Hundred Bites",
+"games": 36,
+"matchup": 9,
+"patch": "26.24",
+"status": "few",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Nidalee": {
+"name": "Nidalee",
+"title": "the Bestial Huntress",
+"games": 39,
+"matchup": 2,
+"patch": "26.24",
+"status": "out",
+"cc": [],
+"slows": false,
+"cc_abilities": []
+},
+"Nocturne": {
+"name": "Nocturne",
+"title": "the Eternal Nightmare",
+"games": 60,
+"matchup": 8,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"fear"
+],
+"slows": false,
+"cc_abilities": [
+"E Unspeakable Horror"
+]
+},
+"Nunu": {
+"name": "Nunu & Willump",
+"title": "the Boy and His Yeti",
+"games": 38,
+"matchup": 6,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back",
+"root",
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"W Biggest Snowball Ever!",
+"E Snowball Barrage"
+]
+},
+"Pantheon": {
+"name": "Pantheon",
+"title": "the Unbreakable Spear",
+"games": 27,
+"matchup": 4,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"W Shield Vault"
+]
+},
+"Qiyana": {
+"name": "Qiyana",
+"title": "Empress of the Elements",
+"games": 51,
+"matchup": 16,
+"patch": "26.24",
+"status": "full",
+"cc": [
+"root",
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"Q Elemental Wrath / Edge of Ixtal",
+"R Supreme Display of Talent"
+]
+},
+"Quinn": {
+"name": "Quinn",
+"title": "Demacia's Wings",
+"games": 8,
+"matchup": 0,
+"patch": "26.24",
+"status": "out",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Rammus": {
+"name": "Rammus",
+"title": "the Armordillo",
+"games": 50,
+"matchup": 14,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"knock-up / knock-back",
+"stun",
+"taunt"
+],
+"slows": true,
+"cc_abilities": [
+"Q Powerball",
+"E Frenzying Taunt",
+"R Soaring Slam"
+]
+},
+"RekSai": {
+"name": "Rek'Sai",
+"title": "the Void Burrower",
+"games": 16,
+"matchup": 5,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back"
+],
+"slows": true,
+"cc_abilities": [
+"W Burrow / Un-burrow"
+]
+},
+"Rengar": {
+"name": "Rengar",
+"title": "the Pridestalker",
+"games": 55,
+"matchup": 14,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"CC",
+"root"
+],
+"slows": true,
+"cc_abilities": [
+"W Battle Roar",
+"E Bola Strike"
+]
+},
+"Sejuani": {
+"name": "Sejuani",
+"title": "Fury of the North",
+"games": 28,
+"matchup": 4,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back",
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"Q Arctic Assault",
+"E Permafrost",
+"R Glacial Prison"
+]
+},
+"Shaco": {
+"name": "Shaco",
+"title": "the Demon Jester",
+"games": 54,
+"matchup": 10,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"fear"
+],
+"slows": true,
+"cc_abilities": [
+"W Jack In The Box",
+"R Hallucinate"
+]
+},
+"Shen": {
+"name": "Shen",
+"title": "the Eye of Twilight",
+"games": 8,
+"matchup": 3,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"taunt"
+],
+"slows": true,
+"cc_abilities": [
+"E Shadow Dash"
+]
+},
+"Shyvana": {
+"name": "Shyvana",
+"title": "the Half-Dragon",
+"games": 76,
+"matchup": 12,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"fear"
+],
+"slows": true,
+"cc_abilities": [
+"R Dragon's Descent"
+]
+},
+"Sion": {
+"name": "Sion",
+"title": "The Undead Juggernaut",
+"games": 18,
+"matchup": 4,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back",
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"Q Decimating Smash",
+"E Roar of the Slayer",
+"R Unstoppable Onslaught"
+]
+},
+"Skarner": {
+"name": "Skarner",
+"title": "the Primordial Sovereign",
+"games": 12,
+"matchup": 1,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"stun",
+"suppress"
+],
+"slows": true,
+"cc_abilities": [
+"E Ixtal's Impact",
+"R Impale"
+]
+},
+"Sylas": {
+"name": "Sylas",
+"title": "the Unshackled",
+"games": 33,
+"matchup": 7,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back",
+"pull"
+],
+"slows": true,
+"cc_abilities": [
+"E Abscond / Abduct"
+]
+},
+"Taliyah": {
+"name": "Taliyah",
+"title": "the Stoneweaver",
+"games": 27,
+"matchup": 3,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back",
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"Q Threaded Volley",
+"W Seismic Shove",
+"E Unraveled Earth"
+]
+},
+"Talon": {
+"name": "Talon",
+"title": "the Blade's Shadow",
+"games": 36,
+"matchup": 15,
+"patch": "26.24",
+"status": "full",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Teemo": {
+"name": "Teemo",
+"title": "the Swift Scout",
+"games": 11,
+"matchup": 1,
+"patch": "26.24",
+"status": "out",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Trundle": {
+"name": "Trundle",
+"title": "the Troll King",
+"games": 17,
+"matchup": 4,
+"patch": "26.24",
+"status": "out",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Udyr": {
+"name": "Udyr",
+"title": "the Spirit Walker",
+"games": 37,
+"matchup": 14,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"E Blazing Stampede"
+]
+},
+"Vi": {
+"name": "Vi",
+"title": "the Piltover Enforcer",
+"games": 47,
+"matchup": 9,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"knock-up / knock-back",
+"stun"
+],
+"slows": false,
+"cc_abilities": [
+"Q Vault Breaker",
+"R Cease and Desist"
+]
+},
+"Viego": {
+"name": "Viego",
+"title": "The Ruined King",
+"games": 94,
+"matchup": 15,
+"patch": "26.24",
+"status": "full",
+"cc": [
+"knock-up / knock-back",
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"W Spectral Maw",
+"R Heartbreaker"
+]
+},
+"Volibear": {
+"name": "Volibear",
+"title": "the Relentless Storm",
+"games": 14,
+"matchup": 2,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"Q Thundering Smash"
+]
+},
+"Warwick": {
+"name": "Warwick",
+"title": "the Uncaged Wrath of Zaun",
+"games": 75,
+"matchup": 11,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"fear",
+"suppress"
+],
+"slows": false,
+"cc_abilities": [
+"E Primal Howl",
+"R Infinite Duress"
+]
+},
+"XinZhao": {
+"name": "Xin Zhao",
+"title": "the Seneschal of Demacia",
+"games": 23,
+"matchup": 3,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back"
+],
+"slows": true,
+"cc_abilities": [
+"Q Three Talon Strike",
+"R Crescent Guard"
+]
+},
+"Zaahen": {
+"name": "Zaahen",
+"title": "The Unsundered",
+"games": 11,
+"matchup": 1,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up / knock-back",
+"pull"
+],
+"slows": false,
+"cc_abilities": [
+"Q The Darkin Glaive",
+"W Dreaded Return"
+]
+},
+"Zac": {
+"name": "Zac",
+"title": "the Secret Weapon",
+"games": 31,
+"matchup": 8,
+"patch": "26.24",
+"status": "few",
+"cc": [
+"knock-up / knock-back",
+"stun"
+],
+"slows": true,
+"cc_abilities": [
+"E Elastic Slingshot",
+"R Let's Bounce!"
+]
+},
+"Zed": {
+"name": "Zed",
+"title": "the Master of Shadows",
+"games": 11,
+"matchup": 3,
+"patch": "26.24",
+"status": "out",
+"cc": [],
+"slows": true,
+"cc_abilities": []
+},
+"Zyra": {
+"name": "Zyra",
+"title": "Rise of the Thorns",
+"games": 19,
+"matchup": 2,
+"patch": "26.24",
+"status": "out",
+"cc": [
+"knock-up",
+"knock-up / knock-back",
+"root"
+],
+"slows": true,
+"cc_abilities": [
+"W Rampant Growth",
+"E Grasping Roots",
+"R Stranglethorns"
+]
+}
+},
+"_file": "Project: JungleLab / All-Jungler Hub. Champion list for the picker. Made by: Shadow. Last edited: 2026-12-10 by Shadow.",
+"runes": {
+"8100": {
+"name": "Domination",
+"icon": "perk-images/Styles/7200_Domination.png"
+},
+"8112": {
+"name": "Electrocute",
+"icon": "perk-images/Styles/Domination/Electrocute/Electrocute.png"
+},
+"8128": {
+"name": "Dark Harvest",
+"icon": "perk-images/Styles/Domination/DarkHarvest/DarkHarvest.png"
+},
+"9923": {
+"name": "Hail of Blades",
+"icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png"
+},
+"8126": {
+"name": "Cheap Shot",
+"icon": "perk-images/Styles/Domination/CheapShot/CheapShot.png"
+},
+"8139": {
+"name": "Taste of Blood",
+"icon": "perk-images/Styles/Domination/TasteOfBlood/GreenTerror_TasteOfBlood.png"
+},
+"8143": {
+"name": "Sudden Impact",
+"icon": "perk-images/Styles/Domination/SuddenImpact/SuddenImpact.png"
+},
+"8137": {
+"name": "Sixth Sense",
+"icon": "perk-images/Styles/Domination/SixthSense/SixthSense.png"
+},
+"8140": {
+"name": "Grisly Mementos",
+"icon": "perk-images/Styles/Domination/GrislyMementos/GrislyMementos.png"
+},
+"8141": {
+"name": "Deep Ward",
+"icon": "perk-images/Styles/Domination/DeepWard/DeepWard.png"
+},
+"8135": {
+"name": "Treasure Hunter",
+"icon": "perk-images/Styles/Domination/TreasureHunter/TreasureHunter.png"
+},
+"8105": {
+"name": "Relentless Hunter",
+"icon": "perk-images/Styles/Domination/RelentlessHunter/RelentlessHunter.png"
+},
+"8106": {
+"name": "Ultimate Hunter",
+"icon": "perk-images/Styles/Domination/UltimateHunter/UltimateHunter.png"
+},
+"8300": {
+"name": "Inspiration",
+"icon": "perk-images/Styles/7203_Whimsy.png"
+},
+"8351": {
+"name": "Glacial Augment",
+"icon": "perk-images/Styles/Inspiration/GlacialAugment/GlacialAugment.png"
+},
+"8360": {
+"name": "Unsealed Spellbook",
+"icon": "perk-images/Styles/Inspiration/UnsealedSpellbook/UnsealedSpellbook.png"
+},
+"8369": {
+"name": "First Strike",
+"icon": "perk-images/Styles/Inspiration/FirstStrike/FirstStrike.png"
+},
+"8306": {
+"name": "Hextech Flashtraption",
+"icon": "perk-images/Styles/Inspiration/HextechFlashtraption/HextechFlashtraption.png"
+},
+"8304": {
+"name": "Magical Footwear",
+"icon": "perk-images/Styles/Inspiration/MagicalFootwear/MagicalFootwear.png"
+},
+"8321": {
+"name": "Cash Back",
+"icon": "perk-images/Styles/Inspiration/CashBack/CashBack2.png"
+},
+"8313": {
+"name": "Triple Tonic",
+"icon": "perk-images/Styles/Inspiration/PerfectTiming/AlchemistCabinet.png"
+},
+"8352": {
+"name": "Time Warp Tonic",
+"icon": "perk-images/Styles/Inspiration/TimeWarpTonic/TimeWarpTonic.png"
+},
+"8345": {
+"name": "Biscuit Delivery",
+"icon": "perk-images/Styles/Inspiration/BiscuitDelivery/BiscuitDelivery.png"
+},
+"8347": {
+"name": "Cosmic Insight",
+"icon": "perk-images/Styles/Inspiration/CosmicInsight/CosmicInsight.png"
+},
+"8410": {
+"name": "Approach Velocity",
+"icon": "perk-images/Styles/Resolve/ApproachVelocity/ApproachVelocity.png"
+},
+"8316": {
+"name": "Jack Of All Trades",
+"icon": "perk-images/Styles/Inspiration/JackOfAllTrades/JackofAllTrades2.png"
+},
+"8000": {
+"name": "Precision",
+"icon": "perk-images/Styles/7201_Precision.png"
+},
+"8005": {
+"name": "Press the Attack",
+"icon": "perk-images/Styles/Precision/PressTheAttack/PressTheAttack.png"
+},
+"8008": {
+"name": "Lethal Tempo",
+"icon": "perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png"
+},
+"8021": {
+"name": "Fleet Footwork",
+"icon": "perk-images/Styles/Precision/FleetFootwork/FleetFootwork.png"
+},
+"8010": {
+"name": "Conqueror",
+"icon": "perk-images/Styles/Precision/Conqueror/Conqueror.png"
+},
+"9101": {
+"name": "Absorb Life",
+"icon": "perk-images/Styles/Precision/AbsorbLife/AbsorbLife.png"
+},
+"9111": {
+"name": "Triumph",
+"icon": "perk-images/Styles/Precision/Triumph.png"
+},
+"8009": {
+"name": "Presence of Mind",
+"icon": "perk-images/Styles/Precision/PresenceOfMind/PresenceOfMind.png"
+},
+"9104": {
+"name": "Legend: Alacrity",
+"icon": "perk-images/Styles/Precision/LegendAlacrity/LegendAlacrity.png"
+},
+"9105": {
+"name": "Legend: Haste",
+"icon": "perk-images/Styles/Precision/LegendHaste/LegendHaste.png"
+},
+"9103": {
+"name": "Legend: Bloodline",
+"icon": "perk-images/Styles/Precision/LegendBloodline/LegendBloodline.png"
+},
+"8014": {
+"name": "Coup de Grace",
+"icon": "perk-images/Styles/Precision/CoupDeGrace/CoupDeGrace.png"
+},
+"8017": {
+"name": "Cut Down",
+"icon": "perk-images/Styles/Precision/CutDown/CutDown.png"
+},
+"8299": {
+"name": "Last Stand",
+"icon": "perk-images/Styles/Sorcery/LastStand/LastStand.png"
+},
+"8400": {
+"name": "Resolve",
+"icon": "perk-images/Styles/7204_Resolve.png"
+},
+"8437": {
+"name": "Grasp of the Undying",
+"icon": "perk-images/Styles/Resolve/GraspOfTheUndying/GraspOfTheUndying.png"
+},
+"8439": {
+"name": "Aftershock",
+"icon": "perk-images/Styles/Resolve/VeteranAftershock/VeteranAftershock.png"
+},
+"8465": {
+"name": "Guardian",
+"icon": "perk-images/Styles/Resolve/Guardian/Guardian.png"
+},
+"8446": {
+"name": "Demolish",
+"icon": "perk-images/Styles/Resolve/Demolish/Demolish.png"
+},
+"8463": {
+"name": "Font of Life",
+"icon": "perk-images/Styles/Resolve/FontOfLife/FontOfLife.png"
+},
+"8401": {
+"name": "Shield Bash",
+"icon": "perk-images/Styles/Resolve/MirrorShell/MirrorShell.png"
+},
+"8429": {
+"name": "Conditioning",
+"icon": "perk-images/Styles/Resolve/Conditioning/Conditioning.png"
+},
+"8444": {
+"name": "Second Wind",
+"icon": "perk-images/Styles/Resolve/SecondWind/SecondWind.png"
+},
+"8473": {
+"name": "Bone Plating",
+"icon": "perk-images/Styles/Resolve/BonePlating/BonePlating.png"
+},
+"8451": {
+"name": "Overgrowth",
+"icon": "perk-images/Styles/Resolve/Overgrowth/Overgrowth.png"
+},
+"8453": {
+"name": "Revitalize",
+"icon": "perk-images/Styles/Resolve/Revitalize/Revitalize.png"
+},
+"8242": {
+"name": "Unflinching",
+"icon": "perk-images/Styles/Sorcery/Unflinching/Unflinching.png"
+},
+"8200": {
+"name": "Sorcery",
+"icon": "perk-images/Styles/7202_Sorcery.png"
+},
+"8214": {
+"name": "Summon Aery",
+"icon": "perk-images/Styles/Sorcery/SummonAery/SummonAery.png"
+},
+"8229": {
+"name": "Arcane Comet",
+"icon": "perk-images/Styles/Sorcery/ArcaneComet/ArcaneComet.png"
+},
+"8230": {
+"name": "Stormraider's Surge",
+"icon": "perk-images/Styles/Sorcery/PhaseRush/StormraidersSurgeRuneIcon2.png"
+},
+"8992": {
+"name": "Deathfire Touch",
+"icon": "perk-images/Styles/Sorcery/DeathfireTouch/DEATHFIRE_TOUCH_KEYSTONE.png"
+},
+"8224": {
+"name": "Axiom Arcanist",
+"icon": "perk-images/Styles/Sorcery/NullifyingOrb/Axiom_Arcanist.png"
+},
+"8226": {
+"name": "Manaflow Band",
+"icon": "perk-images/Styles/Sorcery/ManaflowBand/ManaflowBand.png"
+},
+"8275": {
+"name": "Nimbus Cloak",
+"icon": "perk-images/Styles/Sorcery/NimbusCloak/6361.png"
+},
+"8210": {
+"name": "Transcendence",
+"icon": "perk-images/Styles/Sorcery/Transcendence/Transcendence.png"
+},
+"8234": {
+"name": "Celerity",
+"icon": "perk-images/Styles/Sorcery/Celerity/CelerityTemp.png"
+},
+"8233": {
+"name": "Absolute Focus",
+"icon": "perk-images/Styles/Sorcery/AbsoluteFocus/AbsoluteFocus.png"
+},
+"8237": {
+"name": "Scorch",
+"icon": "perk-images/Styles/Sorcery/Scorch/Scorch.png"
+},
+"8232": {
+"name": "Waterwalking",
+"icon": "perk-images/Styles/Sorcery/Waterwalking/Waterwalking.png"
+},
+"8236": {
+"name": "Gathering Storm",
+"icon": "perk-images/Styles/Sorcery/GatheringStorm/GatheringStorm.png"
+}
+}
+}

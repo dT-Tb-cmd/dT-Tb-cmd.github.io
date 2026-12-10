@@ -1,0 +1,90 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Briar",
+"gaps": [
+{
+"what": "Yi's first item vs Briar: Blade of The Ruined King",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Briar jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Briar: Lethal Tempo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Briar jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Briar: Conqueror",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Briar jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Voltaic Cyclosword",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Profane Hydra",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Blade of The Ruined King > Black Cleaver > Death's Dance",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: The Collector > Titanic Hydra > Mortal Reminder",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: The Collector > Profane Hydra > Lord Dominik's Regards",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Lethal Tempo",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Conqueror",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 86 Briar jungle games, patches 26.10-26.23"
+}
+]
+}

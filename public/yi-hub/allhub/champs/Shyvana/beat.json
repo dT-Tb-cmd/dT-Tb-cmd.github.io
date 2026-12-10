@@ -1,0 +1,470 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Shyvana",
+"name": "Shyvana",
+"title": "the Half-Dragon",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.10-26.23",
+"games": 76,
+"tiers": {
+"Plat II": 25,
+"TJ/duo games": 24,
+"Master+": 4,
+"Bronze": 23
+},
+"yi_games": 514,
+"matchup_games": 12,
+"built": "2026-12-10",
+"icon": "../assets/champ/Shyvana.png"
+},
+"yi_vs": {
+"win": {
+"v": 50,
+"n": 12,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23",
+"few": true,
+"unit": "%"
+},
+"gd6": {
+"v": 36,
+"n": 12,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd10": {
+"v": 128,
+"n": 12,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd15": {
+"v": -310,
+"n": 12,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+}
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "E",
+"name": "Molten Burst",
+"cd": [
+12.0,
+11.0,
+10.0,
+9.0,
+8.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "text+files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "SlowAmount",
+"ranks": [
+0.3,
+0.3,
+0.3,
+0.3,
+0.3
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (shyvana.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+},
+{
+"slot": "R",
+"name": "Dragon's Descent",
+"cd": [
+0.0,
+0.0,
+0.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"fear"
+],
+"stop_basis": "text+files",
+"slow_basis": null,
+"stop_vals": [
+{
+"name": "FearDuration",
+"ranks": [
+0.75,
+0.75,
+0.75
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (shyvana.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "B",
+"k": 47,
+"of": 76,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "R",
+"k": 24,
+"of": 76,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "X",
+"k": 5,
+"of": 76,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 9,
+"of": 68,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"gromp"
+],
+"name": "blue > gromp",
+"k": 7,
+"of": 68,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"red",
+"krugs"
+],
+"name": "red > krugs",
+"k": 6,
+"of": 68,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "M",
+"k": 8,
+"of": 76,
+"few": false
+},
+{
+"lane": "R",
+"k": 6,
+"of": 76,
+"few": false
+},
+{
+"lane": "B",
+"k": 3,
+"of": 76,
+"few": false
+}
+],
+"min": 5,
+"n": 17,
+"games": 76,
+"few": false,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+"invade_lvl1": {
+"v": 17,
+"n": 76,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 36,
+"n": 76,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "lane-M",
+"n": 29,
+"of": 76,
+"alt": [
+"own-B",
+23
+]
+},
+{
+"min": 3,
+"zone": "own-R",
+"n": 31,
+"of": 76,
+"alt": [
+"own-B",
+20
+]
+},
+{
+"min": 4,
+"zone": "own-B",
+"n": 29,
+"of": 76,
+"alt": [
+"own-R",
+19
+]
+},
+{
+"min": 5,
+"zone": "own-B",
+"n": 31,
+"of": 76,
+"alt": [
+"own-R",
+22
+]
+},
+{
+"min": 6,
+"zone": "river-R",
+"n": 23,
+"of": 76,
+"alt": [
+"river-B",
+15
+]
+},
+{
+"min": 7,
+"zone": "own-B",
+"n": 25,
+"of": 76,
+"alt": [
+"own-R",
+20
+]
+},
+{
+"min": 8,
+"zone": "own-B",
+"n": 26,
+"of": 76,
+"alt": [
+"river-B",
+11
+]
+},
+{
+"min": 9,
+"zone": "own-B",
+"n": 21,
+"of": 76,
+"alt": [
+"own-R",
+15
+]
+},
+{
+"min": 10,
+"zone": "own-R",
+"n": 20,
+"of": 76,
+"alt": [
+"own-B",
+19
+]
+}
+],
+"n": 76,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Shyvana",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 6.97,
+"n": 76,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 11.23,
+"n": 76,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Trinity Force",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 6.97,
+"first": "even"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 11.23,
+"first": "Yi"
+}
+],
+"phases": [
+{
+"t0": 0,
+"t1": 6,
+"v": 36,
+"n": 12,
+"few": true,
+"who": "even",
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 6,
+"t1": 10,
+"v": 128,
+"n": 12,
+"few": true,
+"who": "even",
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 10,
+"t1": 15,
+"v": -310,
+"n": 12,
+"few": true,
+"who": "Shyvana",
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23 (median, Yi minus him)"
+}
+]
+},
+"yi_build": {
+"first_item": [
+{
+"item": 6672,
+"name": "Kraken Slayer",
+"k": 9,
+"of": 12,
+"win": 44,
+"all_share": 79,
+"few": true
+}
+],
+"keystone": [
+{
+"perk": 9923,
+"name": "Hail of Blades",
+"icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png",
+"k": 9,
+"of": 12,
+"win": 44,
+"all_share": 67,
+"few": true
+}
+],
+"n": 12,
+"few": true,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+"how_yi_wins": [
+{
+"t": "His weak spot: he wins 43% of games that last 25-30 min (his best: 62%).",
+"n": 14,
+"few": true,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"t": "Invade call: he starts on his blue-buff side in 62% of games, so the camps on his red-buff side are the ones to take.",
+"n": 76,
+"few": false,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 11.2 min): fight in that gap.",
+"n": 76,
+"few": false,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 50% of games (median 8.2 min). Be on the other one, or there first.",
+"n": 76,
+"few": false,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

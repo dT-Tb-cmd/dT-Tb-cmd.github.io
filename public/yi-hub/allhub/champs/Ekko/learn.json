@@ -1,0 +1,756 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Ekko",
+"name": "Ekko",
+"title": "the Boy Who Shattered Time",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.17-26.23",
+"games": 42,
+"tiers": {
+"Plat II": 19,
+"TJ/duo games": 14,
+"Master+": 6,
+"Bronze": 3
+},
+"yi_games": 514,
+"matchup_games": 10,
+"built": "2026-12-10",
+"icon": "../assets/champ/Ekko.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Ekko",
+"title": "the Boy Who Shattered Time",
+"spells": [
+{
+"slot": "Q",
+"name": "Timewinder",
+"cd": [
+9.0,
+8.5,
+8.0,
+7.5,
+7.0
+],
+"dd_cd": [
+9,
+8.5,
+8,
+7.5,
+7
+],
+"charges": null,
+"recharge": null,
+"cost": [
+60.0,
+70.0,
+80.0,
+90.0,
+100.0
+],
+"cost_type": "Mana",
+"range": null,
+"text": "Ekko throws a temporal grenade that expands into a time-distortion field upon hitting an enemy champion, slowing and damaging anyone caught inside. After a delay, the grenade rewinds back to Ekko, dealing damage on its return.",
+"values": [
+{
+"name": "OutgoingDamage",
+"ranks": [
+80.0,
+95.0,
+110.0,
+125.0,
+140.0
+]
+},
+{
+"name": "ReturnDamage",
+"ranks": [
+40.0,
+65.0,
+90.0,
+115.0,
+140.0
+]
+},
+{
+"name": "SlowPercent",
+"ranks": [
+-0.4,
+-0.45,
+-0.5,
+-0.55,
+-0.6
+]
+},
+{
+"name": "SlowZoneRadius",
+"ranks": [
+165.0,
+165.0,
+165.0,
+165.0,
+165.0
+]
+},
+{
+"name": "ExpandDuration",
+"ranks": [
+1.75,
+1.75,
+1.75,
+1.75,
+1.75
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowPercent",
+"ranks": [
+-0.4,
+-0.45,
+-0.5,
+-0.55,
+-0.6
+]
+},
+{
+"name": "SlowZoneRadius",
+"ranks": [
+165.0,
+165.0,
+165.0,
+165.0,
+165.0
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (ekko.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Parallel Convergence",
+"cd": [
+22.0,
+20.0,
+18.0,
+16.0,
+14.0
+],
+"dd_cd": [
+22,
+20,
+18,
+16,
+14
+],
+"charges": null,
+"recharge": null,
+"cost": [
+35.0,
+40.0,
+45.0,
+50.0,
+50.0
+],
+"cost_type": "Mana",
+"range": [
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0
+],
+"text": "Ekko's basic attacks deal bonus magic damage to low health enemies. He can cast Parallel Convergence to split the timeline, creating an anomaly after a few seconds that slows enemies caught inside. If Ekko enters the anomaly, he gains shielding and stuns enemies by suspending them in time.",
+"values": [
+{
+"name": "BaseOnHitDamage",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "BelowHealthThreshold",
+"ranks": [
+0.3,
+0.3,
+0.3,
+0.3,
+0.3
+]
+},
+{
+"name": "OnHitMinMinionDamage",
+"ranks": [
+15.0,
+15.0,
+15.0,
+15.0,
+15.0
+]
+},
+{
+"name": "OnHitMaxMinionDamage",
+"ranks": [
+150.0,
+150.0,
+150.0,
+150.0,
+150.0
+]
+},
+{
+"name": "AoERadius",
+"ranks": [
+375.0,
+375.0,
+375.0,
+375.0,
+375.0
+]
+},
+{
+"name": "StunDuration",
+"ranks": [
+2.25,
+2.25,
+2.25,
+2.25,
+2.25
+]
+},
+{
+"name": "ShieldBase",
+"ranks": [
+100.0,
+120.0,
+140.0,
+160.0,
+180.0
+]
+},
+{
+"name": "SlowZoneDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "DelayBeforeDetonation",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "DelayBeforeEnemyCanSee",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "SlowPercent",
+"ranks": [
+40.0,
+40.0,
+40.0,
+40.0,
+40.0
+]
+}
+],
+"stops": true,
+"stop_types": [
+"stun"
+],
+"stop_vals": [
+{
+"name": "StunDuration",
+"ranks": [
+2.25,
+2.25,
+2.25,
+2.25,
+2.25
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowZoneDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "SlowPercent",
+"ranks": [
+40.0,
+40.0,
+40.0,
+40.0,
+40.0
+]
+}
+],
+"stop_basis": "text+files",
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (ekko.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Phase Dive",
+"cd": [
+9.0,
+8.5,
+8.0,
+7.5,
+7.0
+],
+"dd_cd": [
+9,
+8.5,
+8,
+7.5,
+7
+],
+"charges": null,
+"recharge": null,
+"cost": [
+45.0,
+50.0,
+55.0,
+60.0,
+60.0
+],
+"cost_type": "Mana",
+"range": null,
+"text": "Ekko rolls evasively while charging up his Z-Drive. His next attack deals bonus damage and warps reality, teleporting him to his target.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+50.0,
+75.0,
+100.0,
+125.0,
+150.0
+]
+},
+{
+"name": "DashDistance",
+"ranks": [
+350.0,
+350.0,
+350.0,
+350.0,
+350.0
+]
+},
+{
+"name": "BuffDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "AttackRangeIncrease",
+"ranks": [
+300.0,
+300.0,
+300.0,
+300.0,
+300.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (ekko.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Chronobreak",
+"cd": [
+110.0,
+80.0,
+50.0
+],
+"dd_cd": [
+110,
+80,
+50
+],
+"charges": null,
+"recharge": null,
+"cost": [
+100.0,
+100.0,
+0.0
+],
+"cost_type": "Mana",
+"range": null,
+"text": "Ekko shatters his timeline, becoming untargetable and rewinding to a more favorable point in time. He returns to whenever he was a few seconds ago, and heals for a percentage of the damage received in that duration. Enemies near his arrival zone take massive damage.",
+"values": [
+{
+"name": "Damage",
+"ranks": [
+200.0,
+350.0,
+500.0
+]
+},
+{
+"name": "FlatHeal",
+"ranks": [
+100.0,
+150.0,
+200.0
+]
+},
+{
+"name": "AoERadius",
+"ranks": [
+375.0,
+375.0,
+375.0
+]
+},
+{
+"name": "PercentHealAmpPerPercentMissingHealth",
+"ranks": [
+3.0,
+3.0,
+3.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (ekko.bin) + Data Dragon 16.24.1"
+}
+],
+"passive": {
+"name": "Z-Drive Resonance",
+"text": "Every third attack or damaging spell on the same target deals bonus magic damage, and grants Ekko a burst of speed if the target is a champion.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 655,
+"hpperlevel": 99,
+"armor": 32,
+"armorperlevel": 4.2,
+"attackdamage": 58,
+"attackdamageperlevel": 0,
+"attackspeed": 0.688,
+"movespeed": 340,
+"attackrange": 125
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 3115,
+"name": "Nashor's Tooth",
+"k": 19,
+"of": 42,
+"win": 53,
+"few": false
+},
+{
+"id": 2510,
+"name": "Dusk and Dawn",
+"k": 15,
+"of": 42,
+"win": 47,
+"few": false
+}
+],
+"core3": [],
+"keystone": [
+{
+"id": 8128,
+"name": "Dark Harvest",
+"k": 26,
+"of": 42,
+"win": 46,
+"few": false
+},
+{
+"id": 9923,
+"name": "Hail of Blades",
+"k": 12,
+"of": 42,
+"win": 58,
+"few": true
+}
+],
+"trees": [
+{
+"id": [
+8100,
+8300
+],
+"name": "Domination + Inspiration",
+"k": 31,
+"of": 42,
+"win": 48,
+"few": false
+},
+{
+"id": [
+8100,
+8000
+],
+"name": "Domination + Precision",
+"k": 9,
+"of": 42,
+"win": 56,
+"few": true
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 41,
+"of": 42,
+"win": 51,
+"few": false
+}
+],
+"skills": [
+{
+"id": "Q>E",
+"name": "Q>E",
+"k": 37,
+"of": 37,
+"win": 51,
+"few": false
+}
+],
+"build_src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"clear": {
+"first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 6,
+"of": 40,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false
+},
+{
+"route": [
+"raptors",
+"blue"
+],
+"name": "raptors > blue",
+"k": 3,
+"of": 40,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"wolves"
+],
+"name": "blue > wolves",
+"k": 3,
+"of": 40,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false
+}
+],
+"start": [
+{
+"side": "R",
+"k": 22,
+"of": 41,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 18,
+"of": 41,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false
+}
+],
+"back": {
+"v": 4.0,
+"n": 42,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "void grubs",
+"k": 19,
+"of": 42
+},
+{
+"obj": "dragon",
+"k": 18,
+"of": 42
+}
+],
+"first_obj_t": 8.58,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+"spikes": {
+"by_length": [
+{
+"label": "under 25",
+"v": 64,
+"n": 11,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "25-30",
+"v": 50,
+"n": 10,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "30-35",
+"v": 50,
+"n": 10,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "35+",
+"v": 36,
+"n": 11,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "ahead 500+",
+"v": 75,
+"n": 12,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
+"label": "within 500",
+"v": 50,
+"n": 14,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
+"label": "behind 500+",
+"v": 31,
+"n": 16,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+}
+],
+"by_item1": [
+{
+"label": "first item before 11.9 min",
+"v": 48,
+"n": 21,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "first item after 11.9 min",
+"v": 52,
+"n": 21,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false,
+"unit": "%"
+}
+],
+"l6": {
+"v": 7.04,
+"n": 42,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 11.86,
+"n": 42,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false,
+"unit": "min"
+},
+"item1_name": "Nashor's Tooth",
+"overall": {
+"v": 50,
+"n": 42,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

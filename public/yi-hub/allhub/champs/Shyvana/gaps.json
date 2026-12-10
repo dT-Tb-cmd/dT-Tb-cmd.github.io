@@ -1,0 +1,90 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Shyvana",
+"gaps": [
+{
+"what": "Yi's first item vs Shyvana: Blade of The Ruined King",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Shyvana: The Collector",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Shyvana: Lethal Tempo",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Experimental Hexplate",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Spear of Shojin",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Dusk and Dawn",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Kraken Slayer > Dusk and Dawn > Death's Dance",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Experimental Hexplate > Spear of Shojin > Death's Dance",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Death's Dance > Sterak's Gage",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Spear of Shojin > Riftmaker",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+}
+]
+}

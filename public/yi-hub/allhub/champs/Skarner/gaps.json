@@ -1,0 +1,168 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Skarner",
+"gaps": [
+{
+"what": "Yi win rate vs Skarner",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Skarner jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Skarner",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Skarner jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Skarner",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Skarner jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Skarner",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Skarner jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Skarner",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Skarner jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Protoplasm Harness",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "first item: Titanic Hydra",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Protoplasm Harness > Unending Despair > Randuin's Omen",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Warmog's Armor > Spirit Visage",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Kaenic Rookern > Unending Despair",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Unending Despair > Spirit Visage",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "keystone: Aftershock",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "keystone: Fleet Footwork",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "keystone: Conqueror",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Precision + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Resolve + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "Skarner win rate, games under 25 min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "Skarner win rate, games 25-30 min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "Skarner win rate, games 30-35 min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "Skarner win rate, games 35+ min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "Skarner win rate when ahead 500+ at 15",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Skarner win rate when within 500 at 15",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Skarner win rate when behind 500+ at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Skarner win rate, first item before 10.9 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+{
+"what": "Skarner win rate, first item after 10.9 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+}
+]
+}

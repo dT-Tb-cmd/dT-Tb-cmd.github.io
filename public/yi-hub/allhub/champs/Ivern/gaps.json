@@ -1,0 +1,156 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Ivern",
+"gaps": [
+{
+"what": "Yi win rate vs Ivern",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Ivern jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Ivern",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Ivern jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Ivern",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Ivern jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Ivern",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Ivern jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Ivern",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Ivern jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Dawncore",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "first item: Morellonomicon",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "first item: Cosmic Drive",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "first 3 items: Malignance > Rylai's Crystal Scepter > Zhonya's Hourglass",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "first 3 items: Malignance > Liandry's Torment > Morellonomicon",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "first 3 items: Malignance > Cosmic Drive > Dawncore",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "keystone: Glacial Augment",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "rune trees: Inspiration + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "rune trees: Sorcery + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "rune trees: Inspiration + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "summoner spells: Exhaust + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "summoner spells: Smite + Teleport",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "Ivern win rate, games 25-30 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "Ivern win rate, games 30-35 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "Ivern win rate, games 35+ min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "Ivern win rate when ahead 500+ at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Ivern win rate when within 500 at 15",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Ivern win rate, first item before 13.7 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+},
+{
+"what": "Ivern win rate, first item after 13.7 min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 21 Ivern jungle games, patches 26.16-26.23"
+}
+]
+}

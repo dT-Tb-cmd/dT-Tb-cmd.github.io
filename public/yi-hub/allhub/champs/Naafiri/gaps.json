@@ -1,0 +1,132 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Naafiri",
+"gaps": [
+{
+"what": "Yi's first item vs Naafiri: Kraken Slayer",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Naafiri jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Naafiri: Blade of The Ruined King",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Naafiri jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Naafiri: Hail of Blades",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Naafiri jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Naafiri: Lethal Tempo",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Naafiri jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Eclipse",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "first item: Bastionbreaker",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "first item: Titanic Hydra",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Black Cleaver > Death's Dance",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Axiom Arc > Serylda's Grudge",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "first 3 items: Hubris > Axiom Arc > Death's Dance",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "first 3 items: Hubris > Axiom Arc > Serpent's Fang",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "first 3 items: Hubris > Axiom Arc > Serylda's Grudge",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "summoner spells: Heal + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "Naafiri win rate, games 30-35 min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "Naafiri win rate, games 35+ min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+},
+{
+"what": "Naafiri win rate when within 500 at 15",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23 (gold vs the enemy jungler at 15:00)"
+}
+]
+}

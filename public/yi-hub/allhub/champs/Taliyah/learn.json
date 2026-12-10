@@ -1,0 +1,830 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Taliyah",
+"name": "Taliyah",
+"title": "the Stoneweaver",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.20-26.23",
+"games": 27,
+"tiers": {
+"Plat II": 9,
+"Master+": 15,
+"Bronze": 3
+},
+"yi_games": 514,
+"matchup_games": 3,
+"built": "2026-12-10",
+"icon": "../assets/champ/Taliyah.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Taliyah",
+"title": "the Stoneweaver",
+"spells": [
+{
+"slot": "Q",
+"name": "Threaded Volley",
+"cd": [
+7.0,
+6.0,
+5.0,
+4.0,
+3.0
+],
+"dd_cd": [
+7,
+6,
+5,
+4,
+3
+],
+"charges": null,
+"recharge": null,
+"cost": [
+60.0,
+65.0,
+70.0,
+75.0,
+75.0
+],
+"cost_type": "Mana",
+"range": [
+1000.0,
+1000.0,
+1000.0,
+1000.0,
+1000.0
+],
+"text": "Taliyah throws a volley of rocks in a target direction, moving freely as she casts. This creates Worked Ground below her. If Taliyah casts Threaded Volley on Worked Ground, she consumes the ground to throw a stronger boulder that slows enemies.",
+"values": [
+{
+"name": "WorkedGroundCDR",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "MinimumWorkedGroundCD",
+"ranks": [
+0.75,
+0.75,
+0.75,
+0.75,
+0.75
+]
+},
+{
+"name": "BigRockDamageMult",
+"ranks": [
+1.8,
+1.8,
+1.8,
+1.8,
+1.8
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+55.0,
+72.5,
+90.0,
+107.5,
+125.0
+]
+},
+{
+"name": "ExtraMissileReducedDamagePercent",
+"ranks": [
+60.0,
+60.0,
+60.0,
+60.0,
+60.0
+]
+},
+{
+"name": "MonsterBonusFlatDamage",
+"ranks": [
+20.0,
+25.0,
+30.0,
+35.0,
+40.0
+]
+},
+{
+"name": "SlowPercent",
+"ranks": [
+0.2,
+0.25,
+0.3,
+0.35,
+0.4
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "MonsterStunDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "AoERadius",
+"ranks": [
+175.0,
+175.0,
+175.0,
+175.0,
+175.0
+]
+},
+{
+"name": "AoERadiusBig",
+"ranks": [
+225.0,
+225.0,
+225.0,
+225.0,
+225.0
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "GroundExhaustDuration",
+"ranks": [
+30.0,
+30.0,
+30.0,
+30.0,
+30.0
+]
+},
+{
+"name": "BigRockManaCost",
+"ranks": [
+10.0,
+10.0,
+10.0,
+10.0,
+10.0
+]
+},
+{
+"name": "GroundExhaustRadius",
+"ranks": [
+400.0,
+400.0,
+400.0,
+400.0,
+400.0
+]
+}
+],
+"stops": true,
+"stop_types": [
+"stun"
+],
+"stop_vals": [
+{
+"name": "MonsterStunDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowPercent",
+"ranks": [
+0.2,
+0.25,
+0.3,
+0.35,
+0.4
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+}
+],
+"stop_basis": "files",
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (taliyah.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Seismic Shove",
+"cd": [
+14.0,
+12.5,
+11.0,
+9.5,
+8.0
+],
+"dd_cd": [
+14,
+12.5,
+11,
+9.5,
+8
+],
+"charges": null,
+"recharge": null,
+"cost": [
+30.0,
+20.0,
+10.0,
+0.0,
+0.0
+],
+"cost_type": "Mana",
+"range": [
+900.0,
+900.0,
+900.0,
+900.0,
+900.0
+],
+"text": "Taliyah causes an area of ground to erupt and throws enemies within it in a direction of her choosing.",
+"values": [
+{
+"name": "KnockupDelay",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "ThrowDistance",
+"ranks": [
+400.0,
+400.0,
+400.0,
+400.0,
+400.0
+]
+}
+],
+"stops": true,
+"stop_types": [
+"knock-up / knock-back"
+],
+"stop_vals": [
+{
+"name": "KnockupDelay",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "files",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (taliyah.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Unraveled Earth",
+"cd": [
+14.0,
+14.0,
+14.0,
+14.0,
+14.0
+],
+"dd_cd": [
+14,
+14,
+14,
+14,
+14
+],
+"charges": null,
+"recharge": null,
+"cost": [
+90.0,
+90.0,
+90.0,
+90.0,
+90.0
+],
+"cost_type": "Mana",
+"range": [
+950.0,
+950.0,
+950.0,
+950.0,
+950.0
+],
+"text": "Taliyah creates a slowing minefield. If enemies dash through it or are knocked through it, the mines explode and stun them.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+70.0,
+115.0,
+160.0,
+205.0,
+250.0
+]
+},
+{
+"name": "BaseDetonationDamage",
+"ranks": [
+30.0,
+45.0,
+60.0,
+75.0,
+90.0
+]
+},
+{
+"name": "MonsterModPercent",
+"ranks": [
+2.25,
+2.25,
+2.25,
+2.25,
+2.25
+]
+},
+{
+"name": "StunDuration",
+"ranks": [
+0.75,
+0.75,
+0.75,
+0.75,
+0.75
+]
+},
+{
+"name": "MaxStunDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "MineDamageFalloff",
+"ranks": [
+0.25,
+0.25,
+0.25,
+0.25,
+0.25
+]
+},
+{
+"name": "DelayBetweenRows",
+"ranks": [
+0.17,
+0.17,
+0.17,
+0.17,
+0.17
+]
+},
+{
+"name": "SlowPercent",
+"ranks": [
+0.2,
+0.2,
+0.2,
+0.2,
+0.2
+]
+},
+{
+"name": "MineLifetime",
+"ranks": [
+4.0,
+4.0,
+4.0,
+4.0,
+4.0
+]
+},
+{
+"name": "MineRadius",
+"ranks": [
+85.0,
+85.0,
+85.0,
+85.0,
+85.0
+]
+}
+],
+"stops": true,
+"stop_types": [
+"knock-up / knock-back",
+"stun"
+],
+"stop_vals": [
+{
+"name": "StunDuration",
+"ranks": [
+0.75,
+0.75,
+0.75,
+0.75,
+0.75
+]
+},
+{
+"name": "MaxStunDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowPercent",
+"ranks": [
+0.2,
+0.2,
+0.2,
+0.2,
+0.2
+]
+}
+],
+"stop_basis": "text+files",
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (taliyah.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Weaver's Wall",
+"cd": [
+180.0,
+150.0,
+120.0
+],
+"dd_cd": [
+180,
+150,
+120
+],
+"charges": null,
+"recharge": null,
+"cost": [
+100.0,
+100.0,
+0.0
+],
+"cost_type": "Mana",
+"range": null,
+"text": "Taliyah creates a very long wall and then surfs it.",
+"values": [
+{
+"name": "DamageLockoutTime",
+"ranks": [
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "MaxJumpRange",
+"ranks": [
+700.0,
+700.0,
+700.0
+]
+},
+{
+"name": "MinJumpRange",
+"ranks": [
+150.0,
+150.0,
+150.0
+]
+},
+{
+"name": "MaxJumpRangeOverWalls",
+"ranks": [
+1000.0,
+1000.0,
+1000.0
+]
+},
+{
+"name": "WallDuration",
+"ranks": [
+4.0,
+4.0,
+4.0
+]
+},
+{
+"name": "WallLength",
+"ranks": [
+2500.0,
+4500.0,
+6500.0
+]
+},
+{
+"name": "DCapPassive",
+"ranks": [
+0.1,
+0.1,
+0.1
+]
+},
+{
+"name": "MissileSpeed",
+"ranks": [
+2000.0,
+2000.0,
+2000.0
+]
+},
+{
+"name": "ManaCost",
+"ranks": [
+100.0,
+100.0,
+100.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (taliyah.bin) + Data Dragon 16.24.1"
+}
+],
+"passive": {
+"name": "Rock Surfing",
+"text": "Taliyah gains Move Speed near walls.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 550,
+"hpperlevel": 104,
+"armor": 18,
+"armorperlevel": 4.7,
+"attackdamage": 58,
+"attackdamageperlevel": 0,
+"attackspeed": 0.658,
+"movespeed": 330,
+"attackrange": 525
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 2503,
+"name": "Blackfire Torch",
+"k": 26,
+"of": 27,
+"win": 50,
+"few": false
+}
+],
+"core3": [],
+"keystone": [
+{
+"id": 8128,
+"name": "Dark Harvest",
+"k": 18,
+"of": 27,
+"win": 50,
+"few": false
+},
+{
+"id": 8369,
+"name": "First Strike",
+"k": 8,
+"of": 27,
+"win": 62,
+"few": true
+}
+],
+"trees": [
+{
+"id": [
+8100,
+8000
+],
+"name": "Domination + Precision",
+"k": 12,
+"of": 27,
+"win": 42,
+"few": true
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 27,
+"of": 27,
+"win": 52,
+"few": false
+}
+],
+"skills": [
+{
+"id": "Q>E",
+"name": "Q>E",
+"k": 23,
+"of": 23,
+"win": 61,
+"few": false
+}
+],
+"build_src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"clear": {
+"first_clear": [
+{
+"route": [
+"red",
+"blue"
+],
+"name": "red > blue",
+"k": 3,
+"of": 24,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": false
+}
+],
+"start": [
+{
+"side": "R",
+"k": 15,
+"of": 27,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 11,
+"of": 27,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": false
+}
+],
+"back": {
+"v": 3.63,
+"n": 27,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "dragon",
+"k": 16,
+"of": 27
+},
+{
+"obj": "void grubs",
+"k": 11,
+"of": 27
+}
+],
+"first_obj_t": 8.48,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+},
+"spikes": {
+"by_length": [
+{
+"label": "25-30",
+"v": 80,
+"n": 10,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "ahead 500+",
+"v": 73,
+"n": 15,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+},
+{
+"label": "behind 500+",
+"v": 25,
+"n": 8,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+}
+],
+"by_item1": [
+{
+"label": "first item before 10.3 min",
+"v": 57,
+"n": 14,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "first item after 10.3 min",
+"v": 46,
+"n": 13,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"l6": {
+"v": 6.66,
+"n": 27,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 10.28,
+"n": 27,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"item1_name": "Blackfire Torch",
+"overall": {
+"v": 52,
+"n": 27,
+"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

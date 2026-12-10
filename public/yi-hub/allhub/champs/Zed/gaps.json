@@ -1,0 +1,192 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Zed",
+"gaps": [
+{
+"what": "Yi win rate vs Zed",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zed jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Zed",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zed jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Zed",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zed jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Zed",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zed jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Zed",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zed jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Voltaic Cyclosword",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "first item: Hubris",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "first item: Umbral Glaive",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "first item: Eclipse",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Lord Dominik's Regards",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Axiom Arc > Serylda's Grudge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Hubris > Voltaic Cyclosword > Bastionbreaker",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Hubris > Eclipse > Maw of Malmortius",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Bastionbreaker",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "keystone: Conqueror",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "rune trees: Inspiration + Precision",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "rune trees: Inspiration + Domination",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "rune trees: Precision + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "Zed win rate, games under 25 min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "Zed win rate, games 25-30 min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "Zed win rate, games 30-35 min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "Zed win rate, games 35+ min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "Zed win rate when ahead 500+ at 15",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Zed win rate when within 500 at 15",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Zed win rate when behind 500+ at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Zed win rate, first item before 9.7 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+},
+{
+"what": "Zed win rate, first item after 9.7 min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+}
+]
+}

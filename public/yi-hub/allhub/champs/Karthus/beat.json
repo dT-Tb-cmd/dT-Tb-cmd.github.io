@@ -1,0 +1,296 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Karthus",
+"name": "Karthus",
+"title": "the Deathsinger",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.11-26.23",
+"games": 19,
+"tiers": {
+"Plat II": 6,
+"Master+": 10,
+"TJ/duo games": 2,
+"Bronze": 1
+},
+"yi_games": 514,
+"matchup_games": 2,
+"built": "2026-12-10",
+"icon": "../assets/champ/Karthus.png"
+},
+"yi_vs": {
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "W",
+"name": "Wall of Pain",
+"cd": [
+15.0,
+15.0,
+15.0,
+15.0,
+15.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowPercent",
+"ranks": [
+40.0,
+50.0,
+60.0,
+70.0,
+80.0
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (karthus.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "B",
+"k": 14,
+"of": 18,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"blue",
+"gromp"
+],
+"name": "blue > gromp",
+"k": 3,
+"of": 18,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "M",
+"k": 3,
+"of": 19,
+"few": false
+}
+],
+"min": 3.5,
+"n": 4,
+"games": 19,
+"few": false,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+"invade_lvl1": {
+"v": 26,
+"n": 19,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 53,
+"n": 19,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 10,
+"of": 19,
+"alt": [
+"lane-M",
+4
+]
+},
+{
+"min": 3,
+"zone": "river-R",
+"n": 6,
+"of": 19,
+"alt": [
+"own-R",
+4
+]
+},
+{
+"min": 4,
+"zone": "own-B",
+"n": 12,
+"of": 19,
+"alt": [
+"lane-M",
+2
+]
+},
+{
+"min": 5,
+"zone": "own-R",
+"n": 10,
+"of": 19,
+"alt": [
+"own-B",
+6
+]
+},
+{
+"min": 6,
+"zone": "own-B",
+"n": 8,
+"of": 19,
+"alt": [
+"river-B",
+4
+]
+},
+{
+"min": 7,
+"zone": "own-B",
+"n": 7,
+"of": 19,
+"alt": [
+"lane-M",
+4
+]
+},
+{
+"min": 8,
+"zone": "own-R",
+"n": 10,
+"of": 19,
+"alt": [
+"own-B",
+3
+]
+},
+{
+"min": 9,
+"zone": "river-R",
+"n": 6,
+"of": 19,
+"alt": [
+"own-B",
+4
+]
+},
+{
+"min": 10,
+"zone": "own-B",
+"n": 5,
+"of": 19,
+"alt": [
+"own-R",
+4
+]
+}
+],
+"n": 19,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Karthus",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 6.42,
+"n": 19,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 10.16,
+"n": 19,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Blackfire Torch",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 6.42,
+"first": "Karthus"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 10.16,
+"first": "Yi"
+}
+],
+"phases": []
+},
+"yi_build": null,
+"how_yi_wins": [
+{
+"t": "Invade call: he starts on his blue-buff side in 78% of games, so the camps on his red-buff side are the ones to take.",
+"n": 18,
+"few": false,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"t": "He hits level 6 first (6.4 vs Yi 6.8 min): no long fights in that gap.",
+"n": 19,
+"few": false,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 10.2 min): fight in that gap.",
+"n": 19,
+"few": false,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 47% of games (median 7.0 min). Be on the other one, or there first.",
+"n": 19,
+"few": false,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

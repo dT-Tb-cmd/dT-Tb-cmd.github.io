@@ -1,0 +1,816 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Jayce",
+"name": "Jayce",
+"title": "the Defender of Tomorrow",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.20-26.23",
+"games": 21,
+"tiers": {
+"Plat II": 4,
+"Master+": 16,
+"Bronze": 1
+},
+"yi_games": 514,
+"matchup_games": 4,
+"built": "2026-12-10",
+"icon": "../assets/champ/Jayce.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Jayce",
+"title": "the Defender of Tomorrow",
+"spells": [
+{
+"slot": "Q",
+"name": "To the Skies! / Shock Blast",
+"cd": [
+16.0,
+14.0,
+12.0,
+10.0,
+8.0,
+6.0
+],
+"dd_cd": [
+16,
+14,
+12,
+10,
+8,
+6
+],
+"charges": null,
+"recharge": null,
+"cost": [
+40.0,
+40.0,
+40.0,
+40.0,
+40.0
+],
+"cost_type": "Mana",
+"range": [
+600.0,
+600.0,
+600.0,
+600.0,
+600.0,
+600.0
+],
+"text": "Hammer Stance: Leaps to an enemy dealing physical damage and slowing enemies.Cannon Stance: Fires an orb of electricity that detonates upon hitting an enemy (or reaching the end of its path) dealing physical damage to all enemies hit.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+60.0,
+110.0,
+160.0,
+210.0,
+260.0,
+310.0
+]
+},
+{
+"name": "Slow",
+"ranks": [
+-0.35,
+-0.4,
+-0.45,
+-0.5,
+-0.55,
+-0.6
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "MonsterBonusDamage",
+"ranks": [
+10.0,
+10.0,
+10.0,
+10.0,
+10.0,
+10.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "Slow",
+"ranks": [
+-0.35,
+-0.4,
+-0.45,
+-0.5,
+-0.55,
+-0.6
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (jayce.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Lightning Field / Hyper Charge",
+"cd": null,
+"dd_cd": [
+10,
+10,
+10,
+10,
+10,
+10
+],
+"charges": null,
+"recharge": null,
+"cost": [
+40.0,
+40.0,
+40.0,
+40.0,
+40.0
+],
+"cost_type": "Mana",
+"range": [
+285.0,
+285.0,
+285.0,
+285.0,
+285.0,
+285.0
+],
+"text": "Hammer Stance: Passive: Restores Mana per strike. Active: Creates a field of lightning damaging nearby enemies for several seconds.Cannon Stance: Gains a burst of energy, increasing Attack Speed to maximum for several attacks.",
+"values": [
+{
+"name": "ManaGain",
+"ranks": [
+15.0,
+17.0,
+19.0,
+21.0,
+23.0,
+25.0
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+140.0,
+200.0,
+260.0,
+320.0,
+380.0,
+440.0
+]
+},
+{
+"name": "Duration",
+"ranks": [
+4.0,
+4.0,
+4.0,
+4.0,
+4.0,
+4.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jayce.bin) + Data Dragon 16.24.1",
+"cd_note": "The game files list no cooldown for this ability; Data Dragon 16.24.1 lists 10 / 10 / 10 / 10 / 10 / 10 s. Not shown as a game-file number."
+},
+{
+"slot": "E",
+"name": "Thundering Blow / Acceleration Gate",
+"cd": [
+20.0,
+18.0,
+16.0,
+14.0,
+12.0,
+10.0
+],
+"dd_cd": [
+20,
+18,
+16,
+14,
+12,
+10
+],
+"charges": null,
+"recharge": null,
+"cost": [
+55.0,
+55.0,
+55.0,
+55.0,
+55.0
+],
+"cost_type": "Mana",
+"range": [
+240.0,
+240.0,
+240.0,
+240.0,
+240.0,
+240.0
+],
+"text": "Hammer Stance: Deals magic damage to an enemy and knocks them back a short distance.Cannon Stance: Deploys an Acceleration Gate increasing the Move Speed of all allied champions who pass through it. If Shock Blast is fired through the gate the missile speed, range, and damage will increase.",
+"values": [
+{
+"name": "MonsterCap",
+"ranks": [
+200.0,
+300.0,
+400.0,
+500.0,
+600.0,
+700.0
+]
+},
+{
+"name": "PercHPDamage",
+"ranks": [
+0.08,
+0.108,
+0.136,
+0.164,
+0.192,
+0.22
+]
+},
+{
+"name": "KnockbackDistance",
+"ranks": [
+600.0,
+600.0,
+600.0,
+600.0,
+600.0,
+600.0
+]
+},
+{
+"name": "KnockbackDuration",
+"ranks": [
+0.35,
+0.35,
+0.35,
+0.35,
+0.35,
+0.35
+]
+}
+],
+"stops": true,
+"stop_types": [
+"knock-up / knock-back"
+],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jayce.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Mercury Cannon / Mercury Hammer",
+"cd": [
+6.0
+],
+"dd_cd": [
+6
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Mana",
+"range": [
+600.0
+],
+"text": "Hammer Stance: Transforms the Mercury Hammer into the Mercury Cannon gaining new abilities and increased range. The first attack in this form reduces the target's Armor and Magic Resist.Cannon Stance: Transforms the Mercury Cannon into the Mercury Hammer gaining new abilities and increasing Armor and Magic Resist. The first attack in this form deals additional magic damage.",
+"values": [
+{
+"name": "RangedFormRangeIncrease",
+"ranks": [
+375.0
+]
+},
+{
+"name": "ShredDuration",
+"ranks": [
+5.0
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+0.3
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jayce.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "Q2",
+"form2": true,
+"charges": null,
+"recharge": null,
+"name": "Shock Blast",
+"cd": [
+8.0,
+8.0,
+8.0,
+8.0,
+8.0,
+8.0
+],
+"dd_cd": null,
+"cd_note": "Cooldown read from the game-file object JayceShockBlast. Data Dragon has no second-form numbers, so it is not cross-checked.",
+"cost": [
+60.0,
+65.0,
+70.0,
+75.0,
+80.0
+],
+"cost_type": null,
+"range": null,
+"text": "Hammer Stance: Leaps to an enemy dealing physical damage and slowing enemies.Cannon Stance: Fires an orb of electricity that detonates upon hitting an enemy (or reaching the end of its path) dealing physical damage to all enemies hit.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+80.0,
+121.0,
+162.0,
+203.0,
+244.0,
+285.0
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+1.3,
+1.3,
+1.3,
+1.3,
+1.3,
+1.3
+]
+},
+{
+"name": "EmpowerMultiplier",
+"ranks": [
+1.4,
+1.4,
+1.4,
+1.4,
+1.4,
+1.4
+]
+},
+{
+"name": "MonsterBonusDamage",
+"ranks": [
+10.0,
+10.0,
+10.0,
+10.0,
+10.0,
+10.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jayce.bin, JayceShockBlast); text: Data Dragon 16.24.1 (covers both forms)"
+},
+{
+"slot": "W2",
+"form2": true,
+"charges": null,
+"recharge": null,
+"name": "Hyper Charge",
+"cd": [
+13.0,
+11.4,
+9.8,
+8.2,
+6.6,
+5.0
+],
+"dd_cd": null,
+"cd_note": "Cooldown read from the game-file object JayceHyperCharge. Data Dragon has no second-form numbers, so it is not cross-checked.",
+"cost": [
+40.0,
+40.0,
+40.0,
+40.0,
+40.0
+],
+"cost_type": null,
+"range": null,
+"text": "Hammer Stance: Passive: Restores Mana per strike. Active: Creates a field of lightning damaging nearby enemies for several seconds.Cannon Stance: Gains a burst of energy, increasing Attack Speed to maximum for several attacks.",
+"values": [
+{
+"name": "DamagePerc",
+"ranks": [
+0.7,
+0.78,
+0.86,
+0.94,
+1.02,
+1.1
+]
+},
+{
+"name": "NumAttacks",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "Duration",
+"ranks": [
+3.6,
+3.6,
+3.6,
+3.6,
+3.6,
+3.6
+]
+},
+{
+"name": "PercentIncreasedAS",
+"ranks": [
+3.6,
+3.6,
+3.6,
+3.6,
+3.6,
+3.6
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jayce.bin, JayceHyperCharge); text: Data Dragon 16.24.1 (covers both forms)"
+},
+{
+"slot": "E2",
+"form2": true,
+"charges": null,
+"recharge": null,
+"name": "Acceleration Gate",
+"cd": [
+16.0,
+16.0,
+16.0,
+16.0,
+16.0,
+16.0
+],
+"dd_cd": null,
+"cd_note": "Cooldown read from the game-file object JayceAccelerationGate. Data Dragon has no second-form numbers, so it is not cross-checked.",
+"cost": [
+50.0,
+50.0,
+50.0,
+50.0,
+50.0
+],
+"cost_type": null,
+"range": null,
+"text": "Hammer Stance: Deals magic damage to an enemy and knocks them back a short distance.Cannon Stance: Deploys an Acceleration Gate increasing the Move Speed of all allied champions who pass through it. If Shock Blast is fired through the gate the missile speed, range, and damage will increase.",
+"values": [
+{
+"name": "MovementSpeed",
+"ranks": [
+0.35,
+0.4,
+0.45,
+0.5,
+0.55,
+0.6
+]
+},
+{
+"name": "Duration",
+"ranks": [
+4.0,
+4.0,
+4.0,
+4.0,
+4.0,
+4.0
+]
+},
+{
+"name": "ShockBlastAmp",
+"ranks": [
+0.4,
+0.4,
+0.4,
+0.4,
+0.4,
+0.4
+]
+},
+{
+"name": "HasteDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "GateWidth",
+"ranks": [
+750.0,
+750.0,
+750.0,
+750.0,
+750.0,
+750.0
+]
+},
+{
+"name": "GateVisionSegments",
+"ranks": [
+10.0,
+10.0,
+10.0,
+10.0,
+10.0,
+10.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (jayce.bin, JayceAccelerationGate); text: Data Dragon 16.24.1 (covers both forms)"
+}
+],
+"passive": {
+"name": "Hextech Capacitor",
+"text": "When Jayce swaps weapons he gains Move Speed for a short duration.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 590,
+"hpperlevel": 109,
+"armor": 22,
+"armorperlevel": 5,
+"attackdamage": 59,
+"attackdamageperlevel": 0,
+"attackspeed": 0.658,
+"movespeed": 335,
+"attackrange": 125
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 3142,
+"name": "Youmuu's Ghostblade",
+"k": 11,
+"of": 21,
+"win": 82,
+"few": true
+}
+],
+"core3": [],
+"keystone": [
+{
+"id": 8369,
+"name": "First Strike",
+"k": 20,
+"of": 21,
+"win": 50,
+"few": false
+}
+],
+"trees": [
+{
+"id": [
+8300,
+8000
+],
+"name": "Inspiration + Precision",
+"k": 19,
+"of": 21,
+"win": 53,
+"few": false
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 21,
+"of": 21,
+"win": 52,
+"few": false
+}
+],
+"skills": [
+{
+"id": "Q>W",
+"name": "Q>W",
+"k": 19,
+"of": 20,
+"win": 53,
+"few": false
+}
+],
+"build_src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"clear": {
+"first_clear": [
+{
+"route": [
+"raptors",
+"krugs"
+],
+"name": "raptors > krugs",
+"k": 3,
+"of": 17,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": false
+}
+],
+"start": [
+{
+"side": "R",
+"k": 17,
+"of": 21,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 3,
+"of": 21,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": false
+}
+],
+"back": {
+"v": 2.3,
+"n": 21,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "dragon",
+"k": 10,
+"of": 21
+},
+{
+"obj": "void grubs",
+"k": 9,
+"of": 21
+}
+],
+"first_obj_t": 8.46,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+"spikes": {
+"by_length": [
+{
+"label": "under 25",
+"v": 50,
+"n": 10,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "ahead 500+",
+"v": 64,
+"n": 14,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+}
+],
+"by_item1": [
+{
+"label": "first item before 10.7 min",
+"v": 55,
+"n": 11,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "first item after 10.7 min",
+"v": 50,
+"n": 10,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"l6": {
+"v": 6.57,
+"n": 21,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 10.68,
+"n": 21,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"item1_name": "Youmuu's Ghostblade",
+"overall": {
+"v": 52,
+"n": 21,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

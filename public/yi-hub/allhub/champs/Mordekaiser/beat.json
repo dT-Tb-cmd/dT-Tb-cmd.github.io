@@ -1,0 +1,258 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Mordekaiser",
+"name": "Mordekaiser",
+"title": "the Iron Revenant",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.11-26.22",
+"games": 8,
+"tiers": {
+"Plat II": 5,
+"TJ/duo games": 2,
+"Bronze": 1
+},
+"yi_games": 514,
+"matchup_games": 1,
+"built": "2026-12-10",
+"icon": "../assets/champ/Mordekaiser.png"
+},
+"yi_vs": {
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "E",
+"name": "Death's Grasp",
+"cd": [
+18.0,
+16.0,
+14.0,
+12.0,
+10.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up / knock-back",
+"pull"
+],
+"stop_basis": "text+files",
+"slow_basis": null,
+"stop_vals": [
+{
+"name": "KnockTowardsDistance",
+"ranks": [
+250.0,
+250.0,
+250.0,
+250.0,
+250.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (mordekaiser.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": null,
+"first_clear": null,
+"first_gank": null,
+"invade_lvl1": {
+"v": 25,
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"few": true,
+"unit": "%"
+},
+"scuttle": {
+"v": 62,
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"few": true,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "lane-M",
+"n": 4,
+"of": 8,
+"alt": [
+"own-R",
+2
+]
+},
+{
+"min": 3,
+"zone": "river-R",
+"n": 4,
+"of": 8,
+"alt": [
+"own-B",
+2
+]
+},
+{
+"min": 4,
+"zone": "own-B",
+"n": 3,
+"of": 8,
+"alt": [
+"base",
+1
+]
+},
+{
+"min": 5,
+"zone": "own-R",
+"n": 4,
+"of": 8,
+"alt": [
+"own-B",
+3
+]
+},
+{
+"min": 6,
+"zone": "river-R",
+"n": 3,
+"of": 8,
+"alt": [
+"own-R",
+2
+]
+},
+{
+"min": 7,
+"zone": "own-B",
+"n": 3,
+"of": 8,
+"alt": [
+"own-R",
+2
+]
+},
+{
+"min": 8,
+"zone": "own-B",
+"n": 3,
+"of": 8,
+"alt": [
+"river-R",
+2
+]
+},
+{
+"min": 9,
+"zone": "own-B",
+"n": 3,
+"of": 8,
+"alt": [
+"river-B",
+2
+]
+},
+{
+"min": 10,
+"zone": "river-B",
+"n": 3,
+"of": 8,
+"alt": [
+"own-B",
+2
+]
+}
+],
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Mordekaiser",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 7.06,
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"few": true,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 11.37,
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"few": true,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Rylai's Crystal Scepter",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 7.06,
+"first": "Yi"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 11.37,
+"first": "Yi"
+}
+],
+"phases": []
+},
+"yi_build": null,
+"how_yi_wins": [
+{
+"t": "Yi hits level 6 first (6.8 vs his 7.1 min): fight in that gap.",
+"n": 8,
+"few": true,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 11.4 min): fight in that gap.",
+"n": 8,
+"few": true,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 62% of games (median 8.5 min). Be on the other one, or there first.",
+"n": 8,
+"few": true,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

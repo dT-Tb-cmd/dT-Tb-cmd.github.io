@@ -1,0 +1,318 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Jax",
+"name": "Jax",
+"title": "Grandmaster at Arms",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.10-26.23",
+"games": 20,
+"tiers": {
+"Plat II": 5,
+"Master+": 1,
+"TJ/duo games": 9,
+"Bronze": 5
+},
+"yi_games": 514,
+"matchup_games": 6,
+"built": "2026-12-10",
+"icon": "../assets/champ/Jax.png"
+},
+"yi_vs": {
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "E",
+"name": "Counter Strike",
+"cd": [
+17.0,
+15.0,
+13.0,
+11.0,
+9.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"stun"
+],
+"stop_basis": "text+files",
+"slow_basis": null,
+"stop_vals": [
+{
+"name": "StunDuration",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (jax.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "B",
+"k": 13,
+"of": 18,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "X",
+"k": 3,
+"of": 18,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 5,
+"of": 17,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"wolves",
+"red"
+],
+"name": "blue > wolves > red",
+"k": 3,
+"of": 17,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "R",
+"k": 3,
+"of": 20,
+"few": false
+}
+],
+"min": 6,
+"n": 5,
+"games": 20,
+"few": false,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+"invade_lvl1": {
+"v": 35,
+"n": 20,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 40,
+"n": 20,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-B",
+"n": 12,
+"of": 20,
+"alt": [
+"own-R",
+4
+]
+},
+{
+"min": 3,
+"zone": "own-R",
+"n": 10,
+"of": 20,
+"alt": [
+"own-B",
+3
+]
+},
+{
+"min": 4,
+"zone": "own-B",
+"n": 8,
+"of": 20,
+"alt": [
+"own-R",
+4
+]
+},
+{
+"min": 5,
+"zone": "own-B",
+"n": 9,
+"of": 20,
+"alt": [
+"own-R",
+3
+]
+},
+{
+"min": 6,
+"zone": "own-B",
+"n": 8,
+"of": 20,
+"alt": [
+"river-R",
+4
+]
+},
+{
+"min": 7,
+"zone": "own-B",
+"n": 8,
+"of": 20,
+"alt": [
+"own-R",
+3
+]
+},
+{
+"min": 8,
+"zone": "river-R",
+"n": 5,
+"of": 20,
+"alt": [
+"own-B",
+5
+]
+},
+{
+"min": 9,
+"zone": "river-R",
+"n": 4,
+"of": 20,
+"alt": [
+"own-B",
+4
+]
+},
+{
+"min": 10,
+"zone": "own-R",
+"n": 7,
+"of": 20,
+"alt": [
+"river-R",
+4
+]
+}
+],
+"n": 20,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Jax",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 7.4,
+"n": 20,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 11.46,
+"n": 20,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Trinity Force",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 7.4,
+"first": "Yi"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 11.46,
+"first": "Yi"
+}
+],
+"phases": []
+},
+"yi_build": null,
+"how_yi_wins": [
+{
+"t": "Invade call: he starts on his blue-buff side in 72% of games, so the camps on his red-buff side are the ones to take.",
+"n": 18,
+"few": false,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi hits level 6 first (6.8 vs his 7.4 min): fight in that gap.",
+"n": 20,
+"few": false,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 11.5 min): fight in that gap.",
+"n": 20,
+"few": false,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is void grubs in 45% of games (median 8.4 min). Be on the other one, or there first.",
+"n": 20,
+"few": false,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

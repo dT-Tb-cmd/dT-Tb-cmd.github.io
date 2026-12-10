@@ -1,0 +1,102 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Qiyana",
+"gaps": [
+{
+"what": "Yi's first item vs Qiyana: Blade of The Ruined King",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Qiyana jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Qiyana: Lethal Tempo",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Qiyana jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Profane Hydra",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Hubris",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Bastionbreaker > Voltaic Cyclosword > Edge of Night",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Serylda's Grudge",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Edge of Night",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Lord Dominik's Regards",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Serpent's Fang",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Fleet Footwork",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Precision + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Inspiration + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+}
+]
+}

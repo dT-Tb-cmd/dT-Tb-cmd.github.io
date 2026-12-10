@@ -1,0 +1,469 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Rengar",
+"name": "Rengar",
+"title": "the Pridestalker",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.11-26.24",
+"games": 55,
+"tiers": {
+"Plat II": 21,
+"Master+": 16,
+"TJ/duo games": 14,
+"Bronze": 4
+},
+"yi_games": 514,
+"matchup_games": 14,
+"built": "2026-12-10",
+"icon": "../assets/champ/Rengar.png"
+},
+"yi_vs": {
+"win": {
+"v": 50,
+"n": 14,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23",
+"few": true,
+"unit": "%"
+},
+"gd6": {
+"v": 202,
+"n": 14,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd10": {
+"v": 484,
+"n": 14,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd15": {
+"v": 764,
+"n": 14,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+}
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "W",
+"name": "Battle Roar",
+"cd": [
+0.25,
+0.25,
+0.25,
+0.25,
+0.25
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [],
+"stop_basis": "files",
+"slow_basis": null,
+"stop_vals": [
+{
+"name": "CCImmuneDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (rengar.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+},
+{
+"slot": "E",
+"name": "Bola Strike",
+"cd": [
+0.25,
+0.25,
+0.25,
+0.25,
+0.25
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"root"
+],
+"stop_basis": "text+files",
+"slow_basis": "text+files",
+"stop_vals": [
+{
+"name": "CCDuration",
+"ranks": [
+1.75,
+1.75,
+1.75,
+1.75,
+1.75
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+30.0,
+45.0,
+60.0,
+75.0,
+90.0
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (rengar.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "R",
+"k": 29,
+"of": 51,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false
+},
+{
+"side": "B",
+"k": 21,
+"of": 51,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"red",
+"raptors",
+"blue"
+],
+"name": "red > raptors > blue",
+"k": 8,
+"of": 47,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 7,
+"of": 47,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false
+},
+{
+"route": [
+"red",
+"blue"
+],
+"name": "red > blue",
+"k": 6,
+"of": 47,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "R",
+"k": 10,
+"of": 55,
+"few": false
+},
+{
+"lane": "B",
+"k": 8,
+"of": 55,
+"few": false
+}
+],
+"min": 6,
+"n": 19,
+"games": 55,
+"few": false,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+},
+"invade_lvl1": {
+"v": 22,
+"n": 55,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 49,
+"n": 55,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 20,
+"of": 55,
+"alt": [
+"lane-M",
+19
+]
+},
+{
+"min": 3,
+"zone": "own-B",
+"n": 21,
+"of": 55,
+"alt": [
+"own-R",
+13
+]
+},
+{
+"min": 4,
+"zone": "own-R",
+"n": 15,
+"of": 55,
+"alt": [
+"own-B",
+9
+]
+},
+{
+"min": 5,
+"zone": "own-B",
+"n": 23,
+"of": 55,
+"alt": [
+"own-R",
+16
+]
+},
+{
+"min": 6,
+"zone": "river-B",
+"n": 14,
+"of": 55,
+"alt": [
+"own-R",
+13
+]
+},
+{
+"min": 7,
+"zone": "own-R",
+"n": 21,
+"of": 55,
+"alt": [
+"own-B",
+8
+]
+},
+{
+"min": 8,
+"zone": "own-R",
+"n": 18,
+"of": 55,
+"alt": [
+"own-B",
+18
+]
+},
+{
+"min": 9,
+"zone": "own-B",
+"n": 18,
+"of": 55,
+"alt": [
+"river-R",
+8
+]
+},
+{
+"min": 10,
+"zone": "own-R",
+"n": 16,
+"of": 55,
+"alt": [
+"own-B",
+14
+]
+}
+],
+"n": 55,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Rengar",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 7.24,
+"n": 55,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 10.29,
+"n": 54,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Umbral Glaive",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 7.24,
+"first": "Yi"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 10.29,
+"first": "Yi"
+}
+],
+"phases": [
+{
+"t0": 0,
+"t1": 6,
+"v": 202,
+"n": 14,
+"few": true,
+"who": "Yi",
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 6,
+"t1": 10,
+"v": 484,
+"n": 14,
+"few": true,
+"who": "Yi",
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 10,
+"t1": 15,
+"v": 764,
+"n": 14,
+"few": true,
+"who": "Yi",
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23 (median, Yi minus him)"
+}
+]
+},
+"yi_build": {
+"first_item": [
+{
+"item": 6672,
+"name": "Kraken Slayer",
+"k": 14,
+"of": 14,
+"win": 50,
+"all_share": 79,
+"few": true
+}
+],
+"keystone": [
+{
+"perk": 9923,
+"name": "Hail of Blades",
+"icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png",
+"k": 13,
+"of": 14,
+"win": 54,
+"all_share": 67,
+"few": true
+}
+],
+"n": 14,
+"few": true,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+"how_yi_wins": [
+{
+"t": "His weak spot: he wins 27% of games that last under 25 min (his best: 63%).",
+"n": 15,
+"few": false,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+},
+{
+"t": "Invade call: he starts on his red-buff side in 57% of games, so the camps on his blue-buff side are the ones to take.",
+"n": 51,
+"few": false,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+},
+{
+"t": "Yi hits level 6 first (6.8 vs his 7.2 min): fight in that gap.",
+"n": 55,
+"few": false,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 10.3 min): fight in that gap.",
+"n": 54,
+"few": false,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 44% of games (median 8.7 min). Be on the other one, or there first.",
+"n": 55,
+"few": false,
+"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

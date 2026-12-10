@@ -1,0 +1,138 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Warwick",
+"gaps": [
+{
+"what": "Yi's first item vs Warwick: Kraken Slayer",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Warwick: Blade of The Ruined King",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Warwick: Hubris",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Warwick: Hail of Blades",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Warwick: Lethal Tempo",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Warwick: Conqueror",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Titanic Hydra",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Profane Hydra",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Stridebreaker > Blade of The Ruined King > Death's Dance",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Blade of The Ruined King > Stridebreaker > Spirit Visage",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Stridebreaker > Blade of The Ruined King > Spirit Visage",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Blade of The Ruined King > Spirit Visage > Jak'Sho, The Protean",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Blade of The Ruined King > Stridebreaker > Kraken Slayer",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Precision + Inspiration",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+}
+]
+}

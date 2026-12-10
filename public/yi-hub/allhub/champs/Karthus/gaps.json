@@ -1,0 +1,162 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Karthus",
+"gaps": [
+{
+"what": "Yi win rate vs Karthus",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Karthus jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Karthus",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Karthus jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Karthus",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Karthus jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Karthus",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Karthus jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Karthus",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Karthus jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Malignance",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Liandry's Torment > Shadowflame",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Shadowflame > Void Staff",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Stormsurge > Rabadon's Deathcap",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Shadowflame > Stormsurge",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Liandry's Torment > Rabadon's Deathcap",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Deathfire Touch",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Sorcery + Precision",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Inspiration + Sorcery",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "summoner spells: Exhaust + Smite",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "Karthus win rate, games 25-30 min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "Karthus win rate, games 30-35 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "Karthus win rate, games 35+ min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23"
+},
+{
+"what": "Karthus win rate when ahead 500+ at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Karthus win rate when within 500 at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Karthus win rate when behind 500+ at 15",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 19 Karthus jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)"
+}
+]
+}

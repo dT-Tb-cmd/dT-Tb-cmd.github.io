@@ -1,0 +1,420 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Sion",
+"name": "Sion",
+"title": "The Undead Juggernaut",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.10-26.23",
+"games": 18,
+"tiers": {
+"Plat II": 6,
+"Master+": 5,
+"TJ/duo games": 3,
+"Bronze": 4
+},
+"yi_games": 514,
+"matchup_games": 4,
+"built": "2026-12-10",
+"icon": "../assets/champ/Sion.png"
+},
+"yi_vs": {
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "Q",
+"name": "Decimating Smash",
+"cd": [
+10.0,
+9.0,
+8.0,
+7.0,
+6.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up / knock-back",
+"stun"
+],
+"stop_basis": "text+files",
+"slow_basis": "files",
+"stop_vals": [
+{
+"name": "BaseStunTime",
+"ranks": [
+1.25,
+1.25,
+1.25,
+1.25,
+1.25
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+-0.8,
+-0.8,
+-0.8,
+-0.8,
+-0.8
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (sion.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+},
+{
+"slot": "E",
+"name": "Roar of the Slayer",
+"cd": [
+12.0,
+11.0,
+10.0,
+9.0,
+8.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up / knock-back"
+],
+"stop_basis": "text",
+"slow_basis": "text+files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+40.0,
+45.0,
+50.0,
+55.0,
+60.0
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+2.5,
+2.5,
+2.5,
+2.5,
+2.5
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (sion.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+},
+{
+"slot": "R",
+"name": "Unstoppable Onslaught",
+"cd": [
+140.0,
+100.0,
+60.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up / knock-back",
+"stun"
+],
+"stop_basis": "text+files",
+"slow_basis": "files",
+"stop_vals": [
+{
+"name": "MinStunDuration",
+"ranks": [
+0.75,
+0.75,
+0.75
+]
+},
+{
+"name": "MaxStunDuration",
+"ranks": [
+1.75,
+1.75,
+1.75
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+40.0,
+45.0,
+50.0
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (sion.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "B",
+"k": 11,
+"of": 18,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "R",
+"k": 6,
+"of": 18,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 4,
+"of": 17,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"wolves"
+],
+"name": "blue > wolves",
+"k": 3,
+"of": 17,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [],
+"min": 6,
+"n": 3,
+"games": 18,
+"few": false,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23"
+},
+"invade_lvl1": {
+"v": 28,
+"n": 18,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 33,
+"n": 18,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-B",
+"n": 8,
+"of": 18,
+"alt": [
+"lane-M",
+5
+]
+},
+{
+"min": 3,
+"zone": "own-R",
+"n": 7,
+"of": 18,
+"alt": [
+"own-B",
+3
+]
+},
+{
+"min": 4,
+"zone": "own-R",
+"n": 5,
+"of": 18,
+"alt": [
+"own-B",
+5
+]
+},
+{
+"min": 5,
+"zone": "own-B",
+"n": 6,
+"of": 18,
+"alt": [
+"own-R",
+5
+]
+},
+{
+"min": 6,
+"zone": "river-B",
+"n": 6,
+"of": 18,
+"alt": [
+"river-R",
+4
+]
+},
+{
+"min": 7,
+"zone": "own-B",
+"n": 6,
+"of": 18,
+"alt": [
+"own-R",
+4
+]
+},
+{
+"min": 8,
+"zone": "own-R",
+"n": 8,
+"of": 18,
+"alt": [
+"own-B",
+6
+]
+},
+{
+"min": 9,
+"zone": "river-B",
+"n": 7,
+"of": 18,
+"alt": [
+"river-R",
+4
+]
+},
+{
+"min": 10,
+"zone": "own-R",
+"n": 6,
+"of": 18,
+"alt": [
+"own-B",
+3
+]
+}
+],
+"n": 18,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Sion",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 6.67,
+"n": 18,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 10.39,
+"n": 18,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Heartsteel",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 6.67,
+"first": "even"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 10.39,
+"first": "Yi"
+}
+],
+"phases": []
+},
+"yi_build": null,
+"how_yi_wins": [
+{
+"t": "Invade call: he starts on his blue-buff side in 61% of games, so the camps on his red-buff side are the ones to take.",
+"n": 18,
+"few": false,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 10.4 min): fight in that gap.",
+"n": 18,
+"few": false,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 61% of games (median 8.0 min). Be on the other one, or there first.",
+"n": 18,
+"few": false,
+"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

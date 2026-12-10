@@ -1,0 +1,120 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Belveth",
+"gaps": [
+{
+"what": "Yi win rate vs Bel'Veth",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Bel'Veth",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Bel'Veth",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Bel'Veth",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Bel'Veth",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Blade of The Ruined King",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Yun Tal Wildarrows",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Kraken Slayer > Blade of The Ruined King > Death's Dance",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Kraken Slayer > Guinsoo's Rageblade > Blade of The Ruined King",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Kraken Slayer > Guinsoo's Rageblade > Death's Dance",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Kraken Slayer > Blade of The Ruined King > Wit's End",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Conqueror",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Hail of Blades",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+}
+]
+}

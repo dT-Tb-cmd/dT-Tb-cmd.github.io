@@ -1,0 +1,114 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Kindred",
+"gaps": [
+{
+"what": "Yi's first item vs Kindred: The Collector",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Kindred: Lethal Tempo",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: The Collector",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "first item: Hexoptics C44",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "first item: Navori Flickerblade",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "first 3 items: Trinity Force > The Collector > Infinity Edge",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "first 3 items: Trinity Force > The Collector > Lord Dominik's Regards",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "first 3 items: Kraken Slayer > The Collector > Infinity Edge",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "first 3 items: Kraken Slayer > The Collector > Hexoptics C44",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "keystone: Lethal Tempo",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "keystone: Electrocute",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "keystone: Fleet Footwork",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "skill max order: Q>E",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"what": "skill max order: E>W",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+}
+]
+}

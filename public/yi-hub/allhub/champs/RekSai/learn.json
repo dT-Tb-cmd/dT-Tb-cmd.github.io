@@ -1,0 +1,1066 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "RekSai",
+"name": "Rek'Sai",
+"title": "the Void Burrower",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.20-26.23",
+"games": 16,
+"tiers": {
+"Plat II": 4,
+"Master+": 12
+},
+"yi_games": 514,
+"matchup_games": 5,
+"built": "2026-12-10",
+"icon": "../assets/champ/RekSai.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Rek'Sai",
+"title": "the Void Burrower",
+"spells": [
+{
+"slot": "Q",
+"name": "Queen's Wrath / Prey Seeker",
+"cd": [
+4.0,
+3.5,
+3.0,
+2.5,
+2.0
+],
+"dd_cd": [
+4,
+3.5,
+3,
+2.5,
+2
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Rage",
+"range": [
+300.0,
+300.0,
+300.0,
+300.0,
+300.0
+],
+"text": "Rek'Sai's next 3 basic attacks deal bonus Physical Damage to nearby enemies.While Burrowed, Rek'Sai launches a burst of void-charged earth that damages and reveals enemies hit.",
+"values": [
+{
+"name": "BuffDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "UnburrowedBaseDamage",
+"ranks": [
+5.0,
+10.0,
+15.0,
+20.0,
+25.0
+]
+},
+{
+"name": "UnburrowedADRatio",
+"ranks": [
+0.3,
+0.35,
+0.4,
+0.45,
+0.5
+]
+},
+{
+"name": "BuffDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "AoERange",
+"ranks": [
+300.0,
+300.0,
+300.0,
+300.0,
+300.0
+]
+},
+{
+"name": "AttackSpeed",
+"ranks": [
+0.35,
+0.35,
+0.35,
+0.35,
+0.35
+]
+},
+{
+"name": "BurrowedBaseDamage",
+"ranks": [
+50.0,
+80.0,
+110.0,
+140.0,
+170.0
+]
+},
+{
+"name": "BurrowedBonusADRatio",
+"ranks": [
+0.25,
+0.25,
+0.25,
+0.25,
+0.25
+]
+},
+{
+"name": "BurrowedAPRatio",
+"ranks": [
+0.7,
+0.7,
+0.7,
+0.7,
+0.7
+]
+},
+{
+"name": "BurrowedCooldown",
+"ranks": [
+12.0,
+11.5,
+11.0,
+10.5,
+10.0
+]
+},
+{
+"name": "BurrowedAoE",
+"ranks": [
+200.0,
+200.0,
+200.0,
+200.0,
+200.0
+]
+},
+{
+"name": "BurrowedDebuffDuration",
+"ranks": [
+5.0,
+5.0,
+5.0,
+5.0,
+5.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (reksai.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Burrow / Un-burrow",
+"cd": [
+4.0,
+4.0,
+4.0,
+4.0,
+4.0
+],
+"dd_cd": [
+4,
+4,
+4,
+4,
+4
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Rage",
+"range": [
+1500.0,
+1500.0,
+1500.0,
+1500.0,
+1500.0
+],
+"text": "Rek'Sai burrows into the ground, gaining new abilities and increased Move Speed. Her vision range is reduced and she cannot use basic attacks.While Burrowed, Rek'Sai may cast Unburrow to knock up and damage nearby enemies.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+30.0,
+55.0,
+80.0,
+105.0,
+130.0
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.8,
+0.8,
+0.8,
+0.8,
+0.8
+]
+},
+{
+"name": "KnockupDuration",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "KnockupImmunity",
+"ranks": [
+10.0,
+9.0,
+8.0,
+7.0,
+6.0
+]
+},
+{
+"name": "ChampKnockbackRange",
+"ranks": [
+250.0,
+250.0,
+250.0,
+250.0,
+250.0
+]
+},
+{
+"name": "OtherKnockbackRange",
+"ranks": [
+175.0,
+175.0,
+175.0,
+175.0,
+175.0
+]
+},
+{
+"name": "KnockbackDuration",
+"ranks": [
+0.3,
+0.3,
+0.3,
+0.3,
+0.3
+]
+},
+{
+"name": "Slow",
+"ranks": [
+-0.3,
+-0.35,
+-0.4,
+-0.45,
+-0.5
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.25,
+1.25,
+1.25,
+1.25,
+1.25
+]
+},
+{
+"name": "VisionRadiusMod",
+"ranks": [
+-0.65,
+-0.65,
+-0.65,
+-0.65,
+-0.65
+]
+},
+{
+"name": "KnockupRange",
+"ranks": [
+220.0,
+220.0,
+220.0,
+220.0,
+220.0
+]
+},
+{
+"name": "LockoutTime",
+"ranks": [
+0.15,
+0.15,
+0.15,
+0.15,
+0.15
+]
+},
+{
+"name": "SearchRange",
+"ranks": [
+1500.0,
+1500.0,
+1500.0,
+1500.0,
+1500.0
+]
+},
+{
+"name": "TremorTickTime",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "DistanceCheck",
+"ranks": [
+85.0,
+85.0,
+85.0,
+85.0,
+85.0
+]
+},
+{
+"name": "BurrowedMoveSpeed",
+"ranks": [
+5.0,
+10.0,
+15.0,
+20.0,
+25.0
+]
+}
+],
+"stops": true,
+"stop_types": [
+"knock-up / knock-back"
+],
+"stop_vals": [
+{
+"name": "KnockupDuration",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "KnockupImmunity",
+"ranks": [
+10.0,
+9.0,
+8.0,
+7.0,
+6.0
+]
+},
+{
+"name": "KnockupRange",
+"ranks": [
+220.0,
+220.0,
+220.0,
+220.0,
+220.0
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "Slow",
+"ranks": [
+-0.3,
+-0.35,
+-0.4,
+-0.45,
+-0.5
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.25,
+1.25,
+1.25,
+1.25,
+1.25
+]
+}
+],
+"stop_basis": "text+files",
+"slow_basis": "files",
+"src": "Riot game files 16.24.8469498 (reksai.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Furious Bite / Tunnel",
+"cd": [
+6.0,
+6.0,
+6.0,
+6.0,
+6.0
+],
+"dd_cd": [
+6,
+6,
+6,
+6,
+6
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Rage",
+"range": [
+225.0,
+225.0,
+225.0,
+225.0,
+225.0
+],
+"text": "Rek'Sai bites her target, dealing physical damage, or bonus true damage if she has max Fury.While Burrowed, Rek'Sai creates a re-usable, long lasting tunnel. Enemies can destroy it by standing on top of either entrance.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+70.0,
+95.0,
+120.0,
+145.0,
+170.0
+]
+},
+{
+"name": "BonusAD",
+"ranks": [
+0.6,
+0.6,
+0.6,
+0.6,
+0.6
+]
+},
+{
+"name": "EmpoweredRatio",
+"ranks": [
+1.2,
+1.2,
+1.2,
+1.2,
+1.2
+]
+},
+{
+"name": "DashDistance",
+"ranks": [
+850.0,
+850.0,
+850.0,
+850.0,
+850.0
+]
+},
+{
+"name": "MinimumRange",
+"ranks": [
+850.0,
+850.0,
+850.0,
+850.0,
+850.0
+]
+},
+{
+"name": "DashSpeedBase",
+"ranks": [
+500.0,
+500.0,
+500.0,
+500.0,
+500.0
+]
+},
+{
+"name": "DashSpeedMod",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "MaximumTunnels",
+"ranks": [
+8.0,
+8.0,
+8.0,
+8.0,
+8.0
+]
+},
+{
+"name": "TunnelDurationMinutes",
+"ranks": [
+10.0,
+10.0,
+10.0,
+10.0,
+10.0
+]
+},
+{
+"name": "TunnelReuseCooldown",
+"ranks": [
+6.0,
+5.0,
+4.0,
+3.0,
+2.0
+]
+},
+{
+"name": "DashCooldown",
+"ranks": [
+18.0,
+17.0,
+16.0,
+15.0,
+14.0
+]
+},
+{
+"name": "TunnelTimeRatio",
+"ranks": [
+0.65,
+0.65,
+0.65,
+0.65,
+0.65
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (reksai.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Void Rush",
+"cd": [
+120.0,
+100.0,
+80.0
+],
+"dd_cd": [
+120,
+100,
+80
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Rage",
+"range": [
+1500.0,
+1500.0,
+1500.0
+],
+"text": "Rek'Sai passively marks targets by damaging them. She can activate this ability to become briefly untargetable and lunge at a marked target for heavy damage based on their maximum health.",
+"values": [
+{
+"name": "TravelDistancePercent",
+"ranks": [
+0.4,
+0.4,
+0.4
+]
+},
+{
+"name": "ExtraDistance",
+"ranks": [
+125.0,
+125.0,
+125.0
+]
+},
+{
+"name": "LeapMovementSpeed",
+"ranks": [
+1400.0,
+1400.0,
+1400.0
+]
+},
+{
+"name": "VODistance",
+"ranks": [
+4000.0,
+4000.0,
+4000.0
+]
+},
+{
+"name": "DamageCheckRadius",
+"ranks": [
+1000.0,
+1000.0,
+1000.0
+]
+},
+{
+"name": "PreyMarkDuration",
+"ranks": [
+5.0,
+5.0,
+5.0
+]
+},
+{
+"name": "RBaseDamage",
+"ranks": [
+150.0,
+250.0,
+350.0
+]
+},
+{
+"name": "PercentHealthDamage",
+"ranks": [
+15.0,
+20.0,
+25.0
+]
+},
+{
+"name": "CastBuffDuration",
+"ranks": [
+1.1,
+1.1,
+1.1
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+1.0,
+1.0,
+1.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (reksai.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "Q2",
+"form2": true,
+"charges": null,
+"recharge": null,
+"name": "Prey Seeker",
+"cd": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"dd_cd": null,
+"cd_note": "Cooldown read from the game-file object RekSaiQBurrowedMis. Data Dragon has no second-form numbers, so it is not cross-checked.",
+"cost": null,
+"cost_type": null,
+"range": [
+1500.0,
+1500.0,
+1500.0,
+1500.0,
+1500.0
+],
+"text": "Rek'Sai's next 3 basic attacks deal bonus Physical Damage to nearby enemies.While Burrowed, Rek'Sai launches a burst of void-charged earth that damages and reveals enemies hit.",
+"values": [],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (reksai.bin, RekSaiQBurrowedMis); text: Data Dragon 16.24.1 (covers both forms)"
+},
+{
+"slot": "E2",
+"form2": true,
+"charges": null,
+"recharge": null,
+"name": "Tunnel",
+"cd": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"dd_cd": null,
+"cd_note": "Cooldown read from the game-file object RekSaiQAttack. Data Dragon has no second-form numbers, so it is not cross-checked.",
+"cost": null,
+"cost_type": null,
+"range": [
+1000.0,
+1000.0,
+1000.0,
+1000.0,
+1000.0
+],
+"text": "Rek'Sai bites her target, dealing physical damage, or bonus true damage if she has max Fury.While Burrowed, Rek'Sai creates a re-usable, long lasting tunnel. Enemies can destroy it by standing on top of either entrance.",
+"values": [
+{
+"name": "BuffDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "UnburrowedBaseDamage",
+"ranks": [
+5.0,
+10.0,
+15.0,
+20.0,
+25.0
+]
+},
+{
+"name": "UnburrowedADRatio",
+"ranks": [
+0.3,
+0.35,
+0.4,
+0.45,
+0.5
+]
+},
+{
+"name": "AoERange",
+"ranks": [
+300.0,
+300.0,
+300.0,
+300.0,
+300.0
+]
+},
+{
+"name": "AttackSpeed",
+"ranks": [
+0.35,
+0.35,
+0.35,
+0.35,
+0.35
+]
+},
+{
+"name": "BurrowedBaseDamage",
+"ranks": [
+50.0,
+80.0,
+110.0,
+140.0,
+170.0
+]
+},
+{
+"name": "BurrowedBonusADRatio",
+"ranks": [
+0.25,
+0.25,
+0.25,
+0.25,
+0.25
+]
+},
+{
+"name": "BurrowedAPRatio",
+"ranks": [
+0.7,
+0.7,
+0.7,
+0.7,
+0.7
+]
+},
+{
+"name": "BurrowedCooldown",
+"ranks": [
+12.0,
+11.5,
+11.0,
+10.5,
+10.0
+]
+},
+{
+"name": "BurrowedAoE",
+"ranks": [
+200.0,
+200.0,
+200.0,
+200.0,
+200.0
+]
+},
+{
+"name": "BurrowedDebuffDuration",
+"ranks": [
+5.0,
+5.0,
+5.0,
+5.0,
+5.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (reksai.bin, RekSaiQAttack); text: Data Dragon 16.24.1 (covers both forms)"
+}
+],
+"passive": {
+"name": "Fury of the Xer'Sai",
+"text": "Rek'Sai generates Fury by Attacking and hitting with basic Abilities. She consumes this Fury while Burrowed to restore health.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 600,
+"hpperlevel": 99,
+"armor": 35,
+"armorperlevel": 4.5,
+"attackdamage": 62,
+"attackdamageperlevel": 0,
+"attackspeed": 0.667,
+"movespeed": 340,
+"attackrange": 175
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 3748,
+"name": "Titanic Hydra",
+"k": 9,
+"of": 16,
+"win": 22,
+"few": true
+}
+],
+"core3": [],
+"keystone": [
+{
+"id": 9923,
+"name": "Hail of Blades",
+"k": 13,
+"of": 16,
+"win": 31,
+"few": true
+}
+],
+"trees": [
+{
+"id": [
+8100,
+8000
+],
+"name": "Domination + Precision",
+"k": 10,
+"of": 16,
+"win": 30,
+"few": true
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 16,
+"of": 16,
+"win": 25,
+"few": false
+}
+],
+"skills": [
+{
+"id": "Q>E",
+"name": "Q>E",
+"k": 12,
+"of": 14,
+"win": 17,
+"few": true
+}
+],
+"build_src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"clear": {
+"first_clear": [],
+"start": [
+{
+"side": "R",
+"k": 11,
+"of": 16,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 4,
+"of": 16,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"few": false
+}
+],
+"back": {
+"v": 3.96,
+"n": 16,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "dragon",
+"k": 9,
+"of": 16
+},
+{
+"obj": "void grubs",
+"k": 6,
+"of": 16
+}
+],
+"first_obj_t": 8.64,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23"
+},
+"spikes": {
+"by_length": [],
+"by_gold15": [],
+"by_item1": [
+{
+"label": "first item before 10.8 min",
+"v": 25,
+"n": 8,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "first item after 10.8 min",
+"v": 25,
+"n": 8,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"l6": {
+"v": 6.94,
+"n": 16,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 10.79,
+"n": 16,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "min"
+},
+"item1_name": "Titanic Hydra",
+"overall": {
+"v": 25,
+"n": 16,
+"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

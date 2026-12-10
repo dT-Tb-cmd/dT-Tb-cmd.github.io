@@ -1,0 +1,132 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Jayce",
+"gaps": [
+{
+"what": "Yi win rate vs Jayce",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jayce jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Jayce",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jayce jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Jayce",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jayce jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Jayce",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jayce jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Jayce",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jayce jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Voltaic Cyclosword",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "first item: Bastionbreaker",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "first 3 items: Youmuu's Ghostblade > Voltaic Cyclosword > Bastionbreaker",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Serylda's Grudge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Serpent's Fang",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Edge of Night",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "first 3 items: Bastionbreaker > Voltaic Cyclosword > Serylda's Grudge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "keystone: Stormraider's Surge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "rune trees: Inspiration + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "Jayce win rate, games 25-30 min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "Jayce win rate, games 30-35 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "Jayce win rate, games 35+ min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+},
+{
+"what": "Jayce win rate when within 500 at 15",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Jayce win rate when behind 500+ at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23 (gold vs the enemy jungler at 15:00)"
+}
+]
+}

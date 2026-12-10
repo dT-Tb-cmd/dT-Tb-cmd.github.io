@@ -1,0 +1,126 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Sejuani",
+"gaps": [
+{
+"what": "Yi win rate vs Sejuani",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sejuani jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Sejuani",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sejuani jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Sejuani",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sejuani jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Sejuani",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sejuani jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Sejuani",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sejuani jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Sunfire Aegis",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Protoplasm Harness",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Unending Despair > Kaenic Rookern",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Unending Despair > Abyssal Mask",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Sunfire Aegis > Randuin's Omen",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Heartsteel > Unending Despair > Sunfire Aegis",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Sunfire Aegis > Frozen Heart > Protoplasm Harness",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Resolve + Domination",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: E>W",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "Sejuani win rate, games under 25 min",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "Sejuani win rate, games 25-30 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "Sejuani win rate, games 35+ min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23"
+},
+{
+"what": "Sejuani win rate when ahead 500+ at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 28 Sejuani jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+}
+]
+}

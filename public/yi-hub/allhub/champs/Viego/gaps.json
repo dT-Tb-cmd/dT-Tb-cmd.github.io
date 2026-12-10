@@ -1,0 +1,72 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Viego",
+"gaps": [
+{
+"what": "Yi's first item vs Viego: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Viego jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Viego: Lethal Tempo",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Viego jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Trinity Force",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Blade of The Ruined King",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: The Collector > Immortal Shieldbow > Infinity Edge",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > The Collector > Lord Dominik's Regards",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Press the Attack",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Lethal Tempo",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 94 Viego jungle games, patches 26.11-26.23"
+}
+]
+}

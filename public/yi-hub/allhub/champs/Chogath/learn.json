@@ -1,0 +1,738 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Chogath",
+"name": "Cho'Gath",
+"title": "the Terror of the Void",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.14-26.23",
+"games": 66,
+"tiers": {
+"Plat II": 33,
+"TJ/duo games": 12,
+"Master+": 9,
+"Bronze": 12
+},
+"yi_games": 514,
+"matchup_games": 15,
+"built": "2026-12-10",
+"icon": "../assets/champ/Chogath.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Cho'Gath",
+"title": "the Terror of the Void",
+"spells": [
+{
+"slot": "Q",
+"name": "Rupture",
+"cd": [
+6.0,
+6.0,
+6.0,
+6.0,
+6.0
+],
+"dd_cd": [
+6,
+6,
+6,
+6,
+6
+],
+"charges": null,
+"recharge": null,
+"cost": [
+50.0,
+50.0,
+50.0,
+50.0,
+50.0
+],
+"cost_type": "Mana",
+"range": [
+950.0,
+950.0,
+950.0,
+950.0,
+950.0
+],
+"text": "Ruptures the ground at target location, popping enemy units into the air, dealing damage and slowing them.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+80.0,
+135.0,
+190.0,
+245.0,
+300.0
+]
+},
+{
+"name": "SlowAmountPercentage",
+"ranks": [
+60.0,
+60.0,
+60.0,
+60.0,
+60.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmountPercentage",
+"ranks": [
+60.0,
+60.0,
+60.0,
+60.0,
+60.0
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (chogath.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Feral Scream",
+"cd": [
+11.0,
+10.5,
+10.0,
+9.5,
+9.0
+],
+"dd_cd": [
+11,
+10.5,
+10,
+9.5,
+9
+],
+"charges": null,
+"recharge": null,
+"cost": [
+75.0,
+80.0,
+85.0,
+90.0,
+95.0
+],
+"cost_type": "Mana",
+"range": [
+300.0,
+300.0,
+300.0,
+300.0,
+300.0
+],
+"text": "Cho'Gath unleashes a terrible scream at enemies in a cone, dealing magic damage and Silencing enemies for a few seconds.",
+"values": [],
+"stops": true,
+"stop_types": [
+"silence"
+],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (chogath.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Vorpal Spikes",
+"cd": [
+8.0,
+7.0,
+6.0,
+5.0,
+4.0
+],
+"dd_cd": [
+8,
+7,
+6,
+5,
+4
+],
+"charges": null,
+"recharge": null,
+"cost": [
+30.0,
+30.0,
+30.0,
+30.0,
+30.0
+],
+"cost_type": "Mana",
+"range": [
+40.0,
+40.0,
+40.0,
+40.0,
+40.0
+],
+"text": "Cho'Gath's attacks release deadly spikes, dealing damage and slowing all enemy units in front of him.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+30.0,
+50.0,
+70.0,
+90.0,
+110.0
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.3,
+0.3,
+0.3,
+0.3,
+0.3
+]
+},
+{
+"name": "PercentHealthDamage",
+"ranks": [
+2.5,
+2.85,
+3.2,
+3.55,
+3.9
+]
+},
+{
+"name": "FeastStackMultiplier",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "MonsterDamageCap",
+"ranks": [
+200.0,
+200.0,
+200.0,
+200.0,
+200.0
+]
+},
+{
+"name": "SlowAmountPercentage",
+"ranks": [
+30.0,
+35.0,
+40.0,
+45.0,
+50.0
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "AttackRangeIncrease",
+"ranks": [
+50.0,
+50.0,
+50.0,
+50.0,
+50.0
+]
+},
+{
+"name": "MaximumAttacks",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "BuffDuration",
+"ranks": [
+6.0,
+6.0,
+6.0,
+6.0,
+6.0
+]
+},
+{
+"name": "ModifiedMonsterCap",
+"ranks": [
+80.0,
+110.0,
+140.0,
+170.0,
+200.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmountPercentage",
+"ranks": [
+30.0,
+35.0,
+40.0,
+45.0,
+50.0
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (chogath.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Feast",
+"cd": [
+80.0,
+70.0,
+60.0
+],
+"dd_cd": [
+80,
+70,
+60
+],
+"charges": null,
+"recharge": null,
+"cost": [
+100.0,
+100.0,
+60.0
+],
+"cost_type": "Mana",
+"range": [
+175.0,
+175.0,
+175.0
+],
+"text": "Devours an enemy unit, dealing a high amount of true damage. If the target is killed, Cho'Gath grows, gaining maximum Health.",
+"values": [
+{
+"name": "RBaseMonsterDamage",
+"ranks": [
+1200.0,
+1200.0,
+1200.0
+]
+},
+{
+"name": "RBaseDamage",
+"ranks": [
+300.0,
+475.0,
+650.0
+]
+},
+{
+"name": "RHealthPerStack",
+"ranks": [
+80.0,
+120.0,
+160.0
+]
+},
+{
+"name": "RMinionMaxStacks",
+"ranks": [
+6.0,
+6.0,
+6.0
+]
+},
+{
+"name": "RStoneplateRatio",
+"ranks": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "CastRangePerStack",
+"ranks": [
+2.5,
+2.5,
+2.5
+]
+},
+{
+"name": "MaxBonusCastRange",
+"ranks": [
+25.0,
+25.0,
+25.0
+]
+},
+{
+"name": "AttackRangePerStack",
+"ranks": [
+4.7,
+6.2,
+7.7
+]
+},
+{
+"name": "MaxBonusAttackRange",
+"ranks": [
+75.0,
+75.0,
+75.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (chogath.bin) + Data Dragon 16.24.1"
+}
+],
+"passive": {
+"name": "Carnivore",
+"text": "Whenever Cho'Gath kills a unit, he recovers Health and Mana. The values restored increase with Cho'Gath's level.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 644,
+"hpperlevel": 94,
+"armor": 38,
+"armorperlevel": 4.5,
+"attackdamage": 69,
+"attackdamageperlevel": 0,
+"attackspeed": 0.658,
+"movespeed": 345,
+"attackrange": 125
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 3084,
+"name": "Heartsteel",
+"k": 43,
+"of": 66,
+"win": 44,
+"few": false
+},
+{
+"id": 3152,
+"name": "Hextech Rocketbelt",
+"k": 20,
+"of": 66,
+"win": 40,
+"few": false
+}
+],
+"core3": [
+{
+"id": [
+3084,
+3742,
+4401
+],
+"name": "Heartsteel > Dead Man's Plate > Force of Nature",
+"k": 15,
+"of": 43,
+"win": 53,
+"few": false,
+"items": [
+3084,
+3742,
+4401
+]
+}
+],
+"keystone": [
+{
+"id": 9923,
+"name": "Hail of Blades",
+"k": 63,
+"of": 66,
+"win": 41,
+"few": false
+}
+],
+"trees": [
+{
+"id": [
+8100,
+8200
+],
+"name": "Domination + Sorcery",
+"k": 44,
+"of": 66,
+"win": 48,
+"few": false
+},
+{
+"id": [
+8100,
+8300
+],
+"name": "Domination + Inspiration",
+"k": 18,
+"of": 66,
+"win": 28,
+"few": false
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 65,
+"of": 66,
+"win": 45,
+"few": false
+}
+],
+"skills": [
+{
+"id": "E>Q",
+"name": "E>Q",
+"k": 43,
+"of": 57,
+"win": 51,
+"few": false
+},
+{
+"id": "E>W",
+"name": "E>W",
+"k": 13,
+"of": 57,
+"win": 46,
+"few": true
+}
+],
+"build_src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"clear": {
+"first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 12,
+"of": 58,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"wolves"
+],
+"name": "blue > wolves",
+"k": 5,
+"of": 58,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"gromp"
+],
+"name": "blue > gromp",
+"k": 3,
+"of": 58,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false
+}
+],
+"start": [
+{
+"side": "B",
+"k": 36,
+"of": 64,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false
+},
+{
+"side": "R",
+"k": 26,
+"of": 64,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false
+}
+],
+"back": {
+"v": 3.95,
+"n": 66,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "dragon",
+"k": 33,
+"of": 66
+},
+{
+"obj": "void grubs",
+"k": 28,
+"of": 66
+}
+],
+"first_obj_t": 8.41,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+},
+"spikes": {
+"by_length": [
+{
+"label": "under 25",
+"v": 43,
+"n": 14,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "25-30",
+"v": 45,
+"n": 20,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "30-35",
+"v": 35,
+"n": 17,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "35+",
+"v": 53,
+"n": 15,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "ahead 500+",
+"v": 55,
+"n": 11,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
+"label": "within 500",
+"v": 48,
+"n": 23,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+},
+{
+"label": "behind 500+",
+"v": 38,
+"n": 32,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+}
+],
+"by_item1": [
+{
+"label": "first item before 11.5 min",
+"v": 48,
+"n": 33,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "first item after 11.5 min",
+"v": 39,
+"n": 33,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "%"
+}
+],
+"l6": {
+"v": 7.04,
+"n": 66,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 11.54,
+"n": 66,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "min"
+},
+"item1_name": "Heartsteel",
+"overall": {
+"v": 44,
+"n": 66,
+"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

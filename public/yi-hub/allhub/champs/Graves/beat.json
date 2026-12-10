@@ -1,0 +1,444 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Graves",
+"name": "Graves",
+"title": "the Outlaw",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.10-26.23",
+"games": 90,
+"tiers": {
+"Plat II": 34,
+"TJ/duo games": 23,
+"Master+": 28,
+"Bronze": 5
+},
+"yi_games": 514,
+"matchup_games": 34,
+"built": "2026-12-10",
+"icon": "../assets/champ/Graves.png"
+},
+"yi_vs": {
+"win": {
+"v": 53,
+"n": 34,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"gd6": {
+"v": 24,
+"n": 34,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": false,
+"unit": "g"
+},
+"gd10": {
+"v": -144,
+"n": 34,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": false,
+"unit": "g"
+},
+"gd15": {
+"v": -234,
+"n": 34,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": false,
+"unit": "g"
+}
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "W",
+"name": "Smoke Screen",
+"cd": [
+26.0,
+24.0,
+22.0,
+20.0,
+18.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+50.0,
+50.0,
+50.0,
+50.0,
+50.0
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (graves.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "R",
+"k": 47,
+"of": 88,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 37,
+"of": 88,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "X",
+"k": 4,
+"of": 88,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"blue",
+"raptors"
+],
+"name": "blue > raptors",
+"k": 10,
+"of": 71,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"red",
+"raptors",
+"blue"
+],
+"name": "red > raptors > blue",
+"k": 7,
+"of": 71,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"red",
+"wolves"
+],
+"name": "red > wolves",
+"k": 5,
+"of": 71,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "R",
+"k": 8,
+"of": 90,
+"few": false
+},
+{
+"lane": "M",
+"k": 7,
+"of": 90,
+"few": false
+},
+{
+"lane": "B",
+"k": 6,
+"of": 90,
+"few": false
+}
+],
+"min": 6,
+"n": 21,
+"games": 90,
+"few": false,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+},
+"invade_lvl1": {
+"v": 21,
+"n": 90,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 60,
+"n": 90,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 35,
+"of": 90,
+"alt": [
+"own-B",
+24
+]
+},
+{
+"min": 3,
+"zone": "own-B",
+"n": 28,
+"of": 90,
+"alt": [
+"river-B",
+27
+]
+},
+{
+"min": 4,
+"zone": "own-B",
+"n": 23,
+"of": 90,
+"alt": [
+"own-R",
+22
+]
+},
+{
+"min": 5,
+"zone": "own-B",
+"n": 35,
+"of": 90,
+"alt": [
+"own-R",
+33
+]
+},
+{
+"min": 6,
+"zone": "own-B",
+"n": 32,
+"of": 90,
+"alt": [
+"own-R",
+18
+]
+},
+{
+"min": 7,
+"zone": "own-R",
+"n": 28,
+"of": 90,
+"alt": [
+"own-B",
+21
+]
+},
+{
+"min": 8,
+"zone": "own-R",
+"n": 26,
+"of": 90,
+"alt": [
+"own-B",
+19
+]
+},
+{
+"min": 9,
+"zone": "own-R",
+"n": 24,
+"of": 90,
+"alt": [
+"own-B",
+21
+]
+},
+{
+"min": 10,
+"zone": "own-B",
+"n": 21,
+"of": 90,
+"alt": [
+"river-B",
+19
+]
+}
+],
+"n": 90,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Graves",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 6.65,
+"n": 90,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 9.98,
+"n": 90,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Hubris",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 6.65,
+"first": "Graves"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 9.98,
+"first": "even"
+}
+],
+"phases": [
+{
+"t0": 0,
+"t1": 6,
+"v": 24,
+"n": 34,
+"few": false,
+"who": "even",
+"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 6,
+"t1": 10,
+"v": -144,
+"n": 34,
+"few": false,
+"who": "even",
+"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 10,
+"t1": 15,
+"v": -234,
+"n": 34,
+"few": false,
+"who": "Graves",
+"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)"
+}
+]
+},
+"yi_build": {
+"first_item": [
+{
+"item": 6672,
+"name": "Kraken Slayer",
+"k": 29,
+"of": 34,
+"win": 52,
+"all_share": 79,
+"few": false
+}
+],
+"keystone": [
+{
+"perk": 9923,
+"name": "Hail of Blades",
+"icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png",
+"k": 23,
+"of": 34,
+"win": 48,
+"all_share": 67,
+"few": false
+},
+{
+"perk": 8008,
+"name": "Lethal Tempo",
+"icon": "perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png",
+"k": 10,
+"of": 34,
+"win": 60,
+"all_share": 31,
+"few": true
+}
+],
+"n": 34,
+"few": false,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+"how_yi_wins": [
+{
+"t": "His weak spot: he wins 33% of games that last under 25 min (his best: 69%).",
+"n": 27,
+"few": false,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+},
+{
+"t": "He hits level 6 first (6.7 vs Yi 6.8 min): no long fights in that gap.",
+"n": 90,
+"few": false,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 48% of games (median 8.3 min). Be on the other one, or there first.",
+"n": 90,
+"few": false,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+},
+{
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 22%.",
+"n": 32,
+"few": false,
+"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

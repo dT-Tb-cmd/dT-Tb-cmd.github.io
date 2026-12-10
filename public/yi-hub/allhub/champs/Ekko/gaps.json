@@ -1,0 +1,96 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Ekko",
+"gaps": [
+{
+"what": "Yi's first item vs Ekko: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Ekko jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Ekko: Hail of Blades",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Ekko jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Ekko: Lethal Tempo",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Ekko jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Lich Bane",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "first item: Hextech Rocketbelt",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "first item: Shadowflame",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "first 3 items: Nashor's Tooth > Dusk and Dawn > Rabadon's Deathcap",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "first 3 items: Dusk and Dawn > Shadowflame > Rabadon's Deathcap",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "first 3 items: Dusk and Dawn > Shadowflame > Zhonya's Hourglass",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "first 3 items: Dusk and Dawn > Rabadon's Deathcap > Shadowflame",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "first 3 items: Dusk and Dawn > Rabadon's Deathcap > Zhonya's Hourglass",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "keystone: Fleet Footwork",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+}
+]
+}

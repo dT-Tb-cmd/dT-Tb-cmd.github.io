@@ -1,0 +1,419 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Zyra",
+"name": "Zyra",
+"title": "Rise of the Thorns",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.18-26.23",
+"games": 19,
+"tiers": {
+"Plat II": 6,
+"TJ/duo games": 7,
+"Master+": 6
+},
+"yi_games": 514,
+"matchup_games": 2,
+"built": "2026-12-10",
+"icon": "../assets/champ/Zyra.png"
+},
+"yi_vs": {
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "W",
+"name": "Rampant Growth",
+"cd": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"charges": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+],
+"recharge": [
+16.0,
+14.5,
+13.0,
+11.5,
+10.0
+],
+"stops": true,
+"stop_types": [
+"root"
+],
+"stop_basis": "text",
+"slow_basis": null,
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (zyra.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+},
+{
+"slot": "E",
+"name": "Grasping Roots",
+"cd": [
+11.0,
+11.0,
+11.0,
+11.0,
+11.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"root"
+],
+"stop_basis": "text+files",
+"slow_basis": "files",
+"stop_vals": [
+{
+"name": "RootDuration",
+"ranks": [
+1.0,
+1.25,
+1.5,
+1.75,
+2.0
+]
+}
+],
+"slows": true,
+"slow_vals": [
+{
+"name": "MaxSlowStacks",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "SlowAmountPlantAttack",
+"ranks": [
+30.0,
+30.0,
+30.0,
+30.0,
+30.0
+]
+},
+{
+"name": "SlowDurationPlantAttack",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (zyra.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+},
+{
+"slot": "R",
+"name": "Stranglethorns",
+"cd": [
+110.0,
+100.0,
+90.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up",
+"knock-up / knock-back"
+],
+"stop_basis": "text+files",
+"slow_basis": null,
+"stop_vals": [
+{
+"name": "KnockupDuration",
+"ranks": [
+1.0,
+1.0,
+1.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (zyra.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "B",
+"k": 11,
+"of": 19,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23",
+"few": false
+},
+{
+"side": "R",
+"k": 8,
+"of": 19,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"blue",
+"raptors"
+],
+"name": "blue > raptors",
+"k": 6,
+"of": 16,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "R",
+"k": 5,
+"of": 19,
+"few": false
+}
+],
+"min": 4.0,
+"n": 8,
+"games": 19,
+"few": false,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+"invade_lvl1": {
+"v": 37,
+"n": 19,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 63,
+"n": 19,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 13,
+"of": 19,
+"alt": [
+"own-B",
+4
+]
+},
+{
+"min": 3,
+"zone": "river-B",
+"n": 6,
+"of": 19,
+"alt": [
+"river-R",
+4
+]
+},
+{
+"min": 4,
+"zone": "own-R",
+"n": 5,
+"of": 19,
+"alt": [
+"enemy-B",
+4
+]
+},
+{
+"min": 5,
+"zone": "own-B",
+"n": 8,
+"of": 19,
+"alt": [
+"own-R",
+6
+]
+},
+{
+"min": 6,
+"zone": "own-R",
+"n": 5,
+"of": 19,
+"alt": [
+"river-R",
+5
+]
+},
+{
+"min": 7,
+"zone": "own-B",
+"n": 5,
+"of": 19,
+"alt": [
+"own-R",
+4
+]
+},
+{
+"min": 8,
+"zone": "own-B",
+"n": 7,
+"of": 19,
+"alt": [
+"own-R",
+7
+]
+},
+{
+"min": 9,
+"zone": "own-R",
+"n": 8,
+"of": 19,
+"alt": [
+"own-B",
+5
+]
+},
+{
+"min": 10,
+"zone": "river-B",
+"n": 6,
+"of": 19,
+"alt": [
+"own-B",
+5
+]
+}
+],
+"n": 19,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Zyra",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 6.24,
+"n": 19,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 10.66,
+"n": 19,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Liandry's Torment",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 6.24,
+"first": "Zyra"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 10.66,
+"first": "Yi"
+}
+],
+"phases": []
+},
+"yi_build": null,
+"how_yi_wins": [
+{
+"t": "Invade call: he starts on his blue-buff side in 58% of games, so the camps on his red-buff side are the ones to take.",
+"n": 19,
+"few": false,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"t": "He hits level 6 first (6.2 vs Yi 6.8 min): no long fights in that gap.",
+"n": 19,
+"few": false,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 10.7 min): fight in that gap.",
+"n": 19,
+"few": false,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 63% of games (median 7.1 min). Be on the other one, or there first.",
+"n": 19,
+"few": false,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 12%.",
+"n": 8,
+"few": true,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23 (gold vs the enemy jungler at 15:00)"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

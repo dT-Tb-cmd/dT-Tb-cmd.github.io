@@ -1,0 +1,162 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Jax",
+"gaps": [
+{
+"what": "Yi win rate vs Jax",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jax jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Jax",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jax jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Jax",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jax jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Jax",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jax jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Jax",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jax jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Dusk and Dawn",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Sundered Sky > Death's Dance",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Sterak's Gage > Wit's End",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Sundered Sky > Zhonya's Hourglass",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Sundered Sky > Wit's End",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Trinity Force > Stridebreaker > Death's Dance",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Conqueror",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Stormraider's Surge",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Sorcery + Inspiration",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: E>W",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "Jax win rate, games under 25 min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "Jax win rate, games 25-30 min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "Jax win rate, games 30-35 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "Jax win rate, games 35+ min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+},
+{
+"what": "Jax win rate when ahead 500+ at 15",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Jax win rate when within 500 at 15",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+}
+]
+}

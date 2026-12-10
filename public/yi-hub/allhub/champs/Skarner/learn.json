@@ -1,0 +1,890 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Skarner",
+"name": "Skarner",
+"title": "the Primordial Sovereign",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.13-26.23",
+"games": 12,
+"tiers": {
+"Plat II": 3,
+"TJ/duo games": 5,
+"Master+": 4
+},
+"yi_games": 514,
+"matchup_games": 1,
+"built": "2026-12-10",
+"icon": "../assets/champ/Skarner.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Skarner",
+"title": "the Primordial Sovereign",
+"spells": [
+{
+"slot": "Q",
+"name": "Shattered Earth / Upheaval",
+"cd": [
+8.0,
+6.75,
+5.5,
+4.25,
+3.0
+],
+"dd_cd": [
+8,
+6.75,
+5.5,
+4.25,
+3
+],
+"charges": null,
+"recharge": null,
+"cost": [
+30.0,
+30.0,
+30.0,
+30.0,
+30.0
+],
+"cost_type": "Mana",
+"range": null,
+"text": "Skarner rips a boulder from the earth that empowers his attacks and can be thrown as a powerful projectile.",
+"values": [
+{
+"name": "RockHoldDuration",
+"ranks": [
+5.0,
+5.0,
+5.0,
+5.0,
+5.0
+]
+},
+{
+"name": "AttackRadius",
+"ranks": [
+300.0,
+300.0,
+300.0,
+300.0,
+300.0
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+10.0,
+20.0,
+30.0,
+40.0,
+50.0
+]
+},
+{
+"name": "MaxHPPercent",
+"ranks": [
+0.11,
+0.11,
+0.11,
+0.11,
+0.11
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "SlowPercent",
+"ranks": [
+0.4,
+0.4,
+0.4,
+0.4,
+0.4
+]
+},
+{
+"name": "MonsterDamageCap",
+"ranks": [
+150.0,
+200.0,
+250.0,
+300.0,
+350.0
+]
+},
+{
+"name": "AttackRange",
+"ranks": [
+25.0,
+25.0,
+25.0,
+25.0,
+25.0
+]
+},
+{
+"name": "AttackSpeed",
+"ranks": [
+0.2,
+0.25,
+0.3,
+0.35,
+0.4
+]
+},
+{
+"name": "BonusHealthRatio",
+"ranks": [
+0.03,
+0.03,
+0.03,
+0.03,
+0.03
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+0.9,
+0.9,
+0.9,
+0.9,
+0.9
+]
+},
+{
+"name": "TurretDamageMod",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowDuration",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "SlowPercent",
+"ranks": [
+0.4,
+0.4,
+0.4,
+0.4,
+0.4
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "files",
+"src": "Riot game files 16.24.8469498 (skarner.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Seismic Bastion",
+"cd": [
+10.0,
+9.0,
+8.0,
+7.0,
+6.0
+],
+"dd_cd": [
+10,
+9,
+8,
+7,
+6
+],
+"charges": null,
+"recharge": null,
+"cost": [
+65.0,
+70.0,
+75.0,
+80.0,
+80.0
+],
+"cost_type": "Mana",
+"range": [
+650.0,
+650.0,
+650.0,
+650.0,
+650.0
+],
+"text": "Skarner gains a shield and creates an earthquake whose shockwave damages and slows foes.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+50.0,
+70.0,
+90.0,
+110.0,
+130.0
+]
+},
+{
+"name": "DamageAPRatio",
+"ranks": [
+0.8,
+0.8,
+0.8,
+0.8,
+0.8
+]
+},
+{
+"name": "InitialShieldRatio",
+"ranks": [
+0.08,
+0.08,
+0.08,
+0.08,
+0.08
+]
+},
+{
+"name": "ShieldDuration",
+"ranks": [
+2.5,
+2.5,
+2.5,
+2.5,
+2.5
+]
+},
+{
+"name": "SlowEffect",
+"ranks": [
+-0.2,
+-0.2,
+-0.2,
+-0.2,
+-0.2
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowEffect",
+"ranks": [
+-0.2,
+-0.2,
+-0.2,
+-0.2,
+-0.2
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+}
+],
+"stop_basis": null,
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (skarner.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Ixtal's Impact",
+"cd": [
+22.0,
+21.0,
+20.0,
+19.0,
+18.0
+],
+"dd_cd": [
+22,
+21,
+20,
+19,
+18
+],
+"charges": null,
+"recharge": null,
+"cost": [
+55.0,
+60.0,
+65.0,
+70.0,
+70.0
+],
+"cost_type": "Mana",
+"range": [
+1700.0,
+1700.0,
+1700.0,
+1700.0,
+1700.0
+],
+"text": "Skarner charges forward and passes through terrain. If he collides with a champion or large monster, he'll slam them into the next wall he hits to damage and stun them.",
+"values": [
+{
+"name": "ChargeDuration",
+"ranks": [
+2.75,
+2.75,
+2.75,
+2.75,
+2.75
+]
+},
+{
+"name": "InitialSpeed",
+"ranks": [
+150.0,
+150.0,
+150.0,
+150.0,
+150.0
+]
+},
+{
+"name": "Acceleration",
+"ranks": [
+100.0,
+100.0,
+100.0,
+100.0,
+100.0
+]
+},
+{
+"name": "MaximumSpeed",
+"ranks": [
+950.0,
+950.0,
+950.0,
+950.0,
+950.0
+]
+},
+{
+"name": "GrabHitboxRadius",
+"ranks": [
+160.0,
+160.0,
+160.0,
+160.0,
+160.0
+]
+},
+{
+"name": "GrabHitboxOffset",
+"ranks": [
+90.0,
+90.0,
+90.0,
+90.0,
+90.0
+]
+},
+{
+"name": "WallRevealRadius",
+"ranks": [
+650.0,
+650.0,
+650.0,
+650.0,
+650.0
+]
+},
+{
+"name": "WallWarningRadius",
+"ranks": [
+1750.0,
+1750.0,
+1750.0,
+1750.0,
+1750.0
+]
+},
+{
+"name": "GrabbedMoveSpeedBonus",
+"ranks": [
+200.0,
+200.0,
+200.0,
+200.0,
+200.0
+]
+},
+{
+"name": "MinGrabbedSpeed",
+"ranks": [
+650.0,
+650.0,
+650.0,
+650.0,
+650.0
+]
+},
+{
+"name": "DistancePostGrab",
+"ranks": [
+675.0,
+675.0,
+675.0,
+675.0,
+675.0
+]
+},
+{
+"name": "StunDuration",
+"ranks": [
+1.1,
+1.1,
+1.1,
+1.1,
+1.1
+]
+},
+{
+"name": "PinBaseDamage",
+"ranks": [
+30.0,
+60.0,
+90.0,
+120.0,
+150.0
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+1.2,
+1.2,
+1.2,
+1.2,
+1.2
+]
+},
+{
+"name": "PinDamageRatio",
+"ranks": [
+0.06,
+0.06,
+0.06,
+0.06,
+0.06
+]
+},
+{
+"name": "VictimOffsetIncrease",
+"ranks": [
+200.0,
+200.0,
+200.0,
+200.0,
+200.0
+]
+},
+{
+"name": "RefundPercent",
+"ranks": [
+0.65,
+0.65,
+0.65,
+0.65,
+0.65
+]
+},
+{
+"name": "MinimumQRenew",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "InitialHitboxRadius",
+"ranks": [
+160.0,
+160.0,
+160.0,
+160.0,
+160.0
+]
+},
+{
+"name": "InitialHitboxOffset",
+"ranks": [
+90.0,
+90.0,
+90.0,
+90.0,
+90.0
+]
+},
+{
+"name": "SecondHitboxDelay",
+"ranks": [
+0.3,
+0.3,
+0.3,
+0.3,
+0.3
+]
+},
+{
+"name": "SecondHitboxRadius",
+"ranks": [
+100.0,
+100.0,
+100.0,
+100.0,
+100.0
+]
+},
+{
+"name": "SecondHitboxOffset",
+"ranks": [
+150.0,
+150.0,
+150.0,
+150.0,
+150.0
+]
+},
+{
+"name": "FinalHitboxDelay",
+"ranks": [
+0.4,
+0.4,
+0.4,
+0.4,
+0.4
+]
+}
+],
+"stops": true,
+"stop_types": [
+"stun"
+],
+"stop_vals": [
+{
+"name": "StunDuration",
+"ranks": [
+1.1,
+1.1,
+1.1,
+1.1,
+1.1
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text+files",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (skarner.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Impale",
+"cd": [
+120.0,
+105.0,
+90.0
+],
+"dd_cd": [
+120,
+105,
+90
+],
+"charges": null,
+"recharge": null,
+"cost": [
+100.0,
+100.0,
+100.0
+],
+"cost_type": "Mana",
+"range": [
+625.0,
+625.0,
+625.0
+],
+"text": "Skarner's tails lash forward to suppress enemy champions. Once suppressed, the victims will be dragged along by Skarner as he moves around.",
+"values": [
+{
+"name": "BackwardOffset",
+"ranks": [
+50.0,
+50.0,
+50.0
+]
+},
+{
+"name": "HitboxStartHalfWidth",
+"ranks": [
+175.0,
+175.0,
+175.0
+]
+},
+{
+"name": "HitboxEndHalfWidth",
+"ranks": [
+100.0,
+100.0,
+100.0
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+150.0,
+250.0,
+350.0
+]
+},
+{
+"name": "Duration",
+"ranks": [
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "HoldDistance",
+"ranks": [
+300.0,
+300.0,
+300.0
+]
+},
+{
+"name": "SpeedBoostAmount",
+"ranks": [
+0.4,
+0.4,
+0.4
+]
+},
+{
+"name": "SpeedBoostDuration",
+"ranks": [
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "DropDistance",
+"ranks": [
+200.0,
+200.0,
+200.0
+]
+}
+],
+"stops": true,
+"stop_types": [
+"suppress"
+],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (skarner.bin) + Data Dragon 16.24.1"
+}
+],
+"passive": {
+"name": "Threads of Vibration",
+"text": "Skarner's Attacks, Shattered Earth, Upheaval, and Impale, apply Quaking. At max stacks of Quaking, enemies take max Health magic damage over its duration.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 630,
+"hpperlevel": 110,
+"armor": 33,
+"armorperlevel": 4.5,
+"attackdamage": 63,
+"attackdamageperlevel": 0,
+"attackspeed": 0.625,
+"movespeed": 335,
+"attackrange": 150
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 3084,
+"name": "Heartsteel",
+"k": 10,
+"of": 12,
+"win": 50,
+"few": true
+}
+],
+"core3": [],
+"keystone": [
+{
+"id": 8437,
+"name": "Grasp of the Undying",
+"k": 8,
+"of": 12,
+"win": 62,
+"few": true
+}
+],
+"trees": [
+{
+"id": [
+8400,
+8300
+],
+"name": "Resolve + Inspiration",
+"k": 9,
+"of": 12,
+"win": 44,
+"few": true
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 12,
+"of": 12,
+"win": 50,
+"few": true
+}
+],
+"skills": [
+{
+"id": "Q>W",
+"name": "Q>W",
+"k": 9,
+"of": 10,
+"win": 67,
+"few": true
+}
+],
+"build_src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23",
+"clear": {
+"first_clear": [],
+"start": [
+{
+"side": "B",
+"k": 7,
+"of": 12,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23",
+"few": true
+},
+{
+"side": "R",
+"k": 5,
+"of": 12,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23",
+"few": true
+}
+],
+"back": {
+"v": 3.5,
+"n": 12,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23",
+"few": true,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "dragon",
+"k": 5,
+"of": 12
+},
+{
+"obj": "void grubs",
+"k": 5,
+"of": 12
+}
+],
+"first_obj_t": 8.43,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23"
+},
+"spikes": {
+"by_length": [],
+"by_gold15": [],
+"by_item1": [],
+"l6": {
+"v": 7.12,
+"n": 12,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23",
+"few": true,
+"unit": "min"
+},
+"item1": {
+"v": 10.94,
+"n": 12,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23",
+"few": true,
+"unit": "min"
+},
+"item1_name": "Heartsteel",
+"overall": {
+"v": 50,
+"n": 12,
+"src": "warehouse.db: 12 Skarner jungle games, patches 26.13-26.23",
+"few": true,
+"unit": "%"
+}
+}
+}

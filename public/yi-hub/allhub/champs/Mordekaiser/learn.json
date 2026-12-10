@@ -1,0 +1,525 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Mordekaiser",
+"name": "Mordekaiser",
+"title": "the Iron Revenant",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.11-26.22",
+"games": 8,
+"tiers": {
+"Plat II": 5,
+"TJ/duo games": 2,
+"Bronze": 1
+},
+"yi_games": 514,
+"matchup_games": 1,
+"built": "2026-12-10",
+"icon": "../assets/champ/Mordekaiser.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Mordekaiser",
+"title": "the Iron Revenant",
+"spells": [
+{
+"slot": "Q",
+"name": "Obliterate",
+"cd": [
+8.0,
+7.0,
+6.0,
+5.0,
+4.0
+],
+"dd_cd": [
+8,
+7,
+6,
+5,
+4
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Shield",
+"range": null,
+"text": "Mordekaiser smashes the ground with his mace dealing damage to each enemy struck. Damage is increased when hitting a single enemy.",
+"values": [
+{
+"name": "QBaseDamage",
+"ranks": [
+80.0,
+115.0,
+150.0,
+185.0,
+220.0
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.7,
+0.7,
+0.7,
+0.7,
+0.7
+]
+},
+{
+"name": "IsolationScalar",
+"ranks": [
+1.3,
+1.35,
+1.4,
+1.45,
+1.5
+]
+},
+{
+"name": "IsolationTooltip",
+"ranks": [
+0.3,
+0.35,
+0.4,
+0.45,
+0.5
+]
+},
+{
+"name": "MaceStartDistance",
+"ranks": [
+400.0,
+400.0,
+400.0,
+400.0,
+400.0
+]
+},
+{
+"name": "MaceLength",
+"ranks": [
+625.0,
+625.0,
+625.0,
+625.0,
+625.0
+]
+},
+{
+"name": "RectangleWidth",
+"ranks": [
+160.0,
+160.0,
+160.0,
+160.0,
+160.0
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+1.2,
+1.2,
+1.2,
+1.2,
+1.2
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (mordekaiser.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Indestructible",
+"cd": [
+12.0,
+11.0,
+10.0,
+9.0,
+8.0
+],
+"dd_cd": [
+12,
+11,
+10,
+9,
+8
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Shield",
+"range": null,
+"text": "Mordekaiser stores damage he deals and takes to create a shield. He may consume the shield to heal.",
+"values": [
+{
+"name": "Duration",
+"ranks": [
+5.0,
+5.0,
+5.0,
+5.0,
+5.0
+]
+},
+{
+"name": "DamageConversion",
+"ranks": [
+0.45,
+0.45,
+0.45,
+0.45,
+0.45
+]
+},
+{
+"name": "BaseShield",
+"ranks": [
+0.05,
+0.05,
+0.05,
+0.05,
+0.05
+]
+},
+{
+"name": "HealingPercent",
+"ranks": [
+0.35,
+0.375,
+0.4,
+0.425,
+0.45
+]
+},
+{
+"name": "MinionPenalty",
+"ranks": [
+0.25,
+0.25,
+0.25,
+0.25,
+0.25
+]
+},
+{
+"name": "DamageTakenConversion",
+"ranks": [
+0.075,
+0.075,
+0.075,
+0.075,
+0.075
+]
+},
+{
+"name": "MaxHealthCap",
+"ranks": [
+0.3,
+0.3,
+0.3,
+0.3,
+0.3
+]
+},
+{
+"name": "TimeBeforeDecay",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "DecayPerSecond",
+"ranks": [
+0.005,
+0.005,
+0.005,
+0.005,
+0.005
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (mordekaiser.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Death's Grasp",
+"cd": [
+18.0,
+16.0,
+14.0,
+12.0,
+10.0
+],
+"dd_cd": [
+16,
+14,
+12,
+10,
+8
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Shield",
+"range": [
+700.0,
+700.0,
+700.0,
+700.0,
+700.0
+],
+"text": "Mordekaiser pulls all enemies in an area.",
+"values": [
+{
+"name": "Damage",
+"ranks": [
+60.0,
+80.0,
+100.0,
+120.0,
+140.0
+]
+},
+{
+"name": "DelayBeforeMovement",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "MaxDistance",
+"ranks": [
+550.0,
+550.0,
+550.0,
+550.0,
+550.0
+]
+},
+{
+"name": "KnockTowardsDistance",
+"ranks": [
+250.0,
+250.0,
+250.0,
+250.0,
+250.0
+]
+},
+{
+"name": "StandAsideRange",
+"ranks": [
+900.0,
+900.0,
+900.0,
+900.0,
+900.0
+]
+},
+{
+"name": "MagicPen",
+"ranks": [
+0.05,
+0.075,
+0.1,
+0.125,
+0.15
+]
+}
+],
+"stops": true,
+"stop_types": [
+"knock-up / knock-back",
+"pull"
+],
+"stop_vals": [
+{
+"name": "KnockTowardsDistance",
+"ranks": [
+250.0,
+250.0,
+250.0,
+250.0,
+250.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text+files",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (mordekaiser.bin) + Data Dragon 16.24.1",
+"cd_note": "Data Dragon 16.24.1 lists 16 / 14 / 12 / 10 / 8 s; the game files say 18 / 16 / 14 / 12 / 10 s. Game files used."
+},
+{
+"slot": "R",
+"name": "Realm of Death",
+"cd": [
+140.0,
+120.0,
+100.0
+],
+"dd_cd": [
+120,
+110,
+100
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Shield",
+"range": [
+650.0,
+650.0,
+650.0
+],
+"text": "Mordekaiser drags his victim to a different dimension with him and steals a portion of their stats. If he kills them, he keeps the stats until the victim respawns.",
+"values": [
+{
+"name": "SpiritRealmDuration",
+"ranks": [
+7.0,
+7.0,
+7.0
+]
+},
+{
+"name": "StatStealPercentScalar",
+"ranks": [
+0.1,
+0.1,
+0.1
+]
+},
+{
+"name": "ZoneRadius",
+"ranks": [
+1200.0,
+1200.0,
+1200.0
+]
+},
+{
+"name": "GhostAPRatio",
+"ranks": [
+0.6,
+0.6,
+0.6
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (mordekaiser.bin) + Data Dragon 16.24.1",
+"cd_note": "Data Dragon 16.24.1 lists 120 / 110 / 100 s; the game files say 140 / 120 / 100 s. Game files used."
+}
+],
+"passive": {
+"name": "Darkness Rise",
+"text": "Mordekaiser gains a powerful damage aura and Move Speed after landing 3 attacks or spells against champions or monsters.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 645,
+"hpperlevel": 104,
+"armor": 37,
+"armorperlevel": 4.2,
+"attackdamage": 61,
+"attackdamageperlevel": 0,
+"attackspeed": 0.625,
+"movespeed": 335,
+"attackrange": 175
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [],
+"core3": [],
+"keystone": [],
+"trees": [],
+"summs": [],
+"skills": [],
+"build_src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"clear": {
+"first_clear": null,
+"start": null,
+"back": {
+"v": 3.82,
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"few": true,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "dragon",
+"k": 5,
+"of": 8
+},
+{
+"obj": "void grubs",
+"k": 3,
+"of": 8
+}
+],
+"first_obj_t": 8.48,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+},
+"spikes": {
+"by_length": [],
+"by_gold15": [],
+"by_item1": [],
+"l6": {
+"v": 7.06,
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"few": true,
+"unit": "min"
+},
+"item1": {
+"v": 11.37,
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"few": true,
+"unit": "min"
+},
+"item1_name": "Rylai's Crystal Scepter",
+"overall": {
+"v": 38,
+"n": 8,
+"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22",
+"few": true,
+"unit": "%"
+}
+}
+}

@@ -1,0 +1,90 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "LeeSin",
+"gaps": [
+{
+"what": "Yi's first item vs Lee Sin: Blade of The Ruined King",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Lee Sin jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's first item vs Lee Sin: The Collector",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Lee Sin jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Lee Sin: Lethal Tempo",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Lee Sin jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Hubris",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Voltaic Cyclosword",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Black Cleaver",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Profane Hydra > Voltaic Cyclosword > Edge of Night",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Eclipse > Black Cleaver > Guardian Angel",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Profane Hydra > Voltaic Cyclosword > Death's Dance",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Eclipse > Sundered Sky > Black Cleaver",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+}
+]
+}

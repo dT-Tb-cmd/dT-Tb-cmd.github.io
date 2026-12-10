@@ -1,0 +1,307 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "DrMundo",
+"name": "Dr. Mundo",
+"title": "the Madman of Zaun",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "25.23-26.23",
+"games": 20,
+"tiers": {
+"Plat II": 5,
+"TJ/duo games": 3,
+"Master+": 8,
+"Bronze": 4
+},
+"yi_games": 514,
+"matchup_games": 5,
+"built": "2026-12-10",
+"icon": "../assets/champ/DrMundo.png"
+},
+"yi_vs": {
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "Q",
+"name": "Infected Bonesaw",
+"cd": [
+4.0,
+4.0,
+4.0,
+4.0,
+4.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "text+files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "SlowAmount",
+"ranks": [
+0.4,
+0.4,
+0.4,
+0.4,
+0.4
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (drmundo.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "B",
+"k": 11,
+"of": 20,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"few": false
+},
+{
+"side": "R",
+"k": 7,
+"of": 20,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"few": false
+}
+],
+"first_clear": [],
+"first_gank": {
+"lanes": [
+{
+"lane": "R",
+"k": 3,
+"of": 20,
+"few": false
+}
+],
+"min": 4,
+"n": 5,
+"games": 20,
+"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+"invade_lvl1": {
+"v": 20,
+"n": 20,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 60,
+"n": 20,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 9,
+"of": 20,
+"alt": [
+"own-B",
+8
+]
+},
+{
+"min": 3,
+"zone": "river-R",
+"n": 5,
+"of": 20,
+"alt": [
+"own-R",
+5
+]
+},
+{
+"min": 4,
+"zone": "own-B",
+"n": 9,
+"of": 20,
+"alt": [
+"own-R",
+4
+]
+},
+{
+"min": 5,
+"zone": "own-R",
+"n": 8,
+"of": 20,
+"alt": [
+"own-B",
+7
+]
+},
+{
+"min": 6,
+"zone": "own-R",
+"n": 7,
+"of": 20,
+"alt": [
+"own-B",
+5
+]
+},
+{
+"min": 7,
+"zone": "river-B",
+"n": 6,
+"of": 20,
+"alt": [
+"river-R",
+3
+]
+},
+{
+"min": 8,
+"zone": "own-B",
+"n": 6,
+"of": 20,
+"alt": [
+"own-R",
+5
+]
+},
+{
+"min": 9,
+"zone": "own-B",
+"n": 6,
+"of": 20,
+"alt": [
+"river-B",
+6
+]
+},
+{
+"min": 10,
+"zone": "own-B",
+"n": 8,
+"of": 20,
+"alt": [
+"own-R",
+4
+]
+}
+],
+"n": 20,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#DrMundo",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 6.56,
+"n": 20,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 10.75,
+"n": 20,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Heartsteel",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 6.56,
+"first": "Dr. Mundo"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 10.75,
+"first": "Yi"
+}
+],
+"phases": []
+},
+"yi_build": null,
+"how_yi_wins": [
+{
+"t": "His weak spot: he wins 50% of games that last 30-35 min (his best: 75%).",
+"n": 10,
+"few": true,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"t": "Invade call: he starts on his blue-buff side in 55% of games, so the camps on his red-buff side are the ones to take.",
+"n": 20,
+"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+},
+{
+"t": "He hits level 6 first (6.6 vs Yi 6.8 min): no long fights in that gap.",
+"n": 20,
+"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 10.8 min): fight in that gap.",
+"n": 20,
+"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 65% of games (median 8.4 min). Be on the other one, or there first.",
+"n": 20,
+"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

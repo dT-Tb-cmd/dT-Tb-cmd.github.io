@@ -1,0 +1,204 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Volibear",
+"gaps": [
+{
+"what": "Yi win rate vs Volibear",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Volibear jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Volibear",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Volibear jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Volibear",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Volibear jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Volibear",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Volibear jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Volibear",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Volibear jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Black Cleaver",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "first item: Navori Flickerblade",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "first item: Trinity Force",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "first item: Statikk Shiv",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Dusk and Dawn > Navori Flickerblade > Spirit Visage",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Dusk and Dawn > Navori Flickerblade > Randuin's Omen",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Dusk and Dawn > Black Cleaver > Unending Despair",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Dusk and Dawn > Navori Flickerblade > Dead Man's Plate",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Black Cleaver > Spirit Visage > Maw of Malmortius",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "keystone: Press the Attack",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "keystone: Grasp of the Undying",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Precision + Inspiration",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Resolve + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "skill max order: E>W",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "Volibear win rate, games under 25 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "Volibear win rate, games 25-30 min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "Volibear win rate, games 30-35 min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "Volibear win rate, games 35+ min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "Volibear win rate when ahead 500+ at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Volibear win rate when within 500 at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Volibear win rate when behind 500+ at 15",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Volibear win rate, first item before 11.2 min",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+},
+{
+"what": "Volibear win rate, first item after 11.2 min",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 14 Volibear jungle games, patches 26.13-26.23"
+}
+]
+}

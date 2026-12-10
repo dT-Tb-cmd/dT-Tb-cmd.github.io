@@ -1,0 +1,970 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Belveth",
+"name": "Bel'Veth",
+"title": "the Empress of the Void",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.10-26.23",
+"games": 59,
+"tiers": {
+"Plat II": 13,
+"Master+": 5,
+"TJ/duo games": 35,
+"Bronze": 6
+},
+"yi_games": 514,
+"matchup_games": 4,
+"built": "2026-12-10",
+"icon": "../assets/champ/Belveth.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Bel'Veth",
+"title": "the Empress of the Void",
+"spells": [
+{
+"slot": "Q",
+"name": "Void Surge",
+"cd": [
+4.0,
+3.25,
+2.5,
+1.75,
+1.0
+],
+"dd_cd": [
+4,
+3.25,
+2.5,
+1.75,
+1
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": null,
+"range": [
+450.0,
+450.0,
+450.0,
+450.0,
+450.0
+],
+"text": "Bel'Veth dashes in a chosen direction and damages all enemies she passes through.",
+"values": [
+{
+"name": "PerSideCooldown",
+"ranks": [
+16.0,
+15.0,
+14.0,
+13.0,
+12.0
+]
+},
+{
+"name": "PerSideCDAttackSpeedMultiplier",
+"ranks": [
+0.2,
+0.2,
+0.2,
+0.2,
+0.2
+]
+},
+{
+"name": "BaseDashSpeed",
+"ranks": [
+850.0,
+850.0,
+850.0,
+850.0,
+850.0
+]
+},
+{
+"name": "DashDistance",
+"ranks": [
+400.0,
+400.0,
+400.0,
+400.0,
+400.0
+]
+},
+{
+"name": "MaxDistanceOverWalls",
+"ranks": [
+625.0,
+625.0,
+625.0,
+625.0,
+625.0
+]
+},
+{
+"name": "RiftDashSpeed",
+"ranks": [
+1500.0,
+1500.0,
+1500.0,
+1500.0,
+1500.0
+]
+},
+{
+"name": "CDReduction",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+},
+{
+"name": "AttackSpeed",
+"ranks": [
+0.4,
+0.4,
+0.4,
+0.4,
+0.4
+]
+},
+{
+"name": "NumberOfAttacks",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "SpeedDuration",
+"ranks": [
+4.0,
+4.0,
+4.0,
+4.0,
+4.0
+]
+},
+{
+"name": "AttackSpeedDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "BaseHealthSteal",
+"ranks": [
+0.01,
+0.02,
+0.03,
+0.04,
+0.05
+]
+},
+{
+"name": "ADRatio",
+"ranks": [
+1.05,
+1.05,
+1.05,
+1.05,
+1.05
+]
+},
+{
+"name": "Damage",
+"ranks": [
+12.0,
+14.0,
+16.0,
+18.0,
+20.0
+]
+},
+{
+"name": "MonsterMod",
+"ranks": [
+70.0,
+70.0,
+70.0,
+70.0,
+70.0
+]
+},
+{
+"name": "MinonMod",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (belveth.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Above and Below",
+"cd": [
+12.0,
+11.0,
+10.0,
+9.0,
+8.0
+],
+"dd_cd": [
+12,
+11,
+10,
+9,
+8
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": null,
+"range": [
+715.0,
+715.0,
+715.0,
+715.0,
+715.0
+],
+"text": "Bel'Veth slams her tail to the ground, damaging, knocking up, and slowing her enemies.",
+"values": [
+{
+"name": "Duration",
+"ranks": [
+0.6,
+0.7,
+0.8,
+0.9,
+1.0
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+80.0,
+140.0,
+200.0,
+260.0,
+320.0
+]
+},
+{
+"name": "SlowPercent",
+"ranks": [
+0.3,
+0.3,
+0.3,
+0.3,
+0.3
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+}
+],
+"stops": true,
+"stop_types": [
+"knock-up / knock-back"
+],
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowPercent",
+"ranks": [
+0.3,
+0.3,
+0.3,
+0.3,
+0.3
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+}
+],
+"stop_basis": "text",
+"slow_basis": "text+files",
+"src": "Riot game files 16.24.8469498 (belveth.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Royal Maelstrom",
+"cd": [
+24.0,
+21.0,
+18.0,
+15.0,
+12.0
+],
+"dd_cd": [
+24,
+21,
+18,
+15,
+12
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": null,
+"range": [
+500.0,
+500.0,
+500.0,
+500.0,
+500.0
+],
+"text": "Bel'Veth roots herself in place, channeling a storm of slashes around her that targets the lowest-health enemy and grants her lifesteal and damage reduction.",
+"values": [
+{
+"name": "TotalDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "AttackSpeedMult",
+"ranks": [
+8.0,
+8.0,
+8.0,
+8.0,
+8.0
+]
+},
+{
+"name": "DamagePerHit",
+"ranks": [
+10.0,
+12.0,
+14.0,
+16.0,
+18.0
+]
+},
+{
+"name": "OnHitRatio",
+"ranks": [
+0.12,
+0.12,
+0.12,
+0.12,
+0.12
+]
+},
+{
+"name": "NumberOfStrikes",
+"ranks": [
+6.0,
+6.0,
+6.0,
+6.0,
+6.0
+]
+},
+{
+"name": "MonsterMod",
+"ranks": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0
+]
+},
+{
+"name": "MissingHealthMult",
+"ranks": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "DRPercent",
+"ranks": [
+0.2,
+0.3,
+0.4,
+0.5,
+0.6
+]
+},
+{
+"name": "BonusLifeSteal",
+"ranks": [
+0.2,
+0.25,
+0.3,
+0.35,
+0.4
+]
+}
+],
+"stops": true,
+"stop_types": [
+"root"
+],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (belveth.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Endless Banquet",
+"cd": [
+1.0,
+1.0,
+1.0
+],
+"dd_cd": [
+1,
+1,
+1
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": null,
+"range": [
+450.0,
+450.0,
+450.0
+],
+"text": "Bel'Veth consumes Void coral remnants, transforming into her true form and increasing her max health, attack range, and attack speed. Consuming the Void coral remnants of a Void epic monster will grant her the power to summon Void remora.",
+"values": [
+{
+"name": "PassiveStacksOnDevour",
+"ranks": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "OnHitDamage",
+"ranks": [
+2.0,
+4.0,
+6.0
+]
+},
+{
+"name": "CorpseDuration",
+"ranks": [
+15.0,
+15.0,
+15.0
+]
+},
+{
+"name": "BaseDamage",
+"ranks": [
+150.0,
+200.0,
+250.0
+]
+},
+{
+"name": "MissingHealthDamage",
+"ranks": [
+0.2,
+0.2,
+0.2
+]
+},
+{
+"name": "AoERange",
+"ranks": [
+500.0,
+500.0,
+500.0
+]
+},
+{
+"name": "MaxExecuteVsMonsters",
+"ranks": [
+1500.0,
+1500.0,
+1500.0
+]
+},
+{
+"name": "SteroidDuration",
+"ranks": [
+45.0,
+45.0,
+45.0
+]
+},
+{
+"name": "SteroidDurationUpgrade",
+"ranks": [
+90.0,
+90.0,
+90.0
+]
+},
+{
+"name": "StackThresholdForUpgrade",
+"ranks": [
+40.0,
+40.0,
+40.0
+]
+},
+{
+"name": "StackThresholdForPermanent",
+"ranks": [
+80.0,
+80.0,
+80.0
+]
+},
+{
+"name": "VoidDuration",
+"ranks": [
+180.0,
+180.0,
+180.0
+]
+},
+{
+"name": "MinionRadius",
+"ranks": [
+1000.0,
+1000.0,
+1000.0
+]
+},
+{
+"name": "BonusAARange",
+"ranks": [
+25.0,
+75.0,
+125.0
+]
+},
+{
+"name": "RPassiveStackDuration",
+"ranks": [
+5.0,
+5.0,
+5.0
+]
+},
+{
+"name": "BaseMaxHealth",
+"ranks": [
+100.0,
+250.0,
+400.0
+]
+},
+{
+"name": "TotalASMod",
+"ranks": [
+0.06,
+0.13,
+0.2
+]
+},
+{
+"name": "MaxEpicMonsterStacks",
+"ranks": [
+8.0,
+8.0,
+8.0
+]
+},
+{
+"name": "VoidlingHPScale",
+"ranks": [
+0.2,
+0.45,
+0.7
+]
+},
+{
+"name": "VoidlingADScale",
+"ranks": [
+1.1,
+1.1,
+1.1
+]
+},
+{
+"name": "MeleeVoidlingSkinScaleMod",
+"ranks": [
+0.15,
+0.15,
+0.15
+]
+},
+{
+"name": "VoidlingMovementSpeedMod",
+"ranks": [
+100.0,
+100.0,
+100.0
+]
+},
+{
+"name": "SizeIncreasePercent",
+"ranks": [
+0.05,
+0.13,
+0.21
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (belveth.bin) + Data Dragon 16.24.1"
+}
+],
+"passive": {
+"name": "Death in Lavender ",
+"text": "Bel'Veth gains permanent attack speed stacks after taking down large minions and monsters and champions. She also gains temporary bonus attack speed after using an ability.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 580,
+"hpperlevel": 105,
+"armor": 28,
+"armorperlevel": 5,
+"attackdamage": 55,
+"attackdamageperlevel": 0,
+"attackspeed": 0.67,
+"movespeed": 340,
+"attackrange": 150
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 6672,
+"name": "Kraken Slayer",
+"k": 56,
+"of": 59,
+"win": 48,
+"few": false
+}
+],
+"core3": [
+{
+"id": [
+6672,
+3124,
+3302
+],
+"name": "Kraken Slayer > Guinsoo's Rageblade > Terminus",
+"k": 15,
+"of": 39,
+"win": 67,
+"few": false,
+"items": [
+6672,
+3124,
+3302
+]
+}
+],
+"keystone": [
+{
+"id": 8008,
+"name": "Lethal Tempo",
+"k": 35,
+"of": 59,
+"win": 43,
+"few": false
+},
+{
+"id": 8005,
+"name": "Press the Attack",
+"k": 17,
+"of": 59,
+"win": 35,
+"few": false
+}
+],
+"trees": [
+{
+"id": [
+8000,
+8300
+],
+"name": "Precision + Inspiration",
+"k": 48,
+"of": 59,
+"win": 44,
+"few": false
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 57,
+"of": 59,
+"win": 46,
+"few": false
+}
+],
+"skills": [
+{
+"id": "Q>E",
+"name": "Q>E",
+"k": 53,
+"of": 54,
+"win": 51,
+"few": false
+}
+],
+"build_src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"clear": {
+"first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 11,
+"of": 53,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"red",
+"raptors",
+"gromp"
+],
+"name": "red > raptors > gromp",
+"k": 5,
+"of": 53,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"raptors",
+"krugs",
+"blue"
+],
+"name": "raptors > krugs > blue",
+"k": 5,
+"of": 53,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"start": [
+{
+"side": "R",
+"k": 28,
+"of": 58,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 26,
+"of": 58,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "X",
+"k": 4,
+"of": 58,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"back": {
+"v": 3.89,
+"n": 59,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "void grubs",
+"k": 35,
+"of": 59
+},
+{
+"obj": "dragon",
+"k": 21,
+"of": 59
+}
+],
+"first_obj_t": 8.39,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+},
+"spikes": {
+"by_length": [
+{
+"label": "under 25",
+"v": 36,
+"n": 11,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "25-30",
+"v": 29,
+"n": 17,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "30-35",
+"v": 67,
+"n": 18,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "35+",
+"v": 54,
+"n": 13,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "ahead 500+",
+"v": 69,
+"n": 13,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
+"label": "within 500",
+"v": 41,
+"n": 22,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+},
+{
+"label": "behind 500+",
+"v": 42,
+"n": 24,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+}
+],
+"by_item1": [
+{
+"label": "first item before 11.2 min",
+"v": 53,
+"n": 30,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "first item after 11.2 min",
+"v": 41,
+"n": 29,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+}
+],
+"l6": {
+"v": 7.6,
+"n": 59,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 11.21,
+"n": 59,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"item1_name": "Kraken Slayer",
+"overall": {
+"v": 47,
+"n": 59,
+"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

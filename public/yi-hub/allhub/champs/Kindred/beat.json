@@ -1,0 +1,474 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Kindred",
+"name": "Kindred",
+"title": "The Eternal Hunters",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.11-26.24",
+"games": 45,
+"tiers": {
+"Plat II": 20,
+"Master+": 10,
+"TJ/duo games": 8,
+"Bronze": 7
+},
+"yi_games": 514,
+"matchup_games": 9,
+"built": "2026-12-10",
+"icon": "../assets/champ/Kindred.png"
+},
+"yi_vs": {
+"win": {
+"v": 56,
+"n": 9,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23",
+"few": true,
+"unit": "%"
+},
+"gd6": {
+"v": 62,
+"n": 9,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd10": {
+"v": 489,
+"n": 9,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd15": {
+"v": 248,
+"n": 9,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": true,
+"unit": "g"
+}
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "W",
+"name": "Wolf's Frenzy",
+"cd": [
+18.0,
+17.0,
+16.0,
+15.0,
+14.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "MonsterSlowAmount",
+"ranks": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (kindred.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+},
+{
+"slot": "E",
+"name": "Mounting Dread",
+"cd": [
+14.0,
+12.5,
+11.0,
+9.5,
+8.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "text+files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "SlowAmount",
+"ranks": [
+30.0,
+30.0,
+30.0,
+30.0,
+30.0
+]
+},
+{
+"name": "SlowDuration",
+"ranks": [
+1.5,
+1.5,
+1.5,
+1.5,
+1.5
+]
+},
+{
+"name": "SlowAPRatio",
+"ranks": [
+0.05,
+0.05,
+0.05,
+0.05,
+0.05
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (kindred.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "R",
+"k": 24,
+"of": 44,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false
+},
+{
+"side": "B",
+"k": 18,
+"of": 44,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"blue",
+"krugs"
+],
+"name": "blue > krugs",
+"k": 4,
+"of": 39,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false
+},
+{
+"route": [
+"red",
+"krugs"
+],
+"name": "red > krugs",
+"k": 4,
+"of": 39,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false
+},
+{
+"route": [
+"red",
+"raptors"
+],
+"name": "red > raptors",
+"k": 4,
+"of": 39,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "R",
+"k": 5,
+"of": 45,
+"few": false
+},
+{
+"lane": "B",
+"k": 4,
+"of": 45,
+"few": false
+}
+],
+"min": 5,
+"n": 11,
+"games": 45,
+"few": false,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+"invade_lvl1": {
+"v": 24,
+"n": 45,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 60,
+"n": 45,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 17,
+"of": 45,
+"alt": [
+"own-B",
+13
+]
+},
+{
+"min": 3,
+"zone": "river-B",
+"n": 14,
+"of": 45,
+"alt": [
+"own-B",
+11
+]
+},
+{
+"min": 4,
+"zone": "own-R",
+"n": 13,
+"of": 45,
+"alt": [
+"own-B",
+13
+]
+},
+{
+"min": 5,
+"zone": "own-B",
+"n": 20,
+"of": 45,
+"alt": [
+"own-R",
+13
+]
+},
+{
+"min": 6,
+"zone": "own-R",
+"n": 10,
+"of": 45,
+"alt": [
+"river-B",
+10
+]
+},
+{
+"min": 7,
+"zone": "own-R",
+"n": 18,
+"of": 45,
+"alt": [
+"river-B",
+8
+]
+},
+{
+"min": 8,
+"zone": "own-R",
+"n": 17,
+"of": 45,
+"alt": [
+"own-B",
+16
+]
+},
+{
+"min": 9,
+"zone": "own-R",
+"n": 9,
+"of": 45,
+"alt": [
+"river-B",
+8
+]
+},
+{
+"min": 10,
+"zone": "own-R",
+"n": 12,
+"of": 45,
+"alt": [
+"own-B",
+11
+]
+}
+],
+"n": 45,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#Kindred",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 7.21,
+"n": 45,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 10.77,
+"n": 45,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Kraken Slayer",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 7.21,
+"first": "Yi"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 10.77,
+"first": "Yi"
+}
+],
+"phases": [
+{
+"t0": 0,
+"t1": 6,
+"v": 62,
+"n": 9,
+"few": true,
+"who": "even",
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 6,
+"t1": 10,
+"v": 489,
+"n": 9,
+"few": true,
+"who": "Yi",
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 10,
+"t1": 15,
+"v": 248,
+"n": 9,
+"few": true,
+"who": "Yi",
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23 (median, Yi minus him)"
+}
+]
+},
+"yi_build": {
+"first_item": [
+{
+"item": 6672,
+"name": "Kraken Slayer",
+"k": 8,
+"of": 9,
+"win": 62,
+"all_share": 79,
+"few": true
+}
+],
+"keystone": [
+{
+"perk": 9923,
+"name": "Hail of Blades",
+"icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png",
+"k": 8,
+"of": 9,
+"win": 62,
+"all_share": 67,
+"few": true
+}
+],
+"n": 9,
+"few": true,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+"how_yi_wins": [
+{
+"t": "His weak spot: he wins 18% of games that last 35+ min (his best: 83%).",
+"n": 11,
+"few": true,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"t": "Yi hits level 6 first (6.8 vs his 7.2 min): fight in that gap.",
+"n": 45,
+"few": false,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 10.8 min): fight in that gap.",
+"n": 45,
+"few": false,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 42% of games (median 8.3 min). Be on the other one, or there first.",
+"n": 45,
+"few": false,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+},
+{
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 33%.",
+"n": 18,
+"few": false,
+"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24 (gold vs the enemy jungler at 15:00)"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

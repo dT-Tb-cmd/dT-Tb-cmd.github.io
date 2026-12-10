@@ -7,11 +7,12 @@
      A casual lock: it keeps visitors out of the app, it does not encrypt
      the files in the public repo.
    Made by : Shadow
-   Last edited: 2026-12-06 (lock box always on screen)
+   Last edited: 2026-12-10 (window.WJ_LOCK_BASE lets a page in a subfolder,
+     like allhub/, use the same lock; unset = '' = same as before)
    ============================================================= */
 (function () {
   if (!/github\.io$/i.test(location.hostname)) return;
-  const KEY = 'yihub-unlock', d = document.documentElement;
+  const KEY = 'yihub-unlock', d = document.documentElement, B = window.WJ_LOCK_BASE || '';
   d.classList.add('wjLocked');
   const st = document.createElement('style');
   st.textContent = `html.wjLocked body>*:not(#wjLock){visibility:hidden!important}
@@ -32,13 +33,13 @@
   d.appendChild(st);
   const unlock = () => { d.classList.remove('wjLocked'); const l = document.getElementById('wjLock'); if (l) l.remove(); setTimeout(() => dispatchEvent(new Event('resize')), 50); };
   async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-  fetch('passcode.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(cfg => {
+  fetch(B + 'passcode.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(cfg => {
     if (!cfg || !cfg.hash || !cfg.salt) { unlock(); return; }                // no passcode set yet: open
     let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
     if (saved === cfg.hash) { unlock(); return; }
     const show = () => {
       const L = document.createElement('div'); L.id = 'wjLock';
-      L.innerHTML = `<img src="assets/app/icon-192.png" alt=""><h1>WUJU OS</h1><p>Private hub. Tap the box and type your passcode.</p>
+      L.innerHTML = `<img src="${B}assets/app/icon-192.png" alt=""><h1>WUJU OS</h1><p>Private hub. Tap the box and type your passcode.</p>
         <input type="password" inputmode="numeric" autocomplete="current-password" aria-label="Passcode" placeholder="Tap here to type"><button>UNLOCK</button><p class="no"></p>`;
       document.body.appendChild(L);
       const inp = L.querySelector('input'), no = L.querySelector('.no');

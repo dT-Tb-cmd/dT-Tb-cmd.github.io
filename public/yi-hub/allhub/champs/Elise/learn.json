@@ -1,0 +1,917 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "Elise",
+"name": "Elise",
+"title": "the Spider Queen",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.10-26.23",
+"games": 41,
+"tiers": {
+"Plat II": 14,
+"Master+": 21,
+"TJ/duo games": 4,
+"Bronze": 2
+},
+"yi_games": 514,
+"matchup_games": 7,
+"built": "2026-12-10",
+"icon": "../assets/champ/Elise.png"
+},
+"kit": {
+"patch": "16.24",
+"client_patch": "26.24",
+"name": "Elise",
+"title": "the Spider Queen",
+"spells": [
+{
+"slot": "Q",
+"name": "Neurotoxin / Venomous Bite",
+"cd": [
+6.0,
+6.0,
+6.0,
+6.0,
+6.0
+],
+"dd_cd": [
+6,
+6,
+6,
+6,
+6
+],
+"charges": null,
+"recharge": null,
+"cost": [
+85.0,
+90.0,
+95.0,
+100.0,
+105.0
+],
+"cost_type": "Mana",
+"range": [
+575.0,
+575.0,
+575.0,
+575.0,
+575.0
+],
+"text": "Human Form: Deals damage based upon how high the target's Health is.Spider Form: Lunges at an enemy and deals damage based upon how low their Health is.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+40.0,
+70.0,
+100.0,
+130.0,
+160.0
+]
+},
+{
+"name": "MonsterCapDamage",
+"ranks": [
+65.0,
+85.0,
+105.0,
+125.0,
+145.0
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.03,
+0.03,
+0.03,
+0.03,
+0.03
+]
+},
+{
+"name": "TargetHPDamage",
+"ranks": [
+4.0,
+4.0,
+4.0,
+4.0,
+4.0
+]
+},
+{
+"name": "SpiderBaseDamage",
+"ranks": [
+50.0,
+80.0,
+110.0,
+140.0,
+170.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (elise.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "W",
+"name": "Volatile Spiderling / Skittering Frenzy",
+"cd": [
+12.0,
+12.0,
+12.0,
+12.0,
+12.0
+],
+"dd_cd": [
+12,
+12,
+12,
+12,
+12
+],
+"charges": null,
+"recharge": null,
+"cost": [
+70.0,
+80.0,
+90.0,
+100.0,
+110.0
+],
+"cost_type": "Mana",
+"range": [
+950.0,
+950.0,
+950.0,
+950.0,
+950.0
+],
+"text": "Human Form: Releases a venom-gorged Spiderling that explodes when it nears a target.Spider Form: Elise and her Spiderlings gain Attack Speed.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+60.0,
+100.0,
+140.0,
+180.0,
+220.0
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.75,
+0.75,
+0.75,
+0.75,
+0.75
+]
+},
+{
+"name": "TimeToExplode",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+},
+{
+"name": "ExplosionSize",
+"ranks": [
+275.0,
+275.0,
+275.0,
+275.0,
+275.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (elise.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "E",
+"name": "Cocoon / Rappel",
+"cd": [
+12.0,
+11.5,
+11.0,
+10.5,
+10.0
+],
+"dd_cd": [
+12,
+11.5,
+11,
+10.5,
+10
+],
+"charges": null,
+"recharge": null,
+"cost": [
+50.0,
+50.0,
+50.0,
+50.0,
+50.0
+],
+"cost_type": "Mana",
+"range": [
+1100.0,
+1100.0,
+1100.0,
+1100.0,
+1100.0
+],
+"text": "Human Form: Stuns the first enemy unit hit and reveals them if they are not stealthed.Spider Form: Elise and her Spiderlings ascend into the air and then descend upon target enemy. After descending on an enemy target, Elise's bonus damage and healing from Spider Queen is increased.",
+"values": [
+{
+"name": "BaseStunDuration",
+"ranks": [
+1.6,
+1.8,
+2.0,
+2.2,
+2.4
+]
+},
+{
+"name": "VisionRadius",
+"ranks": [
+250.0,
+250.0,
+250.0,
+250.0,
+250.0
+]
+},
+{
+"name": "RappelCooldown",
+"ranks": [
+22.0,
+21.0,
+20.0,
+19.0,
+18.0
+]
+},
+{
+"name": "RappelDamageAmp",
+"ranks": [
+40.0,
+55.0,
+70.0,
+85.0,
+100.0
+]
+}
+],
+"stops": true,
+"stop_types": [
+"stun"
+],
+"stop_vals": [
+{
+"name": "BaseStunDuration",
+"ranks": [
+1.6,
+1.8,
+2.0,
+2.2,
+2.4
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"stop_basis": "text+files",
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (elise.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "R",
+"name": "Spider Form",
+"cd": [
+3.0,
+3.0,
+3.0,
+3.0
+],
+"dd_cd": [
+3,
+3,
+3,
+3
+],
+"charges": null,
+"recharge": null,
+"cost": null,
+"cost_type": "Mana",
+"range": [
+20.0,
+20.0,
+20.0,
+20.0
+],
+"text": "Transforms into a menacing spider, reducing her attack range in exchange for Move Speed, new abilities, and a Spiderling swarm that will attack her foes.",
+"values": [
+{
+"name": "PassiveBonusDamage",
+"ranks": [
+14.0,
+24.0,
+34.0,
+44.0
+]
+},
+{
+"name": "PassiveHealing",
+"ranks": [
+6.0,
+8.0,
+10.0,
+12.0
+]
+},
+{
+"name": "PassiveMSOnHit",
+"ranks": [
+0.1,
+0.1,
+0.1,
+0.1
+]
+},
+{
+"name": "BaseSpiderlingsStored",
+"ranks": [
+2.0,
+3.0,
+4.0,
+5.0
+]
+},
+{
+"name": "SpiderlingBaseDamage",
+"ranks": [
+10.0,
+20.0,
+30.0,
+40.0
+]
+},
+{
+"name": "SpiderlingAPRatio",
+"ranks": [
+0.15,
+0.15,
+0.15,
+0.15
+]
+},
+{
+"name": "SpiderlingBonusResist",
+"ranks": [
+0.0,
+20.0,
+40.0,
+60.0
+]
+},
+{
+"name": "SpiderlingArmor",
+"ranks": [
+30.0,
+50.0,
+70.0,
+90.0
+]
+},
+{
+"name": "SpiderlingsStoredCap",
+"ranks": [
+20.0,
+20.0,
+20.0,
+20.0
+]
+},
+{
+"name": "SpiderlingMagicResist",
+"ranks": [
+50.0,
+70.0,
+90.0,
+110.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (elise.bin) + Data Dragon 16.24.1"
+},
+{
+"slot": "Q2",
+"form2": true,
+"charges": null,
+"recharge": null,
+"name": "Venomous Bite",
+"cd": [
+6.0,
+6.0,
+6.0,
+6.0,
+6.0
+],
+"dd_cd": null,
+"cd_note": "Cooldown read from the game-file object EliseSpiderQ. Data Dragon has no second-form numbers, so it is not cross-checked.",
+"cost": null,
+"cost_type": null,
+"range": [
+475.0,
+475.0,
+475.0,
+475.0,
+475.0
+],
+"text": "Human Form: Deals damage based upon how high the target's Health is.Spider Form: Lunges at an enemy and deals damage based upon how low their Health is.",
+"values": [
+{
+"name": "BaseDamage",
+"ranks": [
+50.0,
+80.0,
+110.0,
+140.0,
+170.0
+]
+},
+{
+"name": "MonsterCapDamage",
+"ranks": [
+65.0,
+85.0,
+105.0,
+125.0,
+145.0
+]
+},
+{
+"name": "APRatio",
+"ranks": [
+0.03,
+0.03,
+0.03,
+0.03,
+0.03
+]
+},
+{
+"name": "TargetMissingHPDamage",
+"ranks": [
+8.0,
+8.0,
+8.0,
+8.0,
+8.0
+]
+},
+{
+"name": "DashSpeed",
+"ranks": [
+1150.0,
+1150.0,
+1150.0,
+1150.0,
+1150.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (elise.bin, EliseSpiderQ); text: Data Dragon 16.24.1 (covers both forms)"
+},
+{
+"slot": "W2",
+"form2": true,
+"charges": null,
+"recharge": null,
+"name": "Skittering Frenzy",
+"cd": [
+6.0,
+6.0,
+6.0,
+6.0,
+6.0
+],
+"dd_cd": null,
+"cd_note": "Cooldown read from the game-file object EliseSpiderW. Data Dragon has no second-form numbers, so it is not cross-checked.",
+"cost": null,
+"cost_type": null,
+"range": [
+700.0,
+700.0,
+700.0,
+700.0,
+700.0
+],
+"text": "Human Form: Releases a venom-gorged Spiderling that explodes when it nears a target.Spider Form: Elise and her Spiderlings gain Attack Speed.",
+"values": [
+{
+"name": "PassiveAttackSpeed",
+"ranks": [
+0.05,
+0.1,
+0.15,
+0.2,
+0.25
+]
+},
+{
+"name": "ActiveAttackSpeed",
+"ranks": [
+0.7,
+0.85,
+1.0,
+1.15,
+1.3
+]
+},
+{
+"name": "BuffDuration",
+"ranks": [
+3.0,
+3.0,
+3.0,
+3.0,
+3.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (elise.bin, EliseSpiderW); text: Data Dragon 16.24.1 (covers both forms)"
+},
+{
+"slot": "E2",
+"form2": true,
+"charges": null,
+"recharge": null,
+"name": "Rappel",
+"cd": [
+22.0,
+21.0,
+20.0,
+19.0,
+18.0
+],
+"dd_cd": null,
+"cd_note": "Cooldown read from the game-file object EliseSpiderE. Data Dragon has no second-form numbers, so it is not cross-checked.",
+"cost": null,
+"cost_type": null,
+"range": [
+900.0,
+900.0,
+900.0,
+900.0,
+900.0
+],
+"text": "Human Form: Stuns the first enemy unit hit and reveals them if they are not stealthed.Spider Form: Elise and her Spiderlings ascend into the air and then descend upon target enemy. After descending on an enemy target, Elise's bonus damage and healing from Spider Queen is increased.",
+"values": [
+{
+"name": "PBonusIncrease",
+"ranks": [
+0.4,
+0.55,
+0.7,
+0.85,
+1.0
+]
+},
+{
+"name": "BuffDuration",
+"ranks": [
+5.0,
+5.0,
+5.0,
+5.0,
+5.0
+]
+}
+],
+"stops": false,
+"stop_types": [],
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"stop_basis": null,
+"slow_basis": null,
+"src": "Riot game files 16.24.8469498 (elise.bin, EliseSpiderE); text: Data Dragon 16.24.1 (covers both forms)"
+}
+],
+"passive": {
+"name": "Spider Queen",
+"text": "Human Form: When Elise's abilities hit an enemy, she gains a dormant Spiderling.Spider Form: Basic attacks deal bonus magic damage and restore health to Elise.",
+"src": "Data Dragon 16.24.1"
+},
+"stats": {
+"hp": 620,
+"hpperlevel": 109,
+"armor": 30,
+"armorperlevel": 4.5,
+"attackdamage": 55,
+"attackdamageperlevel": 0,
+"attackspeed": 0.625,
+"movespeed": 330,
+"attackrange": 550
+},
+"stats_src": "Data Dragon 16.24.1"
+},
+"first_item": [
+{
+"id": 3100,
+"name": "Lich Bane",
+"k": 26,
+"of": 41,
+"win": 50,
+"few": false
+},
+{
+"id": 4646,
+"name": "Stormsurge",
+"k": 13,
+"of": 41,
+"win": 62,
+"few": true
+}
+],
+"core3": [],
+"keystone": [
+{
+"id": 8230,
+"name": "Stormraider's Surge",
+"k": 20,
+"of": 41,
+"win": 50,
+"few": false
+},
+{
+"id": 8128,
+"name": "Dark Harvest",
+"k": 16,
+"of": 41,
+"win": 62,
+"few": false
+}
+],
+"trees": [
+{
+"id": [
+8200,
+8000
+],
+"name": "Sorcery + Precision",
+"k": 20,
+"of": 41,
+"win": 50,
+"few": false
+},
+{
+"id": [
+8100,
+8000
+],
+"name": "Domination + Precision",
+"k": 16,
+"of": 41,
+"win": 56,
+"few": false
+}
+],
+"summs": [
+{
+"id": [
+4,
+11
+],
+"name": "Flash + Smite",
+"k": 40,
+"of": 41,
+"win": 52,
+"few": false
+}
+],
+"skills": [
+{
+"id": "Q>W",
+"name": "Q>W",
+"k": 34,
+"of": 34,
+"win": 62,
+"few": false
+}
+],
+"build_src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"clear": {
+"first_clear": [
+{
+"route": [
+"red",
+"wolves"
+],
+"name": "red > wolves",
+"k": 4,
+"of": 36,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"raptors"
+],
+"name": "blue > raptors",
+"k": 4,
+"of": 36,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 3,
+"of": 36,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"start": [
+{
+"side": "R",
+"k": 21,
+"of": 39,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 16,
+"of": 39,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false
+}
+],
+"back": {
+"v": 3.75,
+"n": 41,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"first_obj": [
+{
+"obj": "dragon",
+"k": 23,
+"of": 41
+},
+{
+"obj": "void grubs",
+"k": 14,
+"of": 41
+}
+],
+"first_obj_t": 8.18,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+},
+"spikes": {
+"by_length": [
+{
+"label": "under 25",
+"v": 38,
+"n": 13,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "25-30",
+"v": 50,
+"n": 16,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "35+",
+"v": 62,
+"n": 8,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": true,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "ahead 500+",
+"v": 78,
+"n": 9,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
+"label": "within 500",
+"v": 50,
+"n": 14,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
+"label": "behind 500+",
+"v": 44,
+"n": 18,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"few": false,
+"unit": "%"
+}
+],
+"by_item1": [
+{
+"label": "first item before 11.8 min",
+"v": 48,
+"n": 21,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+{
+"label": "first item after 11.8 min",
+"v": 60,
+"n": 20,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+}
+],
+"l6": {
+"v": 7.13,
+"n": 41,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"item1": {
+"v": 11.79,
+"n": 41,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"item1_name": "Lich Bane",
+"overall": {
+"v": 54,
+"n": 41,
+"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+}
+}
+}

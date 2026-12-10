@@ -1,0 +1,186 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Brand",
+"gaps": [
+{
+"what": "Yi win rate vs Brand",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Brand",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Brand",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Brand",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "start side",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "first clear route",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "Yi's build and runes vs Brand",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Liandry's Torment",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "first item: Blackfire Torch",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "first item: Rylai's Crystal Scepter",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "first item: Morellonomicon",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Rylai's Crystal Scepter > Blackfire Torch",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Shadowflame > Liandry's Torment",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "first 3 items: Morellonomicon > Rylai's Crystal Scepter > Zhonya's Hourglass",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "keystone: Deathfire Touch",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Sorcery + Inspiration",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "Brand win rate, games under 25 min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "Brand win rate, games 25-30 min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "Brand win rate, games 30-35 min",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "Brand win rate, games 35+ min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "Brand win rate when ahead 500+ at 15",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Brand win rate when within 500 at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Brand win rate when behind 500+ at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Brand win rate, first item before 10.0 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+},
+{
+"what": "Brand win rate, first item after 10.0 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+}
+]
+}

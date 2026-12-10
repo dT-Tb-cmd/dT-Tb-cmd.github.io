@@ -1,0 +1,144 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Nunu",
+"gaps": [
+{
+"what": "Yi win rate vs Nunu & Willump",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nunu & Willump jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Nunu & Willump",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nunu & Willump jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Nunu & Willump",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nunu & Willump jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Nunu & Willump",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nunu & Willump jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Nunu & Willump",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nunu & Willump jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Hextech Rocketbelt",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Sunfire Aegis",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Dead Man's Plate > Spirit Visage",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Dead Man's Plate > Kaenic Rookern",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Kaenic Rookern > Dead Man's Plate",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Stormsurge > Dead Man's Plate > Shadowflame",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Liandry's Torment > Zhonya's Hourglass",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Aftershock",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Inspiration + Sorcery",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Resolve + Sorcery",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+},
+{
+"what": "Nunu & Willump win rate, games 30-35 min",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+}
+]
+}

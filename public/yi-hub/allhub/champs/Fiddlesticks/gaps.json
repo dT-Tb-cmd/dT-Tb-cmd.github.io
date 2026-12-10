@@ -1,0 +1,132 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Fiddlesticks",
+"gaps": [
+{
+"what": "Yi's keystone vs Fiddlesticks: Hail of Blades",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Fiddlesticks: Lethal Tempo",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Liandry's Torment",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Shadowflame",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "first item: Bloodletter's Curse",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Shadowflame > Zhonya's Hourglass",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Malignance > Zhonya's Hourglass > Liandry's Torment",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Zhonya's Hourglass > Hextech Rocketbelt",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Shadowflame > Rabadon's Deathcap > Void Staff",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Zhonya's Hourglass > Malignance",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Stormraider's Surge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "keystone: Arcane Comet",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Inspiration + Domination",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "rune trees: Inspiration + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "Fiddlesticks win rate, games under 25 min",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+},
+{
+"what": "Fiddlesticks win rate, games 30-35 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+}
+]
+}

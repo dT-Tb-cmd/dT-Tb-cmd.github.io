@@ -1,0 +1,156 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Zyra",
+"gaps": [
+{
+"what": "Yi win rate vs Zyra",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Zyra",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Zyra",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Zyra",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Zyra",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Blackfire Torch",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Shadowflame > Rylai's Crystal Scepter",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Shadowflame > Zhonya's Hourglass",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Shadowflame > Void Staff",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Liandry's Torment > Shadowflame",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Bloodletter's Curse > Shadowflame",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "keystone: Deathfire Touch",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "keystone: Unsealed Spellbook",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "rune trees: Inspiration + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "rune trees: Sorcery + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "Zyra win rate, games under 25 min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "Zyra win rate, games 25-30 min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "Zyra win rate, games 30-35 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "Zyra win rate, games 35+ min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+},
+{
+"what": "Zyra win rate when ahead 500+ at 15",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Zyra win rate when within 500 at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23 (gold vs the enemy jungler at 15:00)"
+}
+]
+}

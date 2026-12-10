@@ -1,0 +1,162 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "XinZhao",
+"gaps": [
+{
+"what": "Yi win rate vs Xin Zhao",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Xin Zhao jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Xin Zhao",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Xin Zhao jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Xin Zhao",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Xin Zhao jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Xin Zhao",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Xin Zhao jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Xin Zhao",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Xin Zhao jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Sundered Sky",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Statikk Shiv",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Kraken Slayer",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Nashor's Tooth",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Titanic Hydra > Black Cleaver > Guardian Angel",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Titanic Hydra > Black Cleaver > Death's Dance",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Kraken Slayer > Titanic Hydra > Sundered Sky",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Sundered Sky > Black Cleaver > Guardian Angel",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Kraken Slayer > Dusk and Dawn > Death's Dance",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Hail of Blades",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Press the Attack",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: E>Q",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "Xin Zhao win rate, games under 25 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "Xin Zhao win rate, games 30-35 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "Xin Zhao win rate, games 35+ min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+},
+{
+"what": "Xin Zhao win rate when ahead 500+ at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Xin Zhao win rate when within 500 at 15",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+}
+]
+}

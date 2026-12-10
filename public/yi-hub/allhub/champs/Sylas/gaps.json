@@ -1,0 +1,132 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Sylas",
+"gaps": [
+{
+"what": "Yi win rate vs Sylas",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Sylas",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Sylas",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Sylas",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Sylas",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Lich Bane",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Dusk and Dawn",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Shadowflame > Zhonya's Hourglass",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Lich Bane > Hextech Rocketbelt > Shadowflame",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Zhonya's Hourglass > Shadowflame",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Zhonya's Hourglass > Rabadon's Deathcap",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Press the Attack",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Resolve",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "Sylas win rate, games 25-30 min",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+},
+{
+"what": "Sylas win rate, games 35+ min",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+}
+]
+}

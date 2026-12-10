@@ -1,0 +1,108 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Nidalee",
+"gaps": [
+{
+"what": "Yi win rate vs Nidalee",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nidalee jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Nidalee",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nidalee jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Nidalee",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nidalee jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Nidalee",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nidalee jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi's build and runes vs Nidalee",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Nidalee jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Hextech Rocketbelt",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Stormsurge",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "first item: Liandry's Torment",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Lich Bane > Liandry's Torment > Zhonya's Hourglass",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Lich Bane > Zhonya's Hourglass",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Lich Bane > Stormsurge > Zhonya's Hourglass",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Lich Bane > Shadowflame",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Press the Attack",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "rune trees: Precision + Inspiration",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+},
+{
+"what": "Nidalee win rate, games 35+ min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+}
+]
+}

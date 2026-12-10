@@ -1,0 +1,204 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Quinn",
+"gaps": [
+{
+"what": "Yi win rate vs Quinn",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Quinn jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi gold difference at 6:00 vs Quinn",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Quinn jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Quinn",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Quinn jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Quinn",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Quinn jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"what": "first clear route",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "Yi's build and runes vs Quinn",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Quinn jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Profane Hydra",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "first item: Hubris",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "first item: Stormrazor",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "first item: Kraken Slayer",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Hubris > The Collector > Lord Dominik's Regards",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Profane Hydra > Hubris > Voltaic Cyclosword",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Hubris > Maw of Malmortius > The Collector",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Profane Hydra > Serpent's Fang > Lord Dominik's Regards",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "first 3 items: Profane Hydra > The Collector > Lord Dominik's Regards",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "keystone: Electrocute",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "rune trees: Inspiration + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "skill max order: Q>E",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "Quinn win rate, games under 25 min",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "Quinn win rate, games 25-30 min",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "Quinn win rate, games 30-35 min",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "Quinn win rate, games 35+ min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "Quinn win rate when ahead 500+ at 15",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Quinn win rate when within 500 at 15",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Quinn win rate when behind 500+ at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Quinn win rate, first item before 11.1 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+},
+{
+"what": "Quinn win rate, first item after 11.1 min",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+}
+]
+}

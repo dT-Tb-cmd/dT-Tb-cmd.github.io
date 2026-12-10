@@ -1,0 +1,500 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"meta": {
+"key": "JarvanIV",
+"name": "Jarvan IV",
+"title": "the Exemplar of Demacia",
+"kit_patch": "26.24",
+"riot_patch": "16.24",
+"data_patches": "26.16-26.23",
+"games": 67,
+"tiers": {
+"Plat II": 34,
+"Master+": 21,
+"TJ/duo games": 7,
+"Bronze": 5
+},
+"yi_games": 514,
+"matchup_games": 16,
+"built": "2026-12-10",
+"icon": "../assets/champ/JarvanIV.png"
+},
+"yi_vs": {
+"win": {
+"v": 69,
+"n": 16,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23",
+"few": false,
+"unit": "%"
+},
+"gd6": {
+"v": 32,
+"n": 16,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": false,
+"unit": "g"
+},
+"gd10": {
+"v": 23,
+"n": 16,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": false,
+"unit": "g"
+},
+"gd15": {
+"v": 479,
+"n": 16,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23 (median, Yi minus him)",
+"few": false,
+"unit": "g"
+}
+},
+"kit_vs_yi": {
+"rows": [
+{
+"slot": "Q",
+"name": "Dragon Strike",
+"cd": [
+10.0,
+9.0,
+8.0,
+7.0,
+6.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up / knock-back",
+"pull"
+],
+"stop_basis": "text",
+"slow_basis": null,
+"stop_vals": [],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (jarvaniv.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+},
+{
+"slot": "W",
+"name": "Golden Aegis",
+"cd": [
+9.0,
+9.0,
+9.0,
+9.0,
+9.0
+],
+"charges": null,
+"recharge": null,
+"stops": false,
+"stop_types": [],
+"stop_basis": null,
+"slow_basis": "text+files",
+"stop_vals": [],
+"slows": true,
+"slow_vals": [
+{
+"name": "BaseSlowAmount",
+"ranks": [
+0.15,
+0.2,
+0.25,
+0.3,
+0.35
+]
+}
+],
+"src": "Riot game files 16.24.8469498 (jarvaniv.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Highlander (R) says it makes Yi immune to slows - not checked against this ability",
+"tested": false
+}
+]
+},
+{
+"slot": "E",
+"name": "Demacian Standard",
+"cd": [
+12.0,
+11.5,
+11.0,
+10.5,
+10.0
+],
+"charges": null,
+"recharge": null,
+"stops": true,
+"stop_types": [
+"knock-up / knock-back"
+],
+"stop_basis": "files",
+"slow_basis": null,
+"stop_vals": [
+{
+"name": "EKnockUpAoE",
+"ranks": [
+180.0,
+180.0,
+180.0,
+180.0,
+180.0
+]
+}
+],
+"slows": false,
+"slow_vals": [],
+"src": "Riot game files 16.24.8469498 (jarvaniv.bin) + Data Dragon 16.24.1",
+"notes": [
+{
+"t": "Alpha Strike (Q) makes Yi untargetable - whether it dodges this is not checked",
+"tested": false
+}
+]
+}
+],
+"patch": "16.24"
+},
+"where": {
+"start": [
+{
+"side": "R",
+"k": 41,
+"of": 65,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"side": "B",
+"k": 20,
+"of": 65,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"side": "X",
+"k": 4,
+"of": 65,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+}
+],
+"first_clear": [
+{
+"route": [
+"red",
+"wolves"
+],
+"name": "red > wolves",
+"k": 5,
+"of": 54,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"raptors"
+],
+"name": "blue > raptors",
+"k": 4,
+"of": 54,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+},
+{
+"route": [
+"red",
+"raptors",
+"blue"
+],
+"name": "red > raptors > blue",
+"k": 4,
+"of": 54,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false
+}
+],
+"first_gank": {
+"lanes": [
+{
+"lane": "M",
+"k": 7,
+"of": 67,
+"few": false
+},
+{
+"lane": "B",
+"k": 6,
+"of": 67,
+"few": false
+},
+{
+"lane": "R",
+"k": 5,
+"of": 67,
+"few": false
+}
+],
+"min": 5.0,
+"n": 18,
+"games": 67,
+"few": false,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+},
+"invade_lvl1": {
+"v": 24,
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+},
+"scuttle": {
+"v": 39,
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "%"
+},
+"timeline": {
+"rows": [
+{
+"min": 2,
+"zone": "own-R",
+"n": 28,
+"of": 67,
+"alt": [
+"own-B",
+17
+]
+},
+{
+"min": 3,
+"zone": "own-B",
+"n": 22,
+"of": 67,
+"alt": [
+"river-B",
+17
+]
+},
+{
+"min": 4,
+"zone": "own-R",
+"n": 23,
+"of": 67,
+"alt": [
+"own-B",
+16
+]
+},
+{
+"min": 5,
+"zone": "own-R",
+"n": 26,
+"of": 67,
+"alt": [
+"own-B",
+25
+]
+},
+{
+"min": 6,
+"zone": "own-R",
+"n": 14,
+"of": 67,
+"alt": [
+"own-B",
+13
+]
+},
+{
+"min": 7,
+"zone": "own-R",
+"n": 18,
+"of": 67,
+"alt": [
+"river-R",
+13
+]
+},
+{
+"min": 8,
+"zone": "own-R",
+"n": 25,
+"of": 67,
+"alt": [
+"own-B",
+16
+]
+},
+{
+"min": 9,
+"zone": "own-B",
+"n": 20,
+"of": 67,
+"alt": [
+"own-R",
+9
+]
+},
+{
+"min": 10,
+"zone": "own-B",
+"n": 16,
+"of": 67,
+"alt": [
+"own-R",
+15
+]
+}
+],
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23 (where he is each minute)"
+},
+"playbook": "../pages/playbooks/index.html#JarvanIV",
+"note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
+},
+"windows": {
+"his_l6": {
+"v": 6.96,
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_l6": {
+"v": 6.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1": {
+"v": 10.16,
+"n": 67,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23",
+"few": false,
+"unit": "min"
+},
+"yi_item1": {
+"v": 9.82,
+"n": 514,
+"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"few": false,
+"unit": "min"
+},
+"his_item1_name": "Profane Hydra",
+"windows": [
+{
+"what": "level 6",
+"yi": 6.82,
+"him": 6.96,
+"first": "even"
+},
+{
+"what": "first item",
+"yi": 9.82,
+"him": 10.16,
+"first": "Yi"
+}
+],
+"phases": [
+{
+"t0": 0,
+"t1": 6,
+"v": 32,
+"n": 16,
+"few": false,
+"who": "even",
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 6,
+"t1": 10,
+"v": 23,
+"n": 16,
+"few": false,
+"who": "even",
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23 (median, Yi minus him)"
+},
+{
+"t0": 10,
+"t1": 15,
+"v": 479,
+"n": 16,
+"few": false,
+"who": "Yi",
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23 (median, Yi minus him)"
+}
+]
+},
+"yi_build": {
+"first_item": [
+{
+"item": 6672,
+"name": "Kraken Slayer",
+"k": 16,
+"of": 16,
+"win": 69,
+"all_share": 79,
+"few": false
+}
+],
+"keystone": [
+{
+"perk": 9923,
+"name": "Hail of Blades",
+"icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png",
+"k": 12,
+"of": 16,
+"win": 75,
+"all_share": 67,
+"few": true
+}
+],
+"n": 16,
+"few": false,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+"how_yi_wins": [
+{
+"t": "His weak spot: he wins 20% of games that last 35+ min (his best: 47%).",
+"n": 10,
+"few": true,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+},
+{
+"t": "Invade call: he starts on his red-buff side in 63% of games, so the camps on his blue-buff side are the ones to take.",
+"n": 65,
+"few": false,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+},
+{
+"t": "Yi finishes his first item first (9.8 vs his 10.2 min): fight in that gap.",
+"n": 67,
+"few": false,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 46% of games (median 8.3 min). Be on the other one, or there first.",
+"n": 67,
+"few": false,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+},
+{
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 15%.",
+"n": 26,
+"few": false,
+"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)"
+}
+],
+"gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."
+}

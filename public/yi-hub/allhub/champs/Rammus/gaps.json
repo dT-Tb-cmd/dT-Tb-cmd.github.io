@@ -1,0 +1,120 @@
+{
+"_file": "Project: JungleLab / All-Jungler Hub. Made by: Shadow. Built by build_champ.py. Last edited: 2026-12-10 by Shadow.",
+"key": "Rammus",
+"gaps": [
+{
+"what": "Yi's first item vs Rammus: Blade of The Ruined King",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23"
+},
+{
+"what": "Yi's keystone vs Rammus: Hail of Blades",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23"
+},
+{
+"what": "first item: Dead Man's Plate",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "first item: Jak'Sho, The Protean",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "first item: Protoplasm Harness",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Hollow Radiance > Jak'Sho, The Protean > Unending Despair",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Jak'Sho, The Protean > Kaenic Rookern > Force of Nature",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Hollow Radiance > Protoplasm Harness > Jak'Sho, The Protean",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Hollow Radiance > Jak'Sho, The Protean > Dead Man's Plate",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "first 3 items: Sunfire Aegis > Jak'Sho, The Protean > Protoplasm Harness",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "keystone: Press the Attack",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "rune trees: Resolve + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "skill max order: Q>W",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "skill max order: W>E",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "skill max order: W>Q",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+},
+{
+"what": "skill max order: E>W",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+}
+]
+}
