@@ -2,7 +2,7 @@
    Project:      digital me > Shadow LoL coach app > Yi Hub
    File:         yi-hub\pages\gr2.js
    Made by:      Shadow (Claude), for TJ
-   Last edited:  2026-12-08 by Shadow (new)
+   Last edited:  2026-12-10 by Shadow (normal-draft games: habit card shows did/missed, ladder stays ranked-only)
    What it does: Game Review v2. After the page draws a game, this adds the new
                  cards (champ select, good + bad moments told like a caster,
                  objectives + playbook check, habit stages, runes, backs, the
@@ -121,7 +121,8 @@
   function habitCard(g) {
     const P = R2.prog; if (!P || !g.habits) return '';
     const H = P.habits.filter(h => h.key in g.habits);
-    const idx = G.games.indexOf(g); // 0 = newest
+    const RG = G.games.filter(x => x.ranked !== false), idx = RG.indexOf(g); // 0 = newest ranked game; habits count ranked only
+    if (g.ranked === false) return `<div class="card full" id="cHab2"><h3>Habits · this game (normal draft)</h3><div class="g2hg">${H.map(h => { const did = g.habits[h.key]; return `<div class="g2h"><span class="tg ${did ? 'ok' : 'no'}">${did ? '✓ DID IT' : '✗ MISSED'}</span><b>${esc(h.label.replace(/like elite/i, 'like Master+ Yi mains'))}</b></div>`; }).join('')}</div><div class="n">Normal game: shown here, but habits only count your ranked games, so this one doesn't move the ladder.</div></div>`;
     return `<div class="card full" id="cHab2"><h3>Habits · this game</h3><div class="g2hg">${H.map(h => {
       const did = g.habits[h.key], tr = h.trend, end = tr.length - idx;           // trend is oldest -> newest
       if (end <= 0) return '';
@@ -249,6 +250,7 @@
     if (pool.cDmg) { pool.cDmg.querySelector('h3').textContent = 'Damage sources'; dmgIcons(pool.cDmg); }
     if (pool.cBuild) pool.cBuild.classList.add('full');
     const head = q('#gHead'); body.innerHTML = ''; body.appendChild(head);
+    if (g.ranked === false && head && !head.querySelector('.g2nd')) { const t = document.createElement('span'); t.className = 'g2nd'; t.textContent = 'NORMAL DRAFT · not counted in habits'; t.style.cssText = 'display:inline-block;margin:6px 0;padding:3px 9px;border-radius:6px;background:#2a1a45;color:#d8b8ff;font:800 11px var(--mono);letter-spacing:.08em'; head.prepend(t); }
     SECTIONS.forEach(([name, ids]) => {
       const cards = ids.map(id => pool[id]).filter(Boolean); if (!cards.length) return;
       const h = document.createElement('h2'); h.className = 'sec'; h.textContent = name; h.style.marginTop = '18px'; body.appendChild(h);

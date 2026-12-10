@@ -3,7 +3,9 @@
   Project:      digital me > Shadow LoL coach app > Yi Hub > Call sheet
   File:         yi-hub\pages\scout.html
   Made by:      Shadow (Claude), for TJ
-  Last edited:  2026-12-06 by Shadow
+  Last edited:  2026-12-09 by Shadow (+ "His timeline" card: where he is each
+                minute 2-10, how long he stays, where he goes next; tap a minute
+                to show it on the map; minute buttons 1-10)
   What it does: Wuju's call sheet for the enemy jungler in TJ's next game.
                 Map: where HE was at the chosen minute in his last games,
                 flipped to his side this game. Cards: timed calls, each with
@@ -83,6 +85,11 @@ footer{color:var(--faint);font-size:12px;margin-top:18px}
 .ps{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:#ffffff08;border-radius:10px;padding:8px 10px;margin:6px 0;cursor:pointer}.ps:hover{background:#ffffff12}
 .pn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0b0f14}.ph{font-size:11px;font-weight:800;letter-spacing:.06em;opacity:.75;margin-bottom:2px}.ph small{font-weight:500;letter-spacing:0}
 .ps b{font-size:14px}.ps .pw b,.ps div>b:not(:first-child){font-size:inherit}.pw{font-size:12px;opacity:.7;margin-top:2px}.ps ul{margin:2px 0 0 16px;padding:0;font-size:13px}
+.tlr{display:grid;grid-template-columns:52px 1fr 70px;gap:2px 8px;align-items:center;padding:6px 4px;border-top:1px solid var(--ln);cursor:pointer}
+.tlr small{grid-column:2/4;color:var(--dim)}.tlr.sel{background:var(--sf2)}
+.tm{font:700 20px var(--disp)}.tz.go{color:var(--go);font-weight:700}
+.tb{display:block;height:6px;background:var(--ln);border-radius:3px}.tb i{display:block;height:6px;background:var(--blue);border-radius:3px}
+.tls{padding:4px;color:var(--dim)}.tls b{color:var(--ink)}
 </style></head><body><div class="wrap" id="app"><div class="empty">Waiting for a scout… it fills in when your game loads.</div></div>
 <script>
 // ---- data: scout-live.js sets window.SCOUT; reload it every 5 s ----------
@@ -111,12 +118,13 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
    <div class="grid"><div>
      <div class="lay" id="lay">${LAYERS.map(([k,t,c])=>`<button data-l="${k}" class="${LON[k]?'on':''}" style="--c:${c}">${t}</button>`).join('')}</div>
      <div class="map"><img src="playbooks/map11.png" alt=""><svg viewBox="0 0 100 100" id="hm"></svg></div>
-     <div class="mins">${[1,2,3,4,5,6,8,10].map(m=>`<button data-m="${m}" class="${m===MIN?'on':''}">${m}:00</button>`).join('')}</div>
+     <div class="mins">${[1,2,3,4,5,6,7,8,9,10].map(m=>`<button data-m="${m}" class="${m===MIN?'on':''}">${m}:00</button>`).join('')}</div>
      <div class="legend" id="lgd"></div>
    </div><div>
      ${protoBox(D)}
      <div class="calls">${D.calls.length?D.calls.map(card).join(''):'<div class="empty">No strong habits found. Play your own plan.</div>'}</div>
      ${planBox(D)}
+     ${timeBox(D.timeline)}
      ${stealBox()}
      ${edgeBox(D.edge)}
      <div class="you">${(D.you||[]).map(y=>`<div class="yc"><div class="legend">YOU · ${esc(y.head)}</div><div class="big">${esc(y.you)} → <span>${esc(y.target)}</span></div><div class="legend">${esc(y.say)}</div></div>`).join('')}</div>
@@ -124,6 +132,7 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
    <footer>Wuju's rule: say the hour before it strikes. Voice for teammates who opted in, the ping for everyone. Read before the game, not during a fight.</footer>`;
   document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{SIDE=+b.dataset.s;render()});
   document.querySelectorAll('.mins button').forEach(b=>b.onclick=()=>{MIN=+b.dataset.m;render()});
+  document.querySelectorAll('.tlr').forEach(r=>r.onclick=()=>{MIN=+r.dataset.m;render()});
   document.querySelectorAll('#lay button').forEach(b=>b.onclick=()=>{LON[b.dataset.l]=!LON[b.dataset.l];try{localStorage.setItem('wj-layers',JSON.stringify(LON))}catch(e){};render()});
   document.querySelectorAll('.ps').forEach(r=>r.onclick=()=>{const a=r.dataset.act;if(a==='none')return;if(a==='edge'){const e=document.querySelector('.edge .wh')||document.querySelector('.edge');e&&e.scrollIntoView({behavior:'smooth',block:'center'});return}
     SEL=null;Object.keys(LON).forEach(k=>LON[k]=false);a.split(',').forEach(k=>LON[k]=true);try{localStorage.setItem('wj-layers',JSON.stringify(LON))}catch(e){};render();
@@ -133,6 +142,18 @@ function render(){const D=window.SCOUT,S=D.summary,K=D.champ?D.champ.replace(/[^
 
 // ---- matchup edge (Shadow, 2026-12-06, v2 visual): one tug-of-war bar per stat.
 // Bar pulls RIGHT + green = you win that stat, LEFT + red = he does. Glance, don't read.
+// ---- his timeline: where he is each minute and how long he stays ----
+const ZN=z=>({'own-B':'his '+LB().toLowerCase()+' jungle','own-R':'his '+LR().toLowerCase()+' jungle',
+  'enemy-B':'your jungle, '+LB().toLowerCase()+' side','enemy-R':'your jungle, '+LR().toLowerCase()+' side',
+  'river-B':LB().toLowerCase()+' river','river-R':LR().toLowerCase()+' river',
+  'lane-B':LB()+' lane','lane-R':LR()+' lane','lane-M':'MID lane','base':'base'}[z]||z);
+function timeBox(T){if(!T||!T.rows||!T.rows.length)return'';
+  const strong=r=>r.of>=8&&r.n/r.of>=.6;
+  const rows=T.rows.map(r=>`<div class="tlr${r.min===MIN?' sel':''}" data-m="${r.min}"><b class="tm">${r.min}:00</b><span class="tz${strong(r)?' go':''}">${esc(ZN(r.zone))}</span><i class="tb"><i style="width:${Math.round(100*r.n/r.of)}%"></i></i><small>${r.n} of ${r.of} games${r.alt?' · else '+esc(ZN(r.alt[0])):''}</small></div>`).join('');
+  const stay=T.stays.filter(s=>s.visits>=5).slice(0,4).map(s=>`<div class="tls"><b>${esc(ZN(s.zone))}</b>: stays 2+ min on ${s.long} of ${s.visits} visits${T.next[s.zone]?' · then '+esc(ZN(T.next[s.zone][0][0])):''}</div>`).join('');
+  return `<div class="edge"><div class="legend">🕒 HIS TIMELINE · where he is each minute</div>
+   <p class="bs">From ${T.n} of his games. Green = there in 6 of 10 games or more. Tap a minute to see it on the map.</p>${rows}
+   ${stay?`<div class="legend" style="margin-top:8px">HOW LONG HE STAYS</div>${stay}`:''}</div>`}
 function edgeBox(E){if(!E)return'';const H=E.him,A=E.avg,M=E.me,pm=v=>(v>0?'+':'')+Math.round(v),mm=v=>Math.floor(v)+':'+String(Math.round(v%1*60)).padStart(2,'0');
  const R=[['💰','Gold lead @15',H.gd15,M.gd15,A.gd15,false,1000,pm],['💀','Deaths before 10',H.d10,M.d10,A.d10,true,1,v=>(+v).toFixed(1)],
   ['⚡','Level 6',H.l6,M.l6,A.l6,true,1,mm],['🗡️','First item',H.item1,M.item1,A.item1,true,1.5,mm],['🔥','Damage / min',H.dpm,M.dpm,null,false,150,v=>Math.round(v)]]
