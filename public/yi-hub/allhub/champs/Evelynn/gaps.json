@@ -3,130 +3,160 @@
 "key": "Evelynn",
 "gaps": [
 {
-"what": "Yi win rate vs Evelynn",
-"n": 6,
+"what": "Yi win rate vs Evelynn (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Evelynn jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Evelynn",
-"n": 6,
+"what": "Yi gold difference at 6:00 vs Evelynn (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Evelynn jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Evelynn",
-"n": 6,
+"what": "Yi gold difference at 10:00 vs Evelynn (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Evelynn jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Evelynn",
-"n": 6,
+"what": "Yi gold difference at 15:00 vs Evelynn (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Evelynn jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Evelynn (Master and above)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Evelynn (Master and above)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Evelynn (Master and above)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Evelynn (Master and above)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Evelynn, combined number",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
 },
 {
 "what": "Yi's build and runes vs Evelynn",
-"n": 6,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Evelynn jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Evelynn jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Stormsurge",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
-},
-{
-"what": "first item: Dusk and Dawn",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Lich Bane > Rabadon's Deathcap > Void Staff",
 "n": 6,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Lich Bane > Rabadon's Deathcap > Shadowflame",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Lich Bane > Shadowflame > Rabadon's Deathcap",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Lich Bane > Rabadon's Deathcap > Zhonya's Hourglass",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first 3 items: Stormsurge > Shadowflame > Rabadon's Deathcap",
+"what": "first 3 items: Lich Bane > Shadowflame > Cryptbloom",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Dark Harvest",
-"n": 6,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Stormraider's Surge",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "rune trees: Domination + Precision",
-"n": 2,
+"what": "keystone: Conqueror",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
-},
-{
-"what": "rune trees: Domination + Inspiration",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Sorcery + Domination",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Precision + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "skill max order: Q>W",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Evelynn win rate, games under 25 min",
-"n": 5,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Evelynn win rate, games 35+ min",
 "n": 7,
 "need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23"
-},
-{
-"what": "Evelynn win rate when within 500 at 15",
-"n": 7,
-"need": 8,
-"src": "warehouse.db: 31 Evelynn jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 30 Evelynn jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

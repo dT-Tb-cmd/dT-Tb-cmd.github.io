@@ -6,16 +6,34 @@
 "title": "The Undead Juggernaut",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 18,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 26 of his games, 3 Yi games",
+"games": 26,
 "tiers": {
-"Plat II": 6,
-"Master+": 5,
-"TJ/duo games": 3,
+"Plat II": 21,
+"Master+": 5
+},
+"left_out": {
+"games with you or your partner in them": 3,
 "Bronze": 4
 },
-"yi_games": 514,
-"matchup_games": 4,
+"yi_games": 528,
+"matchup_games": 3,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 2,
+"Master+": 1
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 3 games (full needs 30), his own Plat II+ games 26 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Sion.png"
 },
@@ -597,15 +615,24 @@
 },
 "stats_src": "Data Dragon 16.24.1"
 },
-"first_item": [],
+"first_item": [
+{
+"id": 3068,
+"name": "Sunfire Aegis",
+"k": 11,
+"of": 26,
+"win": 55,
+"few": true
+}
+],
 "core3": [],
 "keystone": [
 {
 "id": 8437,
 "name": "Grasp of the Undying",
-"k": 14,
-"of": 18,
-"win": 43,
+"k": 23,
+"of": 26,
+"win": 52,
 "few": true
 }
 ],
@@ -616,9 +643,9 @@
 8300
 ],
 "name": "Resolve + Inspiration",
-"k": 13,
-"of": 18,
-"win": 46,
+"k": 22,
+"of": 26,
+"win": 50,
 "few": true
 }
 ],
@@ -629,23 +656,23 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 16,
-"of": 18,
-"win": 56,
-"few": false
+"k": 24,
+"of": 26,
+"win": 58,
+"few": true
 }
 ],
 "skills": [
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 13,
-"of": 14,
-"win": 38,
+"k": 22,
+"of": 23,
+"win": 55,
 "few": true
 }
 ],
-"build_src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
@@ -656,110 +683,127 @@
 ],
 "name": "blue > wolves > krugs",
 "k": 4,
-"of": 17,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
-"few": false
+"of": 26,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 },
 {
 "route": [
-"blue",
-"wolves"
+"red",
+"krugs"
 ],
-"name": "blue > wolves",
+"name": "red > krugs",
 "k": 3,
-"of": 17,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
-"few": false
+"of": 26,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 }
 ],
 "start": [
 {
 "side": "B",
-"k": 11,
-"of": 18,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
-"few": false
+"k": 13,
+"of": 26,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 },
 {
 "side": "R",
-"k": 6,
-"of": 18,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
-"few": false
+"k": 12,
+"of": 26,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 }
 ],
 "back": {
 "v": 3.79,
-"n": 18,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
-"few": false,
+"n": 26,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
-"obj": "dragon",
-"k": 11,
-"of": 18
+"obj": "void grubs",
+"k": 13,
+"of": 26
 },
 {
-"obj": "void grubs",
-"k": 5,
-"of": 18
+"obj": "dragon",
+"k": 10,
+"of": 26
 }
 ],
-"first_obj_t": 7.96,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23"
+"first_obj_t": 8.58,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
-"by_length": [],
+"by_length": [
+{
+"label": "30-35",
+"v": 44,
+"n": 9,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
+"unit": "%"
+}
+],
 "by_gold15": [
 {
 "label": "within 500",
-"v": 44,
-"n": 9,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 36,
+"n": 11,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
+"label": "behind 500+",
+"v": 50,
+"n": 8,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.4 min",
-"v": 56,
-"n": 9,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"label": "first item before 10.6 min",
+"v": 62,
+"n": 13,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.4 min",
-"v": 44,
-"n": 9,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
+"label": "first item after 10.6 min",
+"v": 46,
+"n": 13,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.67,
-"n": 18,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
-"few": false,
+"v": 6.71,
+"n": 26,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 10.39,
-"n": 18,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
-"few": false,
+"v": 10.56,
+"n": 26,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
-"item1_name": "Heartsteel",
+"item1_name": "Sunfire Aegis",
 "overall": {
-"v": 50,
-"n": 18,
-"src": "warehouse.db: 18 Sion jungle games, patches 26.10-26.23",
-"few": false,
+"v": 54,
+"n": 26,
+"src": "warehouse.db: 26 Sion jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 }

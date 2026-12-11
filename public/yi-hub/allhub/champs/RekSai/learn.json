@@ -6,14 +6,31 @@
 "title": "the Void Burrower",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.20-26.23",
-"games": 16,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 24 of his games, 11 Yi games",
+"games": 24,
 "tiers": {
-"Plat II": 4,
-"Master+": 12
+"Plat II": 6,
+"Master+": 18
 },
-"yi_games": 514,
-"matchup_games": 5,
+"left_out": {},
+"yi_games": 528,
+"matchup_games": 11,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 1,
+"Master+": 10
+},
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30), his own Plat II+ games 24 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/RekSai.png"
 },
@@ -925,9 +942,9 @@
 {
 "id": 3748,
 "name": "Titanic Hydra",
-"k": 9,
-"of": 16,
-"win": 22,
+"k": 15,
+"of": 24,
+"win": 40,
 "few": true
 }
 ],
@@ -936,9 +953,9 @@
 {
 "id": 9923,
 "name": "Hail of Blades",
-"k": 13,
-"of": 16,
-"win": 31,
+"k": 16,
+"of": 24,
+"win": 38,
 "few": true
 }
 ],
@@ -949,9 +966,9 @@
 8000
 ],
 "name": "Domination + Precision",
-"k": 10,
-"of": 16,
-"win": 30,
+"k": 12,
+"of": 24,
+"win": 33,
 "few": true
 }
 ],
@@ -962,104 +979,122 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 16,
-"of": 16,
-"win": 25,
-"few": false
+"k": 24,
+"of": 24,
+"win": 38,
+"few": true
 }
 ],
 "skills": [
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 12,
-"of": 14,
-"win": 17,
+"k": 16,
+"of": 21,
+"win": 25,
 "few": true
 }
 ],
-"build_src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"build_src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [],
 "start": [
 {
 "side": "R",
-"k": 11,
-"of": 16,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
-"few": false
+"k": 16,
+"of": 24,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 },
 {
 "side": "B",
-"k": 4,
-"of": 16,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
-"few": false
+"k": 7,
+"of": 24,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 }
 ],
 "back": {
 "v": 3.96,
-"n": 16,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
-"few": false,
+"n": 24,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 9,
-"of": 16
+"k": 12,
+"of": 24
 },
 {
 "obj": "void grubs",
-"k": 6,
-"of": 16
+"k": 9,
+"of": 24
 }
 ],
 "first_obj_t": 8.64,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
-"by_length": [],
-"by_gold15": [],
+"by_length": [
+{
+"label": "30-35",
+"v": 25,
+"n": 8,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
+"unit": "%"
+}
+],
+"by_gold15": [
+{
+"label": "behind 500+",
+"v": 27,
+"n": 11,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+}
+],
 "by_item1": [
 {
 "label": "first item before 10.8 min",
-"v": 25,
-"n": 8,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"v": 33,
+"n": 12,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "first item after 10.8 min",
-"v": 25,
-"n": 8,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
+"v": 42,
+"n": 12,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.94,
-"n": 16,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
-"few": false,
+"v": 6.98,
+"n": 24,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 10.79,
-"n": 16,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
-"few": false,
+"v": 10.82,
+"n": 24,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
 "item1_name": "Titanic Hydra",
 "overall": {
-"v": 25,
-"n": 16,
-"src": "warehouse.db: 16 Rek'Sai jungle games, patches 26.20-26.23",
-"few": false,
+"v": 38,
+"n": 24,
+"src": "warehouse.db: 24 Rek'Sai jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 }

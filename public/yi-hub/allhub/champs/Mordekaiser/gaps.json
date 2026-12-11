@@ -3,202 +3,244 @@
 "key": "Mordekaiser",
 "gaps": [
 {
-"what": "Yi win rate vs Mordekaiser",
+"what": "Yi win rate vs Mordekaiser (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Mordekaiser",
+"what": "Yi gold difference at 6:00 vs Mordekaiser (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Mordekaiser",
+"what": "Yi gold difference at 10:00 vs Mordekaiser (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Mordekaiser",
+"what": "Yi gold difference at 15:00 vs Mordekaiser (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Mordekaiser (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Mordekaiser (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Mordekaiser (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Mordekaiser (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Mordekaiser, combined number",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23 (each rank group needs 8+)"
 },
 {
 "what": "start side",
-"n": 7,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first clear route",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "first gank lane",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "invades in the first 5 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "at scuttle at 3-4 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "Mordekaiser level 6 (median min)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "Mordekaiser first item (median min)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Yi's build and runes vs Mordekaiser",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Mordekaiser jungle at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first item: Rylai's Crystal Scepter",
-"n": 4,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first item: Dusk and Dawn",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first item: Liandry's Torment",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
-},
-{
-"what": "first item: Hextech Gunblade",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first 3 items: Rylai's Crystal Scepter > Dusk and Dawn > Riftmaker",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first 3 items: Rylai's Crystal Scepter > Riftmaker > Zhonya's Hourglass",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
-},
-{
-"what": "first 3 items: Dusk and Dawn > Rylai's Crystal Scepter > Riftmaker",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
-},
-{
-"what": "first 3 items: Hextech Gunblade > Experimental Hexplate > Bloodletter's Curse",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "keystone: Conqueror",
-"n": 7,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
-},
-{
-"what": "keystone: Stormraider's Surge",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "rune trees: Precision + Resolve",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
-},
-{
-"what": "rune trees: Precision + Inspiration",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "rune trees: Precision + Sorcery",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
-"what": "rune trees: Sorcery + Inspiration",
+"what": "rune trees: Precision + Inspiration",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "summoner spells: Flash + Smite",
-"n": 5,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "summoner spells: Ghost + Smite",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "skill max order: Q>E",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "first back (median min)",
 "n": 6,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Mordekaiser win rate, games under 25 min",
-"n": 2,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Mordekaiser win rate, games 25-30 min",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Mordekaiser win rate, games 30-35 min",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Mordekaiser win rate, games 35+ min",
-"n": 1,
+"n": 0,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Mordekaiser win rate when ahead 500+ at 15",
-"n": 1,
+"n": 0,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Mordekaiser win rate when within 500 at 15",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Mordekaiser win rate when behind 500+ at 15",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)"
 },
 {
-"what": "Mordekaiser win rate, first item before 11.4 min",
-"n": 4,
+"what": "Mordekaiser win rate, first item before 11.3 min",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 },
 {
-"what": "Mordekaiser win rate, first item after 11.4 min",
-"n": 4,
+"what": "Mordekaiser win rate, first item after 11.3 min",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Mordekaiser jungle games, patches 26.11-26.22"
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "Mordekaiser win rate",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Mordekaiser jungle games at Plat II+, patch 26.21-26.23"
 }
 ]
 }

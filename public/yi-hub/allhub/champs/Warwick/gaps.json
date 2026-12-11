@@ -3,136 +3,160 @@
 "key": "Warwick",
 "gaps": [
 {
-"what": "Yi's first item vs Warwick: Kraken Slayer",
-"n": 7,
+"what": "Yi win rate vs Warwick (Plat II to Diamond)",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond"
 },
 {
-"what": "Yi's first item vs Warwick: Blade of The Ruined King",
-"n": 3,
+"what": "Yi gold difference at 6:00 vs Warwick (Plat II to Diamond)",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi's first item vs Warwick: Hubris",
-"n": 1,
+"what": "Yi gold difference at 10:00 vs Warwick (Plat II to Diamond)",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi's keystone vs Warwick: Hail of Blades",
-"n": 6,
+"what": "Yi gold difference at 15:00 vs Warwick (Plat II to Diamond)",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi's keystone vs Warwick: Lethal Tempo",
-"n": 4,
+"what": "Yi win rate vs Warwick (Master and above)",
+"n": 0,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24, Master and above"
 },
 {
-"what": "Yi's keystone vs Warwick: Conqueror",
-"n": 1,
+"what": "Yi gold difference at 6:00 vs Warwick (Master and above)",
+"n": 0,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Warwick jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Warwick (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Warwick (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Warwick, combined number",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24 (each rank group needs 8+)"
+},
+{
+"what": "Yi's build and runes vs Warwick",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Warwick jungle at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first item: Titanic Hydra",
-"n": 4,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "first item: Kraken Slayer",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first item: Profane Hydra",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
-},
-{
-"what": "first 3 items: Stridebreaker > Blade of The Ruined King > Death's Dance",
-"n": 5,
-"need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
-},
-{
-"what": "first 3 items: Blade of The Ruined King > Stridebreaker > Spirit Visage",
-"n": 5,
-"need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first 3 items: Stridebreaker > Blade of The Ruined King > Spirit Visage",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "first 3 items: Blade of The Ruined King > Spirit Visage > Jak'Sho, The Protean",
-"n": 3,
+"what": "first 3 items: Blade of The Ruined King > Stridebreaker > Spirit Visage",
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "first 3 items: Stridebreaker > Blade of The Ruined King > Death's Dance",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "first 3 items: Titanic Hydra > Blade of The Ruined King > Death's Dance",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first 3 items: Blade of The Ruined King > Stridebreaker > Kraken Slayer",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "keystone: Electrocute",
-"n": 2,
+"what": "keystone: Press the Attack",
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Precision + Resolve",
-"n": 6,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
-},
-{
-"what": "rune trees: Precision + Domination",
-"n": 6,
-"need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Precision + Inspiration",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "rune trees: Domination + Sorcery",
-"n": 2,
+"what": "rune trees: Precision + Domination",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
-},
-{
-"what": "summoner spells: Ghost + Smite",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "summoner spells: Smite + Ignite",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "summoner spells: Ghost + Smite",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "skill max order: Q>W",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "skill max order: W>E",
-"n": 2,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
-},
-{
-"what": "skill max order: Q>E",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 75 Warwick jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 43 Warwick jungle games at Plat II+, patch 26.21-26.24"
 }
 ]
 }

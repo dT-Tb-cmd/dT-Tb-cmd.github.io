@@ -3,88 +3,112 @@
 "key": "Rengar",
 "gaps": [
 {
+"what": "Yi win rate vs Rengar (Plat II to Diamond)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond"
+},
+{
+"what": "Yi gold difference at 6:00 vs Rengar (Plat II to Diamond)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Rengar (Plat II to Diamond)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Rengar (Plat II to Diamond)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi vs Rengar, combined number",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle at Plat II+, patch 26.18-26.24 (each rank group needs 8+)"
+},
+{
+"what": "Yi's first item vs Rengar: The Collector",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle at Plat II+, patch 26.18-26.24"
+},
+{
 "what": "Yi's keystone vs Rengar: Lethal Tempo",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Rengar jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Rengar jungle at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first item: Hubris",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first item: Voltaic Cyclosword",
-"n": 4,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first item: Iceborn Gauntlet",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first item: Profane Hydra",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
-},
-{
-"what": "first 3 items: Umbral Glaive > Profane Hydra > Edge of Night",
-"n": 6,
-"need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first 3 items: Umbral Glaive > Profane Hydra > Serpent's Fang",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first 3 items: Umbral Glaive > Profane Hydra > Voltaic Cyclosword",
-"n": 3,
-"need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
-},
-{
-"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Lord Dominik's Regards",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "first 3 items: Umbral Glaive > Edge of Night > Profane Hydra",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "keystone: First Strike",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
-},
-{
-"what": "rune trees: Inspiration + Domination",
-"n": 3,
-"need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Precision + Inspiration",
-"n": 1,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"what": "summoner spells: Ghost + Smite",
-"n": 1,
+"what": "rune trees: Inspiration + Domination",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "skill max order: Q>W",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 }
 ]
 }

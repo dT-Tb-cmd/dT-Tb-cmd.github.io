@@ -6,16 +6,33 @@
 "title": "the Unbreakable Spear",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.16-26.23",
-"games": 27,
+"data_patches": "26.18-26.23",
+"patches_used": [
+"26.18",
+"26.20",
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.18 to 26.23 - 26 of his games, 4 Yi games",
+"games": 26,
 "tiers": {
-"Plat II": 4,
-"Master+": 19,
-"TJ/duo games": 3,
+"Plat II": 6,
+"Master+": 20
+},
+"left_out": {
+"games with you or your partner in them": 3,
 "Bronze": 1
 },
-"yi_games": 514,
+"yi_games": 535,
 "matchup_games": 4,
+"mu_patches": "26.18-26.23",
+"mu_tiers": {
+"Master+": 4
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 26 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Pantheon.png"
 },
@@ -624,17 +641,17 @@
 {
 "id": 6699,
 "name": "Voltaic Cyclosword",
-"k": 10,
-"of": 27,
-"win": 60,
+"k": 9,
+"of": 26,
+"win": 67,
 "few": true
 },
 {
 "id": 3071,
 "name": "Black Cleaver",
-"k": 8,
-"of": 27,
-"win": 62,
+"k": 9,
+"of": 26,
+"win": 56,
 "few": true
 }
 ],
@@ -643,17 +660,17 @@
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 16,
-"of": 27,
-"win": 50,
-"few": false
+"k": 17,
+"of": 26,
+"win": 59,
+"few": true
 },
 {
 "id": 8005,
 "name": "Press the Attack",
-"k": 10,
-"of": 27,
-"win": 50,
+"k": 9,
+"of": 26,
+"win": 44,
 "few": true
 }
 ],
@@ -664,10 +681,10 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 22,
-"of": 27,
-"win": 55,
-"few": false
+"k": 23,
+"of": 26,
+"win": 57,
+"few": true
 }
 ],
 "summs": [
@@ -677,23 +694,23 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 27,
-"of": 27,
-"win": 48,
-"few": false
+"k": 26,
+"of": 26,
+"win": 54,
+"few": true
 }
 ],
 "skills": [
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 24,
-"of": 24,
-"win": 50,
-"few": false
+"k": 21,
+"of": 22,
+"win": 52,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"build_src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
 "clear": {
 "first_clear": [
 {
@@ -703,9 +720,21 @@
 ],
 "name": "red > krugs",
 "k": 4,
-"of": 25,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
-"few": false
+"of": 24,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true
+},
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 3,
+"of": 24,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true
 },
 {
 "route": [
@@ -714,9 +743,9 @@
 ],
 "name": "blue > gromp",
 "k": 3,
-"of": 25,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
-"few": false
+"of": 24,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true
 }
 ],
 "start": [
@@ -724,114 +753,106 @@
 "side": "R",
 "k": 18,
 "of": 26,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
-"few": false
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true
 },
 {
 "side": "B",
 "k": 7,
 "of": 26,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
-"few": false
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true
 }
 ],
 "back": {
-"v": 3.63,
-"n": 27,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
-"few": false,
+"v": 3.64,
+"n": 26,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 12,
-"of": 27
+"k": 14,
+"of": 26
 },
 {
 "obj": "void grubs",
-"k": 9,
-"of": 27
+"k": 8,
+"of": 26
 }
 ],
-"first_obj_t": 8.67,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"first_obj_t": 8.65,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 "spikes": {
 "by_length": [
 {
+"label": "under 25",
+"v": 67,
+"n": 9,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true,
+"unit": "%"
+},
+{
 "label": "25-30",
-"v": 45,
-"n": 11,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"v": 60,
+"n": 10,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
 "few": true,
 "unit": "%"
 }
 ],
 "by_gold15": [
 {
-"label": "ahead 500+",
-"v": 75,
-"n": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)",
-"few": true,
-"unit": "%"
-},
-{
-"label": "within 500",
-"v": 38,
-"n": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)",
-"few": true,
-"unit": "%"
-},
-{
 "label": "behind 500+",
-"v": 36,
-"n": 11,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 33,
+"n": 12,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.0 min",
-"v": 57,
-"n": 14,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"label": "first item before 9.9 min",
+"v": 69,
+"n": 13,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
 "few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.0 min",
+"label": "first item after 9.9 min",
 "v": 38,
 "n": 13,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
 "few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.75,
-"n": 27,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
-"few": false,
+"v": 6.81,
+"n": 26,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 9.96,
-"n": 27,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
-"few": false,
+"v": 9.94,
+"n": 26,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true,
 "unit": "min"
 },
 "item1_name": "Voltaic Cyclosword",
 "overall": {
-"v": 48,
-"n": 27,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23",
-"few": false,
+"v": 54,
+"n": 26,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23",
+"few": true,
 "unit": "%"
 }
 }

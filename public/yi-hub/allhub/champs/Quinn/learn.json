@@ -6,16 +6,31 @@
 "title": "Demacia's Wings",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.19-26.23",
-"games": 8,
+"data_patches": "26.21-26.23",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.23 - 7 of his games, 1 Yi games",
+"games": 7,
 "tiers": {
-"Plat II": 3,
-"TJ/duo games": 1,
-"Master+": 1,
+"Plat II": 5,
+"Master+": 2
+},
+"left_out": {
+"games with you or your partner in them": 1,
 "Bronze": 3
 },
-"yi_games": 514,
-"matchup_games": 0,
+"yi_games": 461,
+"matchup_games": 1,
+"mu_patches": "26.21-26.23",
+"mu_tiers": {
+"Master+": 1
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 1 games (full needs 30), his own Plat II+ games 7 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Quinn.png"
 },
@@ -446,75 +461,24 @@
 "core3": [],
 "keystone": [],
 "trees": [],
-"summs": [
-{
-"id": [
-4,
-11
-],
-"name": "Flash + Smite",
-"k": 8,
-"of": 8,
-"win": 38,
-"few": true
-}
-],
+"summs": [],
 "skills": [],
-"build_src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
+"build_src": "warehouse.db: 7 Quinn jungle games at Plat II+, patch 26.21-26.23",
 "clear": {
 "first_clear": null,
-"start": [
-{
-"side": "R",
-"k": 4,
-"of": 8,
-"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
-"few": true
-},
-{
-"side": "B",
-"k": 4,
-"of": 8,
-"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
-"few": true
-}
-],
-"back": {
-"v": 4.19,
-"n": 8,
-"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
-"few": true,
-"unit": "min"
-},
+"start": null,
+"back": null,
 "first_obj": null,
-"first_obj_t": 9.6,
-"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23"
+"first_obj_t": 9.75,
+"src": "warehouse.db: 7 Quinn jungle games at Plat II+, patch 26.21-26.23"
 },
 "spikes": {
 "by_length": [],
 "by_gold15": [],
 "by_item1": [],
-"l6": {
-"v": 7.03,
-"n": 8,
-"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
-"few": true,
-"unit": "min"
-},
-"item1": {
-"v": 11.05,
-"n": 8,
-"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
-"few": true,
-"unit": "min"
-},
+"l6": null,
+"item1": null,
 "item1_name": "Profane Hydra",
-"overall": {
-"v": 38,
-"n": 8,
-"src": "warehouse.db: 8 Quinn jungle games, patches 26.19-26.23",
-"few": true,
-"unit": "%"
-}
+"overall": null
 }
 }

@@ -6,16 +6,34 @@
 "title": "the Shadow Reaper",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "25.23-26.23",
-"games": 100,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 66 of his games, 9 Yi games",
+"games": 66,
 "tiers": {
-"Plat II": 38,
-"TJ/duo games": 44,
-"Master+": 4,
+"Plat II": 59,
+"Master+": 7
+},
+"left_out": {
+"games with you or your partner in them": 44,
 "Bronze": 14
 },
-"yi_games": 514,
-"matchup_games": 13,
+"yi_games": 528,
+"matchup_games": 9,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 5,
+"Master+": 4
+},
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Kayn.png"
 },
@@ -574,87 +592,58 @@
 {
 "id": 6699,
 "name": "Voltaic Cyclosword",
-"k": 48,
-"of": 100,
-"win": 46,
+"k": 42,
+"of": 65,
+"win": 45,
 "few": false
 },
 {
 "id": 6697,
 "name": "Hubris",
-"k": 34,
-"of": 100,
-"win": 38,
-"few": false
-}
-],
-"core3": [
-{
-"id": [
-6699,
-3071,
-6333
-],
-"name": "Voltaic Cyclosword > Black Cleaver > Death's Dance",
-"k": 8,
-"of": 72,
+"k": 10,
+"of": 65,
 "win": 50,
-"few": true,
-"items": [
-6699,
-3071,
-6333
-]
+"few": true
+},
+{
+"id": 6692,
+"name": "Eclipse",
+"k": 8,
+"of": 65,
+"win": 62,
+"few": true
 }
 ],
+"core3": [],
 "keystone": [
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 54,
-"of": 100,
-"win": 46,
+"k": 31,
+"of": 66,
+"win": 48,
 "few": false
 },
 {
 "id": 8128,
 "name": "Dark Harvest",
-"k": 30,
-"of": 100,
-"win": 43,
-"few": false
-},
-{
-"id": 8230,
-"name": "Stormraider's Surge",
-"k": 11,
-"of": 100,
-"win": 36,
+"k": 27,
+"of": 66,
+"win": 48,
 "few": true
 }
 ],
 "trees": [
 {
 "id": [
-8000,
-8300
-],
-"name": "Precision + Inspiration",
-"k": 36,
-"of": 100,
-"win": 39,
-"few": false
-},
-{
-"id": [
 8100,
 8300
 ],
 "name": "Domination + Inspiration",
-"k": 23,
-"of": 100,
-"win": 43,
-"few": false
+"k": 21,
+"of": 66,
+"win": 48,
+"few": true
 },
 {
 "id": [
@@ -662,20 +651,20 @@
 8200
 ],
 "name": "Precision + Sorcery",
-"k": 14,
-"of": 100,
-"win": 50,
+"k": 17,
+"of": 66,
+"win": 41,
 "few": true
 },
 {
 "id": [
-8200,
-8100
+8000,
+8300
 ],
-"name": "Sorcery + Domination",
-"k": 9,
-"of": 100,
-"win": 44,
+"name": "Precision + Inspiration",
+"k": 11,
+"of": 66,
+"win": 45,
 "few": true
 }
 ],
@@ -686,42 +675,31 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 91,
-"of": 100,
-"win": 43,
+"k": 63,
+"of": 66,
+"win": 48,
 "few": false
-},
-{
-"id": [
-11,
-14
-],
-"name": "Smite + Ignite",
-"k": 8,
-"of": 100,
-"win": 50,
-"few": true
 }
 ],
 "skills": [
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 70,
-"of": 84,
-"win": 46,
+"k": 47,
+"of": 59,
+"win": 51,
 "few": false
 },
 {
 "id": "W>Q",
 "name": "W>Q",
 "k": 10,
-"of": 84,
-"win": 30,
+"of": 59,
+"win": 40,
 "few": true
 }
 ],
-"build_src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"build_src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
@@ -730,9 +708,21 @@
 "red"
 ],
 "name": "blue > red",
-"k": 5,
-"of": 78,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"k": 3,
+"of": 48,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"raptors",
+"gromp"
+],
+"name": "blue > raptors > gromp",
+"k": 3,
+"of": 48,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -742,100 +732,89 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 4,
-"of": 78,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"raptors"
-],
-"name": "blue > raptors",
-"k": 4,
-"of": 78,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"k": 3,
+"of": 48,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 37,
-"of": 96,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"k": 35,
+"of": 65,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 36,
-"of": 96,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"k": 23,
+"of": 65,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "X",
-"k": 23,
-"of": 96,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"k": 7,
+"of": 65,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 4.09,
-"n": 100,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"v": 3.85,
+"n": 66,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 54,
-"of": 100
+"k": 34,
+"of": 66
 },
 {
 "obj": "void grubs",
-"k": 28,
-"of": 100
+"k": 20,
+"of": 66
 }
 ],
-"first_obj_t": 8.32,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"first_obj_t": 8.75,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 52,
-"n": 21,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
-"few": false,
+"v": 50,
+"n": 12,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 46,
-"n": 24,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
-"few": false,
+"v": 45,
+"n": 22,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 35,
-"n": 31,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
-"few": false,
+"v": 48,
+"n": 21,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 42,
-"n": 24,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
-"few": false,
+"v": 45,
+"n": 11,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
@@ -843,65 +822,65 @@
 {
 "label": "ahead 500+",
 "v": 65,
-"n": 26,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"n": 23,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 44,
-"n": 34,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 53,
+"n": 17,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 28,
-"n": 40,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 27,
+"n": 26,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.8 min",
-"v": 48,
-"n": 50,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"label": "first item before 10.2 min",
+"v": 59,
+"n": 34,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
 {
-"label": "first item after 10.8 min",
-"v": 38,
-"n": 50,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"label": "first item after 10.2 min",
+"v": 32,
+"n": 31,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.19,
-"n": 100,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"v": 6.84,
+"n": 66,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.75,
-"n": 100,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"v": 10.16,
+"n": 65,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Voltaic Cyclosword",
 "overall": {
-"v": 43,
-"n": 100,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23",
+"v": 47,
+"n": 66,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

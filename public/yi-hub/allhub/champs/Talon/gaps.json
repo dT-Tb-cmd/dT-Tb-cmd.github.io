@@ -3,136 +3,154 @@
 "key": "Talon",
 "gaps": [
 {
-"what": "Yi's first item vs Talon: Blade of The Ruined King",
-"n": 4,
+"what": "Yi win rate vs Talon (Plat II to Diamond)",
+"n": 5,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Talon jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Talon jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond"
+},
+{
+"what": "Yi gold difference at 6:00 vs Talon (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Talon (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Talon (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi vs Talon, combined number",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle at Plat II+, patch 26.18-26.24 (each rank group needs 8+)"
+},
+{
+"what": "Yi's first item vs Talon: The Collector",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Talon jungle at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "Yi's first item vs Talon: Hubris",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Talon jungle, patches 26.10-26.23"
-},
-{
-"what": "Yi's first item vs Talon: The Collector",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: Master Yi jungle vs Talon jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Talon jungle at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "Yi's keystone vs Talon: Lethal Tempo",
-"n": 3,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Talon jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Talon jungle at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "first item: Hubris",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "first item: Voltaic Cyclosword",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first item: Youmuu's Ghostblade",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
-},
-{
-"what": "first item: Hubris",
-"n": 3,
-"need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
-},
-{
-"what": "first item: Voltaic Cyclosword",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
-},
-{
-"what": "first 3 items: Umbral Glaive > Bastionbreaker > Voltaic Cyclosword",
-"n": 7,
-"need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Bastionbreaker",
-"n": 5,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Edge of Night",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "first 3 items: Umbral Glaive > Bastionbreaker > Voltaic Cyclosword",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Axiom Arc",
-"n": 2,
+"what": "first 3 items: Hubris > Umbral Glaive > Voltaic Cyclosword",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"what": "first 3 items: Umbral Glaive > Bastionbreaker > Serpent's Fang",
+"what": "first 3 items: Voltaic Cyclosword > Umbral Glaive > Bastionbreaker",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "keystone: Conqueror",
-"n": 4,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "keystone: Electrocute",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "keystone: Guardian",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Inspiration + Domination",
 "n": 6,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Domination + Inspiration",
-"n": 3,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Precision + Domination",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Inspiration + Precision",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "summoner spells: Smite + Ignite",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
-},
-{
-"what": "summoner spells: Ghost + Smite",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "Talon win rate, games 35+ min",
-"n": 5,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 36 Talon jungle games, patches 26.10-26.22"
+"src": "warehouse.db: 43 Talon jungle games at Plat II+, patch 26.18-26.24"
 }
 ]
 }

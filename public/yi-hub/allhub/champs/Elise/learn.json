@@ -6,16 +6,34 @@
 "title": "the Spider Queen",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 41,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 53 of his games, 13 Yi games",
+"games": 53,
 "tiers": {
-"Plat II": 14,
-"Master+": 21,
-"TJ/duo games": 4,
+"Plat II": 25,
+"Master+": 28
+},
+"left_out": {
+"games with you or your partner in them": 4,
 "Bronze": 2
 },
-"yi_games": 514,
-"matchup_games": 7,
+"yi_games": 528,
+"matchup_games": 13,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 3,
+"Master+": 10
+},
+"status": "early",
+"missing": "Early read: Yi vs him 13 games (full needs 30), his own Plat II+ games 53 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Elise.png"
 },
@@ -664,17 +682,17 @@
 {
 "id": 3100,
 "name": "Lich Bane",
-"k": 26,
-"of": 41,
-"win": 50,
+"k": 37,
+"of": 52,
+"win": 51,
 "few": false
 },
 {
 "id": 4646,
 "name": "Stormsurge",
-"k": 13,
-"of": 41,
-"win": 62,
+"k": 14,
+"of": 52,
+"win": 64,
 "few": true
 }
 ],
@@ -683,18 +701,18 @@
 {
 "id": 8230,
 "name": "Stormraider's Surge",
-"k": 20,
-"of": 41,
-"win": 50,
-"few": false
+"k": 25,
+"of": 53,
+"win": 52,
+"few": true
 },
 {
 "id": 8128,
 "name": "Dark Harvest",
-"k": 16,
-"of": 41,
-"win": 62,
-"few": false
+"k": 23,
+"of": 53,
+"win": 61,
+"few": true
 }
 ],
 "trees": [
@@ -704,10 +722,10 @@
 8000
 ],
 "name": "Sorcery + Precision",
-"k": 20,
-"of": 41,
-"win": 50,
-"few": false
+"k": 24,
+"of": 53,
+"win": 54,
+"few": true
 },
 {
 "id": [
@@ -715,10 +733,10 @@
 8000
 ],
 "name": "Domination + Precision",
-"k": 16,
-"of": 41,
-"win": 56,
-"few": false
+"k": 20,
+"of": 53,
+"win": 50,
+"few": true
 }
 ],
 "summs": [
@@ -728,8 +746,8 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 40,
-"of": 41,
+"k": 52,
+"of": 53,
 "win": 52,
 "few": false
 }
@@ -738,15 +756,26 @@
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 34,
-"of": 34,
-"win": 62,
+"k": 44,
+"of": 45,
+"win": 61,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
+{
+"route": [
+"blue",
+"raptors"
+],
+"name": "blue > raptors",
+"k": 5,
+"of": 44,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
 {
 "route": [
 "red",
@@ -754,95 +783,91 @@
 ],
 "name": "red > wolves",
 "k": 4,
-"of": 36,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"of": 44,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "route": [
-"blue",
-"raptors"
-],
-"name": "blue > raptors",
-"k": 4,
-"of": 36,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
+"red",
 "wolves",
 "krugs"
 ],
-"name": "blue > wolves > krugs",
+"name": "red > wolves > krugs",
 "k": 3,
-"of": 36,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"of": 44,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 21,
-"of": 39,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"k": 28,
+"of": 52,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 16,
-"of": 39,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"k": 20,
+"of": 52,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"side": "X",
+"k": 4,
+"of": 52,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.75,
-"n": 41,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"v": 3.73,
+"n": 53,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 23,
-"of": 41
+"k": 32,
+"of": 53
 },
 {
 "obj": "void grubs",
-"k": 14,
-"of": 41
+"k": 15,
+"of": 53
 }
 ],
-"first_obj_t": 8.18,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"first_obj_t": 8.17,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
 "v": 38,
-"n": 13,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"n": 16,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 50,
-"n": 16,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
-"few": false,
+"v": 59,
+"n": 22,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 62,
-"n": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"v": 50,
+"n": 10,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 }
@@ -850,66 +875,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 78,
-"n": 9,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 77,
+"n": 13,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 50,
-"n": 14,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 60,
+"n": 15,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 44,
-"n": 18,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 36,
+"n": 25,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 11.8 min",
-"v": 48,
-"n": 21,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
-"few": false,
+"label": "first item before 11.3 min",
+"v": 54,
+"n": 26,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
-"label": "first item after 11.8 min",
-"v": 60,
-"n": 20,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
-"few": false,
+"label": "first item after 11.3 min",
+"v": 54,
+"n": 26,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.13,
-"n": 41,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"v": 6.94,
+"n": 53,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 11.79,
-"n": 41,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"v": 11.26,
+"n": 52,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Lich Bane",
 "overall": {
-"v": 54,
-"n": 41,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23",
+"v": 53,
+"n": 53,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

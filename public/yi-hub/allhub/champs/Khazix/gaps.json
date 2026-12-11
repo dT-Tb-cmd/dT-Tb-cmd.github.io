@@ -3,64 +3,82 @@
 "key": "Khazix",
 "gaps": [
 {
+"what": "Yi win rate vs Kha'Zix (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond"
+},
+{
+"what": "Yi gold difference at 6:00 vs Kha'Zix (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Kha'Zix (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Kha'Zix (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi vs Kha'Zix, combined number",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle at Plat II+, patch 26.21-26.24 (each rank group needs 8+)"
+},
+{
 "what": "Yi's first item vs Kha'Zix: Blade of The Ruined King",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "Yi's keystone vs Kha'Zix: Lethal Tempo",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Kha'Zix jungle at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "first item: Youmuu's Ghostblade",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first item: Voltaic Cyclosword",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
-},
-{
-"what": "first item: Youmuu's Ghostblade",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first item: The Collector",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first 3 items: Umbral Glaive > Bastionbreaker > Edge of Night",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
-},
-{
-"what": "keystone: Dark Harvest",
-"n": 7,
-"need": 8,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "keystone: Electrocute",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Domination + Sorcery",
-"n": 4,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
-},
-{
-"what": "rune trees: Domination + Precision",
-"n": 3,
-"need": 8,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24"
 }
 ]
 }

@@ -3,112 +3,142 @@
 "key": "Pantheon",
 "gaps": [
 {
-"what": "Yi win rate vs Pantheon",
-"n": 4,
+"what": "Yi win rate vs Pantheon (Plat II to Diamond)",
+"n": 0,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Pantheon jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Pantheon",
-"n": 4,
+"what": "Yi gold difference at 6:00 vs Pantheon (Plat II to Diamond)",
+"n": 0,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Pantheon jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Pantheon",
-"n": 4,
+"what": "Yi gold difference at 10:00 vs Pantheon (Plat II to Diamond)",
+"n": 0,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Pantheon jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Pantheon",
+"what": "Yi gold difference at 15:00 vs Pantheon (Plat II to Diamond)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Pantheon (Master and above)",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Pantheon jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Pantheon (Master and above)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Pantheon (Master and above)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Pantheon (Master and above)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Pantheon, combined number",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23 (each rank group needs 8+)"
 },
 {
 "what": "Yi's build and runes vs Pantheon",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Pantheon jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Pantheon jungle at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "first item: Eclipse",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "first item: Sundered Sky",
-"n": 2,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
-},
-{
-"what": "first item: Youmuu's Ghostblade",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "first 3 items: Black Cleaver > Death's Dance > Guardian Angel",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "first 3 items: Voltaic Cyclosword > Sundered Sky > Black Cleaver",
-"n": 4,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "first 3 items: Eclipse > Black Cleaver > Death's Dance",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "first 3 items: Voltaic Cyclosword > Sundered Sky > Death's Dance",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "first 3 items: Eclipse > Serpent's Fang > Black Cleaver",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
-},
-{
-"what": "keystone: Lethal Tempo",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "rune trees: Precision + Domination",
-"n": 5,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
-"what": "Pantheon win rate, games under 25 min",
-"n": 7,
+"what": "skill max order: Q>E",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "Pantheon win rate, games 30-35 min",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
 },
 {
 "what": "Pantheon win rate, games 35+ min",
-"n": 6,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 27 Pantheon jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23"
+},
+{
+"what": "Pantheon win rate when ahead 500+ at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Pantheon win rate when within 500 at 15",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 26 Pantheon jungle games at Plat II+, patch 26.18-26.23 (gold vs the enemy jungler at 15:00)"
 }
 ]
 }

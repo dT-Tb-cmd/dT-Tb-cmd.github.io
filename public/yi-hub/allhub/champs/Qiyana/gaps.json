@@ -3,100 +3,106 @@
 "key": "Qiyana",
 "gaps": [
 {
-"what": "Yi's first item vs Qiyana: Blade of The Ruined King",
-"n": 2,
+"what": "Yi win rate vs Qiyana (Plat II to Diamond)",
+"n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Qiyana jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Qiyana jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
+},
+{
+"what": "Yi gold difference at 6:00 vs Qiyana (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Qiyana jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Qiyana (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Qiyana jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Qiyana (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Qiyana jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi vs Qiyana, combined number",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Qiyana jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
 },
 {
 "what": "Yi's keystone vs Qiyana: Lethal Tempo",
-"n": 4,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Qiyana jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Qiyana jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Profane Hydra",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Hubris",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Serylda's Grudge",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Bastionbreaker > Voltaic Cyclosword > Edge of Night",
 "n": 7,
 "need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
-},
-{
-"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Serylda's Grudge",
-"n": 5,
-"need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Edge of Night",
-"n": 3,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Serpent's Fang > Bastionbreaker",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Lord Dominik's Regards",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first 3 items: Voltaic Cyclosword > Bastionbreaker > Serpent's Fang",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
-},
-{
-"what": "keystone: Fleet Footwork",
+"what": "keystone: Dark Harvest",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
-},
-{
-"what": "keystone: Electrocute",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
-},
-{
-"what": "rune trees: Precision + Inspiration",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
-},
-{
-"what": "rune trees: Domination + Precision",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Inspiration + Precision",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Domination + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "summoner spells: Smite + Ignite",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
-},
-{
-"what": "skill max order: Q>E",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

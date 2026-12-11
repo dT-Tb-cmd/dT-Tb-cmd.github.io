@@ -6,16 +6,33 @@
 "title": "the Swift Scout",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 11,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.24 - 12 of his games, 2 Yi games",
+"games": 12,
 "tiers": {
-"Plat II": 5,
-"Master+": 2,
-"TJ/duo games": 2,
+"Plat II": 10,
+"Master+": 2
+},
+"left_out": {
+"games with you or your partner in them": 2,
 "Bronze": 2
 },
-"yi_games": 514,
-"matchup_games": 1,
+"yi_games": 467,
+"matchup_games": 2,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Master+": 1,
+"Plat II": 1
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 12 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Teemo.png"
 },
@@ -522,7 +539,7 @@
 "id": 8128,
 "name": "Dark Harvest",
 "k": 9,
-"of": 11,
+"of": 12,
 "win": 44,
 "few": true
 }
@@ -535,16 +552,28 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 10,
-"of": 11,
-"win": 40,
+"k": 11,
+"of": 12,
+"win": 36,
 "few": true
 }
 ],
 "skills": [],
-"build_src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
 "clear": {
 "first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 5,
+"of": 11,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
+"few": true
+},
 {
 "route": [
 "red",
@@ -553,72 +582,72 @@
 ],
 "name": "red > raptors > blue",
 "k": 3,
-"of": 10,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23",
+"of": 11,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
 "few": true
 }
 ],
 "start": [
 {
 "side": "B",
-"k": 5,
-"of": 10,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23",
+"k": 8,
+"of": 12,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
 "few": true
 },
 {
 "side": "R",
 "k": 3,
-"of": 10,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23",
+"of": 12,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
 "few": true
 }
 ],
 "back": {
-"v": 4.51,
-"n": 11,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23",
+"v": 3.83,
+"n": 12,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "min"
 },
 "first_obj": [
 {
-"obj": "void grubs",
-"k": 6,
-"of": 11
+"obj": "dragon",
+"k": 5,
+"of": 12
 },
 {
-"obj": "dragon",
-"k": 3,
-"of": 11
+"obj": "void grubs",
+"k": 5,
+"of": 12
 }
 ],
-"first_obj_t": 8.49,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"first_obj_t": 8.45,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 "spikes": {
 "by_length": [],
 "by_gold15": [],
 "by_item1": [],
 "l6": {
-"v": 6.91,
-"n": 11,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23",
+"v": 6.84,
+"n": 12,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "min"
 },
 "item1": {
-"v": 11.38,
-"n": 11,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23",
+"v": 11.09,
+"n": 12,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "min"
 },
-"item1_name": "Nashor's Tooth",
+"item1_name": "Statikk Shiv",
 "overall": {
-"v": 45,
-"n": 11,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23",
+"v": 42,
+"n": 12,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 }

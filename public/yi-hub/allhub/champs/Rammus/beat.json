@@ -6,48 +6,63 @@
 "title": "the Armordillo",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "25.23-26.23",
-"games": 50,
+"data_patches": "26.18-26.24",
+"patches_used": [
+"26.18",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.18 to 26.24 - 26 of his games, 6 Yi games",
+"games": 26,
 "tiers": {
-"Plat II": 16,
-"TJ/duo games": 24,
-"Master+": 2,
+"Plat II": 23,
+"Master+": 3
+},
+"left_out": {
+"games with you or your partner in them": 24,
 "Bronze": 8
 },
-"yi_games": 514,
-"matchup_games": 14,
+"yi_games": 480,
+"matchup_games": 6,
+"mu_patches": "26.18-26.24",
+"mu_tiers": {
+"Plat II": 5,
+"Master+": 1
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 6 games (full needs 30), his own Plat II+ games 26 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Rammus.png"
 },
 "yi_vs": {
-"win": {
-"v": 71,
-"n": 14,
-"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23",
-"few": true,
-"unit": "%"
+"groups": [
+{
+"label": "Plat II to Diamond",
+"n": 5,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
 },
-"gd6": {
-"v": 184,
-"n": 14,
-"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
-},
-"gd10": {
-"v": 418,
-"n": 14,
-"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
-},
-"gd15": {
-"v": 928,
-"n": 14,
-"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
+{
+"label": "Master and above",
+"n": 1,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
 }
+],
+"n": 6,
+"combined": null,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null,
+"basis": "Plat II to Diamond"
 },
 "kit_vs_yi": {
 "rows": [
@@ -209,24 +224,17 @@
 "start": [
 {
 "side": "R",
-"k": 25,
-"of": 49,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false
+"k": 15,
+"of": 25,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24",
+"few": true
 },
 {
 "side": "B",
-"k": 19,
-"of": 49,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false
-},
-{
-"side": "X",
-"k": 5,
-"of": 49,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false
+"k": 8,
+"of": 25,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24",
+"few": true
 }
 ],
 "first_clear": [
@@ -237,69 +245,56 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 10,
-"of": 47,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false
-},
-{
-"route": [
-"raptors",
-"krugs",
-"blue"
-],
-"name": "raptors > krugs > blue",
-"k": 5,
-"of": 47,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false
-},
-{
-"route": [
-"red",
-"raptors",
-"gromp"
-],
-"name": "red > raptors > gromp",
 "k": 3,
-"of": 47,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false
+"of": 24,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24",
+"few": true
+},
+{
+"route": [
+"raptors",
+"red"
+],
+"name": "raptors > red",
+"k": 3,
+"of": 24,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24",
+"few": true
 }
 ],
 "first_gank": {
 "lanes": [
 {
-"lane": "M",
-"k": 8,
-"of": 50,
-"few": false
+"lane": "B",
+"k": 5,
+"of": 26,
+"few": true
 },
 {
-"lane": "B",
-"k": 8,
-"of": 50,
-"few": false
+"lane": "M",
+"k": 4,
+"of": 26,
+"few": true
 }
 ],
-"min": 5.0,
-"n": 18,
-"games": 50,
-"few": false,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+"min": 4.5,
+"n": 10,
+"games": 26,
+"few": true,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24"
 },
 "invade_lvl1": {
-"v": 24,
-"n": 50,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false,
+"v": 15,
+"n": 26,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 "scuttle": {
-"v": 40,
-"n": 50,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false,
+"v": 58,
+"n": 26,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 "timeline": {
@@ -307,126 +302,146 @@
 {
 "min": 2,
 "zone": "own-R",
-"n": 27,
-"of": 50,
+"n": 14,
+"of": 26,
 "alt": [
 "own-B",
-20
-]
+9
+],
+"call": false,
+"pct": 54
 },
 {
 "min": 3,
 "zone": "own-B",
-"n": 20,
-"of": 50,
+"n": 7,
+"of": 26,
 "alt": [
-"own-R",
-13
-]
+"river-B",
+6
+],
+"call": false,
+"pct": 27
 },
 {
 "min": 4,
 "zone": "own-B",
-"n": 15,
-"of": 50,
+"n": 8,
+"of": 26,
 "alt": [
 "own-R",
 6
-]
+],
+"call": false,
+"pct": 31
 },
 {
 "min": 5,
 "zone": "own-R",
-"n": 15,
-"of": 50,
+"n": 10,
+"of": 26,
 "alt": [
 "own-B",
-13
-]
+7
+],
+"call": false,
+"pct": 38
 },
 {
 "min": 6,
-"zone": "own-R",
-"n": 11,
-"of": 50,
+"zone": "own-B",
+"n": 8,
+"of": 26,
 "alt": [
-"own-B",
-10
-]
+"own-R",
+5
+],
+"call": false,
+"pct": 31
 },
 {
 "min": 7,
 "zone": "own-R",
-"n": 16,
-"of": 50,
+"n": 9,
+"of": 26,
 "alt": [
 "own-B",
-16
-]
+7
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 8,
 "zone": "own-R",
-"n": 17,
-"of": 50,
+"n": 9,
+"of": 26,
 "alt": [
-"own-B",
-9
-]
+"river-R",
+5
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 9,
-"zone": "own-B",
-"n": 15,
-"of": 50,
+"zone": "own-R",
+"n": 8,
+"of": 26,
 "alt": [
-"own-R",
-11
-]
+"river-B",
+5
+],
+"call": false,
+"pct": 31
 },
 {
 "min": 10,
 "zone": "own-B",
-"n": 13,
-"of": 50,
+"n": 10,
+"of": 26,
 "alt": [
-"river-B",
-11
-]
+"own-R",
+5
+],
+"call": false,
+"pct": 38
 }
 ],
-"n": 50,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23 (where he is each minute)"
+"n": 26,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24 (where he is each minute)",
+"rule": "A minute is a call when 60%+ of 8+ games agree. Greyed minutes are not calls.",
+"note": "This is the average player. Use the Call sheet for the player you are facing."
 },
 "playbook": "../pages/playbooks/index.html#Rammus",
 "note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
 },
 "windows": {
 "his_l6": {
-"v": 7.61,
-"n": 50,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false,
+"v": 7.45,
+"n": 26,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "min"
 },
 "yi_l6": {
-"v": 6.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 6.78,
+"n": 480,
+"src": "warehouse.db: 480 Master Yi jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "his_item1": {
-"v": 19.28,
-"n": 45,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23",
-"few": false,
+"v": 19.27,
+"n": 26,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "min"
 },
 "yi_item1": {
-"v": 9.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 9.57,
+"n": 480,
+"src": "warehouse.db: 480 Master Yi jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
@@ -434,105 +449,50 @@
 "windows": [
 {
 "what": "level 6",
-"yi": 6.82,
-"him": 7.61,
+"yi": 6.78,
+"him": 7.45,
 "first": "Yi"
 },
 {
 "what": "first item",
-"yi": 9.82,
-"him": 19.28,
+"yi": 9.57,
+"him": 19.27,
 "first": "Yi"
 }
 ],
-"phases": [
-{
-"t0": 0,
-"t1": 6,
-"v": 184,
-"n": 14,
-"few": true,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23 (median, Yi minus him)"
+"phases": []
 },
-{
-"t0": 6,
-"t1": 10,
-"v": 418,
-"n": 14,
-"few": true,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23 (median, Yi minus him)"
-},
-{
-"t0": 10,
-"t1": 15,
-"v": 928,
-"n": 14,
-"few": true,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23 (median, Yi minus him)"
-}
-]
-},
-"yi_build": {
-"first_item": [
-{
-"item": 6672,
-"name": "Kraken Slayer",
-"k": 9,
-"of": 14,
-"win": 78,
-"all_share": 79,
-"few": true
-}
-],
-"keystone": [
-{
-"perk": 8008,
-"name": "Lethal Tempo",
-"icon": "perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png",
-"k": 10,
-"of": 14,
-"win": 90,
-"all_share": 31,
-"few": true
-}
-],
-"n": 14,
-"few": true,
-"src": "warehouse.db: Master Yi jungle vs Rammus jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
+"yi_build": null,
 "how_yi_wins": [
 {
-"t": "His weak spot: he wins 45% of games that last 30-35 min (his best: 56%).",
-"n": 11,
+"t": "Invade call: he starts on his red-buff side in 60% of games, so the camps on his blue-buff side are the ones to take.",
+"n": 25,
 "few": true,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"t": "Yi hits level 6 first (6.8 vs his 7.6 min): fight in that gap.",
-"n": 50,
-"few": false,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"t": "Yi hits level 6 first (6.8 vs his 7.5 min): fight in that gap.",
+"n": 26,
+"few": true,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24 / warehouse.db: 480 Master Yi jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"t": "Yi finishes his first item first (9.8 vs his 19.3 min): fight in that gap.",
-"n": 45,
-"few": false,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"t": "Yi finishes his first item first (9.6 vs his 19.3 min): fight in that gap.",
+"n": 26,
+"few": true,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24 / warehouse.db: 480 Master Yi jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"t": "Objective plan: his team's first objective is dragon in 48% of games (median 8.4 min). Be on the other one, or there first.",
-"n": 50,
-"few": false,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23"
+"t": "Objective plan: his team's first objective is void grubs in 50% of games (median 8.5 min). Be on the other one, or there first.",
+"n": 26,
+"few": true,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 26%.",
-"n": 27,
-"few": false,
-"src": "warehouse.db: 50 Rammus jungle games, patches 25.23-26.23 (gold vs the enemy jungler at 15:00)"
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 47%.",
+"n": 15,
+"few": true,
+"src": "warehouse.db: 26 Rammus jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)"
 }
 ],
 "gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."

@@ -3,112 +3,130 @@
 "key": "Kindred",
 "gaps": [
 {
+"what": "Yi win rate vs Kindred (Plat II to Diamond)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
+},
+{
+"what": "Yi gold difference at 6:00 vs Kindred (Plat II to Diamond)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Kindred (Plat II to Diamond)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Kindred (Plat II to Diamond)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Kindred (Master and above)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Kindred (Master and above)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Kindred (Master and above)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Kindred (Master and above)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Kindred, combined number",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
+},
+{
+"what": "Yi's first item vs Kindred: Kraken Slayer",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24"
+},
+{
 "what": "Yi's first item vs Kindred: The Collector",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23"
-},
-{
-"what": "Yi's keystone vs Kindred: Lethal Tempo",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kindred jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Kindred jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: The Collector",
-"n": 6,
-"need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
-},
-{
-"what": "first item: Hexoptics C44",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
-},
-{
-"what": "first item: Navori Flickerblade",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
-},
-{
-"what": "first 3 items: Trinity Force > The Collector > Infinity Edge",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Trinity Force > The Collector > Lord Dominik's Regards",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first 3 items: Trinity Force > The Collector > Infinity Edge",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Kraken Slayer > The Collector > Infinity Edge",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Kraken Slayer > The Collector > Hexoptics C44",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "keystone: Conqueror",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Lethal Tempo",
-"n": 5,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
-},
-{
-"what": "keystone: Electrocute",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
-},
-{
-"what": "keystone: Fleet Footwork",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
-},
-{
-"what": "rune trees: Precision + Sorcery",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Precision + Resolve",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
-},
-{
-"what": "rune trees: Domination + Sorcery",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "summoner spells: Ghost + Smite",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "skill max order: Q>E",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
-},
-{
-"what": "skill max order: E>W",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

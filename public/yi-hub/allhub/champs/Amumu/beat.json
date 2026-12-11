@@ -6,47 +6,62 @@
 "title": "the Sad Mummy",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "25.23-26.23",
-"games": 37,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.24 - 31 of his games, 5 Yi games",
+"games": 31,
 "tiers": {
-"Plat II": 13,
-"TJ/duo games": 18,
+"Plat II": 30,
+"Master+": 1
+},
+"left_out": {
+"games with you or your partner in them": 18,
 "Bronze": 6
 },
-"yi_games": 514,
-"matchup_games": 8,
+"yi_games": 467,
+"matchup_games": 5,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 1
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 31 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Amumu.png"
 },
 "yi_vs": {
-"win": {
-"v": 50,
-"n": 8,
-"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23",
-"few": true,
-"unit": "%"
+"groups": [
+{
+"label": "Plat II to Diamond",
+"n": 4,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
 },
-"gd6": {
-"v": 420,
-"n": 8,
-"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
-},
-"gd10": {
-"v": 308,
-"n": 8,
-"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
-},
-"gd15": {
-"v": 1082,
-"n": 8,
-"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
+{
+"label": "Master and above",
+"n": 1,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
 }
+],
+"n": 5,
+"combined": null,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null,
+"basis": "Plat II to Diamond"
 },
 "kit_vs_yi": {
 "rows": [
@@ -137,16 +152,16 @@
 "start": [
 {
 "side": "B",
-"k": 24,
-"of": 37,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
+"k": 19,
+"of": 31,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "R",
 "k": 11,
-"of": 37,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
+"of": 31,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
@@ -158,10 +173,10 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 10,
-"of": 34,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
-"few": false
+"k": 7,
+"of": 27,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24",
+"few": true
 },
 {
 "route": [
@@ -170,48 +185,37 @@
 ],
 "name": "blue > wolves",
 "k": 4,
-"of": 34,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
-"few": false
-},
-{
-"route": [
-"red",
-"wolves"
-],
-"name": "red > wolves",
-"k": 3,
-"of": 34,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
-"few": false
+"of": 27,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24",
+"few": true
 }
 ],
 "first_gank": {
 "lanes": [
 {
-"lane": "M",
-"k": 3,
-"of": 37,
+"lane": "R",
+"k": 4,
+"of": 31,
 "few": false
 }
 ],
-"min": 5,
-"n": 7,
-"games": 37,
+"min": 7.0,
+"n": 8,
+"games": 31,
 "few": false,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24"
 },
 "invade_lvl1": {
-"v": 24,
-"n": 37,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
+"v": 13,
+"n": 31,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
 "scuttle": {
-"v": 38,
-"n": 37,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
+"v": 61,
+"n": 31,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
@@ -220,126 +224,146 @@
 {
 "min": 2,
 "zone": "own-B",
-"n": 26,
-"of": 37,
+"n": 18,
+"of": 31,
 "alt": [
 "own-R",
 9
-]
+],
+"call": false,
+"pct": 58
 },
 {
 "min": 3,
 "zone": "own-R",
-"n": 20,
-"of": 37,
+"n": 11,
+"of": 31,
 "alt": [
 "own-B",
-6
-]
+7
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 4,
-"zone": "own-R",
-"n": 10,
-"of": 37,
+"zone": "river-R",
+"n": 9,
+"of": 31,
 "alt": [
-"own-B",
-9
-]
+"own-R",
+7
+],
+"call": false,
+"pct": 29
 },
 {
 "min": 5,
 "zone": "own-B",
-"n": 17,
-"of": 37,
+"n": 16,
+"of": 31,
 "alt": [
 "own-R",
-9
-]
+6
+],
+"call": false,
+"pct": 52
 },
 {
 "min": 6,
 "zone": "own-B",
-"n": 13,
-"of": 37,
+"n": 11,
+"of": 31,
 "alt": [
 "own-R",
-9
-]
+8
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 7,
 "zone": "own-B",
-"n": 14,
-"of": 37,
+"n": 7,
+"of": 31,
 "alt": [
 "own-R",
-6
-]
+7
+],
+"call": false,
+"pct": 23
 },
 {
 "min": 8,
 "zone": "own-B",
-"n": 10,
-"of": 37,
+"n": 11,
+"of": 31,
 "alt": [
 "own-R",
-8
-]
+7
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 9,
-"zone": "own-R",
+"zone": "own-B",
 "n": 12,
-"of": 37,
+"of": 31,
 "alt": [
 "river-R",
-10
-]
+5
+],
+"call": false,
+"pct": 39
 },
 {
 "min": 10,
 "zone": "own-R",
-"n": 11,
-"of": 37,
+"n": 8,
+"of": 31,
 "alt": [
 "own-B",
-8
-]
+5
+],
+"call": false,
+"pct": 26
 }
 ],
-"n": 37,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23 (where he is each minute)"
+"n": 31,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24 (where he is each minute)",
+"rule": "A minute is a call when 60%+ of 8+ games agree. Greyed minutes are not calls.",
+"note": "This is the average player. Use the Call sheet for the player you are facing."
 },
 "playbook": "../pages/playbooks/index.html#Amumu",
 "note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
 },
 "windows": {
 "his_l6": {
-"v": 7.31,
-"n": 37,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
+"v": 7.08,
+"n": 31,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_l6": {
-"v": 6.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 6.79,
+"n": 467,
+"src": "warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "his_item1": {
-"v": 11.98,
-"n": 37,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23",
+"v": 11.08,
+"n": 31,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_item1": {
-"v": 9.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 9.56,
+"n": 467,
+"src": "warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
@@ -347,84 +371,50 @@
 "windows": [
 {
 "what": "level 6",
-"yi": 6.82,
-"him": 7.31,
-"first": "Yi"
+"yi": 6.79,
+"him": 7.08,
+"first": "even"
 },
 {
 "what": "first item",
-"yi": 9.82,
-"him": 11.98,
+"yi": 9.56,
+"him": 11.08,
 "first": "Yi"
 }
 ],
-"phases": [
-{
-"t0": 0,
-"t1": 6,
-"v": 420,
-"n": 8,
-"few": true,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23 (median, Yi minus him)"
+"phases": []
 },
-{
-"t0": 6,
-"t1": 10,
-"v": 308,
-"n": 8,
-"few": true,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23 (median, Yi minus him)"
-},
-{
-"t0": 10,
-"t1": 15,
-"v": 1082,
-"n": 8,
-"few": true,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23 (median, Yi minus him)"
-}
-]
-},
-"yi_build": {
-"first_item": [],
-"keystone": [],
-"n": 8,
-"few": true,
-"src": "warehouse.db: Master Yi jungle vs Amumu jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
+"yi_build": null,
 "how_yi_wins": [
 {
-"t": "His weak spot: he wins 57% of games that last 35+ min (his best: 60%).",
-"n": 14,
+"t": "His weak spot: he wins 38% of games that last 30-35 min (his best: 50%).",
+"n": 8,
 "few": true,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"t": "Invade call: he starts on his blue-buff side in 65% of games, so the camps on his red-buff side are the ones to take.",
-"n": 37,
+"t": "Invade call: he starts on his blue-buff side in 61% of games, so the camps on his red-buff side are the ones to take.",
+"n": 31,
 "few": false,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"t": "Yi hits level 6 first (6.8 vs his 7.3 min): fight in that gap.",
-"n": 37,
+"t": "Yi finishes his first item first (9.6 vs his 11.1 min): fight in that gap.",
+"n": 31,
 "few": false,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24 / warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"t": "Yi finishes his first item first (9.8 vs his 12.0 min): fight in that gap.",
-"n": 37,
+"t": "Objective plan: his team's first objective is dragon in 55% of games (median 8.6 min). Be on the other one, or there first.",
+"n": 31,
 "few": false,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"t": "Objective plan: his team's first objective is dragon in 54% of games (median 8.4 min). Be on the other one, or there first.",
-"n": 37,
-"few": false,
-"src": "warehouse.db: 37 Amumu jungle games, patches 25.23-26.23"
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 8%.",
+"n": 12,
+"few": true,
+"src": "warehouse.db: 31 Amumu jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)"
 }
 ],
 "gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."

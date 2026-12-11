@@ -3,112 +3,214 @@
 "key": "Kayn",
 "gaps": [
 {
-"what": "Yi's first item vs Kayn: Blade of The Ruined King",
-"n": 3,
+"what": "Yi win rate vs Kayn (Plat II to Diamond)",
+"n": 5,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
 },
 {
-"what": "Yi's first item vs Kayn: Yun Tal Wildarrows",
+"what": "Yi gold difference at 6:00 vs Kayn (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Kayn (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Kayn (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Kayn (Master and above)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Kayn (Master and above)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Kayn (Master and above)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Kayn (Master and above)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Kayn, combined number",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
+},
+{
+"what": "Yi win rate vs Kayn (Rhaast only)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Rhaast only"
+},
+{
+"what": "Yi gold difference at 6:00 vs Kayn (Rhaast only)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Rhaast only (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Kayn (Rhaast only)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Rhaast only (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Kayn (Rhaast only)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Rhaast only (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Kayn (Shadow Assassin only)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Shadow Assassin only"
+},
+{
+"what": "Yi gold difference at 6:00 vs Kayn (Shadow Assassin only)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Shadow Assassin only (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Kayn (Shadow Assassin only)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Shadow Assassin only (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Kayn (Shadow Assassin only)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24, Shadow Assassin only (median, Yi minus him)"
+},
+{
+"what": "Yi's first item vs Kayn: Blade of The Ruined King",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Yi's keystone vs Kayn: Hail of Blades",
 "n": 7,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Yi's keystone vs Kayn: Lethal Tempo",
-"n": 5,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
-},
-{
-"what": "Yi's keystone vs Kayn: Conqueror",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: Master Yi jungle vs Kayn jungle, patches 26.10-26.23"
-},
-{
-"what": "first item: Eclipse",
-"n": 7,
-"need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: Master Yi jungle vs Kayn jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Axiom Arc",
-"n": 4,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Black Cleaver",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > Black Cleaver > Death's Dance",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Voltaic Cyclosword > Axiom Arc > Serylda's Grudge",
-"n": 5,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
-},
-{
-"what": "first 3 items: Hubris > Voltaic Cyclosword > Axiom Arc",
-"n": 5,
-"need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Voltaic Cyclosword > Black Cleaver > Spirit Visage",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first 3 items: Hubris > Axiom Arc > Voltaic Cyclosword",
+"what": "first 3 items: Voltaic Cyclosword > Hubris > Axiom Arc",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "keystone: First Strike",
-"n": 2,
+"what": "first 3 items: Eclipse > Black Cleaver > Death's Dance",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "keystone: Stormraider's Surge",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Fleet Footwork",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "rune trees: Precision + Domination",
-"n": 5,
-"need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
-},
-{
-"what": "summoner spells: Exhaust + Smite",
+"what": "keystone: First Strike",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "summoner spells: Smite + Ignite",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "skill max order: Q>E",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "skill max order: W>E",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 100 Kayn jungle games, patches 25.23-26.23"
+"src": "warehouse.db: 66 Kayn jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

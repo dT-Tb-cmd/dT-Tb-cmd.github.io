@@ -3,136 +3,178 @@
 "key": "Darius",
 "gaps": [
 {
-"what": "Yi win rate vs Darius",
-"n": 7,
+"what": "Yi win rate vs Darius (Plat II to Diamond)",
+"n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Darius jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Darius",
-"n": 7,
+"what": "Yi gold difference at 6:00 vs Darius (Plat II to Diamond)",
+"n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Darius jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Darius",
-"n": 7,
+"what": "Yi gold difference at 10:00 vs Darius (Plat II to Diamond)",
+"n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Darius jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Darius",
-"n": 7,
+"what": "Yi gold difference at 15:00 vs Darius (Plat II to Diamond)",
+"n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Darius jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Darius (Master and above)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Darius (Master and above)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Darius (Master and above)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Darius (Master and above)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Darius, combined number",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23 (each rank group needs 8+)"
 },
 {
 "what": "Yi's build and runes vs Darius",
 "n": 7,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Darius jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Darius jungle at Plat II+, patch 26.21-26.23"
 },
 {
-"what": "first item: Dead Man's Plate",
-"n": 2,
+"what": "first item: Stridebreaker",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first 3 items: Youmuu's Ghostblade > Dead Man's Plate > Force of Nature",
-"n": 4,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first 3 items: Youmuu's Ghostblade > Dead Man's Plate > Death's Dance",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
-},
-{
-"what": "first 3 items: Stridebreaker > Dead Man's Plate > Death's Dance",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first 3 items: Youmuu's Ghostblade > Force of Nature > The Collector",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first 3 items: Youmuu's Ghostblade > Spirit Visage > Guardian Angel",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "first 3 items: Stridebreaker > Youmuu's Ghostblade > Force of Nature",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "keystone: Hail of Blades",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "keystone: Fleet Footwork",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "keystone: Conqueror",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "rune trees: Domination + Resolve",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "rune trees: Precision + Sorcery",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "rune trees: Precision + Resolve",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "rune trees: Sorcery + Inspiration",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "summoner spells: Ghost + Smite",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "skill max order: Q>W",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "Darius win rate, games under 25 min",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Darius win rate, games 30-35 min",
-"n": 7,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Darius win rate, games 35+ min",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 32 Darius jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "Darius win rate when behind 500+ at 15",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 23 Darius jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)"
 }
 ]
 }

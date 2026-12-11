@@ -6,48 +6,63 @@
 "title": "the Terror of the Void",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.14-26.23",
-"games": 66,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 63 of his games, 9 Yi games",
+"games": 63,
 "tiers": {
-"Plat II": 33,
-"TJ/duo games": 12,
-"Master+": 9,
+"Plat II": 53,
+"Master+": 10
+},
+"left_out": {
+"games with you or your partner in them": 12,
 "Bronze": 12
 },
-"yi_games": 514,
-"matchup_games": 15,
+"yi_games": 528,
+"matchup_games": 9,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 5
+},
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Chogath.png"
 },
 "yi_vs": {
-"win": {
-"v": 53,
-"n": 15,
-"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23",
-"few": false,
-"unit": "%"
+"groups": [
+{
+"label": "Plat II to Diamond",
+"n": 4,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
 },
-"gd6": {
-"v": 167,
-"n": 15,
-"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": false,
-"unit": "g"
-},
-"gd10": {
-"v": 457,
-"n": 15,
-"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": false,
-"unit": "g"
-},
-"gd15": {
-"v": 808,
-"n": 15,
-"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": false,
-"unit": "g"
+{
+"label": "Master and above",
+"n": 5,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
 }
+],
+"n": 9,
+"combined": null,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null,
+"basis": "Master and above"
 },
 "kit_vs_yi": {
 "rows": [
@@ -172,17 +187,24 @@
 "where": {
 "start": [
 {
-"side": "B",
-"k": 36,
-"of": 64,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"side": "R",
+"k": 29,
+"of": 61,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
-"side": "R",
-"k": 26,
-"of": 64,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"side": "B",
+"k": 28,
+"of": 61,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"side": "X",
+"k": 4,
+"of": 61,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
@@ -194,20 +216,9 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 12,
-"of": 58,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"wolves"
-],
-"name": "blue > wolves",
-"k": 5,
-"of": 58,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"k": 8,
+"of": 52,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -217,8 +228,19 @@
 ],
 "name": "blue > gromp",
 "k": 3,
-"of": 58,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"of": 52,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"krugs"
+],
+"name": "blue > krugs",
+"k": 3,
+"of": 52,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
@@ -226,40 +248,40 @@
 "lanes": [
 {
 "lane": "M",
-"k": 8,
-"of": 66,
-"few": false
-},
-{
-"lane": "R",
-"k": 4,
-"of": 66,
+"k": 7,
+"of": 63,
 "few": false
 },
 {
 "lane": "B",
+"k": 5,
+"of": 63,
+"few": false
+},
+{
+"lane": "R",
 "k": 3,
-"of": 66,
+"of": 63,
 "few": false
 }
 ],
 "min": 5,
 "n": 15,
-"games": 66,
+"games": 63,
 "few": false,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24"
 },
 "invade_lvl1": {
-"v": 20,
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"v": 27,
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
 "scuttle": {
-"v": 55,
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"v": 44,
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
@@ -267,127 +289,147 @@
 "rows": [
 {
 "min": 2,
-"zone": "own-B",
-"n": 31,
-"of": 66,
+"zone": "lane-M",
+"n": 22,
+"of": 63,
 "alt": [
-"lane-M",
-18
-]
+"own-B",
+21
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 3,
-"zone": "own-R",
-"n": 23,
-"of": 66,
+"zone": "own-B",
+"n": 22,
+"of": 63,
 "alt": [
-"own-B",
-14
-]
+"own-R",
+20
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 4,
 "zone": "own-B",
-"n": 18,
-"of": 66,
+"n": 17,
+"of": 63,
 "alt": [
 "own-R",
-15
-]
+17
+],
+"call": false,
+"pct": 27
 },
 {
 "min": 5,
 "zone": "own-B",
-"n": 29,
-"of": 66,
+"n": 23,
+"of": 63,
 "alt": [
 "own-R",
 19
-]
+],
+"call": false,
+"pct": 37
 },
 {
 "min": 6,
 "zone": "own-R",
-"n": 20,
-"of": 66,
+"n": 22,
+"of": 63,
 "alt": [
-"river-B",
+"own-B",
 14
-]
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 7,
-"zone": "own-B",
-"n": 17,
-"of": 66,
+"zone": "own-R",
+"n": 19,
+"of": 63,
 "alt": [
-"own-R",
-14
-]
+"own-B",
+16
+],
+"call": false,
+"pct": 30
 },
 {
 "min": 8,
 "zone": "own-B",
-"n": 20,
-"of": 66,
+"n": 15,
+"of": 63,
 "alt": [
 "own-R",
-16
-]
+14
+],
+"call": false,
+"pct": 24
 },
 {
 "min": 9,
 "zone": "own-R",
-"n": 21,
-"of": 66,
+"n": 18,
+"of": 63,
 "alt": [
 "own-B",
-14
-]
+13
+],
+"call": false,
+"pct": 29
 },
 {
 "min": 10,
 "zone": "own-R",
-"n": 20,
-"of": 66,
+"n": 16,
+"of": 63,
 "alt": [
-"own-B",
-13
-]
+"river-R",
+12
+],
+"call": false,
+"pct": 25
 }
 ],
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 (where he is each minute)"
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24 (where he is each minute)",
+"rule": "A minute is a call when 60%+ of 8+ games agree. Greyed minutes are not calls.",
+"note": "This is the average player. Use the Call sheet for the player you are facing."
 },
 "playbook": "../pages/playbooks/index.html#Chogath",
 "note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
 },
 "windows": {
 "his_l6": {
-"v": 7.04,
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"v": 6.9,
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_l6": {
-"v": 6.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 6.75,
+"n": 528,
+"src": "warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "his_item1": {
-"v": 11.54,
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"v": 11.06,
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_item1": {
-"v": 9.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 9.54,
+"n": 528,
+"src": "warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
@@ -395,105 +437,44 @@
 "windows": [
 {
 "what": "level 6",
-"yi": 6.82,
-"him": 7.04,
-"first": "Yi"
+"yi": 6.75,
+"him": 6.9,
+"first": "even"
 },
 {
 "what": "first item",
-"yi": 9.82,
-"him": 11.54,
+"yi": 9.54,
+"him": 11.06,
 "first": "Yi"
 }
 ],
-"phases": [
-{
-"t0": 0,
-"t1": 6,
-"v": 167,
-"n": 15,
-"few": false,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23 (median, Yi minus him)"
-},
-{
-"t0": 6,
-"t1": 10,
-"v": 457,
-"n": 15,
-"few": false,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23 (median, Yi minus him)"
-},
-{
-"t0": 10,
-"t1": 15,
-"v": 808,
-"n": 15,
-"few": false,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23 (median, Yi minus him)"
-}
-]
+"phases": []
 },
 "yi_build": {
-"first_item": [
-{
-"item": 6672,
-"name": "Kraken Slayer",
-"k": 8,
-"of": 15,
-"win": 50,
-"all_share": 79,
-"few": true
-}
-],
-"keystone": [
-{
-"perk": 8008,
-"name": "Lethal Tempo",
-"icon": "perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png",
-"k": 8,
-"of": 15,
-"win": 50,
-"all_share": 31,
-"few": true
-}
-],
-"n": 15,
-"few": false,
-"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"first_item": [],
+"keystone": [],
+"n": 9,
+"few": true,
+"src": "warehouse.db: Master Yi jungle vs Cho'Gath jungle at Plat II+, patch 26.20-26.24 vs all warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24"
 },
 "how_yi_wins": [
 {
-"t": "His weak spot: he wins 35% of games that last 30-35 min (his best: 53%).",
-"n": 17,
-"few": false,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+"t": "His weak spot: he wins 36% of games that last under 25 min (his best: 54%).",
+"n": 14,
+"few": true,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"t": "Invade call: he starts on his blue-buff side in 56% of games, so the camps on his red-buff side are the ones to take.",
-"n": 64,
+"t": "Yi finishes his first item first (9.5 vs his 11.1 min): fight in that gap.",
+"n": 63,
 "few": false,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24 / warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"t": "Yi hits level 6 first (6.8 vs his 7.0 min): fight in that gap.",
-"n": 66,
+"t": "Objective plan: his team's first objective is dragon in 46% of games (median 8.5 min). Be on the other one, or there first.",
+"n": 63,
 "few": false,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
-{
-"t": "Yi finishes his first item first (9.8 vs his 11.5 min): fight in that gap.",
-"n": 66,
-"few": false,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
-{
-"t": "Objective plan: his team's first objective is dragon in 50% of games (median 8.4 min). Be on the other one, or there first.",
-"n": 66,
-"few": false,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24"
 }
 ],
 "gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."

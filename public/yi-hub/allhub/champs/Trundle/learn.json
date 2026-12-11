@@ -6,16 +6,32 @@
 "title": "the Troll King",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.23",
-"games": 17,
+"data_patches": "26.21-26.23",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.23 - 13 of his games, 4 Yi games",
+"games": 13,
 "tiers": {
-"Plat II": 8,
-"Master+": 2,
-"TJ/duo games": 4,
+"Plat II": 10,
+"Master+": 3
+},
+"left_out": {
+"games with you or your partner in them": 4,
 "Bronze": 3
 },
-"yi_games": 514,
+"yi_games": 461,
 "matchup_games": 4,
+"mu_patches": "26.21-26.23",
+"mu_tiers": {
+"Plat II": 1,
+"Master+": 3
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 13 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Trundle.png"
 },
@@ -563,8 +579,8 @@
 "id": 3078,
 "name": "Trinity Force",
 "k": 9,
-"of": 17,
-"win": 44,
+"of": 13,
+"win": 33,
 "few": true
 }
 ],
@@ -574,7 +590,7 @@
 "id": 8005,
 "name": "Press the Attack",
 "k": 9,
-"of": 17,
+"of": 13,
 "win": 44,
 "few": true
 }
@@ -586,9 +602,9 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 11,
-"of": 17,
-"win": 55,
+"k": 12,
+"of": 13,
+"win": 42,
 "few": true
 }
 ],
@@ -599,10 +615,10 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 17,
-"of": 17,
-"win": 47,
-"few": false
+"k": 13,
+"of": 13,
+"win": 38,
+"few": true
 }
 ],
 "skills": [
@@ -611,101 +627,88 @@
 "name": "Q>W",
 "k": 8,
 "of": 11,
-"win": 38,
+"win": 12,
 "few": true
 }
 ],
-"build_src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
+"build_src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23",
 "clear": {
-"first_clear": [],
-"start": [
+"first_clear": [
 {
-"side": "B",
-"k": 8,
-"of": 16,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
-"few": false
-},
+"route": [
+"red",
+"raptors",
+"blue"
+],
+"name": "red > raptors > blue",
+"k": 3,
+"of": 9,
+"src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23",
+"few": true
+}
+],
+"start": [
 {
 "side": "R",
 "k": 6,
-"of": 16,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
-"few": false
+"of": 12,
+"src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23",
+"few": true
+},
+{
+"side": "B",
+"k": 5,
+"of": 12,
+"src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23",
+"few": true
 }
 ],
 "back": {
-"v": 3.92,
-"n": 17,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
-"few": false,
+"v": 3.59,
+"n": 13,
+"src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 12,
-"of": 17
+"k": 7,
+"of": 13
 },
 {
 "obj": "void grubs",
-"k": 4,
-"of": 17
+"k": 5,
+"of": 13
 }
 ],
-"first_obj_t": 8.09,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23"
+"first_obj_t": 8.95,
+"src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23"
 },
 "spikes": {
 "by_length": [],
-"by_gold15": [
-{
-"label": "ahead 500+",
-"v": 75,
-"n": 8,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": true,
-"unit": "%"
-}
-],
-"by_item1": [
-{
-"label": "first item before 11.4 min",
-"v": 56,
-"n": 9,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
-"few": true,
-"unit": "%"
-},
-{
-"label": "first item after 11.4 min",
-"v": 38,
-"n": 8,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
-"few": true,
-"unit": "%"
-}
-],
+"by_gold15": [],
+"by_item1": [],
 "l6": {
-"v": 7.33,
-"n": 17,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
-"few": false,
+"v": 6.79,
+"n": 13,
+"src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 11.38,
-"n": 17,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
-"few": false,
+"v": 10.73,
+"n": 13,
+"src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
 "unit": "min"
 },
 "item1_name": "Trinity Force",
 "overall": {
-"v": 47,
-"n": 17,
-"src": "warehouse.db: 17 Trundle jungle games, patches 26.11-26.23",
-"few": false,
+"v": 38,
+"n": 13,
+"src": "warehouse.db: 13 Trundle jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
 "unit": "%"
 }
 }

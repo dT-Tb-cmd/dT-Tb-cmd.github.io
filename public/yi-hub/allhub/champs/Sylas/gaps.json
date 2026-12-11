@@ -3,130 +3,130 @@
 "key": "Sylas",
 "gaps": [
 {
-"what": "Yi win rate vs Sylas",
-"n": 7,
+"what": "Yi win rate vs Sylas (Plat II to Diamond)",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Sylas",
-"n": 7,
+"what": "Yi gold difference at 6:00 vs Sylas (Plat II to Diamond)",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Sylas",
-"n": 7,
+"what": "Yi gold difference at 10:00 vs Sylas (Plat II to Diamond)",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Sylas",
-"n": 7,
+"what": "Yi gold difference at 15:00 vs Sylas (Plat II to Diamond)",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi's build and runes vs Sylas",
-"n": 7,
+"what": "Yi vs Sylas, combined number",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Sylas jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle at Plat II+, patch 26.18-26.24 (each rank group needs 8+)"
 },
 {
-"what": "first item: Lich Bane",
-"n": 5,
+"what": "Yi's first item vs Sylas: Yun Tal Wildarrows",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "Yi's first item vs Sylas: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "Yi's keystone vs Sylas: Lethal Tempo",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Sylas jungle at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first item: Dusk and Dawn",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first 3 items: Hextech Rocketbelt > Shadowflame > Zhonya's Hourglass",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "first 3 items: Lich Bane > Shadowflame > Zhonya's Hourglass",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "first 3 items: Hextech Rocketbelt > Riftmaker > Rabadon's Deathcap",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first 3 items: Lich Bane > Hextech Rocketbelt > Shadowflame",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
-},
-{
-"what": "first 3 items: Hextech Rocketbelt > Zhonya's Hourglass > Shadowflame",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
-},
-{
-"what": "first 3 items: Hextech Rocketbelt > Zhonya's Hourglass > Rabadon's Deathcap",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "keystone: Dark Harvest",
-"n": 4,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "keystone: Press the Attack",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Domination + Inspiration",
-"n": 3,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Domination + Sorcery",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "rune trees: Domination + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Precision + Resolve",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
-},
-{
-"what": "summoner spells: Smite + Ignite",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
-},
-{
-"what": "skill max order: W>Q",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "skill max order: Q>W",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"what": "Sylas win rate, games 25-30 min",
-"n": 5,
+"what": "skill max order: Q>E",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
-},
-{
-"what": "Sylas win rate, games 35+ min",
-"n": 7,
-"need": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 }
 ]
 }

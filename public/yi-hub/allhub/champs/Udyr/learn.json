@@ -6,16 +6,34 @@
 "title": "the Spirit Walker",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 37 of his games, 10 Yi games",
 "games": 37,
 "tiers": {
-"Plat II": 13,
-"TJ/duo games": 11,
-"Master+": 10,
+"Plat II": 27,
+"Master+": 10
+},
+"left_out": {
+"games with you or your partner in them": 11,
 "Bronze": 3
 },
-"yi_games": 514,
-"matchup_games": 14,
+"yi_games": 528,
+"matchup_games": 10,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 3,
+"Master+": 7
+},
+"status": "early",
+"missing": "Early read: Yi vs him 10 games (full needs 30), his own Plat II+ games 37 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Udyr.png"
 },
@@ -697,12 +715,20 @@
 },
 "first_item": [
 {
+"id": 6653,
+"name": "Liandry's Torment",
+"k": 14,
+"of": 37,
+"win": 64,
+"few": true
+},
+{
 "id": 3161,
 "name": "Spear of Shojin",
-"k": 18,
+"k": 13,
 "of": 37,
-"win": 33,
-"few": false
+"win": 31,
+"few": true
 }
 ],
 "core3": [],
@@ -710,17 +736,17 @@
 {
 "id": 8005,
 "name": "Press the Attack",
-"k": 21,
+"k": 19,
 "of": 37,
-"win": 43,
-"few": false
+"win": 47,
+"few": true
 },
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 9,
+"k": 11,
 "of": 37,
-"win": 56,
+"win": 55,
 "few": true
 }
 ],
@@ -734,7 +760,7 @@
 "k": 26,
 "of": 37,
 "win": 46,
-"few": false
+"few": true
 }
 ],
 "summs": [
@@ -744,9 +770,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 33,
+"k": 35,
 "of": 37,
-"win": 45,
+"win": 54,
 "few": false
 }
 ],
@@ -754,13 +780,13 @@
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 16,
-"of": 20,
-"win": 38,
-"few": false
+"k": 14,
+"of": 19,
+"win": 43,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
@@ -769,9 +795,21 @@
 "raptors"
 ],
 "name": "blue > raptors",
-"k": 10,
-"of": 28,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"k": 8,
+"of": 30,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"raptors",
+"gromp"
+],
+"name": "blue > raptors > gromp",
+"k": 5,
+"of": 30,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -781,91 +819,72 @@
 "krugs"
 ],
 "name": "red > wolves > krugs",
-"k": 3,
-"of": 28,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"wolves"
-],
-"name": "blue > wolves",
-"k": 3,
-"of": 28,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"k": 4,
+"of": 30,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "B",
-"k": 20,
+"k": 22,
 "of": 35,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "R",
-"k": 11,
+"k": 9,
 "of": 35,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "X",
 "k": 4,
 "of": 35,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 4.0,
+"v": 3.69,
 "n": 37,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 25,
+"k": 26,
 "of": 37
 },
 {
 "obj": "void grubs",
-"k": 7,
+"k": 9,
 "of": 37
 }
 ],
-"first_obj_t": 7.95,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23"
+"first_obj_t": 8.13,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
 "v": 67,
-"n": 12,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"n": 9,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 44,
-"n": 9,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
-"few": true,
-"unit": "%"
-},
-{
-"label": "30-35",
-"v": 18,
-"n": 11,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"v": 50,
+"n": 16,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 }
@@ -873,26 +892,26 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 90,
-"n": 10,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 79,
+"n": 14,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 50,
+"v": 60,
 "n": 10,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 24,
-"n": 17,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 23,
+"n": 13,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
@@ -901,38 +920,38 @@
 "label": "first item before 10.6 min",
 "v": 58,
 "n": 19,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "first item after 10.6 min",
-"v": 39,
+"v": 50,
 "n": 18,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
 "v": 6.61,
 "n": 37,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
 "v": 10.59,
 "n": 37,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
-"item1_name": "Spear of Shojin",
+"item1_name": "Liandry's Torment",
 "overall": {
-"v": 49,
+"v": 54,
 "n": 37,
-"src": "warehouse.db: 37 Udyr jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 37 Udyr jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

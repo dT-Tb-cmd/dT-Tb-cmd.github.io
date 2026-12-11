@@ -6,16 +6,33 @@
 "title": "the Seneschal of Demacia",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.24 - 23 of his games, 4 Yi games",
 "games": 23,
 "tiers": {
-"Plat II": 10,
-"Master+": 2,
-"TJ/duo games": 5,
+"Plat II": 20,
+"Master+": 3
+},
+"left_out": {
+"games with you or your partner in them": 5,
 "Bronze": 6
 },
-"yi_games": 514,
-"matchup_games": 3,
+"yi_games": 467,
+"matchup_games": 4,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 2,
+"Master+": 2
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 23 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/XinZhao.png"
 },
@@ -501,9 +518,9 @@
 {
 "id": 3748,
 "name": "Titanic Hydra",
-"k": 13,
+"k": 14,
 "of": 23,
-"win": 62,
+"win": 71,
 "few": true
 }
 ],
@@ -512,10 +529,10 @@
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 17,
+"k": 21,
 "of": 23,
-"win": 53,
-"few": false
+"win": 62,
+"few": true
 }
 ],
 "trees": [
@@ -525,10 +542,10 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 17,
+"k": 19,
 "of": 23,
-"win": 47,
-"few": false
+"win": 63,
+"few": true
 }
 ],
 "summs": [
@@ -540,21 +557,21 @@
 "name": "Flash + Smite",
 "k": 23,
 "of": 23,
-"win": 48,
-"few": false
+"win": 61,
+"few": true
 }
 ],
 "skills": [
 {
 "id": "W>E",
 "name": "W>E",
-"k": 16,
-"of": 19,
-"win": 44,
-"few": false
+"k": 17,
+"of": 20,
+"win": 59,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
 "clear": {
 "first_clear": [
 {
@@ -564,116 +581,125 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 6,
+"k": 4,
 "of": 22,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
-"few": false
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
+"few": true
 }
 ],
 "start": [
 {
-"side": "B",
-"k": 11,
-"of": 23,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
-"few": false
-},
-{
 "side": "R",
-"k": 9,
+"k": 12,
 "of": 23,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
-"few": false
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
+"few": true
 },
 {
-"side": "X",
-"k": 3,
+"side": "B",
+"k": 10,
 "of": 23,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
-"few": false
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
+"few": true
 }
 ],
 "back": {
-"v": 4.34,
+"v": 4.09,
 "n": 23,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
-"obj": "void grubs",
+"obj": "dragon",
 "k": 11,
 "of": 23
 },
 {
-"obj": "dragon",
+"obj": "void grubs",
 "k": 10,
 "of": 23
 }
 ],
-"first_obj_t": 8.37,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23"
+"first_obj_t": 8.62,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "25-30",
+"v": 55,
+"n": 11,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
+"unit": "%"
+},
+{
+"label": "30-35",
 "v": 50,
-"n": 10,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
+"n": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 }
 ],
 "by_gold15": [
 {
+"label": "within 500",
+"v": 62,
+"n": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
 "label": "behind 500+",
-"v": 40,
-"n": 10,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 50,
+"n": 8,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.9 min",
-"v": 50,
+"label": "first item before 10.8 min",
+"v": 83,
 "n": 12,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.9 min",
-"v": 45,
+"label": "first item after 10.8 min",
+"v": 36,
 "n": 11,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.17,
+"v": 7.06,
 "n": 23,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 10.92,
+"v": 10.79,
 "n": 23,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "min"
 },
 "item1_name": "Titanic Hydra",
 "overall": {
-"v": 48,
+"v": 61,
 "n": 23,
-"src": "warehouse.db: 23 Xin Zhao jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 23 Xin Zhao jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 }
 }

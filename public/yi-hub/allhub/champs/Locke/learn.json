@@ -6,15 +6,31 @@
 "title": "the Ashen Exorcist",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.16-26.23",
-"games": 8,
+"data_patches": "26.20-26.23",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.23 - 9 of his games, 1 Yi games",
+"games": 9,
 "tiers": {
-"Plat II": 5,
-"TJ/duo games": 1,
+"Plat II": 7,
 "Master+": 2
 },
-"yi_games": 514,
+"left_out": {
+"games with you or your partner in them": 1
+},
+"yi_games": 522,
 "matchup_games": 1,
+"mu_patches": "26.20-26.23",
+"mu_tiers": {
+"Plat II": 1
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 1 games (full needs 30), his own Plat II+ games 9 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Locke.png"
 },
@@ -735,65 +751,65 @@
 ],
 "name": "Flash + Smite",
 "k": 8,
-"of": 8,
-"win": 38,
+"of": 9,
+"win": 50,
 "few": true
 }
 ],
 "skills": [],
-"build_src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23",
+"build_src": "warehouse.db: 9 Locke jungle games at Plat II+, patch 26.20-26.23",
 "clear": {
 "first_clear": null,
 "start": [
 {
 "side": "R",
-"k": 5,
-"of": 8,
-"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23",
+"k": 6,
+"of": 9,
+"src": "warehouse.db: 9 Locke jungle games at Plat II+, patch 26.20-26.23",
 "few": true
 },
 {
 "side": "B",
 "k": 3,
-"of": 8,
-"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23",
+"of": 9,
+"src": "warehouse.db: 9 Locke jungle games at Plat II+, patch 26.20-26.23",
 "few": true
 }
 ],
 "back": {
-"v": 2.66,
-"n": 8,
-"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23",
+"v": 2.6,
+"n": 9,
+"src": "warehouse.db: 9 Locke jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "min"
 },
 "first_obj": null,
 "first_obj_t": 8.73,
-"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 9 Locke jungle games at Plat II+, patch 26.20-26.23"
 },
 "spikes": {
 "by_length": [],
 "by_gold15": [],
 "by_item1": [],
 "l6": {
-"v": 7.76,
-"n": 8,
-"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23",
+"v": 7.5,
+"n": 9,
+"src": "warehouse.db: 9 Locke jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "min"
 },
 "item1": {
-"v": 11.64,
-"n": 8,
-"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23",
+"v": 11.84,
+"n": 9,
+"src": "warehouse.db: 9 Locke jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "min"
 },
 "item1_name": "Lich Bane",
 "overall": {
-"v": 38,
-"n": 8,
-"src": "warehouse.db: 8 Locke jungle games, patches 26.16-26.23",
+"v": 44,
+"n": 9,
+"src": "warehouse.db: 9 Locke jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 }

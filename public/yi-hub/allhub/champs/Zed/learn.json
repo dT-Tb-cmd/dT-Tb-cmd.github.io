@@ -6,15 +6,31 @@
 "title": "the Master of Shadows",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.19-26.23",
-"games": 11,
+"data_patches": "26.21-26.23",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.23 - 16 of his games, 3 Yi games",
+"games": 16,
 "tiers": {
-"Plat II": 7,
-"TJ/duo games": 1,
-"Master+": 3
+"Plat II": 12,
+"Master+": 4
 },
-"yi_games": 514,
+"left_out": {
+"games with you or your partner in them": 1
+},
+"yi_games": 461,
 "matchup_games": 3,
+"mu_patches": "26.21-26.23",
+"mu_tiers": {
+"Plat II": 2,
+"Master+": 1
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 3 games (full needs 30), his own Plat II+ games 16 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Zed.png"
 },
@@ -436,9 +452,27 @@
 },
 "stats_src": "Data Dragon 16.24.1"
 },
-"first_item": [],
+"first_item": [
+{
+"id": 6699,
+"name": "Voltaic Cyclosword",
+"k": 8,
+"of": 16,
+"win": 88,
+"few": true
+}
+],
 "core3": [],
-"keystone": [],
+"keystone": [
+{
+"id": 8369,
+"name": "First Strike",
+"k": 11,
+"of": 16,
+"win": 64,
+"few": true
+}
+],
 "trees": [],
 "summs": [
 {
@@ -447,9 +481,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 11,
-"of": 11,
-"win": 55,
+"k": 16,
+"of": 16,
+"win": 62,
 "few": true
 }
 ],
@@ -457,76 +491,115 @@
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 10,
-"of": 11,
-"win": 60,
+"k": 13,
+"of": 15,
+"win": 69,
 "few": true
 }
 ],
-"build_src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23",
+"build_src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
 "clear": {
-"first_clear": [],
+"first_clear": [
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 3,
+"of": 14,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
+"few": true
+}
+],
 "start": [
 {
 "side": "R",
-"k": 7,
-"of": 11,
-"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23",
+"k": 8,
+"of": 15,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
 "few": true
 },
 {
 "side": "B",
-"k": 4,
-"of": 11,
-"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23",
+"k": 7,
+"of": 15,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
 "few": true
 }
 ],
 "back": {
-"v": 3.78,
-"n": 11,
-"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23",
+"v": 3.82,
+"n": 16,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
 "few": true,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "void grubs",
-"k": 8,
-"of": 11
+"k": 9,
+"of": 16
 },
 {
 "obj": "dragon",
-"k": 2,
-"of": 11
+"k": 4,
+"of": 16
 }
 ],
-"first_obj_t": 9.27,
-"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23"
+"first_obj_t": 9.35,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23"
 },
 "spikes": {
 "by_length": [],
-"by_gold15": [],
-"by_item1": [],
+"by_gold15": [
+{
+"label": "ahead 500+",
+"v": 78,
+"n": 9,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+}
+],
+"by_item1": [
+{
+"label": "first item before 9.6 min",
+"v": 75,
+"n": 8,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
+"unit": "%"
+},
+{
+"label": "first item after 9.6 min",
+"v": 50,
+"n": 8,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
+"unit": "%"
+}
+],
 "l6": {
-"v": 6.59,
-"n": 11,
-"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23",
+"v": 6.73,
+"n": 16,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
 "few": true,
 "unit": "min"
 },
 "item1": {
-"v": 9.65,
-"n": 11,
-"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23",
+"v": 9.59,
+"n": 16,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
 "few": true,
 "unit": "min"
 },
 "item1_name": "Voltaic Cyclosword",
 "overall": {
-"v": 55,
-"n": 11,
-"src": "warehouse.db: 11 Zed jungle games, patches 26.19-26.23",
+"v": 62,
+"n": 16,
+"src": "warehouse.db: 16 Zed jungle games at Plat II+, patch 26.21-26.23",
 "few": true,
 "unit": "%"
 }

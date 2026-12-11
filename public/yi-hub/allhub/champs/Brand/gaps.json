@@ -3,184 +3,262 @@
 "key": "Brand",
 "gaps": [
 {
-"what": "Yi win rate vs Brand",
+"what": "Yi win rate vs Brand (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Brand",
+"what": "Yi gold difference at 6:00 vs Brand (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Brand",
+"what": "Yi gold difference at 10:00 vs Brand (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Brand",
+"what": "Yi gold difference at 15:00 vs Brand (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Brand (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Brand (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Brand (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Brand (Master and above)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Brand, combined number",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23 (each rank group needs 8+)"
 },
 {
 "what": "start side",
-"n": 7,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first clear route",
-"n": 7,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "first gank lane",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "invades in the first 5 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "at scuttle at 3-4 min",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "Brand level 6 (median min)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "Brand first item (median min)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Yi's build and runes vs Brand",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Brand jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Brand jungle at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first item: Liandry's Torment",
-"n": 5,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first item: Blackfire Torch",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first item: Rylai's Crystal Scepter",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
-},
-{
-"what": "first item: Morellonomicon",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first 3 items: Liandry's Torment > Rylai's Crystal Scepter > Blackfire Torch",
-"n": 4,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "first 3 items: Blackfire Torch > Shadowflame > Liandry's Torment",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
-"what": "first 3 items: Morellonomicon > Rylai's Crystal Scepter > Zhonya's Hourglass",
+"what": "first 3 items: Rylai's Crystal Scepter > Blackfire Torch > Bloodletter's Curse",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "keystone: Deathfire Touch",
-"n": 5,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "keystone: Dark Harvest",
-"n": 3,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "keystone: First Strike",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "rune trees: Sorcery + Inspiration",
-"n": 5,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
-},
-{
-"what": "rune trees: Domination + Sorcery",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "rune trees: Domination + Precision",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "rune trees: Inspiration + Sorcery",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "summoner spells: Flash + Smite",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "skill max order: W>E",
-"n": 5,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "skill max order: W>Q",
-"n": 1,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
+},
+{
+"what": "first back (median min)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Brand win rate, games under 25 min",
-"n": 1,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Brand win rate, games 25-30 min",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Brand win rate, games 30-35 min",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Brand win rate, games 35+ min",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
 "what": "Brand win rate when ahead 500+ at 15",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Brand win rate when within 500 at 15",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Brand win rate when behind 500+ at 15",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)"
+},
+{
+"what": "Brand win rate, first item before 9.3 min",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
-"what": "Brand win rate, first item before 10.0 min",
-"n": 4,
+"what": "Brand win rate, first item after 9.3 min",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 },
 {
-"what": "Brand win rate, first item after 10.0 min",
-"n": 4,
+"what": "Brand win rate",
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 8 Brand jungle games, patches 26.13-26.23"
+"src": "warehouse.db: 6 Brand jungle games at Plat II+, patch 26.21-26.23"
 }
 ]
 }

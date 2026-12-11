@@ -3,160 +3,202 @@
 "key": "Shen",
 "gaps": [
 {
-"what": "Yi win rate vs Shen",
-"n": 3,
+"what": "Yi win rate vs Shen (Plat II to Diamond)",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Shen",
-"n": 3,
+"what": "Yi gold difference at 6:00 vs Shen (Plat II to Diamond)",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Shen",
-"n": 3,
+"what": "Yi gold difference at 10:00 vs Shen (Plat II to Diamond)",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Shen",
-"n": 3,
+"what": "Yi gold difference at 15:00 vs Shen (Plat II to Diamond)",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Shen (Master and above)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Shen (Master and above)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Shen (Master and above)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Shen (Master and above)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Shen, combined number",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
 },
 {
 "what": "Yi's build and runes vs Shen",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shen jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Shen jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Protoplasm Harness",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first item: Titanic Hydra",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first item: Dusk and Dawn",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Heartsteel",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
-},
-{
-"what": "first item: Titanic Hydra",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
-},
-{
-"what": "first item: Dusk and Dawn",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Protoplasm Harness > Dead Man's Plate > Spirit Visage",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Heartsteel > Unending Despair > Iceborn Gauntlet",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "keystone: Guardian",
-"n": 7,
+"what": "first 3 items: Protoplasm Harness > Unending Despair > Dusk and Dawn",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Stormraider's Surge",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "keystone: Press the Attack",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Resolve + Sorcery",
-"n": 6,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Sorcery + Resolve",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Resolve + Inspiration",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "skill max order: Q>E",
-"n": 7,
+"what": "rune trees: Sorcery + Domination",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Precision + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Shen win rate, games under 25 min",
 "n": 6,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Shen win rate, games 25-30 min",
-"n": 1,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Shen win rate, games 30-35 min",
 "n": 0,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Shen win rate, games 35+ min",
-"n": 1,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Shen win rate when ahead 500+ at 15",
-"n": 2,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Shen win rate when within 500 at 15",
-"n": 1,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Shen win rate when behind 500+ at 15",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)"
 },
 {
-"what": "Shen win rate, first item before 10.1 min",
-"n": 4,
+"what": "Shen win rate, first item before 10.8 min",
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "Shen win rate, first item after 10.1 min",
-"n": 4,
+"what": "Shen win rate, first item after 10.8 min",
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 8 Shen jungle games, patches 26.14-26.23"
+"src": "warehouse.db: 11 Shen jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

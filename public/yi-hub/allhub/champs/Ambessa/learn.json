@@ -6,16 +6,33 @@
 "title": "Matriarch of War",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 25,
+"data_patches": "26.20-26.23",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.23 - 26 of his games, 4 Yi games",
+"games": 26,
 "tiers": {
-"Plat II": 12,
-"Master+": 9,
-"TJ/duo games": 3,
+"Plat II": 15,
+"Master+": 11
+},
+"left_out": {
+"games with you or your partner in them": 3,
 "Bronze": 1
 },
-"yi_games": 514,
-"matchup_games": 3,
+"yi_games": 522,
+"matchup_games": 4,
+"mu_patches": "26.20-26.23",
+"mu_tiers": {
+"Plat II": 1,
+"Master+": 3
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 26 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Ambessa.png"
 },
@@ -533,10 +550,10 @@
 {
 "id": 6698,
 "name": "Profane Hydra",
-"k": 18,
-"of": 25,
-"win": 39,
-"few": false
+"k": 21,
+"of": 26,
+"win": 38,
+"few": true
 }
 ],
 "core3": [],
@@ -544,10 +561,10 @@
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 20,
-"of": 25,
-"win": 40,
-"few": false
+"k": 22,
+"of": 26,
+"win": 41,
+"few": true
 }
 ],
 "trees": [
@@ -557,10 +574,10 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 20,
-"of": 25,
-"win": 40,
-"few": false
+"k": 22,
+"of": 26,
+"win": 41,
+"few": true
 }
 ],
 "summs": [
@@ -570,25 +587,36 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 25,
-"of": 25,
-"win": 40,
-"few": false
+"k": 26,
+"of": 26,
+"win": 38,
+"few": true
 }
 ],
 "skills": [
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 22,
-"of": 23,
-"win": 45,
-"few": false
+"k": 24,
+"of": 24,
+"win": 42,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
 "clear": {
 "first_clear": [
+{
+"route": [
+"blue",
+"krugs"
+],
+"name": "blue > krugs",
+"k": 3,
+"of": 23,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true
+},
 {
 "route": [
 "blue",
@@ -596,48 +624,60 @@
 ],
 "name": "blue > raptors",
 "k": 3,
-"of": 20,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
-"few": false
+"of": 23,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true
+},
+{
+"route": [
+"blue",
+"raptors",
+"gromp"
+],
+"name": "blue > raptors > gromp",
+"k": 3,
+"of": 23,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true
 }
 ],
 "start": [
 {
 "side": "B",
-"k": 13,
-"of": 25,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
-"few": false
+"k": 14,
+"of": 26,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true
 },
 {
 "side": "R",
-"k": 11,
-"of": 25,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
-"few": false
+"k": 10,
+"of": 26,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true
 }
 ],
 "back": {
-"v": 3.61,
-"n": 25,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
-"few": false,
+"v": 3.7,
+"n": 26,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 14,
-"of": 25
+"k": 15,
+"of": 26
 },
 {
 "obj": "void grubs",
-"k": 5,
-"of": 25
+"k": 6,
+"of": 26
 }
 ],
-"first_obj_t": 7.83,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23"
+"first_obj_t": 8.06,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23"
 },
 "spikes": {
 "by_length": [
@@ -645,7 +685,7 @@
 "label": "25-30",
 "v": 36,
 "n": 11,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 }
@@ -653,51 +693,51 @@
 "by_gold15": [
 {
 "label": "behind 500+",
-"v": 42,
-"n": 12,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 43,
+"n": 14,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.4 min",
-"v": 46,
+"label": "first item before 10.2 min",
+"v": 31,
 "n": 13,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.4 min",
-"v": 33,
-"n": 12,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
+"label": "first item after 10.2 min",
+"v": 46,
+"n": 13,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.82,
-"n": 25,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
-"few": false,
+"v": 6.76,
+"n": 26,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 10.36,
-"n": 25,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
-"few": false,
+"v": 10.21,
+"n": 26,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "min"
 },
 "item1_name": "Profane Hydra",
 "overall": {
-"v": 40,
-"n": 25,
-"src": "warehouse.db: 25 Ambessa jungle games, patches 26.10-26.23",
-"few": false,
+"v": 38,
+"n": 26,
+"src": "warehouse.db: 26 Ambessa jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "%"
 }
 }

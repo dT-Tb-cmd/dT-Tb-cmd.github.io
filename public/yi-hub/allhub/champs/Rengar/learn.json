@@ -6,16 +6,35 @@
 "title": "the Pridestalker",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.24",
-"games": 55,
+"data_patches": "26.18-26.24",
+"patches_used": [
+"26.18",
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.18 to 26.24 - 56 of his games, 20 Yi games",
+"games": 56,
 "tiers": {
-"Plat II": 21,
-"Master+": 16,
-"TJ/duo games": 14,
+"Plat II": 31,
+"Master+": 25
+},
+"left_out": {
+"games with you or your partner in them": 14,
 "Bronze": 4
 },
-"yi_games": 514,
-"matchup_games": 14,
+"yi_games": 541,
+"matchup_games": 20,
+"mu_patches": "26.18-26.24",
+"mu_tiers": {
+"Plat II": 2,
+"Master+": 18
+},
+"status": "few",
+"missing": "Few games: Yi vs him 20 games (full needs 30), his own Plat II+ games 56 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Rengar.png"
 },
@@ -497,9 +516,9 @@
 {
 "id": 3179,
 "name": "Umbral Glaive",
-"k": 44,
-"of": 54,
-"win": 50,
+"k": 45,
+"of": 55,
+"win": 40,
 "few": false
 }
 ],
@@ -511,40 +530,57 @@
 3036
 ],
 "name": "Umbral Glaive > Profane Hydra > Lord Dominik's Regards",
-"k": 10,
-"of": 38,
-"win": 30,
+"k": 9,
+"of": 37,
+"win": 11,
 "few": true,
 "items": [
 3179,
 6698,
 3036
 ]
+},
+{
+"id": [
+3179,
+6698,
+3814
+],
+"name": "Umbral Glaive > Profane Hydra > Edge of Night",
+"k": 8,
+"of": 37,
+"win": 50,
+"few": true,
+"items": [
+3179,
+6698,
+3814
+]
 }
 ],
 "keystone": [
 {
-"id": 8010,
-"name": "Conqueror",
-"k": 21,
-"of": 55,
-"win": 52,
-"few": false
-},
-{
 "id": 8021,
 "name": "Fleet Footwork",
+"k": 28,
+"of": 56,
+"win": 39,
+"few": true
+},
+{
+"id": 8010,
+"name": "Conqueror",
 "k": 18,
-"of": 55,
-"win": 50,
-"few": false
+"of": 56,
+"win": 56,
+"few": true
 },
 {
 "id": 8112,
 "name": "Electrocute",
-"k": 13,
-"of": 55,
-"win": 31,
+"k": 8,
+"of": 56,
+"win": 12,
 "few": true
 }
 ],
@@ -555,9 +591,9 @@
 8100
 ],
 "name": "Precision + Domination",
-"k": 38,
-"of": 55,
-"win": 53,
+"k": 42,
+"of": 56,
+"win": 48,
 "few": false
 },
 {
@@ -566,9 +602,9 @@
 8000
 ],
 "name": "Domination + Precision",
-"k": 13,
-"of": 55,
-"win": 31,
+"k": 8,
+"of": 56,
+"win": 12,
 "few": true
 }
 ],
@@ -579,9 +615,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 54,
-"of": 55,
-"win": 46,
+"k": 56,
+"of": 56,
+"win": 41,
 "few": false
 }
 ],
@@ -589,13 +625,13 @@
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 44,
-"of": 46,
-"win": 57,
+"k": 43,
+"of": 44,
+"win": 51,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"build_src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "clear": {
 "first_clear": [
 {
@@ -605,9 +641,9 @@
 "blue"
 ],
 "name": "red > raptors > blue",
-"k": 8,
-"of": 47,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"k": 7,
+"of": 44,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
@@ -617,9 +653,9 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 7,
-"of": 47,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"k": 6,
+"of": 44,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
@@ -629,80 +665,80 @@
 ],
 "name": "red > blue",
 "k": 6,
-"of": 47,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"of": 44,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 29,
-"of": 51,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"k": 33,
+"of": 53,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 21,
-"of": 51,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"k": 20,
+"of": 53,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.76,
+"v": 3.65,
 "n": 55,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 24,
-"of": 55
+"k": 21,
+"of": 56
 },
 {
 "obj": "void grubs",
-"k": 18,
-"of": 55
+"k": 20,
+"of": 56
 }
 ],
-"first_obj_t": 8.68,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24"
+"first_obj_t": 8.8,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 27,
-"n": 15,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
-"few": false,
+"v": 25,
+"n": 16,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 55,
-"n": 11,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"v": 38,
+"n": 13,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 63,
-"n": 19,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
-"few": false,
+"v": 50,
+"n": 16,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 40,
-"n": 10,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"v": 55,
+"n": 11,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": true,
 "unit": "%"
 }
@@ -710,66 +746,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 60,
-"n": 15,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 64,
+"n": 14,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 55,
-"n": 20,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 50,
+"n": 18,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 30,
-"n": 20,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 21,
+"n": 24,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.3 min",
-"v": 44,
-"n": 27,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
-"few": false,
+"label": "first item before 10.2 min",
+"v": 43,
+"n": 28,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.3 min",
-"v": 52,
+"label": "first item after 10.2 min",
+"v": 41,
 "n": 27,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
-"few": false,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.24,
+"v": 6.96,
 "n": 55,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.29,
-"n": 54,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"v": 10.15,
+"n": 55,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Umbral Glaive",
 "overall": {
-"v": 47,
-"n": 55,
-"src": "warehouse.db: 55 Rengar jungle games, patches 26.11-26.24",
+"v": 41,
+"n": 56,
+"src": "warehouse.db: 56 Rengar jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "%"
 }

@@ -3,196 +3,220 @@
 "key": "Teemo",
 "gaps": [
 {
-"what": "Yi win rate vs Teemo",
+"what": "Yi win rate vs Teemo (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Teemo jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Teemo",
+"what": "Yi gold difference at 6:00 vs Teemo (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Teemo jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Teemo",
+"what": "Yi gold difference at 10:00 vs Teemo (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Teemo jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Teemo",
+"what": "Yi gold difference at 15:00 vs Teemo (Plat II to Diamond)",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Teemo jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Teemo (Master and above)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Teemo (Master and above)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Teemo (Master and above)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Teemo (Master and above)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Teemo, combined number",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24 (each rank group needs 8+)"
 },
 {
 "what": "Yi's build and runes vs Teemo",
-"n": 1,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Teemo jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Teemo jungle at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "first item: Statikk Shiv",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first item: Nashor's Tooth",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "first item: Statikk Shiv",
-"n": 4,
-"need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
-},
-{
-"what": "first item: Liandry's Torment",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
-},
-{
-"what": "first item: Malignance",
+"what": "first item: Dusk and Dawn",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "first 3 items: Statikk Shiv > Liandry's Torment > Malignance",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first 3 items: Nashor's Tooth > Liandry's Torment > Malignance",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first 3 items: Nashor's Tooth > Liandry's Torment > Zhonya's Hourglass",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first 3 items: Statikk Shiv > Nashor's Tooth > Terminus",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "first 3 items: Statikk Shiv > Liandry's Torment > Malignance",
+"what": "first 3 items: Nashor's Tooth > Malignance > Rabadon's Deathcap",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
-},
-{
-"what": "first 3 items: Nashor's Tooth > Liandry's Torment > Rabadon's Deathcap",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "keystone: Press the Attack",
-"n": 2,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Domination + Sorcery",
-"n": 5,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Precision + Inspiration",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Domination + Precision",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Domination + Inspiration",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "rune trees: Domination + Resolve",
+"what": "rune trees: Precision + Resolve",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "summoner spells: Smite + Teleport",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "skill max order: E>Q",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "skill max order: E>W",
-"n": 3,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "Teemo win rate, games under 25 min",
-"n": 4,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "Teemo win rate, games 25-30 min",
-"n": 1,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "Teemo win rate, games 30-35 min",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "Teemo win rate, games 35+ min",
-"n": 1,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "Teemo win rate when ahead 500+ at 15",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Teemo win rate when within 500 at 15",
-"n": 4,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Teemo win rate when behind 500+ at 15",
-"n": 5,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)"
 },
 {
-"what": "Teemo win rate, first item before 11.4 min",
+"what": "Teemo win rate, first item before 11.1 min",
 "n": 6,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "Teemo win rate, first item after 11.4 min",
-"n": 5,
+"what": "Teemo win rate, first item after 11.1 min",
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 11 Teemo jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 12 Teemo jungle games at Plat II+, patch 26.21-26.24"
 }
 ]
 }

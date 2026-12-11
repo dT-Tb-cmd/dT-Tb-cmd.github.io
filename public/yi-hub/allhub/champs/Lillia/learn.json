@@ -6,16 +6,34 @@
 "title": "the Bashful Bloom",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.23",
-"games": 63,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 68 of his games, 10 Yi games",
+"games": 68,
 "tiers": {
-"Plat II": 42,
-"Master+": 7,
-"TJ/duo games": 5,
+"Plat II": 59,
+"Master+": 9
+},
+"left_out": {
+"games with you or your partner in them": 5,
 "Bronze": 9
 },
-"yi_games": 514,
-"matchup_games": 8,
+"yi_games": 528,
+"matchup_games": 10,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 6
+},
+"status": "early",
+"missing": "Early read: Yi vs him 10 games (full needs 30). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Lillia.png"
 },
@@ -609,9 +627,9 @@
 {
 "id": 6653,
 "name": "Liandry's Torment",
-"k": 61,
-"of": 63,
-"win": 51,
+"k": 64,
+"of": 68,
+"win": 53,
 "few": false
 }
 ],
@@ -624,9 +642,9 @@
 ],
 "name": "Liandry's Torment > Riftmaker > Zhonya's Hourglass",
 "k": 24,
-"of": 45,
-"win": 50,
-"few": false,
+"of": 47,
+"win": 58,
+"few": true,
 "items": [
 6653,
 4633,
@@ -638,9 +656,9 @@
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 62,
-"of": 63,
-"win": 50,
+"k": 68,
+"of": 68,
+"win": 53,
 "few": false
 }
 ],
@@ -651,9 +669,9 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 51,
-"of": 63,
-"win": 49,
+"k": 60,
+"of": 68,
+"win": 52,
 "few": false
 },
 {
@@ -662,9 +680,9 @@
 8200
 ],
 "name": "Precision + Sorcery",
-"k": 11,
-"of": 63,
-"win": 55,
+"k": 8,
+"of": 68,
+"win": 62,
 "few": true
 }
 ],
@@ -675,9 +693,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 63,
-"of": 63,
-"win": 49,
+"k": 68,
+"of": 68,
+"win": 53,
 "few": false
 }
 ],
@@ -685,24 +703,24 @@
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 55,
-"of": 55,
-"win": 53,
+"k": 60,
+"of": 60,
+"win": 57,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"build_src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
 "route": [
-"blue",
-"wolves"
+"raptors",
+"blue"
 ],
-"name": "blue > wolves",
+"name": "raptors > blue",
 "k": 7,
-"of": 53,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"of": 52,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -713,165 +731,165 @@
 ],
 "name": "blue > wolves > krugs",
 "k": 7,
-"of": 53,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"of": 52,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "route": [
-"raptors",
-"blue"
+"blue",
+"wolves"
 ],
-"name": "raptors > blue",
+"name": "blue > wolves",
 "k": 6,
-"of": 53,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"of": 52,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 32,
-"of": 62,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"k": 34,
+"of": 68,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 27,
-"of": 62,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"k": 31,
+"of": 68,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "X",
 "k": 3,
-"of": 62,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"of": 68,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.92,
-"n": 63,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"v": 3.89,
+"n": 68,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 29,
-"of": 63
+"k": 31,
+"of": 68
 },
 {
 "obj": "void grubs",
-"k": 24,
-"of": 63
+"k": 27,
+"of": 68
 }
 ],
-"first_obj_t": 8.22,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23"
+"first_obj_t": 8.35,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 40,
-"n": 10,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"v": 50,
+"n": 14,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 59,
-"n": 17,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
-"few": false,
+"v": 50,
+"n": 22,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
 "v": 62,
-"n": 21,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
-"few": false,
+"n": 16,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 27,
-"n": 15,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
-"few": false,
+"v": 50,
+"n": 16,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 62,
-"n": 26,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 68,
+"n": 25,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 52,
+"v": 65,
 "n": 23,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 21,
-"n": 14,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 20,
+"n": 20,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.6 min",
-"v": 59,
-"n": 32,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"label": "first item before 10.5 min",
+"v": 62,
+"n": 34,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
 {
-"label": "first item after 10.6 min",
-"v": 39,
-"n": 31,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"label": "first item after 10.5 min",
+"v": 44,
+"n": 34,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.96,
-"n": 63,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"v": 6.75,
+"n": 68,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.64,
-"n": 63,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"v": 10.49,
+"n": 68,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Liandry's Torment",
 "overall": {
-"v": 49,
-"n": 63,
-"src": "warehouse.db: 63 Lillia jungle games, patches 26.11-26.23",
+"v": 53,
+"n": 68,
+"src": "warehouse.db: 68 Lillia jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

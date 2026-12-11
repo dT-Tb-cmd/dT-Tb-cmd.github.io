@@ -6,16 +6,34 @@
 "title": "the Terror of the Void",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.14-26.23",
-"games": 66,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 63 of his games, 9 Yi games",
+"games": 63,
 "tiers": {
-"Plat II": 33,
-"TJ/duo games": 12,
-"Master+": 9,
+"Plat II": 53,
+"Master+": 10
+},
+"left_out": {
+"games with you or your partner in them": 12,
 "Bronze": 12
 },
-"yi_games": 514,
-"matchup_games": 15,
+"yi_games": 528,
+"matchup_games": 9,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 5
+},
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Chogath.png"
 },
@@ -459,18 +477,18 @@
 {
 "id": 3084,
 "name": "Heartsteel",
-"k": 43,
-"of": 66,
-"win": 44,
+"k": 38,
+"of": 63,
+"win": 47,
 "few": false
 },
 {
 "id": 3152,
 "name": "Hextech Rocketbelt",
-"k": 20,
-"of": 66,
-"win": 40,
-"few": false
+"k": 23,
+"of": 63,
+"win": 39,
+"few": true
 }
 ],
 "core3": [
@@ -482,9 +500,9 @@
 ],
 "name": "Heartsteel > Dead Man's Plate > Force of Nature",
 "k": 15,
-"of": 43,
-"win": 53,
-"few": false,
+"of": 46,
+"win": 47,
+"few": true,
 "items": [
 3084,
 3742,
@@ -496,9 +514,9 @@
 {
 "id": 9923,
 "name": "Hail of Blades",
-"k": 63,
-"of": 66,
-"win": 41,
+"k": 61,
+"of": 63,
+"win": 43,
 "few": false
 }
 ],
@@ -509,9 +527,9 @@
 8200
 ],
 "name": "Domination + Sorcery",
-"k": 44,
-"of": 66,
-"win": 48,
+"k": 39,
+"of": 63,
+"win": 46,
 "few": false
 },
 {
@@ -520,10 +538,10 @@
 8300
 ],
 "name": "Domination + Inspiration",
-"k": 18,
-"of": 66,
-"win": 28,
-"few": false
+"k": 22,
+"of": 63,
+"win": 36,
+"few": true
 }
 ],
 "summs": [
@@ -533,9 +551,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 65,
-"of": 66,
-"win": 45,
+"k": 63,
+"of": 63,
+"win": 44,
 "few": false
 }
 ],
@@ -543,21 +561,21 @@
 {
 "id": "E>Q",
 "name": "E>Q",
-"k": 43,
-"of": 57,
-"win": 51,
+"k": 44,
+"of": 56,
+"win": 50,
 "few": false
 },
 {
 "id": "E>W",
 "name": "E>W",
-"k": 13,
-"of": 57,
-"win": 46,
+"k": 12,
+"of": 56,
+"win": 42,
 "few": true
 }
 ],
-"build_src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"build_src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
@@ -567,20 +585,9 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 12,
-"of": 58,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"wolves"
-],
-"name": "blue > wolves",
-"k": 5,
-"of": 58,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"k": 8,
+"of": 52,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -590,147 +597,165 @@
 ],
 "name": "blue > gromp",
 "k": 3,
-"of": 58,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"of": 52,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"krugs"
+],
+"name": "blue > krugs",
+"k": 3,
+"of": 52,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
-"side": "B",
-"k": 36,
-"of": 64,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"side": "R",
+"k": 29,
+"of": 61,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
-"side": "R",
-"k": 26,
-"of": 64,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"side": "B",
+"k": 28,
+"of": 61,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"side": "X",
+"k": 4,
+"of": 61,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.95,
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"v": 3.8,
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 33,
-"of": 66
+"k": 29,
+"of": 63
 },
 {
 "obj": "void grubs",
-"k": 28,
-"of": 66
+"k": 26,
+"of": 63
 }
 ],
-"first_obj_t": 8.41,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23"
+"first_obj_t": 8.48,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 43,
+"v": 36,
 "n": 14,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 45,
-"n": 20,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
-"few": false,
+"v": 44,
+"n": 16,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 35,
-"n": 17,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
-"few": false,
+"v": 45,
+"n": 20,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 53,
-"n": 15,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
-"few": false,
+"v": 54,
+"n": 13,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 55,
-"n": 11,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 54,
+"n": 13,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 48,
-"n": 23,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 38,
+"n": 24,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 38,
-"n": 32,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 46,
+"n": 26,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 11.5 min",
-"v": 48,
-"n": 33,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"label": "first item before 11.1 min",
+"v": 56,
+"n": 32,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
 {
-"label": "first item after 11.5 min",
-"v": 39,
-"n": 33,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"label": "first item after 11.1 min",
+"v": 32,
+"n": 31,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.04,
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"v": 6.9,
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 11.54,
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"v": 11.06,
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Heartsteel",
 "overall": {
 "v": 44,
-"n": 66,
-"src": "warehouse.db: 66 Cho'Gath jungle games, patches 26.14-26.23",
+"n": 63,
+"src": "warehouse.db: 63 Cho'Gath jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

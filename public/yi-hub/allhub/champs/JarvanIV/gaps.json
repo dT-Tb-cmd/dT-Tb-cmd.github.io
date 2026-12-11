@@ -3,88 +3,106 @@
 "key": "JarvanIV",
 "gaps": [
 {
+"what": "Yi win rate vs Jarvan IV (Plat II to Diamond)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
+},
+{
+"what": "Yi gold difference at 6:00 vs Jarvan IV (Plat II to Diamond)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Jarvan IV (Plat II to Diamond)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Jarvan IV (Plat II to Diamond)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi vs Jarvan IV, combined number",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
+},
+{
+"what": "Yi's first item vs Jarvan IV: The Collector",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle at Plat II+, patch 26.20-26.24"
+},
+{
 "what": "Yi's keystone vs Jarvan IV: Lethal Tempo",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle, patches 26.10-26.23"
-},
-{
-"what": "first item: Black Cleaver",
-"n": 7,
-"need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: Master Yi jungle vs Jarvan IV jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Sundered Sky",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first item: Youmuu's Ghostblade",
+"what": "first item: Titanic Hydra",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Profane Hydra > Voltaic Cyclosword > Bastionbreaker",
 "n": 7,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Profane Hydra > Axiom Arc > Death's Dance",
-"n": 4,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Profane Hydra > Voltaic Cyclosword > Death's Dance",
-"n": 3,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first 3 items: Black Cleaver > Death's Dance > Guardian Angel",
-"n": 3,
+"what": "first 3 items: Eclipse > Black Cleaver > Death's Dance",
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
-},
-{
-"what": "first 3 items: Eclipse > Sundered Sky > Frozen Heart",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
-},
-{
-"what": "keystone: Dark Harvest",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Press the Attack",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "keystone: Dark Harvest",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Domination + Precision",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
-},
-{
-"what": "rune trees: Domination + Inspiration",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Precision + Resolve",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 67 Jarvan IV jungle games, patches 26.16-26.23"
+"src": "warehouse.db: 92 Jarvan IV jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

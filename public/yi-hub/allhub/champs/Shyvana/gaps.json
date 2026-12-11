@@ -3,88 +3,142 @@
 "key": "Shyvana",
 "gaps": [
 {
-"what": "Yi's first item vs Shyvana: Blade of The Ruined King",
-"n": 2,
+"what": "Yi win rate vs Shyvana (Plat II to Diamond)",
+"n": 5,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond"
+},
+{
+"what": "Yi gold difference at 6:00 vs Shyvana (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Shyvana (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Shyvana (Plat II to Diamond)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Shyvana (Master and above)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Shyvana (Master and above)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Shyvana (Master and above)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Shyvana (Master and above)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Shyvana, combined number",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24 (each rank group needs 8+)"
 },
 {
 "what": "Yi's first item vs Shyvana: The Collector",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "Yi's first item vs Shyvana: Stridebreaker",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "Yi's keystone vs Shyvana: Lethal Tempo",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shyvana jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Shyvana jungle at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first item: Experimental Hexplate",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
-},
-{
-"what": "first item: Spear of Shojin",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first item: Dusk and Dawn",
-"n": 1,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first 3 items: Kraken Slayer > Dusk and Dawn > Death's Dance",
-"n": 7,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "first 3 items: Trinity Force > Death's Dance > Jak'Sho, The Protean",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "first 3 items: Experimental Hexplate > Spear of Shojin > Death's Dance",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"what": "first 3 items: Trinity Force > Death's Dance > Sterak's Gage",
+"what": "first 3 items: Trinity Force > Spear of Shojin > Sterak's Gage",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 {
-"what": "first 3 items: Trinity Force > Spear of Shojin > Riftmaker",
+"what": "keystone: Grasp of the Undying",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "rune trees: Precision + Domination",
-"n": 5,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
+},
+{
+"what": "rune trees: Resolve + Precision",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "summoner spells: Ghost + Smite",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 {
 "what": "skill max order: Q>E",
-"n": 6,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
-},
-{
-"what": "skill max order: W>Q",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 }
 ]
 }

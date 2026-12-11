@@ -6,48 +6,166 @@
 "title": "the Outlaw",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 90,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "reached the full bars",
+"basis": "Patches 26.21 to 26.24 - 97 of his games, 38 Yi games",
+"games": 97,
 "tiers": {
-"Plat II": 34,
-"TJ/duo games": 23,
-"Master+": 28,
+"Plat II": 61,
+"Master+": 36
+},
+"left_out": {
+"older patches": 4,
+"games with you or your partner in them": 23,
 "Bronze": 5
 },
-"yi_games": 514,
-"matchup_games": 34,
+"yi_games": 467,
+"matchup_games": 38,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 13,
+"Master+": 25
+},
+"status": "full",
+"missing": null,
 "built": "2026-12-10",
 "icon": "../assets/champ/Graves.png"
 },
 "yi_vs": {
+"groups": [
+{
+"label": "Plat II to Diamond",
+"n": 13,
 "win": {
-"v": 53,
-"n": 34,
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23",
+"v": 54,
+"n": 13,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond",
+"few": true,
+"unit": "%"
+},
+"gd6": {
+"v": 44,
+"n": 13,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd10": {
+"v": -162,
+"n": 13,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd15": {
+"v": 258,
+"n": 13,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, Plat II to Diamond (median, Yi minus him)",
+"few": true,
+"unit": "g"
+}
+},
+{
+"label": "Master and above",
+"n": 25,
+"win": {
+"v": 48,
+"n": 25,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, Master and above",
+"few": true,
+"unit": "%"
+},
+"gd6": {
+"v": -140,
+"n": 25,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd10": {
+"v": -126,
+"n": 25,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)",
+"few": true,
+"unit": "g"
+},
+"gd15": {
+"v": -304,
+"n": 25,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, Master and above (median, Yi minus him)",
+"few": true,
+"unit": "g"
+}
+}
+],
+"n": 38,
+"combined": {
+"label": "combined, both rank groups",
+"n": 38,
+"win": {
+"v": 50,
+"n": 38,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups",
 "few": false,
 "unit": "%"
 },
 "gd6": {
-"v": 24,
-"n": 34,
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)",
+"v": -43,
+"n": 38,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)",
 "few": false,
 "unit": "g"
 },
 "gd10": {
 "v": -144,
-"n": 34,
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)",
+"n": 38,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)",
 "few": false,
 "unit": "g"
 },
 "gd15": {
-"v": -234,
-"n": 34,
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)",
+"v": -202,
+"n": 38,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)",
 "few": false,
 "unit": "g"
 }
+},
+"win": {
+"v": 50,
+"n": 38,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups",
+"few": false,
+"unit": "%"
+},
+"gd6": {
+"v": -43,
+"n": 38,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)",
+"few": false,
+"unit": "g"
+},
+"gd10": {
+"v": -144,
+"n": 38,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)",
+"few": false,
+"unit": "g"
+},
+"gd15": {
+"v": -202,
+"n": 38,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)",
+"few": false,
+"unit": "g"
+},
+"basis": "combined, both rank groups"
 },
 "kit_vs_yi": {
 "rows": [
@@ -107,22 +225,22 @@
 {
 "side": "R",
 "k": 47,
-"of": 88,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"of": 92,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 37,
-"of": 88,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"k": 42,
+"of": 92,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "X",
-"k": 4,
-"of": 88,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"k": 3,
+"of": 92,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
@@ -133,9 +251,20 @@
 "raptors"
 ],
 "name": "blue > raptors",
-"k": 10,
-"of": 71,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"k": 11,
+"of": 76,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
+"few": false
+},
+{
+"route": [
+"red",
+"wolves"
+],
+"name": "red > wolves",
+"k": 6,
+"of": 76,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
@@ -145,20 +274,9 @@
 "blue"
 ],
 "name": "red > raptors > blue",
-"k": 7,
-"of": 71,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"red",
-"wolves"
-],
-"name": "red > wolves",
 "k": 5,
-"of": 71,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"of": 76,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
@@ -166,40 +284,40 @@
 "lanes": [
 {
 "lane": "R",
-"k": 8,
-"of": 90,
-"few": false
-},
-{
-"lane": "M",
-"k": 7,
-"of": 90,
+"k": 10,
+"of": 97,
 "few": false
 },
 {
 "lane": "B",
+"k": 8,
+"of": 97,
+"few": false
+},
+{
+"lane": "M",
 "k": 6,
-"of": 90,
+"of": 97,
 "few": false
 }
 ],
-"min": 6,
-"n": 21,
-"games": 90,
+"min": 5.5,
+"n": 24,
+"games": 97,
 "few": false,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 "invade_lvl1": {
-"v": 21,
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"v": 19,
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
 "scuttle": {
-"v": 60,
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"v": 61,
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
@@ -208,126 +326,146 @@
 {
 "min": 2,
 "zone": "own-R",
-"n": 35,
-"of": 90,
+"n": 42,
+"of": 97,
 "alt": [
-"own-B",
-24
-]
+"lane-M",
+25
+],
+"call": false,
+"pct": 43
 },
 {
 "min": 3,
 "zone": "own-B",
 "n": 28,
-"of": 90,
+"of": 97,
 "alt": [
 "river-B",
 27
-]
+],
+"call": false,
+"pct": 29
 },
 {
 "min": 4,
 "zone": "own-B",
 "n": 23,
-"of": 90,
+"of": 97,
 "alt": [
 "own-R",
-22
-]
+19
+],
+"call": false,
+"pct": 24
 },
 {
 "min": 5,
 "zone": "own-B",
-"n": 35,
-"of": 90,
+"n": 42,
+"of": 97,
 "alt": [
 "own-R",
-33
-]
+35
+],
+"call": false,
+"pct": 43
 },
 {
 "min": 6,
 "zone": "own-B",
-"n": 32,
-"of": 90,
+"n": 28,
+"of": 97,
 "alt": [
-"own-R",
+"river-R",
 18
-]
+],
+"call": false,
+"pct": 29
 },
 {
 "min": 7,
 "zone": "own-R",
-"n": 28,
-"of": 90,
+"n": 33,
+"of": 97,
 "alt": [
 "own-B",
-21
-]
+19
+],
+"call": false,
+"pct": 34
 },
 {
 "min": 8,
 "zone": "own-R",
-"n": 26,
-"of": 90,
+"n": 24,
+"of": 97,
 "alt": [
 "own-B",
-19
-]
+23
+],
+"call": false,
+"pct": 25
 },
 {
 "min": 9,
 "zone": "own-R",
-"n": 24,
-"of": 90,
+"n": 27,
+"of": 97,
 "alt": [
 "own-B",
-21
-]
+20
+],
+"call": false,
+"pct": 28
 },
 {
 "min": 10,
-"zone": "own-B",
+"zone": "river-B",
 "n": 21,
-"of": 90,
+"of": 97,
 "alt": [
-"river-B",
-19
-]
+"own-B",
+18
+],
+"call": false,
+"pct": 22
 }
 ],
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 (where he is each minute)"
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24 (where he is each minute)",
+"rule": "A minute is a call when 60%+ of 8+ games agree. Greyed minutes are not calls.",
+"note": "This is the average player. Use the Call sheet for the player you are facing."
 },
 "playbook": "../pages/playbooks/index.html#Graves",
 "note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
 },
 "windows": {
 "his_l6": {
-"v": 6.65,
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"v": 6.79,
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_l6": {
-"v": 6.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 6.79,
+"n": 467,
+"src": "warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "his_item1": {
-"v": 9.98,
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"v": 9.68,
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_item1": {
-"v": 9.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 9.56,
+"n": 467,
+"src": "warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
@@ -335,14 +473,14 @@
 "windows": [
 {
 "what": "level 6",
-"yi": 6.82,
-"him": 6.65,
-"first": "Graves"
+"yi": 6.79,
+"him": 6.79,
+"first": "even"
 },
 {
 "what": "first item",
-"yi": 9.82,
-"him": 9.98,
+"yi": 9.56,
+"him": 9.68,
 "first": "even"
 }
 ],
@@ -350,29 +488,29 @@
 {
 "t0": 0,
 "t1": 6,
-"v": 24,
-"n": 34,
+"v": -43,
+"n": 38,
 "few": false,
 "who": "even",
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)"
 },
 {
 "t0": 6,
 "t1": 10,
 "v": -144,
-"n": 34,
+"n": 38,
 "few": false,
 "who": "even",
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)"
 },
 {
 "t0": 10,
 "t1": 15,
-"v": -234,
-"n": 34,
+"v": -202,
+"n": 38,
 "few": false,
 "who": "Graves",
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24, combined, both rank groups (median, Yi minus him)"
 }
 ]
 },
@@ -381,10 +519,10 @@
 {
 "item": 6672,
 "name": "Kraken Slayer",
-"k": 29,
-"of": 34,
-"win": 52,
-"all_share": 79,
+"k": 30,
+"of": 38,
+"win": 53,
+"all_share": 84,
 "few": false
 }
 ],
@@ -393,51 +531,35 @@
 "perk": 9923,
 "name": "Hail of Blades",
 "icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png",
-"k": 23,
-"of": 34,
-"win": 48,
-"all_share": 67,
+"k": 32,
+"of": 38,
+"win": 47,
+"all_share": 77,
 "few": false
-},
-{
-"perk": 8008,
-"name": "Lethal Tempo",
-"icon": "perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png",
-"k": 10,
-"of": 34,
-"win": 60,
-"all_share": 31,
-"few": true
 }
 ],
-"n": 34,
+"n": 38,
 "few": false,
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24 vs all warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24"
 },
 "how_yi_wins": [
 {
-"t": "His weak spot: he wins 33% of games that last under 25 min (his best: 69%).",
+"t": "His weak spot: he wins 37% of games that last under 25 min (his best: 50%).",
 "n": 27,
-"few": false,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"few": true,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"t": "He hits level 6 first (6.7 vs Yi 6.8 min): no long fights in that gap.",
-"n": 90,
+"t": "Objective plan: his team's first objective is void grubs in 44% of games (median 8.4 min). Be on the other one, or there first.",
+"n": 97,
 "few": false,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"t": "Objective plan: his team's first objective is dragon in 48% of games (median 8.3 min). Be on the other one, or there first.",
-"n": 90,
-"few": false,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
-},
-{
-"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 22%.",
-"n": 32,
-"few": false,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)"
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 17%.",
+"n": 29,
+"few": true,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)"
 }
 ],
 "gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."

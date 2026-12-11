@@ -3,148 +3,190 @@
 "key": "Shaco",
 "gaps": [
 {
-"what": "Yi's first item vs Shaco: Blade of The Ruined King",
-"n": 1,
+"what": "Yi win rate vs Shaco (Plat II to Diamond)",
+"n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shaco jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
+},
+{
+"what": "Yi gold difference at 6:00 vs Shaco (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Shaco (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Shaco (Plat II to Diamond)",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Shaco (Master and above)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Shaco (Master and above)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Shaco (Master and above)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Shaco (Master and above)",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Shaco, combined number",
+"n": 4,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
 },
 {
 "what": "Yi's keystone vs Shaco: Lethal Tempo",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shaco jungle, patches 26.10-26.23"
-},
-{
-"what": "Yi's keystone vs Shaco: Press the Attack",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: Master Yi jungle vs Shaco jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Shaco jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Umbral Glaive",
-"n": 7,
+"n": 6,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
-},
-{
-"what": "first item: Youmuu's Ghostblade",
-"n": 7,
-"need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Voltaic Cyclosword",
 "n": 6,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Liandry's Torment",
-"n": 4,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first 3 items: Voltaic Cyclosword > The Collector > Infinity Edge",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Blackfire Torch > Liandry's Torment > Cryptbloom",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
-},
-{
-"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > Lord Dominik's Regards",
-"n": 3,
-"need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Blackfire Torch > Liandry's Torment > Shadowflame",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: The Collector > Lord Dominik's Regards > Infinity Edge",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first 3 items: Youmuu's Ghostblade > Voltaic Cyclosword > The Collector",
+"what": "first 3 items: Umbral Glaive > Voltaic Cyclosword > The Collector",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
-},
-{
-"what": "keystone: Dark Harvest",
-"n": 5,
-"need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: First Strike",
-"n": 2,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "keystone: Dark Harvest",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Deathfire Touch",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Domination + Inspiration",
-"n": 4,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Domination + Sorcery",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "rune trees: Inspiration + Precision",
-"n": 1,
+"what": "rune trees: Inspiration + Domination",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "summoner spells: Flash + Smite",
-"n": 2,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "summoner spells: Smite + Teleport",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "summoner spells: Ghost + Smite",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "skill max order: E>W",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "skill max order: Q>E",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "skill max order: W>Q",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "Shaco win rate, games under 25 min",
+"n": 7,
+"need": 8,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

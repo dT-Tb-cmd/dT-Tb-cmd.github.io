@@ -3,124 +3,160 @@
 "key": "Taliyah",
 "gaps": [
 {
-"what": "Yi win rate vs Taliyah",
-"n": 3,
+"what": "Yi win rate vs Taliyah (Plat II to Diamond)",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Taliyah jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Taliyah",
-"n": 3,
+"what": "Yi gold difference at 6:00 vs Taliyah (Plat II to Diamond)",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Taliyah jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Taliyah",
-"n": 3,
+"what": "Yi gold difference at 10:00 vs Taliyah (Plat II to Diamond)",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Taliyah jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Taliyah",
+"what": "Yi gold difference at 15:00 vs Taliyah (Plat II to Diamond)",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Taliyah (Master and above)",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Taliyah jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Taliyah (Master and above)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Taliyah (Master and above)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Taliyah (Master and above)",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Taliyah, combined number",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23 (each rank group needs 8+)"
 },
 {
 "what": "Yi's build and runes vs Taliyah",
-"n": 3,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Taliyah jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Taliyah jungle at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first item: Luden's Echo",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first 3 items: Blackfire Torch > Shadowflame > Rabadon's Deathcap",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
-},
-{
-"what": "first 3 items: Blackfire Torch > Shadowflame > Zhonya's Hourglass",
-"n": 4,
-"need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first 3 items: Blackfire Torch > Zhonya's Hourglass > Rabadon's Deathcap",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Shadowflame > Zhonya's Hourglass",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
+},
+{
+"what": "first 3 items: Blackfire Torch > Zhonya's Hourglass > Shadowflame",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first 3 items: Blackfire Torch > Liandry's Torment > Shadowflame",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
-"what": "first 3 items: Blackfire Torch > Shadowflame > Cryptbloom",
+"what": "keystone: Stormraider's Surge",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "keystone: Electrocute",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "rune trees: Domination + Inspiration",
 "n": 7,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "rune trees: Inspiration + Precision",
-"n": 6,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "rune trees: Inspiration + Domination",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
-"what": "rune trees: Inspiration + Sorcery",
+"what": "rune trees: Sorcery + Precision",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Taliyah win rate, games under 25 min",
 "n": 7,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Taliyah win rate, games 30-35 min",
-"n": 7,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Taliyah win rate, games 35+ min",
-"n": 3,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Taliyah win rate when within 500 at 15",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 27 Taliyah jungle games, patches 26.20-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 29 Taliyah jungle games at Plat II+, patch 26.20-26.23 (gold vs the enemy jungler at 15:00)"
 }
 ]
 }

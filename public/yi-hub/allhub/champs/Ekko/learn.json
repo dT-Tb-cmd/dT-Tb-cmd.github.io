@@ -6,16 +6,35 @@
 "title": "the Boy Who Shattered Time",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.17-26.23",
-"games": 42,
+"data_patches": "26.19-26.24",
+"patches_used": [
+"26.19",
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.19 to 26.24 - 45 of his games, 11 Yi games",
+"games": 45,
 "tiers": {
-"Plat II": 19,
-"TJ/duo games": 14,
-"Master+": 6,
+"Plat II": 36,
+"Master+": 9
+},
+"left_out": {
+"games with you or your partner in them": 14,
 "Bronze": 3
 },
-"yi_games": 514,
-"matchup_games": 10,
+"yi_games": 529,
+"matchup_games": 11,
+"mu_patches": "26.19-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 7
+},
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30), his own Plat II+ games 45 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Ekko.png"
 },
@@ -493,39 +512,49 @@
 },
 "first_item": [
 {
-"id": 3115,
-"name": "Nashor's Tooth",
-"k": 19,
-"of": 42,
-"win": 53,
-"few": false
-},
-{
 "id": 2510,
 "name": "Dusk and Dawn",
-"k": 15,
-"of": 42,
-"win": 47,
-"few": false
+"k": 24,
+"of": 45,
+"win": 50,
+"few": true
+},
+{
+"id": 3115,
+"name": "Nashor's Tooth",
+"k": 16,
+"of": 45,
+"win": 25,
+"few": true
 }
 ],
-"core3": [],
+"core3": [
+{
+"id": [
+2510,
+4645,
+3089
+],
+"name": "Dusk and Dawn > Shadowflame > Rabadon's Deathcap",
+"k": 9,
+"of": 34,
+"win": 56,
+"few": true,
+"items": [
+2510,
+4645,
+3089
+]
+}
+],
 "keystone": [
 {
 "id": 8128,
 "name": "Dark Harvest",
-"k": 26,
-"of": 42,
-"win": 46,
+"k": 33,
+"of": 45,
+"win": 27,
 "few": false
-},
-{
-"id": 9923,
-"name": "Hail of Blades",
-"k": 12,
-"of": 42,
-"win": 58,
-"few": true
 }
 ],
 "trees": [
@@ -535,9 +564,9 @@
 8300
 ],
 "name": "Domination + Inspiration",
-"k": 31,
-"of": 42,
-"win": 48,
+"k": 32,
+"of": 45,
+"win": 31,
 "few": false
 },
 {
@@ -546,9 +575,9 @@
 8000
 ],
 "name": "Domination + Precision",
-"k": 9,
-"of": 42,
-"win": 56,
+"k": 8,
+"of": 45,
+"win": 50,
 "few": true
 }
 ],
@@ -559,9 +588,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 41,
-"of": 42,
-"win": 51,
+"k": 45,
+"of": 45,
+"win": 38,
 "few": false
 }
 ],
@@ -569,13 +598,13 @@
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 37,
-"of": 37,
-"win": 51,
+"k": 43,
+"of": 43,
+"win": 37,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"build_src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "clear": {
 "first_clear": [
 {
@@ -585,20 +614,9 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 6,
-"of": 40,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
-"few": false
-},
-{
-"route": [
-"raptors",
-"blue"
-],
-"name": "raptors > blue",
-"k": 3,
-"of": 40,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"k": 5,
+"of": 43,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": false
 },
 {
@@ -607,81 +625,93 @@
 "wolves"
 ],
 "name": "blue > wolves",
-"k": 3,
-"of": 40,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"k": 5,
+"of": 43,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
+"few": false
+},
+{
+"route": [
+"red",
+"raptors",
+"blue"
+],
+"name": "red > raptors > blue",
+"k": 5,
+"of": 43,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 22,
-"of": 41,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"k": 30,
+"of": 43,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 18,
-"of": 41,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"k": 12,
+"of": 43,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 4.0,
-"n": 42,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"v": 3.84,
+"n": 45,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
-"obj": "void grubs",
-"k": 19,
-"of": 42
+"obj": "dragon",
+"k": 22,
+"of": 45
 },
 {
-"obj": "dragon",
+"obj": "void grubs",
 "k": 18,
-"of": 42
+"of": 45
 }
 ],
-"first_obj_t": 8.58,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23"
+"first_obj_t": 8.42,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 64,
-"n": 11,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"v": 70,
+"n": 10,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 50,
-"n": 10,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"v": 45,
+"n": 11,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 50,
-"n": 10,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"v": 21,
+"n": 14,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 36,
-"n": 11,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"v": 20,
+"n": 10,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": true,
 "unit": "%"
 }
@@ -689,66 +719,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 75,
-"n": 12,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 50,
+"n": 14,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 50,
-"n": 14,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 39,
+"n": 18,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 31,
-"n": 16,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 23,
+"n": 13,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 11.9 min",
-"v": 48,
-"n": 21,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
-"few": false,
+"label": "first item before 10.6 min",
+"v": 35,
+"n": 23,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
+"few": true,
 "unit": "%"
 },
 {
-"label": "first item after 11.9 min",
-"v": 52,
-"n": 21,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
-"few": false,
+"label": "first item after 10.6 min",
+"v": 41,
+"n": 22,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.04,
-"n": 42,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"v": 6.9,
+"n": 45,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 11.86,
-"n": 42,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"v": 10.62,
+"n": 45,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": false,
 "unit": "min"
 },
-"item1_name": "Nashor's Tooth",
+"item1_name": "Dusk and Dawn",
 "overall": {
-"v": 50,
-"n": 42,
-"src": "warehouse.db: 42 Ekko jungle games, patches 26.17-26.23",
+"v": 38,
+"n": 45,
+"src": "warehouse.db: 45 Ekko jungle games at Plat II+, patch 26.19-26.24",
 "few": false,
 "unit": "%"
 }

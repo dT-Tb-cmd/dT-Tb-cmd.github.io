@@ -6,16 +6,35 @@
 "title": "the Eternal Nightmare",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 60,
+"data_patches": "26.18-26.24",
+"patches_used": [
+"26.18",
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.18 to 26.24 - 34 of his games, 6 Yi games",
+"games": 34,
 "tiers": {
-"Plat II": 18,
-"TJ/duo games": 27,
-"Master+": 3,
+"Plat II": 29,
+"Master+": 5
+},
+"left_out": {
+"games with you or your partner in them": 27,
 "Bronze": 12
 },
-"yi_games": 514,
-"matchup_games": 8,
+"yi_games": 541,
+"matchup_games": 6,
+"mu_patches": "26.18-26.24",
+"mu_tiers": {
+"Plat II": 3,
+"Master+": 3
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 6 games (full needs 30), his own Plat II+ games 34 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Nocturne.png"
 },
@@ -410,87 +429,61 @@
 {
 "id": 3073,
 "name": "Experimental Hexplate",
-"k": 21,
-"of": 60,
-"win": 43,
-"few": false
+"k": 13,
+"of": 34,
+"win": 38,
+"few": true
 },
 {
 "id": 6698,
 "name": "Profane Hydra",
-"k": 15,
-"of": 60,
-"win": 40,
-"few": false
-},
-{
-"id": 6631,
-"name": "Stridebreaker",
-"k": 13,
-"of": 60,
-"win": 38,
+"k": 11,
+"of": 34,
+"win": 27,
 "few": true
 }
 ],
-"core3": [
-{
-"id": [
-6698,
-6696,
-6699
-],
-"name": "Profane Hydra > Axiom Arc > Voltaic Cyclosword",
-"k": 8,
-"of": 40,
-"win": 62,
-"few": true,
-"items": [
-6698,
-6696,
-6699
-]
-}
-],
+"core3": [],
 "keystone": [
 {
 "id": 9923,
 "name": "Hail of Blades",
-"k": 28,
-"of": 60,
-"win": 36,
-"few": false
+"k": 13,
+"of": 34,
+"win": 31,
+"few": true
 },
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 23,
-"of": 60,
-"win": 48,
-"few": false
+"k": 11,
+"of": 34,
+"win": 45,
+"few": true
 }
 ],
 "trees": [
-{
-"id": [
-8100,
-8000
-],
-"name": "Domination + Precision",
-"k": 29,
-"of": 60,
-"win": 38,
-"few": false
-},
 {
 "id": [
 8000,
 8100
 ],
 "name": "Precision + Domination",
-"k": 27,
-"of": 60,
-"win": 52,
-"few": false
+"k": 16,
+"of": 34,
+"win": 44,
+"few": true
+},
+{
+"id": [
+8100,
+8000
+],
+"name": "Domination + Precision",
+"k": 15,
+"of": 34,
+"win": 40,
+"few": true
 }
 ],
 "summs": [
@@ -500,9 +493,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 60,
-"of": 60,
-"win": 45,
+"k": 34,
+"of": 34,
+"win": 38,
 "few": false
 }
 ],
@@ -510,21 +503,13 @@
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 37,
-"of": 50,
-"win": 49,
-"few": false
-},
-{
-"id": "Q>W",
-"name": "Q>W",
-"k": 13,
-"of": 50,
-"win": 31,
+"k": 25,
+"of": 31,
+"win": 40,
 "few": true
 }
 ],
-"build_src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "clear": {
 "first_clear": [
 {
@@ -534,10 +519,10 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 17,
-"of": 57,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
-"few": false
+"k": 5,
+"of": 29,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
+"few": true
 },
 {
 "route": [
@@ -545,100 +530,72 @@
 "wolves"
 ],
 "name": "blue > wolves",
-"k": 4,
-"of": 57,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"wolves",
-"red"
-],
-"name": "blue > wolves > red",
-"k": 4,
-"of": 57,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
-"few": false
+"k": 3,
+"of": 29,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
+"few": true
 }
 ],
 "start": [
 {
-"side": "B",
-"k": 36,
-"of": 60,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"side": "R",
+"k": 17,
+"of": 34,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
-"side": "R",
-"k": 16,
-"of": 60,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"side": "B",
+"k": 14,
+"of": 34,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
 "side": "X",
-"k": 8,
-"of": 60,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"k": 3,
+"of": 34,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 4.03,
-"n": 60,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"v": 3.98,
+"n": 34,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 28,
-"of": 60
+"k": 16,
+"of": 34
 },
 {
 "obj": "void grubs",
-"k": 19,
-"of": 60
+"k": 12,
+"of": 34
 }
 ],
-"first_obj_t": 8.66,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23"
+"first_obj_t": 8.69,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24"
 },
 "spikes": {
 "by_length": [
 {
-"label": "under 25",
-"v": 54,
+"label": "25-30",
+"v": 31,
 "n": 13,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": true,
 "unit": "%"
 },
 {
-"label": "25-30",
-"v": 40,
-"n": 15,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
-"few": false,
-"unit": "%"
-},
-{
 "label": "30-35",
-"v": 32,
-"n": 19,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
-"few": false,
-"unit": "%"
-},
-{
-"label": "35+",
-"v": 62,
-"n": 13,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"v": 22,
+"n": 9,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": true,
 "unit": "%"
 }
@@ -646,66 +603,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 68,
-"n": 22,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 46,
+"n": 13,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 44,
-"n": 18,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 36,
+"n": 11,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 20,
-"n": 20,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 30,
+"n": 10,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.9 min",
-"v": 43,
-"n": 30,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
-"few": false,
+"label": "first item before 10.5 min",
+"v": 29,
+"n": 17,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.9 min",
+"label": "first item after 10.5 min",
 "v": 47,
-"n": 30,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
-"few": false,
+"n": 17,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.3,
-"n": 60,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"v": 7.03,
+"n": 34,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.91,
-"n": 60,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"v": 10.53,
+"n": 34,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Experimental Hexplate",
 "overall": {
-"v": 45,
-"n": 60,
-"src": "warehouse.db: 60 Nocturne jungle games, patches 26.10-26.23",
+"v": 38,
+"n": 34,
+"src": "warehouse.db: 34 Nocturne jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "%"
 }

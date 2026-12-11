@@ -6,24 +6,62 @@
 "title": "the Bestial Huntress",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 39,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.24 - 43 of his games, 4 Yi games",
+"games": 43,
 "tiers": {
-"Plat II": 7,
-"Master+": 27,
-"TJ/duo games": 3,
+"Plat II": 14,
+"Master+": 29
+},
+"left_out": {
+"games with you or your partner in them": 3,
 "Bronze": 2
 },
-"yi_games": 514,
-"matchup_games": 2,
+"yi_games": 467,
+"matchup_games": 4,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 1,
+"Master+": 3
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 43 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Nidalee.png"
 },
 "yi_vs": {
+"groups": [
+{
+"label": "Plat II to Diamond",
+"n": 1,
 "win": null,
 "gd6": null,
 "gd10": null,
 "gd15": null
+},
+{
+"label": "Master and above",
+"n": 3,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+}
+],
+"n": 4,
+"combined": null,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null,
+"basis": "Master and above"
 },
 "kit_vs_yi": {
 "rows": [],
@@ -33,16 +71,16 @@
 "start": [
 {
 "side": "R",
-"k": 29,
-"of": 37,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23",
+"k": 28,
+"of": 41,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 7,
-"of": 37,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23",
+"k": 11,
+"of": 41,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
@@ -51,12 +89,24 @@
 "route": [
 "blue",
 "wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 4,
+"of": 38,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"wolves",
 "blue"
 ],
 "name": "blue > wolves > blue",
 "k": 3,
-"of": 33,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23",
+"of": 38,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
@@ -66,8 +116,8 @@
 ],
 "name": "blue > gromp",
 "k": 3,
-"of": 33,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23",
+"of": 38,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
@@ -76,39 +126,39 @@
 {
 "lane": "M",
 "k": 8,
-"of": 39,
+"of": 43,
 "few": false
 },
 {
 "lane": "R",
-"k": 5,
-"of": 39,
+"k": 6,
+"of": 43,
 "few": false
 },
 {
 "lane": "B",
-"k": 4,
-"of": 39,
+"k": 5,
+"of": 43,
 "few": false
 }
 ],
-"min": 6,
-"n": 17,
-"games": 39,
+"min": 5,
+"n": 19,
+"games": 43,
 "few": false,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24"
 },
 "invade_lvl1": {
-"v": 28,
-"n": 39,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23",
+"v": 26,
+"n": 43,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
 "scuttle": {
-"v": 64,
-"n": 39,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23",
+"v": 65,
+"n": 43,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
@@ -116,127 +166,147 @@
 "rows": [
 {
 "min": 2,
-"zone": "lane-M",
-"n": 13,
-"of": 39,
+"zone": "own-B",
+"n": 17,
+"of": 43,
 "alt": [
-"own-B",
-12
-]
+"lane-M",
+14
+],
+"call": false,
+"pct": 40
 },
 {
 "min": 3,
 "zone": "own-B",
-"n": 16,
-"of": 39,
+"n": 14,
+"of": 43,
 "alt": [
 "river-B",
-11
-]
+12
+],
+"call": false,
+"pct": 33
 },
 {
 "min": 4,
 "zone": "own-R",
-"n": 14,
-"of": 39,
+"n": 16,
+"of": 43,
 "alt": [
 "own-B",
 9
-]
+],
+"call": false,
+"pct": 37
 },
 {
 "min": 5,
 "zone": "own-R",
-"n": 15,
-"of": 39,
+"n": 14,
+"of": 43,
 "alt": [
 "own-B",
-7
-]
+11
+],
+"call": false,
+"pct": 33
 },
 {
 "min": 6,
 "zone": "own-B",
-"n": 13,
-"of": 39,
+"n": 14,
+"of": 43,
 "alt": [
 "river-B",
-6
-]
+7
+],
+"call": false,
+"pct": 33
 },
 {
 "min": 7,
 "zone": "own-R",
-"n": 13,
-"of": 39,
+"n": 15,
+"of": 43,
 "alt": [
-"own-B",
-7
-]
+"enemy-B",
+6
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 8,
 "zone": "own-R",
 "n": 15,
-"of": 39,
+"of": 43,
 "alt": [
 "own-B",
 14
-]
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 9,
 "zone": "own-B",
-"n": 11,
-"of": 39,
+"n": 9,
+"of": 43,
 "alt": [
-"river-R",
+"river-B",
 9
-]
+],
+"call": false,
+"pct": 21
 },
 {
 "min": 10,
 "zone": "own-B",
-"n": 11,
-"of": 39,
+"n": 10,
+"of": 43,
 "alt": [
-"river-R",
-7
-]
+"own-R",
+9
+],
+"call": false,
+"pct": 23
 }
 ],
-"n": 39,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23 (where he is each minute)"
+"n": 43,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24 (where he is each minute)",
+"rule": "A minute is a call when 60%+ of 8+ games agree. Greyed minutes are not calls.",
+"note": "This is the average player. Use the Call sheet for the player you are facing."
 },
 "playbook": "../pages/playbooks/index.html#Nidalee",
 "note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
 },
 "windows": {
 "his_l6": {
-"v": 6.52,
-"n": 39,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23",
+"v": 6.53,
+"n": 43,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_l6": {
-"v": 6.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 6.79,
+"n": 467,
+"src": "warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "his_item1": {
-"v": 10.84,
-"n": 39,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23",
+"v": 10.64,
+"n": 43,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_item1": {
-"v": 9.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 9.56,
+"n": 467,
+"src": "warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
@@ -244,14 +314,14 @@
 "windows": [
 {
 "what": "level 6",
-"yi": 6.82,
-"him": 6.52,
-"first": "Nidalee"
+"yi": 6.79,
+"him": 6.53,
+"first": "even"
 },
 {
 "what": "first item",
-"yi": 9.82,
-"him": 10.84,
+"yi": 9.56,
+"him": 10.64,
 "first": "Yi"
 }
 ],
@@ -260,34 +330,34 @@
 "yi_build": null,
 "how_yi_wins": [
 {
-"t": "His weak spot: he wins 44% of games that last 30-35 min (his best: 62%).",
+"t": "His weak spot: he wins 42% of games that last 30-35 min (his best: 64%).",
+"n": 12,
+"few": true,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"t": "Invade call: he starts on his red-buff side in 68% of games, so the camps on his blue-buff side are the ones to take.",
+"n": 41,
+"few": false,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"t": "Yi finishes his first item first (9.6 vs his 10.6 min): fight in that gap.",
+"n": 43,
+"few": false,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24 / warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"t": "Objective plan: his team's first objective is void grubs in 49% of games (median 8.7 min). Be on the other one, or there first.",
+"n": 43,
+"few": false,
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 11%.",
 "n": 9,
 "few": true,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
-},
-{
-"t": "Invade call: he starts on his red-buff side in 78% of games, so the camps on his blue-buff side are the ones to take.",
-"n": 37,
-"few": false,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
-},
-{
-"t": "He hits level 6 first (6.5 vs Yi 6.8 min): no long fights in that gap.",
-"n": 39,
-"few": false,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
-{
-"t": "Yi finishes his first item first (9.8 vs his 10.8 min): fight in that gap.",
-"n": 39,
-"few": false,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
-{
-"t": "Objective plan: his team's first objective is void grubs in 51% of games (median 8.7 min). Be on the other one, or there first.",
-"n": 39,
-"few": false,
-"src": "warehouse.db: 39 Nidalee jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 43 Nidalee jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)"
 }
 ],
 "gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."

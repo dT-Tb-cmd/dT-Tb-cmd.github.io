@@ -6,16 +6,35 @@
 "title": "the Unshackled",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 33,
+"data_patches": "26.18-26.24",
+"patches_used": [
+"26.18",
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.18 to 26.24 - 47 of his games, 11 Yi games",
+"games": 47,
 "tiers": {
-"Plat II": 14,
-"Master+": 8,
-"TJ/duo games": 7,
+"Plat II": 33,
+"Master+": 14
+},
+"left_out": {
+"games with you or your partner in them": 7,
 "Bronze": 4
 },
-"yi_games": 514,
-"matchup_games": 7,
+"yi_games": 541,
+"matchup_games": 11,
+"mu_patches": "26.18-26.24",
+"mu_tiers": {
+"Master+": 10,
+"Plat II": 1
+},
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30), his own Plat II+ games 47 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Sylas.png"
 },
@@ -489,10 +508,18 @@
 {
 "id": 3152,
 "name": "Hextech Rocketbelt",
-"k": 26,
-"of": 33,
-"win": 62,
+"k": 37,
+"of": 47,
+"win": 68,
 "few": false
+},
+{
+"id": 3100,
+"name": "Lich Bane",
+"k": 8,
+"of": 47,
+"win": 38,
+"few": true
 }
 ],
 "core3": [
@@ -503,9 +530,9 @@
 3157
 ],
 "name": "Hextech Rocketbelt > Riftmaker > Zhonya's Hourglass",
-"k": 12,
-"of": 21,
-"win": 67,
+"k": 15,
+"of": 35,
+"win": 80,
 "few": true,
 "items": [
 3152,
@@ -518,9 +545,9 @@
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 28,
-"of": 33,
-"win": 61,
+"k": 40,
+"of": 47,
+"win": 68,
 "few": false
 }
 ],
@@ -531,9 +558,9 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 28,
-"of": 33,
-"win": 64,
+"k": 40,
+"of": 47,
+"win": 68,
 "few": false
 }
 ],
@@ -544,9 +571,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 32,
-"of": 33,
-"win": 56,
+"k": 47,
+"of": 47,
+"win": 62,
 "few": false
 }
 ],
@@ -554,13 +581,21 @@
 {
 "id": "W>E",
 "name": "W>E",
-"k": 20,
-"of": 24,
-"win": 65,
-"few": false
+"k": 27,
+"of": 39,
+"win": 67,
+"few": true
+},
+{
+"id": "W>Q",
+"name": "W>Q",
+"k": 9,
+"of": 39,
+"win": 78,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "clear": {
 "first_clear": [
 {
@@ -571,8 +606,8 @@
 ],
 "name": "raptors > krugs > blue",
 "k": 7,
-"of": 30,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"of": 44,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
@@ -582,84 +617,93 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 5,
-"of": 30,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"k": 6,
+"of": 44,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
 "route": [
 "raptors",
-"krugs",
-"gromp"
+"red",
+"blue"
 ],
-"name": "raptors > krugs > gromp",
-"k": 4,
-"of": 30,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"name": "raptors > red > blue",
+"k": 6,
+"of": 44,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 20,
-"of": 30,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"k": 35,
+"of": 44,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
 "side": "B",
 "k": 7,
-"of": 30,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"side": "X",
-"k": 3,
-"of": 30,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"of": 44,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.04,
-"n": 33,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"v": 3.11,
+"n": 47,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 17,
-"of": 33
+"k": 28,
+"of": 47
 },
 {
 "obj": "void grubs",
-"k": 11,
-"of": 33
+"k": 17,
+"of": 47
 }
 ],
-"first_obj_t": 8.53,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23"
+"first_obj_t": 8.71,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 54,
-"n": 13,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"v": 42,
+"n": 12,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
+"unit": "%"
+},
+{
+"label": "25-30",
+"v": 67,
+"n": 12,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 50,
-"n": 8,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"v": 71,
+"n": 14,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
+"unit": "%"
+},
+{
+"label": "35+",
+"v": 67,
+"n": 9,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": true,
 "unit": "%"
 }
@@ -667,25 +711,25 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 92,
-"n": 12,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 88,
+"n": 17,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 44,
-"n": 9,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 56,
+"n": 18,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 25,
+"v": 33,
 "n": 12,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
@@ -693,40 +737,40 @@
 "by_item1": [
 {
 "label": "first item before 9.9 min",
-"v": 65,
-"n": 17,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
-"few": false,
+"v": 67,
+"n": 24,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "first item after 9.9 min",
-"v": 44,
-"n": 16,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
-"few": false,
+"v": 57,
+"n": 23,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.84,
-"n": 33,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"v": 7.02,
+"n": 47,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
 "v": 9.89,
-"n": 33,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"n": 47,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Hextech Rocketbelt",
 "overall": {
-"v": 55,
-"n": 33,
-"src": "warehouse.db: 33 Sylas jungle games, patches 26.10-26.23",
+"v": 62,
+"n": 47,
+"src": "warehouse.db: 47 Sylas jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "%"
 }

@@ -3,154 +3,160 @@
 "key": "Zyra",
 "gaps": [
 {
-"what": "Yi win rate vs Zyra",
-"n": 2,
+"what": "Yi win rate vs Zyra (Plat II to Diamond)",
+"n": 0,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Zyra",
-"n": 2,
+"what": "Yi gold difference at 6:00 vs Zyra (Plat II to Diamond)",
+"n": 0,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Zyra",
-"n": 2,
+"what": "Yi gold difference at 10:00 vs Zyra (Plat II to Diamond)",
+"n": 0,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Zyra",
+"what": "Yi gold difference at 15:00 vs Zyra (Plat II to Diamond)",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23, Plat II to Diamond (median, Yi minus him)"
+},
+{
+"what": "Yi win rate vs Zyra (Master and above)",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Zyra (Master and above)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Zyra (Master and above)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Zyra (Master and above)",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Zyra, combined number",
+"n": 0,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23 (each rank group needs 8+)"
 },
 {
 "what": "Yi's build and runes vs Zyra",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Zyra jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Zyra jungle at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first item: Blackfire Torch",
-"n": 5,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first 3 items: Liandry's Torment > Shadowflame > Rylai's Crystal Scepter",
-"n": 3,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first 3 items: Liandry's Torment > Shadowflame > Zhonya's Hourglass",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first 3 items: Liandry's Torment > Shadowflame > Void Staff",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
-},
-{
-"what": "first 3 items: Blackfire Torch > Liandry's Torment > Shadowflame",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "first 3 items: Liandry's Torment > Bloodletter's Curse > Shadowflame",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
+},
+{
+"what": "first 3 items: Liandry's Torment > Rylai's Crystal Scepter > Bloodletter's Curse",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "keystone: Dark Harvest",
-"n": 3,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
-},
-{
-"what": "keystone: Deathfire Touch",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
-},
-{
-"what": "keystone: Unsealed Spellbook",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "rune trees: Domination + Sorcery",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
-"what": "rune trees: Sorcery + Domination",
+"what": "rune trees: Domination + Inspiration",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
-},
-{
-"what": "rune trees: Inspiration + Domination",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
-},
-{
-"what": "rune trees: Sorcery + Inspiration",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "skill max order: Q>W",
-"n": 3,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Zyra win rate, games under 25 min",
-"n": 5,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Zyra win rate, games 25-30 min",
 "n": 3,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Zyra win rate, games 30-35 min",
-"n": 6,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Zyra win rate, games 35+ min",
-"n": 5,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23"
 },
 {
 "what": "Zyra win rate when ahead 500+ at 15",
-"n": 4,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23 (gold vs the enemy jungler at 15:00)"
 },
 {
 "what": "Zyra win rate when within 500 at 15",
 "n": 7,
 "need": 8,
-"src": "warehouse.db: 19 Zyra jungle games, patches 26.18-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 19 Zyra jungle games at Plat II+, patch 26.20-26.23 (gold vs the enemy jungler at 15:00)"
 }
 ]
 }

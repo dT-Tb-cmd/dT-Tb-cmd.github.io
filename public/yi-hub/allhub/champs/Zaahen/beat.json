@@ -6,22 +6,61 @@
 "title": "The Unsundered",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.21-26.23",
-"games": 11,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 14 of his games, 2 Yi games",
+"games": 14,
 "tiers": {
-"Plat II": 6,
+"Plat II": 12,
+"Master+": 2
+},
+"left_out": {
 "Bronze": 5
 },
-"yi_games": 514,
-"matchup_games": 1,
+"yi_games": 528,
+"matchup_games": 2,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Master+": 2
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 14 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Zaahen.png"
 },
 "yi_vs": {
+"groups": [
+{
+"label": "Plat II to Diamond",
+"n": 0,
 "win": null,
 "gd6": null,
 "gd10": null,
 "gd15": null
+},
+{
+"label": "Master and above",
+"n": 2,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+}
+],
+"n": 2,
+"combined": null,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null,
+"basis": "Master and above"
 },
 "kit_vs_yi": {
 "rows": [
@@ -121,17 +160,17 @@
 "where": {
 "start": [
 {
-"side": "B",
-"k": 8,
-"of": 11,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23",
+"side": "R",
+"k": 9,
+"of": 14,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24",
 "few": true
 },
 {
-"side": "R",
-"k": 3,
-"of": 11,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23",
+"side": "B",
+"k": 5,
+"of": 14,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24",
 "few": true
 }
 ],
@@ -143,31 +182,50 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 6,
-"of": 11,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23",
+"k": 4,
+"of": 13,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24",
+"few": true
+},
+{
+"route": [
+"red",
+"raptors",
+"blue"
+],
+"name": "red > raptors > blue",
+"k": 4,
+"of": 13,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24",
 "few": true
 }
 ],
 "first_gank": {
-"lanes": [],
-"min": 6.0,
-"n": 2,
-"games": 11,
+"lanes": [
+{
+"lane": "R",
+"k": 3,
+"of": 14,
+"few": true
+}
+],
+"min": 4,
+"n": 3,
+"games": 14,
 "few": true,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23"
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24"
 },
 "invade_lvl1": {
-"v": 9,
-"n": 11,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23",
+"v": 29,
+"n": 14,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 "scuttle": {
-"v": 27,
-"n": 11,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23",
+"v": 21,
+"n": 14,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
@@ -175,127 +233,147 @@
 "rows": [
 {
 "min": 2,
-"zone": "own-B",
+"zone": "own-R",
 "n": 8,
-"of": 11,
+"of": 14,
 "alt": [
-"own-R",
-3
-]
+"own-B",
+4
+],
+"call": false,
+"pct": 57
 },
 {
 "min": 3,
-"zone": "own-R",
+"zone": "own-B",
 "n": 8,
-"of": 11,
+"of": 14,
 "alt": [
-"own-B",
-2
-]
+"own-R",
+4
+],
+"call": false,
+"pct": 57
 },
 {
 "min": 4,
-"zone": "base",
-"n": 3,
-"of": 11,
+"zone": "own-R",
+"n": 4,
+"of": 14,
 "alt": [
-"own-B",
-3
-]
+"base",
+2
+],
+"call": false,
+"pct": 29
 },
 {
 "min": 5,
 "zone": "own-B",
-"n": 8,
-"of": 11,
+"n": 9,
+"of": 14,
 "alt": [
 "lane-M",
 2
-]
+],
+"call": true,
+"pct": 64
 },
 {
 "min": 6,
-"zone": "river-R",
+"zone": "own-R",
 "n": 4,
-"of": 11,
+"of": 14,
 "alt": [
-"river-B",
-4
-]
+"river-R",
+3
+],
+"call": false,
+"pct": 29
 },
 {
 "min": 7,
 "zone": "own-R",
 "n": 5,
-"of": 11,
+"of": 14,
 "alt": [
 "own-B",
-4
-]
+5
+],
+"call": false,
+"pct": 36
 },
 {
 "min": 8,
-"zone": "river-R",
-"n": 3,
-"of": 11,
+"zone": "own-R",
+"n": 6,
+"of": 14,
 "alt": [
-"own-R",
+"river-R",
 3
-]
+],
+"call": false,
+"pct": 43
 },
 {
 "min": 9,
 "zone": "own-B",
-"n": 4,
-"of": 11,
+"n": 6,
+"of": 14,
 "alt": [
-"river-R",
+"river-B",
 3
-]
+],
+"call": false,
+"pct": 43
 },
 {
 "min": 10,
-"zone": "own-R",
+"zone": "own-B",
 "n": 4,
-"of": 11,
+"of": 14,
 "alt": [
-"own-B",
-2
-]
+"lane-M",
+3
+],
+"call": false,
+"pct": 29
 }
 ],
-"n": 11,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23 (where he is each minute)"
+"n": 14,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24 (where he is each minute)",
+"rule": "A minute is a call when 60%+ of 8+ games agree. Greyed minutes are not calls.",
+"note": "This is the average player. Use the Call sheet for the player you are facing."
 },
 "playbook": "../pages/playbooks/index.html#Zaahen",
 "note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
 },
 "windows": {
 "his_l6": {
-"v": 7.51,
-"n": 11,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23",
+"v": 6.81,
+"n": 14,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "min"
 },
 "yi_l6": {
-"v": 6.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 6.75,
+"n": 528,
+"src": "warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "his_item1": {
-"v": 12.04,
-"n": 11,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23",
+"v": 11.54,
+"n": 14,
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "min"
 },
 "yi_item1": {
-"v": 9.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 9.54,
+"n": 528,
+"src": "warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
@@ -303,14 +381,14 @@
 "windows": [
 {
 "what": "level 6",
-"yi": 6.82,
-"him": 7.51,
-"first": "Yi"
+"yi": 6.75,
+"him": 6.81,
+"first": "even"
 },
 {
 "what": "first item",
-"yi": 9.82,
-"him": 12.04,
+"yi": 9.54,
+"him": 11.54,
 "first": "Yi"
 }
 ],
@@ -319,28 +397,22 @@
 "yi_build": null,
 "how_yi_wins": [
 {
-"t": "Invade call: he starts on his blue-buff side in 73% of games, so the camps on his red-buff side are the ones to take.",
-"n": 11,
+"t": "Invade call: he starts on his red-buff side in 64% of games, so the camps on his blue-buff side are the ones to take.",
+"n": 14,
 "few": true,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23"
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"t": "Yi hits level 6 first (6.8 vs his 7.5 min): fight in that gap.",
-"n": 11,
+"t": "Yi finishes his first item first (9.5 vs his 11.5 min): fight in that gap.",
+"n": 14,
 "few": true,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24 / warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"t": "Yi finishes his first item first (9.8 vs his 12.0 min): fight in that gap.",
-"n": 11,
+"t": "Objective plan: his team's first objective is dragon in 50% of games (median 8.2 min). Be on the other one, or there first.",
+"n": 14,
 "few": true,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
-{
-"t": "Objective plan: his team's first objective is dragon in 55% of games (median 8.1 min). Be on the other one, or there first.",
-"n": 11,
-"few": true,
-"src": "warehouse.db: 11 Zaahen jungle games, patches 26.21-26.23"
+"src": "warehouse.db: 14 Zaahen jungle games at Plat II+, patch 26.20-26.24"
 }
 ],
 "gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."

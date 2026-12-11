@@ -6,16 +6,34 @@
 "title": "Empress of the Elements",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.23",
-"games": 51,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 63 of his games, 15 Yi games",
+"games": 63,
 "tiers": {
-"Plat II": 18,
-"Master+": 26,
-"TJ/duo games": 6,
+"Plat II": 33,
+"Master+": 30
+},
+"left_out": {
+"games with you or your partner in them": 6,
 "Bronze": 1
 },
-"yi_games": 514,
-"matchup_games": 16,
+"yi_games": 528,
+"matchup_games": 15,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 11
+},
+"status": "few",
+"missing": "Few games: Yi vs him 15 games (full needs 30). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Qiyana.png"
 },
@@ -664,25 +682,25 @@
 {
 "id": 6699,
 "name": "Voltaic Cyclosword",
-"k": 24,
-"of": 51,
-"win": 38,
+"k": 32,
+"of": 63,
+"win": 44,
 "few": false
 },
 {
 "id": 2520,
 "name": "Bastionbreaker",
-"k": 13,
-"of": 51,
-"win": 62,
+"k": 16,
+"of": 63,
+"win": 56,
 "few": true
 },
 {
 "id": 3179,
 "name": "Umbral Glaive",
-"k": 8,
-"of": 51,
-"win": 38,
+"k": 9,
+"of": 63,
+"win": 67,
 "few": true
 }
 ],
@@ -691,9 +709,9 @@
 {
 "id": 8369,
 "name": "First Strike",
-"k": 49,
-"of": 51,
-"win": 49,
+"k": 62,
+"of": 63,
+"win": 53,
 "few": false
 }
 ],
@@ -704,9 +722,9 @@
 8100
 ],
 "name": "Inspiration + Domination",
-"k": 48,
-"of": 51,
-"win": 50,
+"k": 61,
+"of": 63,
+"win": 54,
 "few": false
 }
 ],
@@ -717,9 +735,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 48,
-"of": 51,
-"win": 46,
+"k": 60,
+"of": 63,
+"win": 53,
 "few": false
 }
 ],
@@ -727,13 +745,13 @@
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 47,
-"of": 48,
-"win": 49,
+"k": 59,
+"of": 59,
+"win": 58,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"build_src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
@@ -743,9 +761,9 @@
 "blue"
 ],
 "name": "raptors > krugs > blue",
-"k": 3,
-"of": 38,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"k": 5,
+"of": 46,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -755,9 +773,9 @@
 "krugs"
 ],
 "name": "raptors > blue > krugs",
-"k": 3,
-"of": 38,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"k": 4,
+"of": 46,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -767,81 +785,81 @@
 "raptors"
 ],
 "name": "raptors > blue > raptors",
-"k": 3,
-"of": 38,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"k": 4,
+"of": 46,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 38,
-"of": 48,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"k": 47,
+"of": 60,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 9,
-"of": 48,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"k": 11,
+"of": 60,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 2.52,
-"n": 51,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"v": 2.59,
+"n": 63,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "void grubs",
-"k": 23,
-"of": 51
+"k": 28,
+"of": 63
 },
 {
 "obj": "dragon",
-"k": 15,
-"of": 51
+"k": 22,
+"of": 63
 }
 ],
-"first_obj_t": 8.7,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23"
+"first_obj_t": 8.73,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 42,
-"n": 12,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"v": 41,
+"n": 17,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 53,
-"n": 19,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
-"few": false,
+"v": 59,
+"n": 22,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 44,
-"n": 9,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"v": 62,
+"n": 13,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 45,
+"v": 55,
 "n": 11,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 }
@@ -849,66 +867,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 75,
-"n": 16,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 78,
+"n": 27,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 38,
-"n": 16,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 47,
+"n": 17,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 32,
+"v": 26,
 "n": 19,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.0 min",
-"v": 48,
-"n": 27,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"label": "first item before 9.7 min",
+"v": 62,
+"n": 32,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
 {
-"label": "first item after 10.0 min",
-"v": 46,
-"n": 24,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"label": "first item after 9.7 min",
+"v": 45,
+"n": 31,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.12,
-"n": 51,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"v": 6.85,
+"n": 63,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.01,
-"n": 51,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"v": 9.73,
+"n": 63,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Voltaic Cyclosword",
 "overall": {
-"v": 47,
-"n": 51,
-"src": "warehouse.db: 51 Qiyana jungle games, patches 26.11-26.23",
+"v": 54,
+"n": 63,
+"src": "warehouse.db: 63 Qiyana jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

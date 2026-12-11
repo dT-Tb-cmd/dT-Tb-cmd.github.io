@@ -6,16 +6,34 @@
 "title": "the Blind Monk",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.23",
-"games": 78,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 96 of his games, 21 Yi games",
+"games": 96,
 "tiers": {
-"Plat II": 37,
-"TJ/duo games": 9,
-"Master+": 28,
+"Plat II": 60,
+"Master+": 36
+},
+"left_out": {
+"games with you or your partner in them": 9,
 "Bronze": 4
 },
-"yi_games": 514,
-"matchup_games": 15,
+"yi_games": 528,
+"matchup_games": 21,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 7,
+"Master+": 14
+},
+"status": "few",
+"missing": "Few games: Yi vs him 21 games (full needs 30). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/LeeSin.png"
 },
@@ -458,18 +476,18 @@
 {
 "id": 6692,
 "name": "Eclipse",
-"k": 43,
-"of": 78,
-"win": 53,
+"k": 60,
+"of": 96,
+"win": 52,
 "few": false
 },
 {
 "id": 6698,
 "name": "Profane Hydra",
-"k": 19,
-"of": 78,
-"win": 53,
-"few": false
+"k": 22,
+"of": 96,
+"win": 41,
+"few": true
 }
 ],
 "core3": [
@@ -480,9 +498,9 @@
 6333
 ],
 "name": "Eclipse > Black Cleaver > Death's Dance",
-"k": 9,
-"of": 50,
-"win": 56,
+"k": 18,
+"of": 64,
+"win": 67,
 "few": true,
 "items": [
 6692,
@@ -495,9 +513,9 @@
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 72,
-"of": 78,
-"win": 53,
+"k": 92,
+"of": 96,
+"win": 49,
 "few": false
 }
 ],
@@ -508,9 +526,9 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 63,
-"of": 78,
-"win": 52,
+"k": 82,
+"of": 96,
+"win": 49,
 "few": false
 },
 {
@@ -519,9 +537,9 @@
 8100
 ],
 "name": "Precision + Domination",
-"k": 8,
-"of": 78,
-"win": 62,
+"k": 10,
+"of": 96,
+"win": 50,
 "few": true
 }
 ],
@@ -532,9 +550,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 78,
-"of": 78,
-"win": 53,
+"k": 96,
+"of": 96,
+"win": 49,
 "few": false
 }
 ],
@@ -542,21 +560,13 @@
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 54,
-"of": 64,
-"win": 57,
+"k": 74,
+"of": 81,
+"win": 51,
 "few": false
-},
-{
-"id": "Q>E",
-"name": "Q>E",
-"k": 10,
-"of": 64,
-"win": 60,
-"few": true
 }
 ],
-"build_src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"build_src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
@@ -565,9 +575,21 @@
 "blue"
 ],
 "name": "raptors > blue",
-"k": 8,
-"of": 63,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"k": 9,
+"of": 79,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"route": [
+"raptors",
+"krugs",
+"gromp"
+],
+"name": "raptors > krugs > gromp",
+"k": 7,
+"of": 79,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -577,100 +599,88 @@
 ],
 "name": "raptors > krugs",
 "k": 5,
-"of": 63,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"wolves",
-"krugs"
-],
-"name": "blue > wolves > krugs",
-"k": 5,
-"of": 63,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"of": 79,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 55,
-"of": 76,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"k": 71,
+"of": 90,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 16,
-"of": 76,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"k": 15,
+"of": 90,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "X",
-"k": 5,
-"of": 76,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"k": 4,
+"of": 90,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.23,
-"n": 78,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"v": 2.84,
+"n": 96,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "void grubs",
-"k": 36,
-"of": 78
+"k": 42,
+"of": 96
 },
 {
 "obj": "dragon",
-"k": 34,
-"of": 78
+"k": 41,
+"of": 96
 }
 ],
-"first_obj_t": 8.46,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23"
+"first_obj_t": 8.44,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 65,
-"n": 26,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
-"few": false,
+"v": 56,
+"n": 27,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 32,
-"n": 19,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
-"few": false,
+"v": 38,
+"n": 26,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 47,
-"n": 17,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
-"few": false,
+"v": 46,
+"n": 24,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 62,
-"n": 16,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
-"few": false,
+"v": 58,
+"n": 19,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
@@ -679,23 +689,23 @@
 "label": "ahead 500+",
 "v": 68,
 "n": 34,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": false,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 55,
-"n": 20,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 53,
+"n": 30,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": false,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 29,
-"n": 24,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 25,
+"n": 32,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": false,
 "unit": "%"
 }
@@ -703,40 +713,40 @@
 "by_item1": [
 {
 "label": "first item before 10.3 min",
-"v": 56,
-"n": 39,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"v": 61,
+"n": 49,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
 {
 "label": "first item after 10.3 min",
-"v": 49,
-"n": 39,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"v": 36,
+"n": 47,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.9,
-"n": 78,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"v": 6.83,
+"n": 96,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.27,
-"n": 78,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"v": 10.26,
+"n": 96,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Eclipse",
 "overall": {
-"v": 53,
-"n": 78,
-"src": "warehouse.db: 78 Lee Sin jungle games, patches 26.11-26.23",
+"v": 49,
+"n": 96,
+"src": "warehouse.db: 96 Lee Sin jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

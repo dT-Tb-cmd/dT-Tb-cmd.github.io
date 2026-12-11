@@ -3,100 +3,130 @@
 "key": "Elise",
 "gaps": [
 {
-"what": "Yi win rate vs Elise",
-"n": 7,
+"what": "Yi win rate vs Elise (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Elise jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Elise jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Elise",
-"n": 7,
+"what": "Yi gold difference at 6:00 vs Elise (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Elise jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Elise jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Elise",
-"n": 7,
+"what": "Yi gold difference at 10:00 vs Elise (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Elise jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Elise jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Elise",
-"n": 7,
+"what": "Yi gold difference at 15:00 vs Elise (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Elise jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Elise jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi's build and runes vs Elise",
-"n": 7,
+"what": "Yi vs Elise, combined number",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Elise jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Elise jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
+},
+{
+"what": "Yi's first item vs Elise: The Collector",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Elise jungle at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "Yi's first item vs Elise: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Elise jungle at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "Yi's keystone vs Elise: Lethal Tempo",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Elise jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Void Staff",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
-},
-{
-"what": "first item: Hextech Rocketbelt",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Lich Bane > Shadowflame > Rabadon's Deathcap",
-"n": 4,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first 3 items: Lich Bane > Shadowflame > Zhonya's Hourglass",
+"n": 5,
+"need": 8,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Lich Bane > Stormsurge > Shadowflame",
 "n": 4,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
-},
-{
-"what": "first 3 items: Stormsurge > Shadowflame > Void Staff",
-"n": 3,
-"need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Stormsurge > Shadowflame > Zhonya's Hourglass",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first 3 items: Lich Bane > Shadowflame > Zhonya's Hourglass",
+"what": "first 3 items: Stormsurge > Shadowflame > Void Staff",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Electrocute",
 "n": 5,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Domination + Sorcery",
-"n": 5,
+"n": 7,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Sorcery + Domination",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "rune trees: Domination + Inspiration",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "summoner spells: Smite + Ignite",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "skill max order: Q>E",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "Elise win rate, games 30-35 min",
-"n": 4,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 41 Elise jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 53 Elise jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

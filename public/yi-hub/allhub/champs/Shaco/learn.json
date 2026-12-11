@@ -6,16 +6,34 @@
 "title": "the Demon Jester",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 54,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 47 of his games, 9 Yi games",
+"games": 47,
 "tiers": {
-"Plat II": 29,
-"TJ/duo games": 16,
-"Master+": 4,
+"Plat II": 41,
+"Master+": 6
+},
+"left_out": {
+"games with you or your partner in them": 16,
 "Bronze": 5
 },
-"yi_games": 514,
-"matchup_games": 10,
+"yi_games": 528,
+"matchup_games": 9,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 5
+},
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30), his own Plat II+ games 47 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Shaco.png"
 },
@@ -613,10 +631,18 @@
 {
 "id": 2503,
 "name": "Blackfire Torch",
-"k": 20,
-"of": 53,
-"win": 60,
-"few": false
+"k": 14,
+"of": 47,
+"win": 43,
+"few": true
+},
+{
+"id": 3142,
+"name": "Youmuu's Ghostblade",
+"k": 9,
+"of": 47,
+"win": 44,
+"few": true
 }
 ],
 "core3": [],
@@ -625,17 +651,17 @@
 "id": 9923,
 "name": "Hail of Blades",
 "k": 24,
-"of": 54,
-"win": 67,
-"few": false
+"of": 47,
+"win": 50,
+"few": true
 },
 {
 "id": 8229,
 "name": "Arcane Comet",
-"k": 20,
-"of": 54,
-"win": 60,
-"few": false
+"k": 14,
+"of": 47,
+"win": 43,
+"few": true
 }
 ],
 "trees": [
@@ -645,10 +671,10 @@
 8000
 ],
 "name": "Domination + Precision",
-"k": 22,
-"of": 54,
-"win": 64,
-"few": false
+"k": 24,
+"of": 47,
+"win": 50,
+"few": true
 },
 {
 "id": [
@@ -656,10 +682,10 @@
 8000
 ],
 "name": "Sorcery + Precision",
-"k": 21,
-"of": 54,
-"win": 62,
-"few": false
+"k": 14,
+"of": 47,
+"win": 50,
+"few": true
 }
 ],
 "summs": [
@@ -669,9 +695,9 @@
 14
 ],
 "name": "Smite + Ignite",
-"k": 50,
-"of": 54,
-"win": 62,
+"k": 41,
+"of": 47,
+"win": 49,
 "few": false
 }
 ],
@@ -679,21 +705,21 @@
 {
 "id": "W>E",
 "name": "W>E",
-"k": 23,
-"of": 48,
-"win": 61,
-"few": false
+"k": 20,
+"of": 44,
+"win": 55,
+"few": true
 },
 {
 "id": "E>Q",
 "name": "E>Q",
 "k": 19,
-"of": 48,
-"win": 58,
-"few": false
+"of": 44,
+"win": 47,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
@@ -702,20 +728,20 @@
 "blue"
 ],
 "name": "raptors > blue",
-"k": 4,
-"of": 49,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"k": 3,
+"of": 40,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "route": [
-"raptors",
-"gromp"
+"red",
+"blue"
 ],
-"name": "raptors > gromp",
+"name": "red > blue",
 "k": 3,
-"of": 49,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"of": 40,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -725,80 +751,72 @@
 ],
 "name": "raptors > wolves",
 "k": 3,
-"of": 49,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"of": 40,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 38,
-"of": 54,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"k": 36,
+"of": 47,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 15,
-"of": 54,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"k": 10,
+"of": 47,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 4.06,
-"n": 54,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"v": 3.94,
+"n": 47,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "void grubs",
-"k": 25,
-"of": 54
+"k": 24,
+"of": 47
 },
 {
 "obj": "dragon",
-"k": 23,
-"of": 54
+"k": 18,
+"of": 47
 }
 ],
-"first_obj_t": 8.62,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23"
+"first_obj_t": 8.52,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
-"label": "under 25",
-"v": 78,
-"n": 9,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"label": "25-30",
+"v": 33,
+"n": 12,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
-"label": "25-30",
-"v": 40,
-"n": 15,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
-"few": false,
-"unit": "%"
-},
-{
 "label": "30-35",
-"v": 69,
+"v": 50,
 "n": 16,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 64,
-"n": 14,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"v": 58,
+"n": 12,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 }
@@ -806,66 +824,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 72,
-"n": 18,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 71,
+"n": 14,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 69,
-"n": 16,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 54,
+"n": 13,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 45,
+"v": 25,
 "n": 20,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
 "label": "first item before 11.3 min",
-"v": 63,
-"n": 27,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
-"few": false,
+"v": 50,
+"n": 24,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "first item after 11.3 min",
-"v": 58,
-"n": 26,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
-"few": false,
+"v": 43,
+"n": 23,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.16,
-"n": 54,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"v": 7.01,
+"n": 47,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
 "v": 11.31,
-"n": 53,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"n": 47,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Blackfire Torch",
 "overall": {
-"v": 61,
-"n": 54,
-"src": "warehouse.db: 54 Shaco jungle games, patches 26.10-26.23",
+"v": 47,
+"n": 47,
+"src": "warehouse.db: 47 Shaco jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

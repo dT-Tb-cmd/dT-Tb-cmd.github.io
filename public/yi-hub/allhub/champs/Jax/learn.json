@@ -6,16 +6,34 @@
 "title": "Grandmaster at Arms",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 20,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 10 of his games, 5 Yi games",
+"games": 10,
 "tiers": {
-"Plat II": 5,
-"Master+": 1,
-"TJ/duo games": 9,
+"Plat II": 7,
+"Master+": 3
+},
+"left_out": {
+"games with you or your partner in them": 9,
 "Bronze": 5
 },
-"yi_games": 514,
-"matchup_games": 6,
+"yi_games": 528,
+"matchup_games": 5,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 2,
+"Master+": 3
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 10 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Jax.png"
 },
@@ -419,36 +437,15 @@
 {
 "id": 3078,
 "name": "Trinity Force",
-"k": 18,
-"of": 20,
-"win": 39,
-"few": false
-}
-],
-"core3": [],
-"keystone": [
-{
-"id": 8008,
-"name": "Lethal Tempo",
-"k": 13,
-"of": 20,
-"win": 23,
-"few": true
-}
-],
-"trees": [
-{
-"id": [
-8000,
-8300
-],
-"name": "Precision + Inspiration",
 "k": 10,
-"of": 20,
+"of": 10,
 "win": 20,
 "few": true
 }
 ],
+"core3": [],
+"keystone": [],
+"trees": [],
 "summs": [
 {
 "id": [
@@ -456,23 +453,14 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 20,
-"of": 20,
-"win": 35,
-"few": false
+"k": 10,
+"of": 10,
+"win": 20,
+"few": true
 }
 ],
-"skills": [
-{
-"id": "W>E",
-"name": "W>E",
-"k": 16,
-"of": 19,
-"win": 38,
-"few": false
-}
-],
-"build_src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
+"skills": [],
+"build_src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
 {
@@ -482,112 +470,74 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 5,
-"of": 17,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"wolves",
-"red"
-],
-"name": "blue > wolves > red",
 "k": 3,
-"of": 17,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": false
+"of": 10,
+"src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 }
 ],
 "start": [
 {
 "side": "B",
-"k": 13,
-"of": 18,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": false
+"k": 4,
+"of": 9,
+"src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 },
 {
-"side": "X",
+"side": "R",
 "k": 3,
-"of": 18,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": false
+"of": 9,
+"src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 }
 ],
 "back": {
-"v": 3.93,
-"n": 20,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": false,
+"v": 3.72,
+"n": 10,
+"src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
-"obj": "void grubs",
-"k": 9,
-"of": 20
+"obj": "dragon",
+"k": 5,
+"of": 10
 },
 {
-"obj": "dragon",
-"k": 8,
-"of": 20
+"obj": "void grubs",
+"k": 3,
+"of": 10
 }
 ],
-"first_obj_t": 8.44,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23"
+"first_obj_t": 8.21,
+"src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [],
-"by_gold15": [
-{
-"label": "behind 500+",
-"v": 45,
-"n": 11,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": true,
-"unit": "%"
-}
-],
-"by_item1": [
-{
-"label": "first item before 11.5 min",
-"v": 40,
-"n": 10,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": true,
-"unit": "%"
-},
-{
-"label": "first item after 11.5 min",
-"v": 30,
-"n": 10,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": true,
-"unit": "%"
-}
-],
+"by_gold15": [],
+"by_item1": [],
 "l6": {
-"v": 7.4,
-"n": 20,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": false,
+"v": 7.21,
+"n": 10,
+"src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 11.46,
-"n": 20,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": false,
+"v": 10.59,
+"n": 10,
+"src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "min"
 },
 "item1_name": "Trinity Force",
 "overall": {
-"v": 35,
-"n": 20,
-"src": "warehouse.db: 20 Jax jungle games, patches 26.10-26.23",
-"few": false,
+"v": 20,
+"n": 10,
+"src": "warehouse.db: 10 Jax jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 }

@@ -6,16 +6,34 @@
 "title": "the Voidreaver",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.15-26.23",
-"games": 111,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "reached the full bars",
+"basis": "Patches 26.21 to 26.24 - 129 of his games, 30 Yi games",
+"games": 129,
 "tiers": {
-"Plat II": 23,
-"TJ/duo games": 5,
-"Master+": 81,
+"Plat II": 45,
+"Master+": 84
+},
+"left_out": {
+"older patches": 8,
+"games with you or your partner in them": 5,
 "Bronze": 2
 },
-"yi_games": 514,
-"matchup_games": 26,
+"yi_games": 467,
+"matchup_games": 30,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 26
+},
+"status": "full",
+"missing": null,
 "built": "2026-12-10",
 "icon": "../assets/champ/Khazix.png"
 },
@@ -425,17 +443,17 @@
 {
 "id": 3179,
 "name": "Umbral Glaive",
-"k": 94,
-"of": 111,
-"win": 47,
+"k": 106,
+"of": 129,
+"win": 50,
 "few": false
 },
 {
 "id": 6697,
 "name": "Hubris",
-"k": 11,
-"of": 111,
-"win": 64,
+"k": 16,
+"of": 129,
+"win": 62,
 "few": true
 }
 ],
@@ -447,9 +465,9 @@
 2520
 ],
 "name": "Umbral Glaive > Voltaic Cyclosword > Bastionbreaker",
-"k": 10,
-"of": 84,
-"win": 50,
+"k": 12,
+"of": 101,
+"win": 58,
 "few": true,
 "items": [
 3179,
@@ -460,12 +478,29 @@
 {
 "id": [
 3179,
+6699,
+3814
+],
+"name": "Umbral Glaive > Voltaic Cyclosword > Edge of Night",
+"k": 12,
+"of": 101,
+"win": 42,
+"few": true,
+"items": [
+3179,
+6699,
+3814
+]
+},
+{
+"id": [
+3179,
 6697,
 6694
 ],
 "name": "Umbral Glaive > Hubris > Serylda's Grudge",
 "k": 10,
-"of": 84,
+"of": 101,
 "win": 60,
 "few": true,
 "items": [
@@ -482,7 +517,7 @@
 ],
 "name": "Umbral Glaive > Voltaic Cyclosword > Serylda's Grudge",
 "k": 8,
-"of": 84,
+"of": 101,
 "win": 75,
 "few": true,
 "items": [
@@ -490,41 +525,32 @@
 6699,
 6694
 ]
-},
-{
-"id": [
-3179,
-6699,
-3814
-],
-"name": "Umbral Glaive > Voltaic Cyclosword > Edge of Night",
-"k": 8,
-"of": 84,
-"win": 38,
-"few": true,
-"items": [
-3179,
-6699,
-3814
-]
 }
 ],
 "keystone": [
 {
 "id": 8230,
 "name": "Stormraider's Surge",
-"k": 67,
-"of": 111,
-"win": 49,
+"k": 74,
+"of": 129,
+"win": 53,
 "few": false
 },
 {
 "id": 8369,
 "name": "First Strike",
-"k": 36,
-"of": 111,
-"win": 53,
+"k": 35,
+"of": 129,
+"win": 54,
 "few": false
+},
+{
+"id": 8128,
+"name": "Dark Harvest",
+"k": 19,
+"of": 129,
+"win": 58,
+"few": true
 }
 ],
 "trees": [
@@ -534,9 +560,9 @@
 8100
 ],
 "name": "Sorcery + Domination",
-"k": 43,
-"of": 111,
-"win": 58,
+"k": 45,
+"of": 129,
+"win": 60,
 "few": false
 },
 {
@@ -546,8 +572,8 @@
 ],
 "name": "Inspiration + Domination",
 "k": 34,
-"of": 111,
-"win": 53,
+"of": 129,
+"win": 56,
 "few": false
 },
 {
@@ -556,10 +582,21 @@
 8300
 ],
 "name": "Sorcery + Inspiration",
-"k": 24,
-"of": 111,
-"win": 33,
-"few": false
+"k": 29,
+"of": 129,
+"win": 41,
+"few": true
+},
+{
+"id": [
+8100,
+8000
+],
+"name": "Domination + Precision",
+"k": 11,
+"of": 129,
+"win": 64,
+"few": true
 }
 ],
 "summs": [
@@ -569,9 +606,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 68,
-"of": 111,
-"win": 49,
+"k": 85,
+"of": 129,
+"win": 53,
 "few": false
 },
 {
@@ -581,7 +618,7 @@
 ],
 "name": "Ghost + Smite",
 "k": 33,
-"of": 111,
+"of": 129,
 "win": 52,
 "few": false
 },
@@ -591,9 +628,9 @@
 14
 ],
 "name": "Smite + Ignite",
-"k": 10,
-"of": 111,
-"win": 70,
+"k": 11,
+"of": 129,
+"win": 64,
 "few": true
 }
 ],
@@ -601,21 +638,21 @@
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 49,
-"of": 95,
-"win": 49,
+"k": 67,
+"of": 112,
+"win": 54,
 "few": false
 },
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 46,
-"of": 95,
-"win": 61,
+"k": 45,
+"of": 112,
+"win": 60,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"build_src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "clear": {
 "first_clear": [
 {
@@ -625,20 +662,8 @@
 ],
 "name": "red > krugs",
 "k": 12,
-"of": 91,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"raptors",
-"gromp"
-],
-"name": "blue > raptors > gromp",
-"k": 8,
-"of": 91,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"of": 102,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
@@ -648,88 +673,99 @@
 "blue"
 ],
 "name": "red > raptors > blue",
-"k": 5,
-"of": 91,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"k": 9,
+"of": 102,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"krugs"
+],
+"name": "blue > krugs",
+"k": 8,
+"of": 102,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 58,
-"of": 109,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"k": 64,
+"of": 126,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 46,
-"of": 109,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"k": 55,
+"of": 126,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "X",
-"k": 5,
-"of": 109,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"k": 7,
+"of": 126,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.63,
-"n": 111,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"v": 3.69,
+"n": 129,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 66,
-"of": 111
+"k": 80,
+"of": 129
 },
 {
 "obj": "void grubs",
-"k": 26,
-"of": 111
+"k": 32,
+"of": 129
 }
 ],
-"first_obj_t": 8.21,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23"
+"first_obj_t": 8.23,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 36,
-"n": 33,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"v": 44,
+"n": 36,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 57,
-"n": 42,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"v": 55,
+"n": 47,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 60,
-"n": 25,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
-"few": false,
+"v": 61,
+"n": 28,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 55,
-"n": 11,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"v": 56,
+"n": 18,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 }
@@ -738,24 +774,24 @@
 {
 "label": "ahead 500+",
 "v": 69,
-"n": 42,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23 (gold vs the enemy jungler at 15:00)",
+"n": 48,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": false,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 59,
-"n": 32,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 57,
+"n": 42,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": false,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 24,
-"n": 37,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 31,
+"n": 39,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": false,
 "unit": "%"
 }
@@ -764,39 +800,39 @@
 {
 "label": "first item before 9.4 min",
 "v": 55,
-"n": 56,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"n": 66,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
 {
 "label": "first item after 9.4 min",
-"v": 47,
-"n": 55,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"v": 52,
+"n": 63,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.8,
-"n": 111,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"v": 6.76,
+"n": 129,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 9.39,
-"n": 111,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"v": 9.41,
+"n": 129,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Umbral Glaive",
 "overall": {
-"v": 51,
-"n": 111,
-"src": "warehouse.db: 111 Kha'Zix jungle games, patches 26.15-26.23",
+"v": 53,
+"n": 129,
+"src": "warehouse.db: 129 Kha'Zix jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 }

@@ -6,24 +6,62 @@
 "title": "The Hallowed Seamstress",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.23",
-"games": 21,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.24 - 22 of his games, 5 Yi games",
+"games": 22,
 "tiers": {
-"Plat II": 12,
-"Master+": 2,
-"TJ/duo games": 4,
+"Plat II": 18,
+"Master+": 4
+},
+"left_out": {
+"games with you or your partner in them": 4,
 "Bronze": 3
 },
-"yi_games": 514,
-"matchup_games": 4,
+"yi_games": 467,
+"matchup_games": 5,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 2,
+"Master+": 3
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 22 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Gwen.png"
 },
 "yi_vs": {
+"groups": [
+{
+"label": "Plat II to Diamond",
+"n": 2,
 "win": null,
 "gd6": null,
 "gd10": null,
 "gd15": null
+},
+{
+"label": "Master and above",
+"n": 3,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
+}
+],
+"n": 5,
+"combined": null,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null,
+"basis": "Master and above"
 },
 "kit_vs_yi": {
 "rows": [
@@ -133,33 +171,21 @@
 "where": {
 "start": [
 {
-"side": "R",
-"k": 11,
-"of": 21,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23",
-"few": false
-},
-{
 "side": "B",
 "k": 10,
-"of": 21,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23",
-"few": false
+"of": 22,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24",
+"few": true
+},
+{
+"side": "R",
+"k": 10,
+"of": 22,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24",
+"few": true
 }
 ],
 "first_clear": [
-{
-"route": [
-"red",
-"raptors",
-"gromp"
-],
-"name": "red > raptors > gromp",
-"k": 3,
-"of": 19,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23",
-"few": false
-},
 {
 "route": [
 "blue",
@@ -168,38 +194,38 @@
 ],
 "name": "blue > wolves > krugs",
 "k": 3,
-"of": 19,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23",
-"few": false
+"of": 21,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24",
+"few": true
 }
 ],
 "first_gank": {
 "lanes": [
 {
-"lane": "R",
-"k": 3,
-"of": 21,
-"few": false
+"lane": "M",
+"k": 4,
+"of": 22,
+"few": true
 }
 ],
-"min": 6.5,
-"n": 6,
-"games": 21,
-"few": false,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23"
+"min": 5,
+"n": 7,
+"games": 22,
+"few": true,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24"
 },
 "invade_lvl1": {
-"v": 10,
-"n": 21,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23",
-"few": false,
+"v": 23,
+"n": 22,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 },
 "scuttle": {
-"v": 29,
-"n": 21,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23",
-"few": false,
+"v": 32,
+"n": 22,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 },
 "timeline": {
@@ -207,126 +233,146 @@
 {
 "min": 2,
 "zone": "lane-M",
-"n": 9,
-"of": 21,
+"n": 10,
+"of": 22,
 "alt": [
-"own-R",
+"own-B",
 6
-]
+],
+"call": false,
+"pct": 45
 },
 {
 "min": 3,
-"zone": "own-B",
+"zone": "own-R",
 "n": 9,
-"of": 21,
+"of": 22,
 "alt": [
-"own-R",
+"own-B",
 8
-]
+],
+"call": false,
+"pct": 41
 },
 {
 "min": 4,
 "zone": "own-B",
-"n": 7,
-"of": 21,
+"n": 8,
+"of": 22,
 "alt": [
 "own-R",
 6
-]
+],
+"call": false,
+"pct": 36
 },
 {
 "min": 5,
 "zone": "own-R",
-"n": 9,
-"of": 21,
+"n": 10,
+"of": 22,
 "alt": [
 "own-B",
-7
-]
+6
+],
+"call": false,
+"pct": 45
 },
 {
 "min": 6,
 "zone": "own-B",
 "n": 5,
-"of": 21,
+"of": 22,
 "alt": [
-"river-B",
+"own-R",
 5
-]
+],
+"call": false,
+"pct": 23
 },
 {
 "min": 7,
-"zone": "own-B",
-"n": 7,
-"of": 21,
+"zone": "own-R",
+"n": 8,
+"of": 22,
 "alt": [
-"own-R",
+"own-B",
 6
-]
+],
+"call": false,
+"pct": 36
 },
 {
 "min": 8,
-"zone": "own-R",
+"zone": "own-B",
 "n": 10,
-"of": 21,
+"of": 22,
 "alt": [
-"own-B",
-8
-]
+"own-R",
+7
+],
+"call": false,
+"pct": 45
 },
 {
 "min": 9,
-"zone": "river-B",
-"n": 6,
-"of": 21,
+"zone": "own-R",
+"n": 8,
+"of": 22,
 "alt": [
-"own-R",
-6
-]
+"river-B",
+5
+],
+"call": false,
+"pct": 36
 },
 {
 "min": 10,
-"zone": "own-B",
-"n": 9,
-"of": 21,
+"zone": "own-R",
+"n": 7,
+"of": 22,
 "alt": [
-"own-R",
-3
-]
+"own-B",
+6
+],
+"call": false,
+"pct": 32
 }
 ],
-"n": 21,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23 (where he is each minute)"
+"n": 22,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24 (where he is each minute)",
+"rule": "A minute is a call when 60%+ of 8+ games agree. Greyed minutes are not calls.",
+"note": "This is the average player. Use the Call sheet for the player you are facing."
 },
 "playbook": "../pages/playbooks/index.html#Gwen",
 "note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
 },
 "windows": {
 "his_l6": {
-"v": 7.28,
-"n": 21,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23",
-"few": false,
+"v": 6.92,
+"n": 22,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "min"
 },
 "yi_l6": {
-"v": 6.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 6.79,
+"n": 467,
+"src": "warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "his_item1": {
-"v": 10.91,
-"n": 21,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23",
-"few": false,
+"v": 10.51,
+"n": 22,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "min"
 },
 "yi_item1": {
-"v": 9.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 9.56,
+"n": 467,
+"src": "warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
@@ -334,14 +380,14 @@
 "windows": [
 {
 "what": "level 6",
-"yi": 6.82,
-"him": 7.28,
-"first": "Yi"
+"yi": 6.79,
+"him": 6.92,
+"first": "even"
 },
 {
 "what": "first item",
-"yi": 9.82,
-"him": 10.91,
+"yi": 9.56,
+"him": 10.51,
 "first": "Yi"
 }
 ],
@@ -350,28 +396,22 @@
 "yi_build": null,
 "how_yi_wins": [
 {
-"t": "Yi hits level 6 first (6.8 vs his 7.3 min): fight in that gap.",
-"n": 21,
-"few": false,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
-{
-"t": "Yi finishes his first item first (9.8 vs his 10.9 min): fight in that gap.",
-"n": 21,
-"few": false,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
-},
-{
-"t": "Objective plan: his team's first objective is dragon in 57% of games (median 7.9 min). Be on the other one, or there first.",
-"n": 21,
-"few": false,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23"
-},
-{
-"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 27%.",
-"n": 11,
+"t": "Yi finishes his first item first (9.6 vs his 10.5 min): fight in that gap.",
+"n": 22,
 "few": true,
-"src": "warehouse.db: 21 Gwen jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)"
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24 / warehouse.db: 467 Master Yi jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"t": "Objective plan: his team's first objective is dragon in 64% of games (median 8.2 min). Be on the other one, or there first.",
+"n": 22,
+"few": true,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 20%.",
+"n": 10,
+"few": true,
+"src": "warehouse.db: 22 Gwen jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)"
 }
 ],
 "gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."

@@ -3,10 +3,14 @@
 "Aatrox": {
 "name": "Aatrox",
 "title": "the Darkin Blade",
-"games": 17,
-"matchup": 3,
+"games": 21,
+"matchup": 2,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 21 (full needs 60). Warehouse, Plat II+ only.",
+"own": 21,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "fear",
 "knock-up / knock-back"
@@ -20,10 +24,14 @@
 "Ambessa": {
 "name": "Ambessa",
 "title": "Matriarch of War",
-"games": 25,
-"matchup": 3,
+"games": 26,
+"matchup": 4,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 26 (full needs 60). Warehouse, Plat II+ only.",
+"own": 26,
+"patches": "26.20-26.23",
+"mu_patches": "26.20-26.23",
 "cc": [
 "stun",
 "suppress"
@@ -36,10 +44,14 @@
 "Amumu": {
 "name": "Amumu",
 "title": "the Sad Mummy",
-"games": 37,
-"matchup": 8,
+"games": 31,
+"matchup": 5,
 "patch": "26.24",
-"status": "few",
+"status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 31 (full needs 60). Warehouse, Plat II+ only.",
+"own": 31,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "pull",
 "stun"
@@ -53,10 +65,14 @@
 "Belveth": {
 "name": "Bel'Veth",
 "title": "the Empress of the Void",
-"games": 59,
-"matchup": 4,
+"games": 40,
+"matchup": 9,
 "patch": "26.24",
-"status": "out",
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30), his own Plat II+ games 40 (full needs 60). Warehouse, Plat II+ only.",
+"own": 40,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back",
 "root"
@@ -70,10 +86,14 @@
 "Brand": {
 "name": "Brand",
 "title": "the Burning Vengeance",
-"games": 8,
+"games": 6,
 "matchup": 1,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 1 games (full needs 30), his own Plat II+ games 6 (full needs 60). Warehouse, Plat II+ only.",
+"own": 6,
+"patches": "26.21-26.23",
+"mu_patches": "26.21-26.23",
 "cc": [
 "stun"
 ],
@@ -85,10 +105,14 @@
 "Briar": {
 "name": "Briar",
 "title": "the Restrained Hunger",
-"games": 86,
-"matchup": 15,
+"games": 61,
+"matchup": 11,
 "patch": "26.24",
-"status": "full",
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 61,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "fear",
 "knock-up / knock-back",
@@ -106,10 +130,14 @@
 "Chogath": {
 "name": "Cho'Gath",
 "title": "the Terror of the Void",
-"games": 66,
-"matchup": 15,
+"games": 63,
+"matchup": 9,
 "patch": "26.24",
-"status": "full",
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 63,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "silence"
 ],
@@ -121,10 +149,14 @@
 "Darius": {
 "name": "Darius",
 "title": "the Hand of Noxus",
-"games": 32,
+"games": 23,
 "matchup": 7,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 7 games (full needs 30), his own Plat II+ games 23 (full needs 60). Warehouse, Plat II+ only.",
+"own": 23,
+"patches": "26.21-26.23",
+"mu_patches": "26.21-26.23",
 "cc": [
 "pull"
 ],
@@ -136,10 +168,14 @@
 "Diana": {
 "name": "Diana",
 "title": "Scorn of the Moon",
-"games": 36,
-"matchup": 6,
+"games": 35,
+"matchup": 9,
 "patch": "26.24",
-"status": "out",
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30), his own Plat II+ games 35 (full needs 60). Warehouse, Plat II+ only.",
+"own": 35,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "pull"
 ],
@@ -152,9 +188,13 @@
 "name": "Dr. Mundo",
 "title": "the Madman of Zaun",
 "games": 20,
-"matchup": 5,
+"matchup": 3,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 3 games (full needs 30), his own Plat II+ games 20 (full needs 60). Warehouse, Plat II+ only.",
+"own": 20,
+"patches": "26.21-26.23",
+"mu_patches": "26.21-26.23",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -162,10 +202,14 @@
 "Ekko": {
 "name": "Ekko",
 "title": "the Boy Who Shattered Time",
-"games": 42,
-"matchup": 10,
+"games": 45,
+"matchup": 11,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30), his own Plat II+ games 45 (full needs 60). Warehouse, Plat II+ only.",
+"own": 45,
+"patches": "26.19-26.24",
+"mu_patches": "26.19-26.24",
 "cc": [
 "stun"
 ],
@@ -177,10 +221,14 @@
 "Elise": {
 "name": "Elise",
 "title": "the Spider Queen",
-"games": 41,
-"matchup": 7,
+"games": 53,
+"matchup": 13,
 "patch": "26.24",
-"status": "out",
+"status": "early",
+"missing": "Early read: Yi vs him 13 games (full needs 30), his own Plat II+ games 53 (full needs 60). Warehouse, Plat II+ only.",
+"own": 53,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "stun"
 ],
@@ -192,10 +240,14 @@
 "Evelynn": {
 "name": "Evelynn",
 "title": "Agony's Embrace",
-"games": 31,
-"matchup": 6,
+"games": 30,
+"matchup": 5,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 30 (full needs 60). Warehouse, Plat II+ only.",
+"own": 30,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "charm"
 ],
@@ -207,10 +259,14 @@
 "Fiddlesticks": {
 "name": "Fiddlesticks",
 "title": "the Ancient Fear",
-"games": 34,
-"matchup": 9,
+"games": 31,
+"matchup": 11,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30), his own Plat II+ games 31 (full needs 60). Warehouse, Plat II+ only.",
+"own": 31,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "fear",
 "silence"
@@ -224,10 +280,14 @@
 "Graves": {
 "name": "Graves",
 "title": "the Outlaw",
-"games": 90,
-"matchup": 34,
+"games": 97,
+"matchup": 38,
 "patch": "26.24",
 "status": "full",
+"missing": null,
+"own": 97,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -235,10 +295,14 @@
 "Gwen": {
 "name": "Gwen",
 "title": "The Hallowed Seamstress",
-"games": 21,
-"matchup": 4,
+"games": 22,
+"matchup": 5,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 22 (full needs 60). Warehouse, Plat II+ only.",
+"own": 22,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "pull"
 ],
@@ -250,10 +314,14 @@
 "Hecarim": {
 "name": "Hecarim",
 "title": "the Shadow of War",
-"games": 53,
-"matchup": 12,
+"games": 42,
+"matchup": 13,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 13 games (full needs 30), his own Plat II+ games 42 (full needs 60). Warehouse, Plat II+ only.",
+"own": 42,
+"patches": "26.20-26.23",
+"mu_patches": "26.20-26.23",
 "cc": [
 "fear",
 "knock-up / knock-back"
@@ -267,10 +335,14 @@
 "Ivern": {
 "name": "Ivern",
 "title": "the Green Father",
-"games": 21,
-"matchup": 4,
+"games": 16,
+"matchup": 5,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 16 (full needs 60). Warehouse, Plat II+ only.",
+"own": 16,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "CC",
 "root"
@@ -284,10 +356,14 @@
 "JarvanIV": {
 "name": "Jarvan IV",
 "title": "the Exemplar of Demacia",
-"games": 67,
-"matchup": 16,
+"games": 92,
+"matchup": 18,
 "patch": "26.24",
-"status": "full",
+"status": "few",
+"missing": "Few games: Yi vs him 18 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 92,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back",
 "pull"
@@ -301,10 +377,14 @@
 "Jax": {
 "name": "Jax",
 "title": "Grandmaster at Arms",
-"games": 20,
-"matchup": 6,
+"games": 10,
+"matchup": 5,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 10 (full needs 60). Warehouse, Plat II+ only.",
+"own": 10,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "stun"
 ],
@@ -316,10 +396,14 @@
 "Jayce": {
 "name": "Jayce",
 "title": "the Defender of Tomorrow",
-"games": 21,
-"matchup": 4,
+"games": 27,
+"matchup": 5,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 27 (full needs 60). Warehouse, Plat II+ only.",
+"own": 27,
+"patches": "26.20-26.23",
+"mu_patches": "26.20-26.23",
 "cc": [
 "knock-up / knock-back"
 ],
@@ -331,10 +415,14 @@
 "Karthus": {
 "name": "Karthus",
 "title": "the Deathsinger",
-"games": 19,
+"games": 24,
 "matchup": 2,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 24 (full needs 60). Warehouse, Plat II+ only.",
+"own": 24,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -342,10 +430,14 @@
 "Kayn": {
 "name": "Kayn",
 "title": "the Shadow Reaper",
-"games": 100,
-"matchup": 13,
+"games": 66,
+"matchup": 9,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 66,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back"
 ],
@@ -357,10 +449,14 @@
 "Khazix": {
 "name": "Kha'Zix",
 "title": "the Voidreaver",
-"games": 111,
-"matchup": 26,
+"games": 129,
+"matchup": 30,
 "patch": "26.24",
 "status": "full",
+"missing": null,
+"own": 129,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "fear"
 ],
@@ -372,10 +468,14 @@
 "Kindred": {
 "name": "Kindred",
 "title": "The Eternal Hunters",
-"games": 45,
-"matchup": 9,
+"games": 38,
+"matchup": 8,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 8 games (full needs 30), his own Plat II+ games 38 (full needs 60). Warehouse, Plat II+ only.",
+"own": 38,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -383,10 +483,14 @@
 "LeeSin": {
 "name": "Lee Sin",
 "title": "the Blind Monk",
-"games": 78,
-"matchup": 15,
+"games": 96,
+"matchup": 21,
 "patch": "26.24",
-"status": "full",
+"status": "few",
+"missing": "Few games: Yi vs him 21 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 96,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back"
 ],
@@ -398,10 +502,14 @@
 "Lillia": {
 "name": "Lillia",
 "title": "the Bashful Bloom",
-"games": 63,
-"matchup": 8,
+"games": 68,
+"matchup": 10,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 10 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 68,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "sleep"
 ],
@@ -413,10 +521,14 @@
 "Locke": {
 "name": "Locke",
 "title": "the Ashen Exorcist",
-"games": 8,
+"games": 9,
 "matchup": 1,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 1 games (full needs 30), his own Plat II+ games 9 (full needs 60). Warehouse, Plat II+ only.",
+"own": 9,
+"patches": "26.20-26.23",
+"mu_patches": "26.20-26.23",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -424,10 +536,14 @@
 "MonkeyKing": {
 "name": "Wukong",
 "title": "the Monkey King",
-"games": 90,
-"matchup": 32,
+"games": 80,
+"matchup": 29,
 "patch": "26.24",
-"status": "full",
+"status": "few",
+"missing": "Few games: Yi vs him 29 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 80,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back"
 ],
@@ -439,10 +555,14 @@
 "Mordekaiser": {
 "name": "Mordekaiser",
 "title": "the Iron Revenant",
-"games": 8,
+"games": 6,
 "matchup": 1,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 1 games (full needs 30), his own Plat II+ games 6 (full needs 60). Warehouse, Plat II+ only.",
+"own": 6,
+"patches": "26.21-26.23",
+"mu_patches": "26.21-26.23",
 "cc": [
 "knock-up / knock-back",
 "pull"
@@ -455,10 +575,14 @@
 "Naafiri": {
 "name": "Naafiri",
 "title": "the Hound of a Hundred Bites",
-"games": 36,
+"games": 40,
 "matchup": 9,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30), his own Plat II+ games 40 (full needs 60). Warehouse, Plat II+ only.",
+"own": 40,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -466,10 +590,14 @@
 "Nidalee": {
 "name": "Nidalee",
 "title": "the Bestial Huntress",
-"games": 39,
-"matchup": 2,
+"games": 43,
+"matchup": 4,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 43 (full needs 60). Warehouse, Plat II+ only.",
+"own": 43,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [],
 "slows": false,
 "cc_abilities": []
@@ -477,10 +605,14 @@
 "Nocturne": {
 "name": "Nocturne",
 "title": "the Eternal Nightmare",
-"games": 60,
-"matchup": 8,
+"games": 34,
+"matchup": 6,
 "patch": "26.24",
-"status": "few",
+"status": "out",
+"missing": "Not enough games: Yi vs him 6 games (full needs 30), his own Plat II+ games 34 (full needs 60). Warehouse, Plat II+ only.",
+"own": 34,
+"patches": "26.18-26.24",
+"mu_patches": "26.18-26.24",
 "cc": [
 "fear"
 ],
@@ -492,10 +624,14 @@
 "Nunu": {
 "name": "Nunu & Willump",
 "title": "the Boy and His Yeti",
-"games": 38,
+"games": 31,
 "matchup": 6,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 6 games (full needs 30), his own Plat II+ games 31 (full needs 60). Warehouse, Plat II+ only.",
+"own": 31,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "knock-up / knock-back",
 "root",
@@ -510,10 +646,14 @@
 "Pantheon": {
 "name": "Pantheon",
 "title": "the Unbreakable Spear",
-"games": 27,
+"games": 26,
 "matchup": 4,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 26 (full needs 60). Warehouse, Plat II+ only.",
+"own": 26,
+"patches": "26.18-26.23",
+"mu_patches": "26.18-26.23",
 "cc": [
 "stun"
 ],
@@ -525,10 +665,14 @@
 "Qiyana": {
 "name": "Qiyana",
 "title": "Empress of the Elements",
-"games": 51,
-"matchup": 16,
+"games": 63,
+"matchup": 15,
 "patch": "26.24",
-"status": "full",
+"status": "few",
+"missing": "Few games: Yi vs him 15 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 63,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "root",
 "stun"
@@ -542,10 +686,14 @@
 "Quinn": {
 "name": "Quinn",
 "title": "Demacia's Wings",
-"games": 8,
-"matchup": 0,
+"games": 7,
+"matchup": 1,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 1 games (full needs 30), his own Plat II+ games 7 (full needs 60). Warehouse, Plat II+ only.",
+"own": 7,
+"patches": "26.21-26.23",
+"mu_patches": "26.21-26.23",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -553,10 +701,14 @@
 "Rammus": {
 "name": "Rammus",
 "title": "the Armordillo",
-"games": 50,
-"matchup": 14,
+"games": 26,
+"matchup": 6,
 "patch": "26.24",
-"status": "few",
+"status": "out",
+"missing": "Not enough games: Yi vs him 6 games (full needs 30), his own Plat II+ games 26 (full needs 60). Warehouse, Plat II+ only.",
+"own": 26,
+"patches": "26.18-26.24",
+"mu_patches": "26.18-26.24",
 "cc": [
 "knock-up / knock-back",
 "stun",
@@ -572,10 +724,14 @@
 "RekSai": {
 "name": "Rek'Sai",
 "title": "the Void Burrower",
-"games": 16,
-"matchup": 5,
+"games": 24,
+"matchup": 11,
 "patch": "26.24",
-"status": "out",
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30), his own Plat II+ games 24 (full needs 60). Warehouse, Plat II+ only.",
+"own": 24,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back"
 ],
@@ -587,10 +743,14 @@
 "Rengar": {
 "name": "Rengar",
 "title": "the Pridestalker",
-"games": 55,
-"matchup": 14,
+"games": 56,
+"matchup": 20,
 "patch": "26.24",
 "status": "few",
+"missing": "Few games: Yi vs him 20 games (full needs 30), his own Plat II+ games 56 (full needs 60). Warehouse, Plat II+ only.",
+"own": 56,
+"patches": "26.18-26.24",
+"mu_patches": "26.18-26.24",
 "cc": [
 "CC",
 "root"
@@ -605,9 +765,13 @@
 "name": "Sejuani",
 "title": "Fury of the North",
 "games": 28,
-"matchup": 4,
+"matchup": 5,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 28 (full needs 60). Warehouse, Plat II+ only.",
+"own": 28,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "knock-up / knock-back",
 "stun"
@@ -622,10 +786,14 @@
 "Shaco": {
 "name": "Shaco",
 "title": "the Demon Jester",
-"games": 54,
-"matchup": 10,
+"games": 47,
+"matchup": 9,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30), his own Plat II+ games 47 (full needs 60). Warehouse, Plat II+ only.",
+"own": 47,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "fear"
 ],
@@ -638,10 +806,14 @@
 "Shen": {
 "name": "Shen",
 "title": "the Eye of Twilight",
-"games": 8,
+"games": 11,
 "matchup": 3,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 3 games (full needs 30), his own Plat II+ games 11 (full needs 60). Warehouse, Plat II+ only.",
+"own": 11,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "taunt"
 ],
@@ -653,10 +825,14 @@
 "Shyvana": {
 "name": "Shyvana",
 "title": "the Half-Dragon",
-"games": 76,
-"matchup": 12,
+"games": 60,
+"matchup": 11,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 60,
+"patches": "26.18-26.24",
+"mu_patches": "26.18-26.24",
 "cc": [
 "fear"
 ],
@@ -668,10 +844,14 @@
 "Sion": {
 "name": "Sion",
 "title": "The Undead Juggernaut",
-"games": 18,
-"matchup": 4,
+"games": 26,
+"matchup": 3,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 3 games (full needs 30), his own Plat II+ games 26 (full needs 60). Warehouse, Plat II+ only.",
+"own": 26,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back",
 "stun"
@@ -686,10 +866,14 @@
 "Skarner": {
 "name": "Skarner",
 "title": "the Primordial Sovereign",
-"games": 12,
+"games": 11,
 "matchup": 1,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 1 games (full needs 30), his own Plat II+ games 11 (full needs 60). Warehouse, Plat II+ only.",
+"own": 11,
+"patches": "26.21-26.23",
+"mu_patches": "26.21-26.23",
 "cc": [
 "stun",
 "suppress"
@@ -703,10 +887,14 @@
 "Sylas": {
 "name": "Sylas",
 "title": "the Unshackled",
-"games": 33,
-"matchup": 7,
+"games": 47,
+"matchup": 11,
 "patch": "26.24",
-"status": "out",
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30), his own Plat II+ games 47 (full needs 60). Warehouse, Plat II+ only.",
+"own": 47,
+"patches": "26.18-26.24",
+"mu_patches": "26.18-26.24",
 "cc": [
 "knock-up / knock-back",
 "pull"
@@ -719,10 +907,14 @@
 "Taliyah": {
 "name": "Taliyah",
 "title": "the Stoneweaver",
-"games": 27,
-"matchup": 3,
+"games": 29,
+"matchup": 4,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 29 (full needs 60). Warehouse, Plat II+ only.",
+"own": 29,
+"patches": "26.20-26.23",
+"mu_patches": "26.20-26.23",
 "cc": [
 "knock-up / knock-back",
 "stun"
@@ -737,10 +929,14 @@
 "Talon": {
 "name": "Talon",
 "title": "the Blade's Shadow",
-"games": 36,
-"matchup": 15,
+"games": 43,
+"matchup": 16,
 "patch": "26.24",
-"status": "full",
+"status": "few",
+"missing": "Few games: Yi vs him 16 games (full needs 30), his own Plat II+ games 43 (full needs 60). Warehouse, Plat II+ only.",
+"own": 43,
+"patches": "26.18-26.24",
+"mu_patches": "26.18-26.24",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -748,10 +944,14 @@
 "Teemo": {
 "name": "Teemo",
 "title": "the Swift Scout",
-"games": 11,
-"matchup": 1,
+"games": 12,
+"matchup": 2,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 12 (full needs 60). Warehouse, Plat II+ only.",
+"own": 12,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -759,10 +959,14 @@
 "Trundle": {
 "name": "Trundle",
 "title": "the Troll King",
-"games": 17,
+"games": 13,
 "matchup": 4,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 13 (full needs 60). Warehouse, Plat II+ only.",
+"own": 13,
+"patches": "26.21-26.23",
+"mu_patches": "26.21-26.23",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -771,9 +975,13 @@
 "name": "Udyr",
 "title": "the Spirit Walker",
 "games": 37,
-"matchup": 14,
+"matchup": 10,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 10 games (full needs 30), his own Plat II+ games 37 (full needs 60). Warehouse, Plat II+ only.",
+"own": 37,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "stun"
 ],
@@ -785,10 +993,14 @@
 "Vi": {
 "name": "Vi",
 "title": "the Piltover Enforcer",
-"games": 47,
-"matchup": 9,
+"games": 56,
+"matchup": 12,
 "patch": "26.24",
-"status": "few",
+"status": "early",
+"missing": "Early read: Yi vs him 12 games (full needs 30), his own Plat II+ games 56 (full needs 60). Warehouse, Plat II+ only.",
+"own": 56,
+"patches": "26.20-26.23",
+"mu_patches": "26.20-26.23",
 "cc": [
 "knock-up / knock-back",
 "stun"
@@ -802,10 +1014,14 @@
 "Viego": {
 "name": "Viego",
 "title": "The Ruined King",
-"games": 94,
-"matchup": 15,
+"games": 100,
+"matchup": 20,
 "patch": "26.24",
-"status": "full",
+"status": "few",
+"missing": "Few games: Yi vs him 20 games (full needs 30). Warehouse, Plat II+ only.",
+"own": 100,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back",
 "stun"
@@ -823,6 +1039,10 @@
 "matchup": 2,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 14 (full needs 60). Warehouse, Plat II+ only.",
+"own": 14,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "stun"
 ],
@@ -834,10 +1054,14 @@
 "Warwick": {
 "name": "Warwick",
 "title": "the Uncaged Wrath of Zaun",
-"games": 75,
-"matchup": 11,
+"games": 43,
+"matchup": 2,
 "patch": "26.24",
-"status": "few",
+"status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 43 (full needs 60). Warehouse, Plat II+ only.",
+"own": 43,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "fear",
 "suppress"
@@ -852,9 +1076,13 @@
 "name": "Xin Zhao",
 "title": "the Seneschal of Demacia",
 "games": 23,
-"matchup": 3,
+"matchup": 4,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 4 games (full needs 30), his own Plat II+ games 23 (full needs 60). Warehouse, Plat II+ only.",
+"own": 23,
+"patches": "26.21-26.24",
+"mu_patches": "26.21-26.24",
 "cc": [
 "knock-up / knock-back"
 ],
@@ -867,10 +1095,14 @@
 "Zaahen": {
 "name": "Zaahen",
 "title": "The Unsundered",
-"games": 11,
-"matchup": 1,
+"games": 14,
+"matchup": 2,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 14 (full needs 60). Warehouse, Plat II+ only.",
+"own": 14,
+"patches": "26.20-26.24",
+"mu_patches": "26.20-26.24",
 "cc": [
 "knock-up / knock-back",
 "pull"
@@ -884,10 +1116,14 @@
 "Zac": {
 "name": "Zac",
 "title": "the Secret Weapon",
-"games": 31,
-"matchup": 8,
+"games": 39,
+"matchup": 7,
 "patch": "26.24",
-"status": "few",
+"status": "out",
+"missing": "Not enough games: Yi vs him 7 games (full needs 30), his own Plat II+ games 39 (full needs 60). Warehouse, Plat II+ only.",
+"own": 39,
+"patches": "26.18-26.24",
+"mu_patches": "26.18-26.24",
 "cc": [
 "knock-up / knock-back",
 "stun"
@@ -901,10 +1137,14 @@
 "Zed": {
 "name": "Zed",
 "title": "the Master of Shadows",
-"games": 11,
+"games": 16,
 "matchup": 3,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 3 games (full needs 30), his own Plat II+ games 16 (full needs 60). Warehouse, Plat II+ only.",
+"own": 16,
+"patches": "26.21-26.23",
+"mu_patches": "26.21-26.23",
 "cc": [],
 "slows": true,
 "cc_abilities": []
@@ -916,6 +1156,10 @@
 "matchup": 2,
 "patch": "26.24",
 "status": "out",
+"missing": "Not enough games: Yi vs him 2 games (full needs 30), his own Plat II+ games 19 (full needs 60). Warehouse, Plat II+ only.",
+"own": 19,
+"patches": "26.20-26.23",
+"mu_patches": "26.20-26.23",
 "cc": [
 "knock-up",
 "knock-up / knock-back",

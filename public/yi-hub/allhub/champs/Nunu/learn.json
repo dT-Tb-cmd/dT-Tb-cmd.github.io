@@ -6,16 +6,33 @@
 "title": "the Boy and His Yeti",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 38,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.24 - 31 of his games, 6 Yi games",
+"games": 31,
 "tiers": {
-"Plat II": 13,
-"TJ/duo games": 12,
-"Master+": 3,
+"Plat II": 26,
+"Master+": 5
+},
+"left_out": {
+"games with you or your partner in them": 12,
 "Bronze": 10
 },
-"yi_games": 514,
+"yi_games": 467,
 "matchup_games": 6,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 2,
+"Master+": 4
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 6 games (full needs 30), his own Plat II+ games 31 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Nunu.png"
 },
@@ -924,17 +941,9 @@
 {
 "id": 6653,
 "name": "Liandry's Torment",
-"k": 19,
-"of": 38,
+"k": 15,
+"of": 31,
 "win": 47,
-"few": false
-},
-{
-"id": 4646,
-"name": "Stormsurge",
-"k": 11,
-"of": 38,
-"win": 36,
 "few": true
 }
 ],
@@ -943,24 +952,21 @@
 {
 "id": 8230,
 "name": "Stormraider's Surge",
-"k": 18,
-"of": 38,
-"win": 56,
-"few": false
+"k": 16,
+"of": 31,
+"win": 69,
+"few": true
+},
+{
+"id": 8112,
+"name": "Electrocute",
+"k": 8,
+"of": 31,
+"win": 38,
+"few": true
 }
 ],
 "trees": [
-{
-"id": [
-8200,
-8000
-],
-"name": "Sorcery + Precision",
-"k": 13,
-"of": 38,
-"win": 54,
-"few": true
-},
 {
 "id": [
 8100,
@@ -968,8 +974,19 @@
 ],
 "name": "Domination + Sorcery",
 "k": 12,
-"of": 38,
+"of": 31,
 "win": 50,
+"few": true
+},
+{
+"id": [
+8200,
+8000
+],
+"name": "Sorcery + Precision",
+"k": 11,
+"of": 31,
+"win": 73,
 "few": true
 }
 ],
@@ -980,9 +997,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 37,
-"of": 38,
-"win": 49,
+"k": 31,
+"of": 31,
+"win": 58,
 "few": false
 }
 ],
@@ -990,13 +1007,13 @@
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 20,
-"of": 26,
-"win": 55,
-"few": false
+"k": 23,
+"of": 27,
+"win": 61,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
 "clear": {
 "first_clear": [
 {
@@ -1006,95 +1023,57 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 10,
-"of": 34,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"wolves"
-],
-"name": "blue > wolves",
-"k": 3,
-"of": 34,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"red"
-],
-"name": "blue > red",
-"k": 3,
-"of": 34,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
-"few": false
+"k": 4,
+"of": 27,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
+"few": true
 }
 ],
 "start": [
 {
 "side": "B",
-"k": 27,
-"of": 38,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
+"k": 17,
+"of": 31,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "R",
-"k": 11,
-"of": 38,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
+"k": 14,
+"of": 31,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 4.05,
-"n": 38,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
+"v": 3.78,
+"n": 31,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 21,
-"of": 38
+"k": 18,
+"of": 31
 },
 {
 "obj": "void grubs",
 "k": 11,
-"of": 38
+"of": 31
 }
 ],
-"first_obj_t": 6.94,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23"
+"first_obj_t": 7.08,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24"
 },
 "spikes": {
 "by_length": [
 {
-"label": "under 25",
-"v": 40,
-"n": 10,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
-"few": true,
-"unit": "%"
-},
-{
 "label": "25-30",
-"v": 55,
+"v": 45,
 "n": 11,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
-"few": true,
-"unit": "%"
-},
-{
-"label": "35+",
-"v": 50,
-"n": 10,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 }
@@ -1102,66 +1081,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 93,
-"n": 14,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 91,
+"n": 11,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 20,
+"v": 60,
 "n": 10,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 21,
-"n": 14,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 20,
+"n": 10,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 12.0 min",
-"v": 63,
-"n": 19,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
-"few": false,
+"label": "first item before 11.4 min",
+"v": 69,
+"n": 16,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 },
 {
-"label": "first item after 12.0 min",
-"v": 32,
-"n": 19,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
-"few": false,
+"label": "first item after 11.4 min",
+"v": 47,
+"n": 15,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.28,
-"n": 38,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
+"v": 7.0,
+"n": 31,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 11.96,
-"n": 38,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
+"v": 11.45,
+"n": 31,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Liandry's Torment",
 "overall": {
-"v": 47,
-"n": 38,
-"src": "warehouse.db: 38 Nunu & Willump jungle games, patches 26.10-26.23",
+"v": 58,
+"n": 31,
+"src": "warehouse.db: 31 Nunu & Willump jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 }

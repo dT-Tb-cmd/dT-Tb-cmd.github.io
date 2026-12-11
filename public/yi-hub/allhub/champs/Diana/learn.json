@@ -6,16 +6,33 @@
 "title": "Scorn of the Moon",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 36,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.24 - 35 of his games, 9 Yi games",
+"games": 35,
 "tiers": {
-"Plat II": 14,
-"TJ/duo games": 9,
-"Master+": 8,
+"Plat II": 24,
+"Master+": 11
+},
+"left_out": {
+"games with you or your partner in them": 9,
 "Bronze": 5
 },
-"yi_games": 514,
-"matchup_games": 6,
+"yi_games": 467,
+"matchup_games": 9,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 3,
+"Master+": 6
+},
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30), his own Plat II+ games 35 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Diana.png"
 },
@@ -413,10 +430,10 @@
 {
 "id": 2510,
 "name": "Dusk and Dawn",
-"k": 26,
-"of": 36,
-"win": 50,
-"few": false
+"k": 22,
+"of": 35,
+"win": 41,
+"few": true
 }
 ],
 "core3": [
@@ -427,9 +444,9 @@
 3157
 ],
 "name": "Dusk and Dawn > Riftmaker > Zhonya's Hourglass",
-"k": 11,
-"of": 24,
-"win": 55,
+"k": 8,
+"of": 21,
+"win": 50,
 "few": true,
 "items": [
 2510,
@@ -442,9 +459,9 @@
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 33,
-"of": 36,
-"win": 48,
+"k": 30,
+"of": 35,
+"win": 47,
 "few": false
 }
 ],
@@ -455,10 +472,10 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 29,
-"of": 36,
-"win": 52,
-"few": false
+"k": 24,
+"of": 35,
+"win": 54,
+"few": true
 }
 ],
 "summs": [
@@ -468,9 +485,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 36,
-"of": 36,
-"win": 47,
+"k": 35,
+"of": 35,
+"win": 43,
 "few": false
 }
 ],
@@ -480,89 +497,93 @@
 "name": "Q>W",
 "k": 29,
 "of": 29,
-"win": 38,
-"few": false
+"win": 34,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "clear": {
-"first_clear": [],
+"first_clear": [
+{
+"route": [
+"red",
+"blue"
+],
+"name": "red > blue",
+"k": 3,
+"of": 27,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
+"few": true
+}
+],
 "start": [
 {
-"side": "B",
-"k": 17,
-"of": 35,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"side": "R",
+"k": 16,
+"of": 34,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
-"side": "R",
+"side": "B",
 "k": 14,
-"of": 35,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"of": 34,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "X",
 "k": 4,
-"of": 35,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"of": 34,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.72,
-"n": 36,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"v": 3.68,
+"n": 35,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "void grubs",
-"k": 17,
-"of": 36
+"k": 18,
+"of": 35
 },
 {
 "obj": "dragon",
 "k": 15,
-"of": 36
+"of": 35
 }
 ],
-"first_obj_t": 8.42,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23"
+"first_obj_t": 8.4,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 89,
-"n": 9,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"v": 73,
+"n": 11,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 27,
-"n": 11,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"v": 33,
+"n": 9,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 50,
-"n": 8,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
-"few": true,
-"unit": "%"
-},
-{
-"label": "35+",
-"v": 25,
-"n": 8,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"v": 33,
+"n": 9,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": true,
 "unit": "%"
 }
@@ -570,66 +591,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 55,
+"v": 45,
 "n": 11,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 33,
-"n": 15,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 46,
+"n": 13,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 60,
-"n": 10,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 36,
+"n": 11,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.5 min",
-"v": 50,
+"label": "first item before 10.6 min",
+"v": 44,
 "n": 18,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.5 min",
-"v": 44,
-"n": 18,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
-"few": false,
+"label": "first item after 10.6 min",
+"v": 41,
+"n": 17,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.74,
-"n": 36,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"v": 6.79,
+"n": 35,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.54,
-"n": 36,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"v": 10.62,
+"n": 35,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Dusk and Dawn",
 "overall": {
-"v": 47,
-"n": 36,
-"src": "warehouse.db: 36 Diana jungle games, patches 26.10-26.23",
+"v": 43,
+"n": 35,
+"src": "warehouse.db: 35 Diana jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 }

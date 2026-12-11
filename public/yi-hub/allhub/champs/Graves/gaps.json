@@ -3,70 +3,70 @@
 "key": "Graves",
 "gaps": [
 {
-"what": "Yi's first item vs Graves: Blade of The Ruined King",
-"n": 5,
-"need": 8,
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23"
-},
-{
-"what": "Yi's keystone vs Graves: Conqueror",
-"n": 1,
-"need": 8,
-"src": "warehouse.db: Master Yi jungle vs Graves jungle, patches 26.10-26.23"
-},
-{
-"what": "first item: Immortal Shieldbow",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
-},
-{
-"what": "first 3 items: Youmuu's Ghostblade > The Collector > Lord Dominik's Regards",
+"what": "Yi's first item vs Graves: The Collector",
 "n": 6,
 "need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "first 3 items: Hubris > The Collector > Mortal Reminder",
-"n": 4,
+"what": "Yi's first item vs Graves: Blade of The Ruined King",
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "Yi's keystone vs Graves: Lethal Tempo",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Graves jungle at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "first item: Serpent's Fang",
+"n": 2,
+"need": 8,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first 3 items: Youmuu's Ghostblade > The Collector > Immortal Shieldbow",
-"n": 4,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "first 3 items: The Collector > Lord Dominik's Regards > Infinity Edge",
-"n": 4,
+"n": 5,
 "need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
+},
+{
+"what": "keystone: Stormraider's Surge",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Precision + Domination",
-"n": 7,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "rune trees: Domination + Inspiration",
-"n": 1,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 {
-"what": "rune trees: Precision + Resolve",
+"what": "rune trees: Sorcery + Inspiration",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 {
 "what": "skill max order: E>Q",
-"n": 1,
+"n": 3,
 "need": 8,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 }
 ]
 }

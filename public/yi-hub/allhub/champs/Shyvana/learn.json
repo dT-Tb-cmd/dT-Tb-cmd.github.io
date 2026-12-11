@@ -6,16 +6,35 @@
 "title": "the Half-Dragon",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 76,
+"data_patches": "26.18-26.24",
+"patches_used": [
+"26.18",
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.18 to 26.24 - 60 of his games, 11 Yi games",
+"games": 60,
 "tiers": {
-"Plat II": 25,
-"TJ/duo games": 24,
-"Master+": 4,
+"Plat II": 53,
+"Master+": 7
+},
+"left_out": {
+"games with you or your partner in them": 24,
 "Bronze": 23
 },
-"yi_games": 514,
-"matchup_games": 12,
+"yi_games": 541,
+"matchup_games": 11,
+"mu_patches": "26.18-26.24",
+"mu_tiers": {
+"Plat II": 5,
+"Master+": 6
+},
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Shyvana.png"
 },
@@ -714,18 +733,18 @@
 {
 "id": 3078,
 "name": "Trinity Force",
-"k": 49,
-"of": 76,
-"win": 55,
+"k": 44,
+"of": 60,
+"win": 52,
 "few": false
 },
 {
 "id": 6672,
 "name": "Kraken Slayer",
-"k": 19,
-"of": 76,
-"win": 63,
-"few": false
+"k": 10,
+"of": 60,
+"win": 50,
+"few": true
 }
 ],
 "core3": [
@@ -736,10 +755,10 @@
 6333
 ],
 "name": "Trinity Force > Spear of Shojin > Death's Dance",
-"k": 20,
-"of": 49,
-"win": 55,
-"few": false,
+"k": 15,
+"of": 35,
+"win": 53,
+"few": true,
 "items": [
 3078,
 3161,
@@ -751,16 +770,16 @@
 {
 "id": 8005,
 "name": "Press the Attack",
-"k": 63,
-"of": 76,
-"win": 54,
+"k": 51,
+"of": 60,
+"win": 49,
 "few": false
 },
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 13,
-"of": 76,
+"k": 8,
+"of": 60,
 "win": 38,
 "few": true
 }
@@ -772,9 +791,9 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 61,
-"of": 76,
-"win": 52,
+"k": 48,
+"of": 60,
+"win": 48,
 "few": false
 },
 {
@@ -784,8 +803,8 @@
 ],
 "name": "Precision + Resolve",
 "k": 10,
-"of": 76,
-"win": 50,
+"of": 60,
+"win": 40,
 "few": true
 }
 ],
@@ -796,9 +815,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 75,
-"of": 76,
-"win": 51,
+"k": 59,
+"of": 60,
+"win": 47,
 "few": false
 }
 ],
@@ -806,193 +825,194 @@
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 59,
-"of": 66,
-"win": 53,
+"k": 47,
+"of": 51,
+"win": 57,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "clear": {
 "first_clear": [
-{
-"route": [
-"blue",
-"wolves",
-"krugs"
-],
-"name": "blue > wolves > krugs",
-"k": 9,
-"of": 68,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"gromp"
-],
-"name": "blue > gromp",
-"k": 7,
-"of": 68,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
-"few": false
-},
 {
 "route": [
 "red",
 "krugs"
 ],
 "name": "red > krugs",
-"k": 6,
-"of": 68,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"k": 7,
+"of": 51,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
+"few": false
+},
+{
+"route": [
+"red",
+"raptors",
+"blue"
+],
+"name": "red > raptors > blue",
+"k": 4,
+"of": 51,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
+"few": false
+},
+{
+"route": [
+"red",
+"blue",
+"krugs"
+],
+"name": "red > blue > krugs",
+"k": 3,
+"of": 51,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 }
 ],
 "start": [
 {
-"side": "B",
-"k": 47,
-"of": 76,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"side": "R",
+"k": 31,
+"of": 60,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
-"side": "R",
-"k": 24,
-"of": 76,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"side": "B",
+"k": 26,
+"of": 60,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 },
 {
 "side": "X",
-"k": 5,
-"of": 76,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"k": 3,
+"of": 60,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.71,
-"n": 76,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"v": 3.68,
+"n": 60,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 38,
-"of": 76
+"k": 35,
+"of": 60
 },
 {
 "obj": "void grubs",
-"k": 29,
-"of": 76
+"k": 16,
+"of": 60
 }
 ],
-"first_obj_t": 8.15,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23"
+"first_obj_t": 6.84,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 62,
-"n": 21,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
-"few": false,
+"v": 41,
+"n": 17,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 43,
-"n": 14,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"v": 53,
+"n": 17,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
 "v": 50,
-"n": 22,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
-"few": false,
+"n": 16,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 47,
-"n": 19,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
-"few": false,
+"v": 50,
+"n": 10,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 54,
-"n": 28,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 47,
+"n": 19,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 47,
-"n": 30,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 40,
+"n": 20,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 56,
-"n": 18,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 57,
+"n": 21,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 11.2 min",
+"label": "first item before 11.0 min",
 "v": 47,
-"n": 38,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"n": 30,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "%"
 },
 {
-"label": "first item after 11.2 min",
-"v": 55,
-"n": 38,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"label": "first item after 11.0 min",
+"v": 50,
+"n": 30,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.97,
-"n": 76,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"v": 6.63,
+"n": 60,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 11.23,
-"n": 76,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"v": 11.02,
+"n": 60,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Trinity Force",
 "overall": {
-"v": 51,
-"n": 76,
-"src": "warehouse.db: 76 Shyvana jungle games, patches 26.10-26.23",
+"v": 48,
+"n": 60,
+"src": "warehouse.db: 60 Shyvana jungle games at Plat II+, patch 26.18-26.24",
 "few": false,
 "unit": "%"
 }

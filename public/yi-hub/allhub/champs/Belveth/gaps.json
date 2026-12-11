@@ -3,118 +3,142 @@
 "key": "Belveth",
 "gaps": [
 {
-"what": "Yi win rate vs Bel'Veth",
-"n": 4,
+"what": "Yi win rate vs Bel'Veth (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond"
 },
 {
-"what": "Yi gold difference at 6:00 vs Bel'Veth",
-"n": 4,
+"what": "Yi gold difference at 6:00 vs Bel'Veth (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 10:00 vs Bel'Veth",
-"n": 4,
+"what": "Yi gold difference at 10:00 vs Bel'Veth (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi gold difference at 15:00 vs Bel'Veth",
-"n": 4,
+"what": "Yi gold difference at 15:00 vs Bel'Veth (Plat II to Diamond)",
+"n": 3,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23 (median, Yi minus him)"
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24, Plat II to Diamond (median, Yi minus him)"
 },
 {
-"what": "Yi's build and runes vs Bel'Veth",
-"n": 4,
+"what": "Yi win rate vs Bel'Veth (Master and above)",
+"n": 6,
 "need": 8,
-"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24, Master and above"
+},
+{
+"what": "Yi gold difference at 6:00 vs Bel'Veth (Master and above)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 10:00 vs Bel'Veth (Master and above)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi gold difference at 15:00 vs Bel'Veth (Master and above)",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24, Master and above (median, Yi minus him)"
+},
+{
+"what": "Yi vs Bel'Veth, combined number",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24 (each rank group needs 8+)"
+},
+{
+"what": "Yi's first item vs Bel'Veth: Blade of The Ruined King",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "Yi's keystone vs Bel'Veth: Lethal Tempo",
+"n": 6,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "Yi's keystone vs Bel'Veth: Hail of Blades",
+"n": 3,
+"need": 8,
+"src": "warehouse.db: Master Yi jungle vs Bel'Veth jungle at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first item: Blade of The Ruined King",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first item: Yun Tal Wildarrows",
+"what": "first item: The Collector",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
-},
-{
-"what": "first 3 items: Kraken Slayer > Blade of The Ruined King > Death's Dance",
-"n": 7,
-"need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Kraken Slayer > Guinsoo's Rageblade > Blade of The Ruined King",
-"n": 3,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "first 3 items: Kraken Slayer > Guinsoo's Rageblade > Death's Dance",
 "n": 2,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"what": "first 3 items: Kraken Slayer > Blade of The Ruined King > Wit's End",
-"n": 2,
+"what": "first 3 items: Blade of The Ruined King > Kraken Slayer > Death's Dance",
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
+},
+{
+"what": "first 3 items: Kraken Slayer > Stridebreaker > Sterak's Gage",
+"n": 1,
+"need": 8,
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "keystone: Conqueror",
-"n": 5,
+"n": 4,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
-},
-{
-"what": "keystone: Hail of Blades",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Precision + Domination",
-"n": 5,
+"n": 2,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Precision + Sorcery",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "rune trees: Precision + Resolve",
-"n": 2,
+"n": 1,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
-},
-{
-"what": "rune trees: Domination + Inspiration",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
-},
-{
-"what": "summoner spells: Ghost + Smite",
-"n": 2,
-"need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 },
 {
 "what": "skill max order: Q>W",
 "n": 1,
 "need": 8,
-"src": "warehouse.db: 59 Bel'Veth jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 40 Bel'Veth jungle games at Plat II+, patch 26.20-26.24"
 }
 ]
 }

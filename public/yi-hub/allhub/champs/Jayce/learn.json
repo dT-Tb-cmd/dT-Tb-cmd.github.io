@@ -7,14 +7,31 @@
 "kit_patch": "26.24",
 "riot_patch": "16.24",
 "data_patches": "26.20-26.23",
-"games": 21,
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.23 - 27 of his games, 5 Yi games",
+"games": 27,
 "tiers": {
-"Plat II": 4,
-"Master+": 16,
+"Plat II": 10,
+"Master+": 17
+},
+"left_out": {
 "Bronze": 1
 },
-"yi_games": 514,
-"matchup_games": 4,
+"yi_games": 522,
+"matchup_games": 5,
+"mu_patches": "26.20-26.23",
+"mu_tiers": {
+"Plat II": 1,
+"Master+": 4
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 5 games (full needs 30), his own Plat II+ games 27 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Jayce.png"
 },
@@ -645,9 +662,17 @@
 {
 "id": 3142,
 "name": "Youmuu's Ghostblade",
+"k": 13,
+"of": 27,
+"win": 69,
+"few": true
+},
+{
+"id": 6699,
+"name": "Voltaic Cyclosword",
 "k": 11,
-"of": 21,
-"win": 82,
+"of": 27,
+"win": 36,
 "few": true
 }
 ],
@@ -656,10 +681,10 @@
 {
 "id": 8369,
 "name": "First Strike",
-"k": 20,
-"of": 21,
-"win": 50,
-"few": false
+"k": 25,
+"of": 27,
+"win": 48,
+"few": true
 }
 ],
 "trees": [
@@ -669,10 +694,10 @@
 8000
 ],
 "name": "Inspiration + Precision",
-"k": 19,
-"of": 21,
-"win": 53,
-"few": false
+"k": 23,
+"of": 27,
+"win": 52,
+"few": true
 }
 ],
 "summs": [
@@ -682,23 +707,23 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 21,
-"of": 21,
+"k": 27,
+"of": 27,
 "win": 52,
-"few": false
+"few": true
 }
 ],
 "skills": [
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 19,
-"of": 20,
-"win": 53,
-"few": false
+"k": 24,
+"of": 25,
+"win": 54,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"build_src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
 "clear": {
 "first_clear": [
 {
@@ -708,56 +733,67 @@
 ],
 "name": "raptors > krugs",
 "k": 3,
-"of": 17,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
-"few": false
+"of": 23,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
+"few": true
+},
+{
+"route": [
+"raptors",
+"blue"
+],
+"name": "raptors > blue",
+"k": 3,
+"of": 23,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
+"few": true
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 17,
-"of": 21,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
-"few": false
+"k": 19,
+"of": 27,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
+"few": true
 },
 {
 "side": "B",
-"k": 3,
-"of": 21,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
-"few": false
+"k": 7,
+"of": 27,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
+"few": true
 }
 ],
 "back": {
-"v": 2.3,
-"n": 21,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
-"few": false,
+"v": 2.52,
+"n": 27,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 10,
-"of": 21
+"k": 15,
+"of": 27
 },
 {
 "obj": "void grubs",
-"k": 9,
-"of": 21
+"k": 8,
+"of": 27
 }
 ],
-"first_obj_t": 8.46,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23"
+"first_obj_t": 8.57,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 50,
-"n": 10,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"v": 55,
+"n": 11,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 }
@@ -765,51 +801,51 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 64,
-"n": 14,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 69,
+"n": 16,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.7 min",
-"v": 55,
-"n": 11,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"label": "first item before 9.9 min",
+"v": 50,
+"n": 14,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.7 min",
-"v": 50,
-"n": 10,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
+"label": "first item after 9.9 min",
+"v": 54,
+"n": 13,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.57,
-"n": 21,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
-"few": false,
+"v": 6.61,
+"n": 27,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 10.68,
-"n": 21,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
-"few": false,
+"v": 9.94,
+"n": 27,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "min"
 },
 "item1_name": "Youmuu's Ghostblade",
 "overall": {
 "v": 52,
-"n": 21,
-"src": "warehouse.db: 21 Jayce jungle games, patches 26.20-26.23",
-"few": false,
+"n": 27,
+"src": "warehouse.db: 27 Jayce jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "%"
 }
 }

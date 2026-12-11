@@ -6,16 +6,34 @@
 "title": "the Outlaw",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.10-26.23",
-"games": 90,
+"data_patches": "26.21-26.24",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "reached the full bars",
+"basis": "Patches 26.21 to 26.24 - 97 of his games, 38 Yi games",
+"games": 97,
 "tiers": {
-"Plat II": 34,
-"TJ/duo games": 23,
-"Master+": 28,
+"Plat II": 61,
+"Master+": 36
+},
+"left_out": {
+"older patches": 4,
+"games with you or your partner in them": 23,
 "Bronze": 5
 },
-"yi_games": 514,
-"matchup_games": 34,
+"yi_games": 467,
+"matchup_games": 38,
+"mu_patches": "26.21-26.24",
+"mu_tiers": {
+"Plat II": 13,
+"Master+": 25
+},
+"status": "full",
+"missing": null,
 "built": "2026-12-10",
 "icon": "../assets/champ/Graves.png"
 },
@@ -449,37 +467,54 @@
 {
 "id": 6697,
 "name": "Hubris",
-"k": 42,
-"of": 90,
-"win": 43,
+"k": 31,
+"of": 97,
+"win": 39,
 "few": false
 },
 {
 "id": 3142,
 "name": "Youmuu's Ghostblade",
-"k": 20,
-"of": 90,
-"win": 45,
+"k": 30,
+"of": 97,
+"win": 47,
 "few": false
-},
-{
-"id": 6676,
-"name": "The Collector",
-"k": 12,
-"of": 90,
-"win": 50,
-"few": true
 },
 {
 "id": 3179,
 "name": "Umbral Glaive",
-"k": 12,
-"of": 90,
-"win": 58,
+"k": 18,
+"of": 97,
+"win": 56,
+"few": true
+},
+{
+"id": 6676,
+"name": "The Collector",
+"k": 15,
+"of": 97,
+"win": 40,
 "few": true
 }
 ],
 "core3": [
+{
+"id": [
+3142,
+6676,
+3036
+],
+"name": "Youmuu's Ghostblade > The Collector > Lord Dominik's Regards",
+"k": 14,
+"of": 71,
+"win": 57,
+"few": true,
+"items": [
+3142,
+6676,
+3036
+]
+},
 {
 "id": [
 6697,
@@ -487,12 +522,29 @@
 3036
 ],
 "name": "Hubris > The Collector > Lord Dominik's Regards",
-"k": 20,
-"of": 65,
-"win": 50,
-"few": false,
+"k": 10,
+"of": 71,
+"win": 40,
+"few": true,
 "items": [
 6697,
+6676,
+3036
+]
+},
+{
+"id": [
+3179,
+6676,
+3036
+],
+"name": "Umbral Glaive > The Collector > Lord Dominik's Regards",
+"k": 9,
+"of": 71,
+"win": 56,
+"few": true,
+"items": [
+3179,
 6676,
 3036
 ]
@@ -500,43 +552,43 @@
 ],
 "keystone": [
 {
-"id": 8021,
-"name": "Fleet Footwork",
-"k": 50,
-"of": 90,
-"win": 54,
+"id": 8128,
+"name": "Dark Harvest",
+"k": 53,
+"of": 97,
+"win": 40,
 "few": false
 },
 {
-"id": 8128,
-"name": "Dark Harvest",
-"k": 40,
-"of": 90,
-"win": 38,
+"id": 8021,
+"name": "Fleet Footwork",
+"k": 43,
+"of": 97,
+"win": 51,
 "few": false
 }
 ],
 "trees": [
 {
 "id": [
-8000,
-8300
-],
-"name": "Precision + Inspiration",
-"k": 41,
-"of": 90,
-"win": 54,
-"few": false
-},
-{
-"id": [
 8100,
 8000
 ],
 "name": "Domination + Precision",
+"k": 51,
+"of": 97,
+"win": 41,
+"few": false
+},
+{
+"id": [
+8000,
+8300
+],
+"name": "Precision + Inspiration",
 "k": 39,
-"of": 90,
-"win": 36,
+"of": 97,
+"win": 51,
 "few": false
 }
 ],
@@ -547,9 +599,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 90,
-"of": 90,
-"win": 47,
+"k": 97,
+"of": 97,
+"win": 44,
 "few": false
 }
 ],
@@ -557,13 +609,13 @@
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 75,
-"of": 76,
-"win": 52,
+"k": 79,
+"of": 82,
+"win": 49,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"build_src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "clear": {
 "first_clear": [
 {
@@ -572,9 +624,20 @@
 "raptors"
 ],
 "name": "blue > raptors",
-"k": 10,
-"of": 71,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"k": 11,
+"of": 76,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
+"few": false
+},
+{
+"route": [
+"red",
+"wolves"
+],
+"name": "red > wolves",
+"k": 6,
+"of": 76,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
@@ -584,20 +647,9 @@
 "blue"
 ],
 "name": "red > raptors > blue",
-"k": 7,
-"of": 71,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
-"few": false
-},
-{
-"route": [
-"red",
-"wolves"
-],
-"name": "red > wolves",
 "k": 5,
-"of": 71,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"of": 76,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
@@ -605,145 +657,145 @@
 {
 "side": "R",
 "k": 47,
-"of": 88,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"of": 92,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 37,
-"of": 88,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"k": 42,
+"of": 92,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 },
 {
 "side": "X",
-"k": 4,
-"of": 88,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"k": 3,
+"of": 92,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false
 }
 ],
 "back": {
 "v": 3.75,
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
-"obj": "dragon",
+"obj": "void grubs",
 "k": 43,
-"of": 90
+"of": 97
 },
 {
-"obj": "void grubs",
-"k": 34,
-"of": 90
+"obj": "dragon",
+"k": 42,
+"of": 97
 }
 ],
-"first_obj_t": 8.31,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23"
+"first_obj_t": 8.44,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 33,
+"v": 37,
 "n": 27,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
-"few": false,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 44,
-"n": 27,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"v": 50,
+"n": 32,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 50,
-"n": 20,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
-"few": false,
+"v": 44,
+"n": 27,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 69,
-"n": 16,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
-"few": false,
+"v": 45,
+"n": 11,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 68,
-"n": 40,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 66,
+"n": 44,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
 "few": false,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 44,
-"n": 18,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 38,
+"n": 24,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 22,
-"n": 32,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 17,
+"n": 29,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.0 min",
-"v": 51,
-"n": 45,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"label": "first item before 9.7 min",
+"v": 53,
+"n": 49,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 },
 {
-"label": "first item after 10.0 min",
-"v": 42,
-"n": 45,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"label": "first item after 9.7 min",
+"v": 35,
+"n": 48,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.65,
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"v": 6.79,
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 9.98,
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"v": 9.68,
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Hubris",
 "overall": {
-"v": 47,
-"n": 90,
-"src": "warehouse.db: 90 Graves jungle games, patches 26.10-26.23",
+"v": 44,
+"n": 97,
+"src": "warehouse.db: 97 Graves jungle games at Plat II+, patch 26.21-26.24",
 "few": false,
 "unit": "%"
 }

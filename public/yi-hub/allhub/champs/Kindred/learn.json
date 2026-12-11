@@ -6,16 +6,34 @@
 "title": "The Eternal Hunters",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.24",
-"games": 45,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 38 of his games, 8 Yi games",
+"games": 38,
 "tiers": {
-"Plat II": 20,
-"Master+": 10,
-"TJ/duo games": 8,
+"Plat II": 28,
+"Master+": 10
+},
+"left_out": {
+"games with you or your partner in them": 8,
 "Bronze": 7
 },
-"yi_games": 514,
-"matchup_games": 9,
+"yi_games": 528,
+"matchup_games": 8,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 3,
+"Master+": 5
+},
+"status": "early",
+"missing": "Early read: Yi vs him 8 games (full needs 30), his own Plat II+ games 38 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Kindred.png"
 },
@@ -542,18 +560,18 @@
 {
 "id": 6672,
 "name": "Kraken Slayer",
-"k": 21,
-"of": 45,
-"win": 48,
-"few": false
+"k": 22,
+"of": 38,
+"win": 50,
+"few": true
 },
 {
 "id": 3078,
 "name": "Trinity Force",
-"k": 15,
-"of": 45,
-"win": 53,
-"few": false
+"k": 13,
+"of": 38,
+"win": 46,
+"few": true
 }
 ],
 "core3": [
@@ -564,9 +582,9 @@
 3036
 ],
 "name": "Kraken Slayer > The Collector > Lord Dominik's Regards",
-"k": 8,
-"of": 28,
-"win": 50,
+"k": 9,
+"of": 24,
+"win": 56,
 "few": true,
 "items": [
 6672,
@@ -580,16 +598,8 @@
 "id": 8005,
 "name": "Press the Attack",
 "k": 27,
-"of": 45,
+"of": 38,
 "win": 52,
-"few": false
-},
-{
-"id": 8010,
-"name": "Conqueror",
-"k": 10,
-"of": 45,
-"win": 60,
 "few": true
 }
 ],
@@ -597,24 +607,24 @@
 {
 "id": [
 8000,
-8100
+8300
 ],
-"name": "Precision + Domination",
-"k": 22,
-"of": 45,
-"win": 55,
-"few": false
+"name": "Precision + Inspiration",
+"k": 19,
+"of": 38,
+"win": 53,
+"few": true
 },
 {
 "id": [
 8000,
-8300
+8100
 ],
-"name": "Precision + Inspiration",
+"name": "Precision + Domination",
 "k": 18,
-"of": 45,
-"win": 56,
-"few": false
+"of": 38,
+"win": 50,
+"few": true
 }
 ],
 "summs": [
@@ -624,9 +634,9 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 43,
-"of": 45,
-"win": 49,
+"k": 36,
+"of": 38,
+"win": 50,
 "few": false
 }
 ],
@@ -634,26 +644,15 @@
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 33,
-"of": 36,
-"win": 58,
-"few": false
+"k": 29,
+"of": 30,
+"win": 59,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"build_src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
-{
-"route": [
-"blue",
-"krugs"
-],
-"name": "blue > krugs",
-"k": 4,
-"of": 39,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
-"few": false
-},
 {
 "route": [
 "red",
@@ -661,8 +660,8 @@
 ],
 "name": "red > krugs",
 "k": 4,
-"of": 39,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"of": 33,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -672,80 +671,91 @@
 ],
 "name": "red > raptors",
 "k": 4,
-"of": 39,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"of": 33,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"krugs"
+],
+"name": "blue > krugs",
+"k": 3,
+"of": 33,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 24,
-"of": 44,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"k": 19,
+"of": 37,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "B",
 "k": 18,
-"of": 44,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"of": 37,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 3.87,
-"n": 45,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"v": 3.79,
+"n": 38,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 19,
-"of": 45
+"k": 17,
+"of": 38
 },
 {
 "obj": "void grubs",
-"k": 18,
-"of": 45
+"k": 15,
+"of": 38
 }
 ],
-"first_obj_t": 8.33,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24"
+"first_obj_t": 8.43,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 42,
-"n": 12,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"v": 40,
+"n": 10,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 60,
+"v": 70,
 "n": 10,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 83,
-"n": 12,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"v": 70,
+"n": 10,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "35+",
-"v": 18,
-"n": 11,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"v": 25,
+"n": 8,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 }
@@ -753,66 +763,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 79,
-"n": 14,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24 (gold vs the enemy jungler at 15:00)",
+"v": 78,
+"n": 9,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 46,
+"v": 54,
 "n": 13,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24 (gold vs the enemy jungler at 15:00)",
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 33,
-"n": 18,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 38,
+"n": 16,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 10.8 min",
-"v": 48,
-"n": 23,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
-"few": false,
+"label": "first item before 10.9 min",
+"v": 53,
+"n": 19,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
-"label": "first item after 10.8 min",
-"v": 55,
-"n": 22,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
-"few": false,
+"label": "first item after 10.9 min",
+"v": 53,
+"n": 19,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 7.21,
-"n": 45,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"v": 7.05,
+"n": 38,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.77,
-"n": 45,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"v": 10.87,
+"n": 38,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1_name": "Kraken Slayer",
 "overall": {
-"v": 51,
-"n": 45,
-"src": "warehouse.db: 45 Kindred jungle games, patches 26.11-26.24",
+"v": 53,
+"n": 38,
+"src": "warehouse.db: 38 Kindred jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }

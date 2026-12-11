@@ -6,16 +6,32 @@
 "title": "the Madman of Zaun",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "25.23-26.23",
+"data_patches": "26.21-26.23",
+"patches_used": [
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.21 to 26.23 - 20 of his games, 3 Yi games",
 "games": 20,
 "tiers": {
-"Plat II": 5,
-"TJ/duo games": 3,
-"Master+": 8,
+"Plat II": 11,
+"Master+": 9
+},
+"left_out": {
+"games with you or your partner in them": 3,
 "Bronze": 4
 },
-"yi_games": 514,
-"matchup_games": 5,
+"yi_games": 461,
+"matchup_games": 3,
+"mu_patches": "26.21-26.23",
+"mu_tiers": {
+"Plat II": 2,
+"Master+": 1
+},
+"status": "out",
+"missing": "Not enough games: Yi vs him 3 games (full needs 30), his own Plat II+ games 20 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/DrMundo.png"
 },
@@ -551,10 +567,10 @@
 {
 "id": 3084,
 "name": "Heartsteel",
-"k": 19,
+"k": 18,
 "of": 20,
-"win": 63,
-"few": false
+"win": 50,
+"few": true
 }
 ],
 "core3": [
@@ -565,9 +581,9 @@
 3065
 ],
 "name": "Heartsteel > Dead Man's Plate > Spirit Visage",
-"k": 9,
-"of": 15,
-"win": 67,
+"k": 8,
+"of": 16,
+"win": 50,
 "few": true,
 "items": [
 3084,
@@ -580,10 +596,10 @@
 {
 "id": 8021,
 "name": "Fleet Footwork",
-"k": 19,
+"k": 20,
 "of": 20,
-"win": 58,
-"few": false
+"win": 50,
+"few": true
 }
 ],
 "trees": [
@@ -593,10 +609,10 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 17,
+"k": 20,
 "of": 20,
-"win": 65,
-"few": false
+"win": 50,
+"few": true
 }
 ],
 "summs": [
@@ -606,88 +622,100 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 18,
+"k": 19,
 "of": 20,
-"win": 67,
-"few": false
+"win": 53,
+"few": true
 }
 ],
 "skills": [
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 19,
-"of": 19,
-"win": 63,
-"few": false
+"k": 20,
+"of": 20,
+"win": 50,
+"few": true
 }
 ],
-"build_src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"build_src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
 "clear": {
-"first_clear": [],
+"first_clear": [
+{
+"route": [
+"blue",
+"raptors"
+],
+"name": "blue > raptors",
+"k": 3,
+"of": 16,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
+"few": true
+}
+],
 "start": [
 {
 "side": "B",
-"k": 11,
-"of": 20,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
-"few": false
+"k": 10,
+"of": 19,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
+"few": true
 },
 {
 "side": "R",
-"k": 7,
-"of": 20,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
-"few": false
+"k": 8,
+"of": 19,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
+"few": true
 }
 ],
 "back": {
 "v": 3.68,
 "n": 20,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
-"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 13,
+"k": 10,
 "of": 20
 },
 {
 "obj": "void grubs",
-"k": 7,
+"k": 8,
 "of": 20
 }
 ],
-"first_obj_t": 8.43,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23"
+"first_obj_t": 8.46,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23"
 },
 "spikes": {
 "by_length": [
 {
 "label": "25-30",
-"v": 75,
-"n": 8,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"v": 67,
+"n": 9,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
 "few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 50,
+"v": 30,
 "n": 10,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
 "few": true,
 "unit": "%"
 }
 ],
 "by_gold15": [
 {
-"label": "ahead 500+",
-"v": 88,
-"n": 8,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23 (gold vs the enemy jungler at 15:00)",
+"label": "within 500",
+"v": 56,
+"n": 9,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 }
@@ -697,39 +725,39 @@
 "label": "first item before 10.8 min",
 "v": 60,
 "n": 10,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
 "few": true,
 "unit": "%"
 },
 {
 "label": "first item after 10.8 min",
-"v": 60,
+"v": 40,
 "n": 10,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
 "few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.56,
+"v": 6.64,
 "n": 20,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
-"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
 "unit": "min"
 },
 "item1": {
-"v": 10.75,
+"v": 10.81,
 "n": 20,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
-"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
 "unit": "min"
 },
 "item1_name": "Heartsteel",
 "overall": {
-"v": 60,
+"v": 50,
 "n": 20,
-"src": "warehouse.db: 20 Dr. Mundo jungle games, patches 25.23-26.23",
-"few": false,
+"src": "warehouse.db: 20 Dr. Mundo jungle games at Plat II+, patch 26.21-26.23",
+"few": true,
 "unit": "%"
 }
 }

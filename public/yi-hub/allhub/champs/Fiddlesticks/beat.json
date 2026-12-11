@@ -6,48 +6,63 @@
 "title": "the Ancient Fear",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.23",
-"games": 34,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 31 of his games, 11 Yi games",
+"games": 31,
 "tiers": {
-"Plat II": 13,
-"Master+": 9,
-"TJ/duo games": 6,
+"Plat II": 19,
+"Master+": 12
+},
+"left_out": {
+"games with you or your partner in them": 6,
 "Bronze": 6
 },
-"yi_games": 514,
-"matchup_games": 9,
+"yi_games": 528,
+"matchup_games": 11,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 7
+},
+"status": "early",
+"missing": "Early read: Yi vs him 11 games (full needs 30), his own Plat II+ games 31 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Fiddlesticks.png"
 },
 "yi_vs": {
-"win": {
-"v": 67,
-"n": 9,
-"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23",
-"few": true,
-"unit": "%"
+"groups": [
+{
+"label": "Plat II to Diamond",
+"n": 4,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
 },
-"gd6": {
-"v": 126,
-"n": 9,
-"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
-},
-"gd10": {
-"v": 455,
-"n": 9,
-"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
-},
-"gd15": {
-"v": 931,
-"n": 9,
-"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23 (median, Yi minus him)",
-"few": true,
-"unit": "g"
+{
+"label": "Master and above",
+"n": 7,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null
 }
+],
+"n": 11,
+"combined": null,
+"win": null,
+"gd6": null,
+"gd10": null,
+"gd15": null,
+"basis": "Master and above"
 },
 "kit_vs_yi": {
 "rows": [
@@ -158,24 +173,17 @@
 "where": {
 "start": [
 {
-"side": "B",
-"k": 16,
-"of": 33,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
-"few": false
-},
-{
 "side": "R",
-"k": 14,
-"of": 33,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
+"k": 16,
+"of": 30,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
-"side": "X",
-"k": 3,
-"of": 33,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
+"side": "B",
+"k": 12,
+"of": 30,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
@@ -183,60 +191,47 @@
 {
 "route": [
 "raptors",
-"red",
-"blue"
+"wolves"
 ],
-"name": "raptors > red > blue",
+"name": "raptors > wolves",
 "k": 3,
-"of": 26,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
-"few": false
-},
-{
-"route": [
-"blue",
-"wolves",
-"krugs"
-],
-"name": "blue > wolves > krugs",
-"k": 3,
-"of": 26,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
-"few": false
+"of": 24,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24",
+"few": true
 }
 ],
 "first_gank": {
 "lanes": [
 {
 "lane": "R",
-"k": 7,
-"of": 34,
+"k": 6,
+"of": 31,
 "few": false
 },
 {
-"lane": "B",
+"lane": "M",
 "k": 3,
-"of": 34,
+"of": 31,
 "few": false
 }
 ],
-"min": 7.0,
-"n": 12,
-"games": 34,
+"min": 7,
+"n": 11,
+"games": 31,
 "few": false,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24"
 },
 "invade_lvl1": {
-"v": 24,
-"n": 34,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
+"v": 23,
+"n": 31,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
 "scuttle": {
-"v": 56,
-"n": 34,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
+"v": 65,
+"n": 31,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 },
@@ -244,127 +239,147 @@
 "rows": [
 {
 "min": 2,
-"zone": "own-R",
-"n": 12,
-"of": 34,
+"zone": "own-B",
+"n": 11,
+"of": 31,
 "alt": [
-"own-B",
-11
-]
+"own-R",
+10
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 3,
 "zone": "own-B",
-"n": 13,
-"of": 34,
+"n": 12,
+"of": 31,
 "alt": [
-"own-R",
-11
-]
+"river-B",
+7
+],
+"call": false,
+"pct": 39
 },
 {
 "min": 4,
 "zone": "own-B",
-"n": 7,
-"of": 34,
+"n": 6,
+"of": 31,
 "alt": [
 "own-R",
-7
-]
+6
+],
+"call": false,
+"pct": 19
 },
 {
 "min": 5,
-"zone": "own-B",
-"n": 13,
-"of": 34,
+"zone": "own-R",
+"n": 11,
+"of": 31,
 "alt": [
-"own-R",
-11
-]
+"own-B",
+10
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 6,
 "zone": "own-B",
-"n": 10,
-"of": 34,
+"n": 11,
+"of": 31,
 "alt": [
 "own-R",
 7
-]
+],
+"call": false,
+"pct": 35
 },
 {
 "min": 7,
 "zone": "own-B",
-"n": 12,
-"of": 34,
+"n": 10,
+"of": 31,
 "alt": [
 "own-R",
-7
-]
+5
+],
+"call": false,
+"pct": 32
 },
 {
 "min": 8,
 "zone": "own-R",
-"n": 12,
-"of": 34,
+"n": 10,
+"of": 31,
 "alt": [
 "own-B",
-7
-]
+8
+],
+"call": false,
+"pct": 32
 },
 {
 "min": 9,
 "zone": "own-B",
-"n": 8,
-"of": 34,
+"n": 9,
+"of": 31,
 "alt": [
 "river-R",
 7
-]
+],
+"call": false,
+"pct": 29
 },
 {
 "min": 10,
-"zone": "own-B",
-"n": 10,
-"of": 34,
+"zone": "own-R",
+"n": 9,
+"of": 31,
 "alt": [
-"river-B",
-7
-]
+"own-B",
+8
+],
+"call": false,
+"pct": 29
 }
 ],
-"n": 34,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23 (where he is each minute)"
+"n": 31,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24 (where he is each minute)",
+"rule": "A minute is a call when 60%+ of 8+ games agree. Greyed minutes are not calls.",
+"note": "This is the average player. Use the Call sheet for the player you are facing."
 },
 "playbook": "../pages/playbooks/index.html#Fiddlesticks",
 "note": "B = his blue-buff side, R = his red-buff side. The page turns these into top/bot for your side."
 },
 "windows": {
 "his_l6": {
-"v": 7.17,
-"n": 34,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
+"v": 6.86,
+"n": 31,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_l6": {
-"v": 6.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 6.75,
+"n": 528,
+"src": "warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "his_item1": {
-"v": 12.05,
-"n": 34,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23",
+"v": 11.98,
+"n": 31,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "yi_item1": {
-"v": 9.82,
-"n": 514,
-"src": "warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23",
+"v": 9.54,
+"n": 528,
+"src": "warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
@@ -372,94 +387,71 @@
 "windows": [
 {
 "what": "level 6",
-"yi": 6.82,
-"him": 7.17,
-"first": "Yi"
+"yi": 6.75,
+"him": 6.86,
+"first": "even"
 },
 {
 "what": "first item",
-"yi": 9.82,
-"him": 12.05,
+"yi": 9.54,
+"him": 11.98,
 "first": "Yi"
 }
 ],
-"phases": [
-{
-"t0": 0,
-"t1": 6,
-"v": 126,
-"n": 9,
-"few": true,
-"who": "even",
-"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23 (median, Yi minus him)"
-},
-{
-"t0": 6,
-"t1": 10,
-"v": 455,
-"n": 9,
-"few": true,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23 (median, Yi minus him)"
-},
-{
-"t0": 10,
-"t1": 15,
-"v": 931,
-"n": 9,
-"few": true,
-"who": "Yi",
-"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23 (median, Yi minus him)"
-}
-]
+"phases": []
 },
 "yi_build": {
 "first_item": [
 {
 "item": 6672,
 "name": "Kraken Slayer",
-"k": 9,
-"of": 9,
-"win": 67,
-"all_share": 79,
+"k": 11,
+"of": 11,
+"win": 64,
+"all_share": 86,
 "few": true
 }
 ],
-"keystone": [],
-"n": 9,
+"keystone": [
+{
+"perk": 9923,
+"name": "Hail of Blades",
+"icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png",
+"k": 8,
+"of": 11,
+"win": 75,
+"all_share": 75,
+"few": true
+}
+],
+"n": 11,
 "few": true,
-"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle, patches 26.10-26.23 vs all warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"src": "warehouse.db: Master Yi jungle vs Fiddlesticks jungle at Plat II+, patch 26.20-26.24 vs all warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24"
 },
 "how_yi_wins": [
 {
-"t": "His weak spot: he wins 56% of games that last 35+ min (his best: 58%).",
-"n": 9,
+"t": "His weak spot: he wins 38% of games that last 35+ min (his best: 56%).",
+"n": 8,
 "few": true,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"t": "Yi hits level 6 first (6.8 vs his 7.2 min): fight in that gap.",
-"n": 34,
+"t": "Yi finishes his first item first (9.5 vs his 12.0 min): fight in that gap.",
+"n": 31,
 "few": false,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24 / warehouse.db: 528 Master Yi jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"t": "Yi finishes his first item first (9.8 vs his 12.1 min): fight in that gap.",
-"n": 34,
+"t": "Objective plan: his team's first objective is void grubs in 48% of games (median 8.5 min). Be on the other one, or there first.",
+"n": 31,
 "few": false,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23 / warehouse.db: 514 Master Yi jungle games, patches 26.10-26.23"
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24"
 },
 {
-"t": "Objective plan: his team's first objective is dragon in 44% of games (median 8.5 min). Be on the other one, or there first.",
-"n": 34,
-"few": false,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23"
-},
-{
-"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 44%.",
-"n": 16,
-"few": false,
-"src": "warehouse.db: 34 Fiddlesticks jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)"
+"t": "Get him behind early: when he is 500+ gold down on his jungler at 15 he wins 39%.",
+"n": 18,
+"few": true,
+"src": "warehouse.db: 31 Fiddlesticks jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)"
 }
 ],
 "gaps_note": "Every line comes from a number on this tab. Lines without enough games are left out, not guessed."

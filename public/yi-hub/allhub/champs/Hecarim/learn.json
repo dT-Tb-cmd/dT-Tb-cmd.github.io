@@ -6,16 +6,33 @@
 "title": "the Shadow of War",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.11-26.23",
-"games": 53,
+"data_patches": "26.20-26.23",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.23 - 42 of his games, 13 Yi games",
+"games": 42,
 "tiers": {
-"Plat II": 21,
-"TJ/duo games": 14,
-"Master+": 13,
+"Plat II": 26,
+"Master+": 16
+},
+"left_out": {
+"games with you or your partner in them": 14,
 "Bronze": 5
 },
-"yi_games": 514,
-"matchup_games": 12,
+"yi_games": 522,
+"matchup_games": 13,
+"mu_patches": "26.20-26.23",
+"mu_tiers": {
+"Plat II": 5,
+"Master+": 8
+},
+"status": "early",
+"missing": "Early read: Yi vs him 13 games (full needs 30), his own Plat II+ games 42 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Hecarim.png"
 },
@@ -573,19 +590,19 @@
 },
 "first_item": [
 {
-"id": 3161,
-"name": "Spear of Shojin",
-"k": 23,
-"of": 53,
-"win": 17,
-"few": false
-},
-{
 "id": 6697,
 "name": "Hubris",
-"k": 14,
-"of": 53,
-"win": 36,
+"k": 17,
+"of": 42,
+"win": 41,
+"few": true
+},
+{
+"id": 3161,
+"name": "Spear of Shojin",
+"k": 13,
+"of": 42,
+"win": 15,
 "few": true
 }
 ],
@@ -594,9 +611,9 @@
 {
 "id": 8230,
 "name": "Stormraider's Surge",
-"k": 45,
-"of": 53,
-"win": 38,
+"k": 39,
+"of": 42,
+"win": 41,
 "few": false
 }
 ],
@@ -607,9 +624,9 @@
 8000
 ],
 "name": "Sorcery + Precision",
-"k": 44,
-"of": 53,
-"win": 39,
+"k": 40,
+"of": 42,
+"win": 40,
 "few": false
 }
 ],
@@ -620,9 +637,9 @@
 11
 ],
 "name": "Ghost + Smite",
-"k": 52,
-"of": 53,
-"win": 35,
+"k": 42,
+"of": 42,
+"win": 38,
 "few": false
 }
 ],
@@ -630,13 +647,13 @@
 {
 "id": "Q>W",
 "name": "Q>W",
-"k": 41,
-"of": 44,
-"win": 37,
+"k": 34,
+"of": 36,
+"win": 41,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"build_src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "clear": {
 "first_clear": [
 {
@@ -646,9 +663,21 @@
 "krugs"
 ],
 "name": "red > wolves > krugs",
-"k": 4,
-"of": 47,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"k": 3,
+"of": 35,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
+"few": false
+},
+{
+"route": [
+"blue",
+"raptors",
+"blue"
+],
+"name": "blue > raptors > blue",
+"k": 3,
+"of": 35,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": false
 },
 {
@@ -658,93 +687,73 @@
 "krugs"
 ],
 "name": "blue > wolves > krugs",
-"k": 4,
-"of": 47,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
-"few": false
-},
-{
-"route": [
-"red",
-"raptors",
-"blue"
-],
-"name": "red > raptors > blue",
-"k": 4,
-"of": 47,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"k": 3,
+"of": 35,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": false
 }
 ],
 "start": [
 {
-"side": "R",
-"k": 27,
-"of": 53,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"side": "B",
+"k": 22,
+"of": 42,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": false
 },
 {
-"side": "B",
-"k": 25,
-"of": 53,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"side": "R",
+"k": 20,
+"of": 42,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": false
 }
 ],
 "back": {
-"v": 3.89,
-"n": 53,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"v": 3.79,
+"n": 42,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "void grubs",
-"k": 22,
-"of": 53
+"k": 18,
+"of": 42
 },
 {
 "obj": "dragon",
-"k": 20,
-"of": 53
+"k": 14,
+"of": 42
 }
 ],
-"first_obj_t": 8.41,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23"
+"first_obj_t": 8.47,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 36,
-"n": 11,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"v": 33,
+"n": 9,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
-"v": 56,
+"v": 62,
 "n": 16,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
-"few": false,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "%"
 },
 {
 "label": "30-35",
-"v": 22,
-"n": 18,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
-"few": false,
-"unit": "%"
-},
-{
-"label": "35+",
-"v": 12,
-"n": 8,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"v": 15,
+"n": 13,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": true,
 "unit": "%"
 }
@@ -752,66 +761,66 @@
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 72,
-"n": 18,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 67,
+"n": 15,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "within 500",
-"v": 7,
-"n": 15,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 15,
+"n": 13,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 20,
-"n": 20,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 29,
+"n": 14,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
-"label": "first item before 11.1 min",
-"v": 41,
-"n": 27,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
-"few": false,
+"label": "first item before 10.4 min",
+"v": 48,
+"n": 21,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "%"
 },
 {
-"label": "first item after 11.1 min",
-"v": 27,
-"n": 26,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
-"few": false,
+"label": "first item after 10.4 min",
+"v": 29,
+"n": 21,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.89,
-"n": 53,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"v": 6.68,
+"n": 42,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 11.08,
-"n": 53,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"v": 10.39,
+"n": 42,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": false,
 "unit": "min"
 },
-"item1_name": "Spear of Shojin",
+"item1_name": "Hubris",
 "overall": {
-"v": 34,
-"n": 53,
-"src": "warehouse.db: 53 Hecarim jungle games, patches 26.11-26.23",
+"v": 38,
+"n": 42,
+"src": "warehouse.db: 42 Hecarim jungle games at Plat II+, patch 26.20-26.23",
 "few": false,
 "unit": "%"
 }

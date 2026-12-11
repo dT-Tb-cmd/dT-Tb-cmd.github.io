@@ -6,16 +6,34 @@
 "title": "the Hound of a Hundred Bites",
 "kit_patch": "26.24",
 "riot_patch": "16.24",
-"data_patches": "26.12-26.23",
-"games": 36,
+"data_patches": "26.20-26.24",
+"patches_used": [
+"26.20",
+"26.21",
+"26.22",
+"26.23",
+"26.24"
+],
+"window_stop": "stopped at the 120-day edge of the pull (no older patch)",
+"basis": "Patches 26.20 to 26.24 - 40 of his games, 9 Yi games",
+"games": 40,
 "tiers": {
-"Plat II": 20,
-"Master+": 6,
-"TJ/duo games": 6,
+"Plat II": 33,
+"Master+": 7
+},
+"left_out": {
+"games with you or your partner in them": 6,
 "Bronze": 4
 },
-"yi_games": 514,
+"yi_games": 528,
 "matchup_games": 9,
+"mu_patches": "26.20-26.24",
+"mu_tiers": {
+"Plat II": 4,
+"Master+": 5
+},
+"status": "early",
+"missing": "Early read: Yi vs him 9 games (full needs 30), his own Plat II+ games 40 (full needs 60). Warehouse, Plat II+ only.",
 "built": "2026-12-10",
 "icon": "../assets/champ/Naafiri.png"
 },
@@ -663,20 +681,20 @@
 },
 "first_item": [
 {
-"id": 6699,
-"name": "Voltaic Cyclosword",
-"k": 17,
-"of": 36,
-"win": 59,
-"few": false
-},
-{
 "id": 6697,
 "name": "Hubris",
-"k": 15,
-"of": 36,
-"win": 47,
-"few": false
+"k": 19,
+"of": 40,
+"win": 42,
+"few": true
+},
+{
+"id": 6699,
+"name": "Voltaic Cyclosword",
+"k": 16,
+"of": 40,
+"win": 56,
+"few": true
 }
 ],
 "core3": [],
@@ -684,9 +702,9 @@
 {
 "id": 8010,
 "name": "Conqueror",
-"k": 33,
-"of": 36,
-"win": 58,
+"k": 39,
+"of": 40,
+"win": 51,
 "few": false
 }
 ],
@@ -697,10 +715,10 @@
 8300
 ],
 "name": "Precision + Inspiration",
-"k": 23,
-"of": 36,
-"win": 61,
-"few": false
+"k": 29,
+"of": 40,
+"win": 59,
+"few": true
 }
 ],
 "summs": [
@@ -710,8 +728,8 @@
 11
 ],
 "name": "Flash + Smite",
-"k": 35,
-"of": 36,
+"k": 39,
+"of": 40,
 "win": 51,
 "few": false
 }
@@ -720,27 +738,15 @@
 {
 "id": "Q>E",
 "name": "Q>E",
-"k": 27,
-"of": 28,
-"win": 63,
+"k": 34,
+"of": 34,
+"win": 56,
 "few": false
 }
 ],
-"build_src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"build_src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "clear": {
 "first_clear": [
-{
-"route": [
-"blue",
-"wolves",
-"krugs"
-],
-"name": "blue > wolves > krugs",
-"k": 8,
-"of": 33,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
-"few": false
-},
 {
 "route": [
 "red",
@@ -748,8 +754,20 @@
 ],
 "name": "red > blue",
 "k": 6,
-"of": 33,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"of": 34,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"route": [
+"blue",
+"wolves",
+"krugs"
+],
+"name": "blue > wolves > krugs",
+"k": 6,
+"of": 34,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
@@ -759,123 +777,138 @@
 ],
 "name": "blue > wolves",
 "k": 5,
-"of": 33,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"of": 34,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "start": [
 {
 "side": "R",
-"k": 18,
-"of": 36,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"k": 21,
+"of": 40,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 },
 {
 "side": "B",
-"k": 17,
-"of": 36,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"k": 15,
+"of": 40,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
+"few": false
+},
+{
+"side": "X",
+"k": 4,
+"of": 40,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": false
 }
 ],
 "back": {
-"v": 4.05,
-"n": 36,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"v": 3.98,
+"n": 40,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "first_obj": [
 {
 "obj": "dragon",
-"k": 23,
-"of": 36
+"k": 24,
+"of": 40
 },
 {
 "obj": "void grubs",
-"k": 7,
-"of": 36
+"k": 9,
+"of": 40
 }
 ],
-"first_obj_t": 7.77,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23"
+"first_obj_t": 7.7,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24"
 },
 "spikes": {
 "by_length": [
 {
 "label": "under 25",
-"v": 22,
-"n": 9,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"v": 36,
+"n": 11,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": true,
 "unit": "%"
 },
 {
 "label": "25-30",
 "v": 47,
-"n": 17,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
-"few": false,
+"n": 19,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "by_gold15": [
 {
 "label": "ahead 500+",
-"v": 86,
-"n": 14,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23 (gold vs the enemy jungler at 15:00)",
+"v": 81,
+"n": 16,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
+"unit": "%"
+},
+{
+"label": "within 500",
+"v": 44,
+"n": 9,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
 "few": true,
 "unit": "%"
 },
 {
 "label": "behind 500+",
-"v": 25,
-"n": 16,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23 (gold vs the enemy jungler at 15:00)",
-"few": false,
+"v": 20,
+"n": 15,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24 (gold vs the enemy jungler at 15:00)",
+"few": true,
 "unit": "%"
 }
 ],
 "by_item1": [
 {
 "label": "first item before 10.3 min",
-"v": 72,
-"n": 18,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
-"few": false,
+"v": 60,
+"n": 20,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 },
 {
 "label": "first item after 10.3 min",
-"v": 33,
-"n": 18,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
-"few": false,
+"v": 40,
+"n": 20,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
+"few": true,
 "unit": "%"
 }
 ],
 "l6": {
-"v": 6.99,
-"n": 36,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"v": 6.73,
+"n": 40,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
 "item1": {
-"v": 10.29,
-"n": 36,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"v": 10.26,
+"n": 40,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "min"
 },
-"item1_name": "Voltaic Cyclosword",
+"item1_name": "Hubris",
 "overall": {
-"v": 53,
-"n": 36,
-"src": "warehouse.db: 36 Naafiri jungle games, patches 26.12-26.23",
+"v": 50,
+"n": 40,
+"src": "warehouse.db: 40 Naafiri jungle games at Plat II+, patch 26.20-26.24",
 "few": false,
 "unit": "%"
 }
