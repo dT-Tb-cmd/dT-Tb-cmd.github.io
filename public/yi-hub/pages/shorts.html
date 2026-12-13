@@ -3,14 +3,16 @@
   Project:      digital me > Shadow LoL coach app > Yi Hub
   File:         yi-hub\pages\shorts.html
   Made by:      Shadow (Claude), for TJ
-  Last edited:  2026-12-08 by Shadow (v1)
+  Last edited:  2026-12-13 by Shadow (v2: Schedule tab)
   What it does: Shorts studio: everything made for YouTube in one place.
                 Every Short (9:16) and longer video (16:9) with a player, the
                 title, description and tags ready to copy, the captions file
                 (a toggle on YouTube, never burned in), the video file to
                 download, which voice it uses, and its status: ready to upload
                 or uploaded (paste the link when it's up; kept on this device).
-                Plus the queue of ideas still to make. Data: shorts.json.
+                Plus the queue of ideas still to make, and the Schedule tab:
+                which video goes up on which day and time (post field in
+                shorts.json). Data: shorts.json.
 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shorts studio · Yi Hub</title>
@@ -41,29 +43,45 @@ h1{margin:0;font:800 40px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}h
 .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .idea{padding:12px 14px;border:1.5px dashed #ffd76a66;border-radius:14px;background:#0f1117}.idea b{font:800 18px "Barlow Condensed",sans-serif;color:var(--gold)}.idea p{margin:4px 0 0;color:#c9c3cc;font-size:13px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.sh{grid-template-columns:1fr}}
+.sched{display:grid;gap:18px}.wk h3{margin:0 0 8px;font:800 22px 'Barlow Condensed',sans-serif;color:var(--gold);letter-spacing:.04em}.row{display:grid;grid-template-columns:150px 90px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:6px;cursor:pointer}.row:hover{border-color:var(--red)}.row .dt{font:800 17px 'Barlow Condensed',sans-serif}.row .tm{color:var(--dim)}.row.today{border-color:var(--gold);box-shadow:0 0 14px #ffd76a44}.row.late{border-color:#ff8a3d}.row.done{opacity:.55}.row.todo{border-style:dashed;cursor:default}@media(max-width:640px){.row{grid-template-columns:1fr auto}.row .tm{display:none}}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 <h1>Shorts <b>studio</b></h1>
 <div class="sub">Everything made for YouTube, in one place: watch it, copy the title, description and tags, grab the file and captions, then mark it uploaded with the link.</div>
 <div class="chan" id="chan"></div>
-<div class="tabs" id="tabs"><button data-f="ready" class="on">Ready to upload</button><button data-f="uploaded">Uploaded</button><button data-f="all">All</button><button data-f="ideas">Ideas queue</button></div>
+<div class="tabs" id="tabs"><button data-f="sched" class="on">📅 Schedule</button><button data-f="ready">Ready to upload</button><button data-f="uploaded">Uploaded</button><button data-f="all">All</button><button data-f="ideas">Ideas queue</button></div>
 <div class="grid" id="grid"></div>
 <div class="ideas" id="ideas" hidden></div>
+<div class="sched" id="sched" hidden></div>
 </div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K='yihub-shorts',ST=(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}})();const save=()=>{try{localStorage.setItem(K,JSON.stringify(ST))}catch(e){}};
-let D=null,F='ready';
+let D=null,F='sched';
 fetch('shorts.json?t='+Date.now()).then(r=>r.json()).then(d=>{D=d;draw()});
+
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function pd(s){const[a,b]=s.split('T'),[y,m,dd]=a.split('-').map(Number),[hh,mm]=b.split(':').map(Number);return new Date(y,m-1,dd,hh,mm)}
+function fd(s){const t=pd(s);return DAYS[t.getDay()]+' '+MON[t.getMonth()]+' '+t.getDate()}
+function ft(s){const t=pd(s);let h=t.getHours(),m=String(t.getMinutes()).padStart(2,'0');const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m+' '+ap+' ET'}
+function drawSched(){const now=new Date(),td=now.toDateString();
+ const L=[...D.videos.filter(v=>v.post).map(v=>({v,post:v.post})),...(D.schedule_todo||[]).map(t=>({t,post:t.post}))].sort((a,b)=>a.post<b.post?-1:1);
+ const wk={};L.forEach(x=>{const t=pd(x.post),mo=new Date(t);mo.setDate(t.getDate()-((t.getDay()+6)%7));const k=MON[mo.getMonth()]+' '+mo.getDate();(wk[k]=wk[k]||[]).push(x)});
+ $('sched').innerHTML=`<div class="sub">${esc(D.schedule_note||'')}</div>`+Object.entries(wk).map(([k,xs],i)=>`<div class="wk"><h3>WEEK ${i+1} · from ${k}</h3>${xs.map(x=>{const t=pd(x.post);
+  if(x.t)return `<div class="row todo"><span class="dt">${fd(x.post)}</span><span class="tm">${ft(x.post)}</span><span><span class="st" style="--k:#ffd76a">${x.t.kind==='long'?'VIDEO':'SHORT'}</span> ${esc(x.t.title)}</span><span class="st" style="--k:#ffd76a">TO MAKE</span></div>`;
+  const s=stat(x.v),up=s==='uploaded',cls=up?'done':t.toDateString()===td?'today':t<now?'late':'';
+  const tag=up?'<span class="st" style="--k:#3ed492">UPLOADED</span>':cls==='today'?'<span class="st" style="--k:#ffd76a">TODAY</span>':cls==='late'?'<span class="st" style="--k:#ff8a3d">LATE</span>':'<span class="st" style="--k:#9a93a0">PLANNED</span>';
+  return `<div class="row ${cls}" data-id="${x.v.id}"><span class="dt">${fd(x.post)}</span><span class="tm">${ft(x.post)}</span><span><span class="st" style="--k:${x.v.kind==='short'?'#ff2e4c':'#ff3df2'}">${x.v.kind==='short'?'SHORT':'VIDEO'}</span> ${esc(x.v.title)}</span>${tag}</div>`}).join('')}</div>`).join('');
+ $('sched').querySelectorAll('.row[data-id]').forEach(r=>r.onclick=()=>{F='all';$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));draw();const el=document.querySelector(`.sh[data-id="${r.dataset.id}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})});}
 function stat(v){const u=ST[v.id];return u&&u.url?'uploaded':v.status||'ready'}
 function draw(){const c=D.channel||{};$('chan').innerHTML=`<b>📺 ${esc(c.name||'Your channel')}</b><span>${esc(c.handle||'')}</span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">open channel ↗</a>`:''}<span style="margin-left:auto">${D.videos.filter(v=>stat(v)==='ready').length} ready · ${D.videos.filter(v=>stat(v)==='uploaded').length} uploaded</span>`;
- $('ideas').hidden=F!=='ideas';$('grid').hidden=F==='ideas';
+ $('ideas').hidden=F!=='ideas';$('grid').hidden=F==='ideas'||F==='sched';$('sched').hidden=F!=='sched';if(F==='sched')drawSched();
  $('ideas').innerHTML=(D.ideas||[]).map(i=>`<div class="idea"><b>${esc(i.title)}</b><p>${esc(i.what)}</p><p style="color:var(--dim)">${esc(i.status||'')}</p></div>`).join('');
- const L=D.videos.filter(v=>F==='all'||stat(v)===F);
+ const L=F==='sched'?[]:D.videos.filter(v=>F==='all'||stat(v)===F);
  $('grid').innerHTML=L.map(v=>{const s=stat(v),k=s==='uploaded'?'#3ed492':'#ff2e4c',u=ST[v.id]||{};return `<div class="sh ${v.kind}" style="--k:${k}" data-id="${v.id}">
   <div><video controls preload="metadata" playsinline src="${esc(v.file)}"${v.poster?` poster="${esc(v.poster)}"`:''}>${v.captions_vtt?`<track kind="subtitles" srclang="en" label="English" src="${esc(v.captions_vtt)}">`:''}</video></div>
   <div><span class="st">${s==='uploaded'?'UPLOADED':'READY TO UPLOAD'}</span> <span class="st" style="--k:#9a93a0">${v.kind==='short'?'SHORT · 9:16':'VIDEO · 16:9'}</span>
-   <h2>${esc(v.title)}</h2><div class="meta">${esc(v.game||'')} · ${esc(v.length||'')} · voice: ${esc(v.voice||'')}</div>
+   <h2>${esc(v.title)}</h2><div class="meta">${esc(v.game||'')} · ${esc(v.length||'')} · voice: ${esc(v.voice||'')}${v.post?` · <b style="color:var(--gold)">📅 post ${fd(v.post)} ${ft(v.post)}</b>`:''}</div>
    <div class="lbl">TITLE <button class="cp" data-c="title">copy</button></div><div class="box">${esc(v.title)}</div>
    <div class="lbl">DESCRIPTION <button class="cp" data-c="desc">copy</button></div><div class="box">${esc(v.desc)}</div>
    <div class="lbl">TAGS <button class="cp" data-c="tags">copy</button></div><div class="box">${esc((v.tags||[]).join(', '))}</div>
